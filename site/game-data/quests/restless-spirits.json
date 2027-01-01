@@ -1,0 +1,899 @@
+{
+  "kind": "quest",
+  "address": "restless-spirits",
+  "name": "Restless Spirits",
+  "opening": "The Master of the Herd starts this quest in Shuko-Yan.",
+  "about": "The leader of the Yan Herders I met in the Plains of Gan mentioned that they felt a strange disturbance at the Yanaki Graveyard due west of here.",
+  "starts": [
+    {
+      "name": "Master of the Herd",
+      "page": {
+        "kind": "person",
+        "name": "Master of the Herd",
+        "address": "master-of-the-herd"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Shuko-Yan",
+        "address": "shuko-yan"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -247.9,
+          "y": 41.7,
+          "z": -201.8
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Go to the Yanaki Graveyard",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -575,
+          "y": 64.3,
+          "z": -249.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Reach some sort of resolution with the bone charmers",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -538.3,
+          "y": 37.4,
+          "z": -262.8
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "The Yan herders claim this as their sacred place. You can leave, or I can make you leave. Your choice.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs Strength 7.",
+                    "short": "Strength 7",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "Strength 7",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Bone Charmer",
+                    "address": "bone-charmer"
+                  }
+                ]
+              },
+              {
+                "kind": "kill",
+                "before": [],
+                "label": "3 Bone Charmers",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Bone Charmer",
+                    "address": "bone-charmer"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "3 Bone Charmers are gone for good.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Bone Charmer",
+                    "address": "bone-charmer"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Bone Charmer",
+                    "address": "bone-charmer"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Bone Charmer",
+                    "address": "bone-charmer"
+                  }
+                ],
+                "about": null
+              }
+            ],
+            "journal": [],
+            "steps": [
+              {
+                "title": "Return to the Yan Herders and talk to Toroku",
+                "optional": false,
+                "journal": [],
+                "people": [
+                  {
+                    "name": "Master of the Herd",
+                    "page": {
+                      "kind": "person",
+                      "name": "Master of the Herd",
+                      "address": "master-of-the-herd"
+                    },
+                    "count": 1,
+                    "part": "talk"
+                  }
+                ],
+                "items": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Shuko-Yan",
+                  "address": "shuko-yan"
+                },
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": -247.9,
+                    "y": 41.7,
+                    "z": -201.8
+                  }
+                ],
+                "conditions": [],
+                "choice": null,
+                "instead": [],
+                "anyOf": [],
+                "note": null,
+                "hints": []
+              }
+            ],
+            "rewards": [
+              {
+                "text": "300 Diyuul",
+                "item": null,
+                "standing": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [
+                  "Why do you have to disturb the remains of the dead? Just move elsewhere and live a normal life."
+                ],
+                "label": "Your reasoning makes sense. Why should their tradition weigh heavier than yours? It's not for me to decide. I'll let you stay.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Bone Charmer",
+                    "address": "bone-charmer"
+                  }
+                ]
+              }
+            ],
+            "ends": true,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Master of the Herd no longer talks to you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Master of the Herd",
+                    "address": "master-of-the-herd"
+                  }
+                ],
+                "about": {
+                  "kind": "silence",
+                  "who": "Master of the Herd"
+                }
+              }
+            ],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "250 Diyuul",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "Potion of Standard Levitation (3)",
+                "item": {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                },
+                "standing": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "kill",
+                "before": [],
+                "label": "Master of the Herd, Katsura Shuko-Yan and 2 Yan Herders",
+                "then": [
+                  "I took care of the herders who want you gone. They lie dead, their bones bleaching in the sun for you to carve."
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Master of the Herd",
+                    "address": "master-of-the-herd"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Katsura Shuko-Yan",
+                    "address": "katsura-shuko-yan"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Yan Herder",
+                    "address": "yan-herder"
+                  }
+                ]
+              }
+            ],
+            "ends": true,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "250 Diyuul",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "Potion of Standard Levitation (3)",
+                "item": {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                },
+                "standing": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "250 or 300 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Something is wrong at the graveyard of the Yan herders. Find out what it is for the Master of the Herd.",
+        "links": [
+          {
+            "text": "Master of the Herd",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Master of the Herd",
+              "address": "master-of-the-herd"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Master of the Herd in Shuko-Yan",
+          "links": [
+            {
+              "text": "Master of the Herd",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Master of the Herd",
+                "address": "master-of-the-herd"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Shuko-Yan",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Shuko-Yan",
+                "address": "shuko-yan"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "Strength 7 or Speech 20",
+          "links": []
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "the-bone-charmers-go",
+        "name": "The Bone Charmers go",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "300 Diyuul and 100 XP",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "the-bone-charmers-stay",
+        "name": "The Bone Charmers stay",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "250 Diyuul, 100 XP and Potion of Standard Levitation (3)",
+              "links": [
+                {
+                  "text": "Potion of Standard Levitation",
+                  "item": {
+                    "name": "Potion of Levitation",
+                    "address": "potion-of-levitation"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": "Standard"
+                }
+              ]
+            }
+          },
+          {
+            "label": "The Master of the Herd",
+            "value": {
+              "mark": null,
+              "text": "No longer talks to you once he knows about it",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to the Master of the Herd",
+          "links": [
+            {
+              "text": "Master of the Herd",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Master of the Herd",
+                "address": "master-of-the-herd"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-bone-charmers-go",
+          "the-bone-charmers-stay"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Ask about the graveyard and offer to look into it.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "He is in Shuko-Yan, where he sleeps from midnight to 6:00.",
+            "links": [
+              {
+                "text": "Shuko-Yan",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Shuko-Yan",
+                  "address": "shuko-yan"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go to the Yanaki Graveyard",
+          "links": [
+            {
+              "text": "Yanaki Graveyard",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Yanaki Graveyard",
+                "address": "yanaki-graveyard"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-bone-charmers-go",
+          "the-bone-charmers-stay"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Talk to the Bone Charmer there.",
+            "links": [
+              {
+                "text": "Bone Charmer",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Bone Charmer",
+                  "address": "bone-charmer"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Help the herders",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-bone-charmers-go"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Drive the Bone Charmers out, then tell the Master of the Herd that they are gone.",
+                "links": [
+                  {
+                    "text": "Master of the Herd",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Master of the Herd",
+                      "address": "master-of-the-herd"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "ways",
+            "isNumbered": false,
+            "parts": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": {
+                  "mark": null,
+                  "text": "Scare them away",
+                  "links": []
+                },
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-bone-charmers-go"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "You need Strength 7.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": {
+                  "mark": null,
+                  "text": "Kill all three",
+                  "links": []
+                },
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-bone-charmers-go"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "They fight back together.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              }
+            ],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Help the Bone Charmers",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-bone-charmers-stay"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "The quest then ends here at the graveyard.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "ways",
+            "isNumbered": false,
+            "parts": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": {
+                  "mark": null,
+                  "text": "Let them stay",
+                  "links": []
+                },
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-bone-charmers-stay"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Ask them why they don't live somewhere else, then allow it.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "When the Master of the Herd asks you about it, you can lie to him with Speech 20. Otherwise he no longer talks to you.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": {
+                  "mark": null,
+                  "text": "Kill the herders",
+                  "links": []
+                },
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-bone-charmers-stay"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Kill the Master of the Herd, Katsura Shuko-Yan and the 2 Yan Herders, then tell the Bone Charmers.",
+                    "links": [
+                      {
+                        "text": "Katsura Shuko-Yan",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "person",
+                          "name": "Katsura Shuko-Yan",
+                          "address": "katsura-shuko-yan"
+                        },
+                        "spell": null,
+                        "quest": null,
+                        "achievement": null,
+                        "faction": null,
+                        "version": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              }
+            ],
+            "folds": []
+          }
+        ],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You killed the Bone Charmers before you met the herders",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-bone-charmers-go",
+          "the-bone-charmers-stay"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell the Master of the Herd, and he pays you the same.",
+            "links": [
+              {
+                "text": "Master of the Herd",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Master of the Herd",
+                  "address": "master-of-the-herd"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

@@ -354,13 +354,6 @@
         {/if}
       </p>
     {/if}
-    {#if item.fighting}
-      <p><Pieces pieces={item.fighting} /></p>
-    {/if}
-    {#if item.reach}
-      <p><Pieces pieces={item.reach} /></p>
-    {/if}
-    {#if uses.note}<p>{uses.note}</p>{/if}
     {#if properties.length > 0}
       <p>{properties.length === 1 ? "Property" : "Properties"}: <b>{and(properties)}</b></p>
     {/if}

@@ -1,0 +1,79 @@
+{
+  "kind": "place",
+  "address": "shisivi-wood",
+  "name": "Shisivi Wood",
+  "addition": null,
+  "type": "Region",
+  "isDungeon": false,
+  "opening": "Shisivi Wood is northeast of Ishgana.",
+  "whereabouts": "Region northeast of Ishgana",
+  "about": [
+    {
+      "mark": null,
+      "text": "On the road north of Ishgana, a narrow pass beside a big rock leads into this wood.",
+      "links": [
+        {
+          "text": "Ishgana",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Ishgana",
+            "address": "ishgana"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "People in Ishgana speak of cloaked figures who disappear into it at night, and you follow them in \"Where the Wind Blows\".",
+      "links": [
+        {
+          "text": "Where the Wind Blows",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Where the Wind Blows",
+            "address": "where-the-wind-blows"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": null,
+  "centre": {
+    "map": "world",
+    "x": 37,
+    "y": 59.6,
+    "z": -219.9
+  },
+  "places": [
+    {
+      "kind": "place",
+      "name": "Sharabyu Ruins",
+      "address": "sharabyu-ruins"
+    }
+  ],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null
+}

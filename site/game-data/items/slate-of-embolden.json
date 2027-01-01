@@ -1,0 +1,212 @@
+{
+  "kind": "item",
+  "address": "slate-of-embolden",
+  "name": "Slate of Embolden",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Standard Embolden",
+    "Slate of Greater Embolden"
+  ],
+  "type": "Psychic Magic Slate",
+  "icon": {
+    "sha256": "4f10021e0efb2f455254bbe2312eecb5a17b9436d3e3dfd25c38a695b3f8a2ca",
+    "tint": "#ff7979ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Standard Embolden",
+      "label": "Standard",
+      "icon": {
+        "sha256": "4f10021e0efb2f455254bbe2312eecb5a17b9436d3e3dfd25c38a695b3f8a2ca",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts Embolden on the target up to Level 5 on Touch",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Boost every attribute of the target by 2 for 43 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    1
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Embolden",
+            "address": "embolden"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Greater Embolden",
+      "label": "Greater",
+      "icon": {
+        "sha256": "4f10021e0efb2f455254bbe2312eecb5a17b9436d3e3dfd25c38a695b3f8a2ca",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 100,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 15,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts Embolden on the target up to Level 10 on Touch",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Boost every attribute of the target by 4 for 91 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    2
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                {
+                  "by": [
+                    0,
+                    60
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Embolden",
+            "address": "embolden"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

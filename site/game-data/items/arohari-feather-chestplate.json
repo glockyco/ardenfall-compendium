@@ -1,0 +1,3740 @@
+{
+  "kind": "item",
+  "address": "arohari-feather-chestplate",
+  "name": "Arohari Feather Chestplate",
+  "addition": null,
+  "alsoCalled": [
+    "Arohari Feather Chestplate of Magical Thorns",
+    "Arohari Feather Chestplate of Thorns",
+    "Shock Reinforced Arohari Feather Chestplate"
+  ],
+  "type": "Light Armor",
+  "icon": {
+    "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "There is a 72% chance to find it in the 3 bodies and the chest in the Shattered Sanctum.",
+    "version": null,
+    "kind": "body",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Shattered Sanctum",
+      "address": "shattered-sanctum"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.0396,
+        "to": 0.3333
+      },
+      "any": 0.7154
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Arohari Feather Chestplate",
+      "label": "Plain",
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Chest",
+        "twoHanded": false,
+        "value": 200,
+        "weight": 8,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 3,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 15,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "600 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "body",
+          "from": "Raised Elf Skeleton",
+          "page": null,
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -525.8,
+              "y": 40,
+              "z": -905.5
+            },
+            {
+              "map": "world",
+              "x": -523.4,
+              "y": 40,
+              "z": -902.3
+            },
+            {
+              "map": "world",
+              "x": -526.2,
+              "y": 40.2,
+              "z": -881.2
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.7037
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Raised Elf Skeleton",
+          "page": null,
+          "place": {
+            "name": "West of Lost Vein",
+            "address": "lost-vein",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -78.9,
+              "y": 47.3,
+              "z": 103
+            },
+            {
+              "map": "world",
+              "x": -79,
+              "y": 47.7,
+              "z": 115.8
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.5556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Raised Elf Skeleton",
+          "page": null,
+          "place": {
+            "name": "Lost Vein",
+            "address": "lost-vein",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -55.8,
+              "y": 48.3,
+              "z": 119.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Trader Shono",
+          "page": {
+            "kind": "person",
+            "name": "Trader Shono",
+            "address": "trader-shono"
+          },
+          "place": {
+            "name": "Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -246,
+              "y": 47.9,
+              "z": -473.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 5
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.4095,
+              "to": 0.4095
+            },
+            "any": 0.4095
+          },
+          "price": 624,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Metalsmith Kita",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Kita",
+            "address": "metalsmith-kita"
+          },
+          "place": {
+            "name": "Utsu-Ara Smithy",
+            "address": "utsu-ara-smithy",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -374.7,
+              "y": 45.2,
+              "z": -182.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 5
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.4095,
+              "to": 0.4095
+            },
+            "any": 0.4095
+          },
+          "price": 624,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "items": [],
+              "factions": [
+                "Arakasha Otsoboro"
+              ],
+              "quests": [],
+              "people": [],
+              "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+              "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+              "kind": "needs",
+              "ask": {
+                "form": "if",
+                "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -524,
+              "y": 39.9,
+              "z": -908.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Northwest of the Pagitulo Aquafields",
+            "address": "pagitulo-aquafields",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -332,
+              "y": 28.2,
+              "z": -611.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1631.7,
+              "y": 4.7,
+              "z": 3673.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -503,
+              "y": 53.7,
+              "z": -422.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -535.5,
+              "y": 37.5,
+              "z": -254
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "South of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 121.4,
+              "y": 50.7,
+              "z": -281.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Haneyura Temple of the Flower",
+            "address": "haneyura-temple-of-the-flower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -269,
+              "y": 37.9,
+              "z": -86.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 163.6,
+              "y": 69.1,
+              "z": -214.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Southeast of Twisted Hollow",
+            "address": "twisted-hollow",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -50.7,
+              "y": 40.4,
+              "z": -108.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Wazumo Ruin",
+            "address": "wazumo-ruin",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -492.2,
+                  "y": 46.8,
+                  "z": -413.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -2832.2,
+              "y": 9.4,
+              "z": 3306.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Medium).",
+              "short": "Locked (Medium)",
+              "of": "itself",
+              "where": "Locked (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "South of the Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -563.4,
+              "y": 57,
+              "z": -386.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Medium).",
+              "short": "Locked (Medium)",
+              "of": "itself",
+              "where": "Locked (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 35.8,
+              "y": 51.3,
+              "z": -215.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "appears",
+              "text": "Only there from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
+              "hours": "20:00 to 4:00",
+              "share": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 143.6,
+              "y": 75.3,
+              "z": -211.3
+            },
+            {
+              "map": "world",
+              "x": 154.5,
+              "y": 70.2,
+              "z": -208.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.07763
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Medium).",
+              "short": "Locked (Medium)",
+              "of": "itself",
+              "where": "Locked (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Utsu-Ara Watchtower",
+            "address": "utsu-ara-watchtower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -365.5,
+              "y": 49.7,
+              "z": -231.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -248.9,
+              "y": 41.8,
+              "z": -198
+            },
+            {
+              "map": "world",
+              "x": -249.2,
+              "y": 42.3,
+              "z": -197.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.07763
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 19,
+              "y": 41,
+              "z": -1030.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a door that is locked from midnight to 6:00.",
+              "short": "Behind a door that is locked from midnight to 6:00",
+              "of": "door",
+              "where": "Behind a door that is locked from midnight to 6:00",
+              "opens": null,
+              "level": "Medium",
+              "isByHours": true,
+              "isCrime": false
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 24.2,
+              "y": 42.2,
+              "z": -1013.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Hard).",
+              "short": "Locked (Hard)",
+              "of": "itself",
+              "where": "Locked (Hard)",
+              "opens": "You need a lockpick (Hard).",
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind two locked doors (Medium, then Very Hard). Opening them is a crime.",
+              "short": "Behind two locked doors (Medium, then Very Hard)",
+              "of": "door",
+              "where": "Behind two locked doors (Medium, then Very Hard)",
+              "opens": "Opening them is a crime.",
+              "level": "Very Hard",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -447.7,
+              "y": 49.3,
+              "z": -602.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 8 m above the paths there.",
+              "short": "about 8 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 8,
+              "to": 8
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -533.8,
+              "y": 72.2,
+              "z": -318.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 19 m above the paths there.",
+              "short": "about 19 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 19,
+              "to": 19
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Kawasi Plantation",
+            "address": "kawasi-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -411.2,
+              "y": 171.1,
+              "z": -268.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 130 m above the paths there.",
+              "short": "about 130 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 130,
+              "to": 130
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Kawasi Plantation",
+            "address": "kawasi-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -500.6,
+              "y": 195.2,
+              "z": -222.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 145 m above the paths there.",
+              "short": "about 145 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 145,
+              "to": 145
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Northeast of the Kawasi Plantation",
+            "address": "kawasi-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -417.3,
+              "y": 204,
+              "z": -190.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 155 m above the paths there.",
+              "short": "about 155 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 155,
+              "to": 155
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "East of Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -170.9,
+              "y": 79.2,
+              "z": -208
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 18 m above the paths there.",
+              "short": "about 18 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 18,
+              "to": 18
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "South of Twisted Hollow",
+            "address": "twisted-hollow",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -43.6,
+              "y": 60.4,
+              "z": -192.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 17 m above the paths there.",
+              "short": "about 17 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 17,
+              "to": 17
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Chasm",
+            "address": "chasm",
+            "region": null,
+            "entrances": [
+              {
+                "place": "East of the Merchant Camp",
+                "address": "merchant-camp",
+                "spot": {
+                  "map": "world",
+                  "x": -151.8,
+                  "y": 39.8,
+                  "z": 50.8
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 82.6,
+              "y": 41.2,
+              "z": -1082.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0396,
+              "to": 0.0396
+            },
+            "any": 0.0396
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 17 m above the paths there.",
+              "short": "about 17 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 17,
+              "to": 17
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Keeper of Wazishi",
+          "page": {
+            "kind": "person",
+            "name": "Keeper of Wazishi",
+            "address": "keeper-of-wazishi"
+          },
+          "place": {
+            "name": "Northwest of the Hakiya Wazumo Plantation",
+            "address": "hakiya-wazumo-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -588.4,
+              "y": 62.1,
+              "z": -49.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Keeper of Wazishi",
+              "kind": "kill",
+              "text": "The Keeper of Wazishi wears it. Kill her and take it from her body.",
+              "also": "You can also kill her and take it from her body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Arakasha Guard Kata",
+          "page": {
+            "kind": "person",
+            "name": "Arakasha Guard Kata",
+            "address": "arakasha-guard-kata"
+          },
+          "place": {
+            "name": "South of the Wisp Field",
+            "address": "wisp-field",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -348.1,
+              "y": 43.4,
+              "z": -7.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Arakasha Guard Kata",
+              "kind": "kill",
+              "text": "Arakasha Guard Kata wears it. Kill him and take it from his body.",
+              "also": "You can also kill him and take it from his body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -443.9,
+              "y": 47.5,
+              "z": -538
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3,
+              "to": 0.3
+            },
+            "any": 0.3
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "East of Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -179.8,
+              "y": 49,
+              "z": -194.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3,
+              "to": 0.3
+            },
+            "any": 0.3
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Northwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -455.8,
+              "y": 47.8,
+              "z": -329.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.15,
+              "to": 0.15
+            },
+            "any": 0.165
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Northeast of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -169.5,
+              "y": 49.1,
+              "z": -326.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.15,
+              "to": 0.15
+            },
+            "any": 0.165
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Hakiya Wazumo Plantation",
+            "address": "hakiya-wazumo-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -451.9,
+              "y": 43.4,
+              "z": -143.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.15,
+              "to": 0.15
+            },
+            "any": 0.165
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Arohari Feather Chestplate of Magical Thorns",
+      "label": "Arohari Feather Chestplate of Magical Thorns",
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Chest",
+        "twoHanded": false,
+        "value": 200,
+        "weight": 8,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 3,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 15,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "600 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": "When Hit by Magic",
+            "from": "Magic Thorns",
+            "text": "Reflects 54% of magic damage back to the attacker, up to 8.7.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_armor",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    50,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    5,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Magic Thorns"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -443.9,
+              "y": 47.5,
+              "z": -538
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01111,
+              "to": 0.01111
+            },
+            "any": 0.01111
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Northwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -455.8,
+              "y": 47.8,
+              "z": -329.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Northeast of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -169.5,
+              "y": 49.1,
+              "z": -326.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "East of Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -179.8,
+              "y": 49,
+              "z": -194.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01111,
+              "to": 0.01111
+            },
+            "any": 0.01111
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Hakiya Wazumo Plantation",
+            "address": "hakiya-wazumo-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -451.9,
+              "y": 43.4,
+              "z": -143.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Arohari Feather Chestplate of Thorns",
+      "label": "Arohari Feather Chestplate of Thorns",
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Chest",
+        "twoHanded": false,
+        "value": 200,
+        "weight": 8,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 3,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 15,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "600 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": "When Hit",
+            "from": "Thorns",
+            "text": "Reflects 54% of physical damage back to the attacker, up to 8.7.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_armor",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    50,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    5,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Thorns"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -443.9,
+              "y": 47.5,
+              "z": -538
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01111,
+              "to": 0.01111
+            },
+            "any": 0.01111
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Northwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -455.8,
+              "y": 47.8,
+              "z": -329.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Northeast of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -169.5,
+              "y": 49.1,
+              "z": -326.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "East of Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -179.8,
+              "y": 49,
+              "z": -194.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01111,
+              "to": 0.01111
+            },
+            "any": 0.01111
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Hakiya Wazumo Plantation",
+            "address": "hakiya-wazumo-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -451.9,
+              "y": 43.4,
+              "z": -143.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Shock Reinforced Arohari Feather Chestplate",
+      "label": "Shock Reinforced Arohari Feather Chestplate",
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Chest",
+        "twoHanded": false,
+        "value": 200,
+        "weight": 8,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 3,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 15,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "600 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Shock Resistance",
+            "text": "+1.9% Shock Damage Resistance.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_armor",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Shock Resistance"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Outlaw Guard Yorish",
+          "page": {
+            "kind": "person",
+            "name": "Outlaw Guard Yorish",
+            "address": "outlaw-guard-yorish"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -57.8,
+              "y": 170.1,
+              "z": -818.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Outlaw Guard Yorish",
+              "kind": "kill",
+              "text": "Outlaw Guard Yorish wears it. Kill him and take it from his body.",
+              "also": "You can also kill him and take it from his body.",
+              "short": "Kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -443.9,
+              "y": 47.5,
+              "z": -538
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01111,
+              "to": 0.01111
+            },
+            "any": 0.01111
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Northwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -455.8,
+              "y": 47.8,
+              "z": -329.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Northeast of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -169.5,
+              "y": 49.1,
+              "z": -326.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "East of Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -179.8,
+              "y": 49,
+              "z": -194.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01111,
+              "to": 0.01111
+            },
+            "any": 0.01111
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Stranger (Arakasha Otsoboro)",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Hakiya Wazumo Plantation",
+            "address": "hakiya-wazumo-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -451.9,
+              "y": 43.4,
+              "z": -143.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005556,
+              "to": 0.005556
+            },
+            "any": 0.01093
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Stranger (Arakasha Otsoboro)",
+              "kind": "kill",
+              "text": "They wear it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "17% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "17%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

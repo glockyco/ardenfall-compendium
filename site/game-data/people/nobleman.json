@@ -1,0 +1,201 @@
+{
+  "kind": "person",
+  "address": "nobleman",
+  "name": "Nobleman",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 28,
+          "y": 41.4,
+          "z": -1012.7
+        },
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        },
+        {
+          "map": "world",
+          "x": 28.6,
+          "y": 51,
+          "z": -970.6
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Nobleman",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 4 Noblemen",
+    "others": [
+      "You meet them in Akaga."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Yushisa Silk Robes",
+        "address": "yushisa-silk-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Nobleman",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yushisa Silk Shoes",
+        "address": "yushisa-silk-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Nobleman",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": null,
+  "home": null,
+  "closed": []
+}

@@ -1,0 +1,2385 @@
+{
+  "kind": "person",
+  "address": "hiamo",
+  "name": "Hiamo",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.6,
+          "y": 35.3,
+          "z": -1122.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Hiamo",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Hiamo sells potions, armor, weapons and more in Bisawa",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Bisawa"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Suromi Robes",
+        "address": "suromi-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tsaru Root Shortbow",
+        "address": "tsaru-root-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 218,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Hood",
+        "address": "suromi-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "The Threes, Book I",
+        "address": "the-threes-book-i"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Hood",
+        "address": "yanaki-hide-hood"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Helmet",
+        "address": "yanaki-plate-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger of Frost",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 78,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Restore Mana",
+        "address": "potion-of-restore-mana"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Restore Stamina",
+        "address": "potion-of-restore-stamina"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Arrow",
+        "address": "rusted-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 1,
+      "amount": {
+        "from": 20,
+        "to": 30
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Attack Speed",
+        "address": "potion-of-attack-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5904,
+          "to": 0.5904
+        },
+        "any": 0.5904
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Jump",
+        "address": "potion-of-jump"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5904,
+          "to": 0.5904
+        },
+        "any": 0.5904
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Levitation",
+        "address": "potion-of-levitation"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5904,
+          "to": 0.5904
+        },
+        "any": 0.5904
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Slowfall",
+        "address": "potion-of-slowfall"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5904,
+          "to": 0.5904
+        },
+        "any": 0.5904
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Speed",
+        "address": "potion-of-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5904,
+          "to": 0.5904
+        },
+        "any": 0.5904
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rasaki Koji",
+        "address": "rasaki-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5556,
+          "to": 0.5556
+        },
+        "any": 0.5556
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sunran Koji",
+        "address": "sunran-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5556,
+          "to": 0.5556
+        },
+        "any": 0.5556
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tusun Koji",
+        "address": "tusun-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5556,
+          "to": 0.5556
+        },
+        "any": 0.5556
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Fling",
+        "address": "slate-of-fling"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Ice Spike",
+        "address": "slate-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Raise Dead",
+        "address": "slate-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Javak",
+        "address": "slate-of-summon-javak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fear",
+        "address": "slate-of-fear"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Charming",
+        "address": "scroll-of-charming"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 24
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Dread",
+        "address": "scroll-of-dread"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 24
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Shadows",
+        "address": "scroll-of-shadows"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 24
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Soothing",
+        "address": "scroll-of-soothing"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 24
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Raise Dead",
+        "address": "scroll-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 24
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Strong Winds",
+        "address": "scroll-of-strong-winds"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 24
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 5,
+        "to": 28
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 25,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Burning",
+        "address": "throwing-potion-of-burning"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 28
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Frost",
+        "address": "throwing-potion-of-frost"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 28
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 28
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 28
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Shock",
+        "address": "throwing-potion-of-shock"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 28
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5177,
+          "to": 0.5177
+        },
+        "any": 0.5177
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Agility",
+        "address": "potion-of-enhance-agility"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.36,
+          "to": 0.36
+        },
+        "any": 0.36
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Charisma",
+        "address": "potion-of-enhance-charisma"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.36,
+          "to": 0.36
+        },
+        "any": 0.36
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Fortitude",
+        "address": "potion-of-enhance-fortitude"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.36,
+          "to": 0.36
+        },
+        "any": 0.36
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Intelligence",
+        "address": "potion-of-enhance-intelligence"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.36,
+          "to": 0.36
+        },
+        "any": 0.36
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Strength",
+        "address": "potion-of-enhance-strength"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.36,
+          "to": 0.36
+        },
+        "any": 0.36
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 300,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": false
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Hiamo",
+          "kind": "kill",
+          "text": "Hiamo wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Cuirass",
+        "address": "suromi-fisher-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Hiamo",
+          "kind": "kill",
+          "text": "Hiamo wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Hiamo",
+          "kind": "kill",
+          "text": "Hiamo wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hiamo's Key",
+        "address": "hiamos-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Hiamo",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Tidings, [your name]!",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about the land beyond the pass?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Once through the pass, you'll emerge atop a cliff with the settlement of Akaga laid out before you.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Akaga's no village - it's a city. Markets, shops, inns - and a tower, shining green all night, far out over the sea - unlike anything most from Bisawa have ever seen.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about the creature stuck in the pass?",
+              "needs": []
+            }
+          ],
+          "after": "I'd like to see what's for sale.",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I wish it would move. And the smell is horrid.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about this strange fog?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Not much, I'm afraid. Folks all say different. The fog's been here since I was small.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'd like to see what's for sale.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "All right, but with the creature blocking the trade route, we don't have much to spare.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Have a look.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Between a rock and a hard place",
+          "answers": [
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I will take your trade, and nothing else.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "What can you tell me about the land beyond the pass?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Ask someone else, viasha. I'll not trade words with the one who did this.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "I'd like to see what's for sale.",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Be quick about it.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -199.3,
+          "y": 36.6,
+          "z": -1114.3
+        },
+        "ground": {
+          "x": -199.3,
+          "z": -1114.3,
+          "radius": null,
+          "corners": [
+            {
+              "x": -200.4,
+              "z": -1121
+            },
+            {
+              "x": -193.6,
+              "z": -1117.8
+            },
+            {
+              "x": -198.3,
+              "z": -1107.7
+            },
+            {
+              "x": -205.1,
+              "z": -1110.9
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "act": "shop",
+        "doing": "Keeps the shop",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -218.4,
+          "y": 33.2,
+          "z": -1122.2
+        },
+        "ground": null,
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "fire",
+        "doing": "Rests at the campfire on the beach",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -182.3,
+          "y": 30.4,
+          "z": -1108.5
+        },
+        "ground": {
+          "x": -182.3,
+          "z": -1108.5,
+          "radius": 8,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -199.3,
+      "z": -1114.3,
+      "radius": null,
+      "corners": [
+        {
+          "x": -200.4,
+          "z": -1121
+        },
+        {
+          "x": -193.6,
+          "z": -1117.8
+        },
+        {
+          "x": -198.3,
+          "z": -1107.7
+        },
+        {
+          "x": -205.1,
+          "z": -1110.9
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Bisawa Villager",
+        "called": "a Bisawa Villager"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

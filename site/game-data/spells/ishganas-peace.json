@@ -1,0 +1,61 @@
+{
+  "kind": "spell",
+  "address": "ishganas-peace",
+  "name": "Ishgana's Peace",
+  "addition": null,
+  "icon": {
+    "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+    "tint": null
+  },
+  "skill": "Psychic Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Ishgana's Peace",
+        "address": "slate-of-ishganas-peace"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Calm on all targets within a radius.",
+          "grows": null
+        },
+        {
+          "text": "Forces the target to leave combat for 1 second.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

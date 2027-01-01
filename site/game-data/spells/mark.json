@@ -1,0 +1,240 @@
+{
+  "kind": "spell",
+  "address": "mark",
+  "name": "Mark",
+  "addition": null,
+  "icon": {
+    "sha256": "45842d45ffa0e57b9490076ac41cb46403d26ad118d0b18d6c580ada73ed33f4",
+    "tint": null
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Marking",
+        "address": "scroll-of-marking"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Mark a point in the universe to anchor your being. Use Recall to transport your vessel to the marked position.",
+          "grows": null
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 20,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -166.5,
+            "y": 56,
+            "z": -971.9
+          },
+          {
+            "map": "world",
+            "x": -288.9,
+            "y": 54.5,
+            "z": -1003.1
+          },
+          {
+            "map": "world",
+            "x": -162.6,
+            "y": 66.1,
+            "z": -1005.3
+          },
+          {
+            "map": "world",
+            "x": -294,
+            "y": 75.1,
+            "z": -1020.7
+          }
+        ],
+        "count": 4,
+        "amount": {
+          "from": 1,
+          "to": 10
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0341,
+            "to": 0.0341
+          },
+          "any": 0.1296
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is up to a 16% chance to find it in the 5 chests in Sinang Hollow. One of them is only there from 20:00 to 4:00.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0341,
+            "to": 0.0341
+          },
+          "any": 0.1593
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Marking",
+        "address": "slate-of-marking"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Mark a point in the universe to anchor your being. Use Recall to transport your vessel to the marked position.",
+          "grows": null
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 20,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Yoichi Shuncho",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "name": "Akaga",
+          "address": "akaga",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 17.8,
+            "y": 44.8,
+            "z": -1036.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 4,
+          "to": 20
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1314,
+            "to": 0.1314
+          },
+          "any": 0.1314
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Behind a door that is locked from midnight to 6:00.",
+            "short": "Behind a door that is locked from midnight to 6:00",
+            "of": "door",
+            "where": "Behind a door that is locked from midnight to 6:00",
+            "opens": null,
+            "level": "Medium",
+            "isByHours": true,
+            "isCrime": false
+          },
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Yoichi Shuncho sells it for 62 Diyuul in Akaga behind a door that is locked from midnight to 6:00, with a 13% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1314,
+            "to": 0.1314
+          },
+          "any": 0.1314
+        },
+        "condition": {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        }
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

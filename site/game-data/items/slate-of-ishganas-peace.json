@@ -1,0 +1,105 @@
+{
+  "kind": "item",
+  "address": "slate-of-ishganas-peace",
+  "name": "Slate of Ishgana's Peace",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Psychic Magic Slate",
+  "icon": {
+    "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+    "tint": null
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Ishgana's Peace",
+      "label": null,
+      "icon": {
+        "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts Calm on all targets within a radius.",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forces the target to leave combat for 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    1
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Ishgana's Peace",
+            "address": "ishganas-peace"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

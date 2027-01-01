@@ -1,0 +1,154 @@
+{
+  "kind": "creature",
+  "address": "sick-wazumo",
+  "name": "Sick Wazumo",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -539.2,
+          "y": 37.1,
+          "z": -109.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 10",
+      "name": "Sick Wazumo",
+      "level": 10,
+      "health": 130,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 1,
+      "attacks": [
+        {
+          "kind": "Teleport",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Pull",
+              "level": 1,
+              "seconds": 1,
+              "helps": false
+            },
+            {
+              "effect": "Stunned",
+              "level": 1,
+              "seconds": 3,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Sick Wazumo is in the Hakiya Wazumo Plantation.",
+  "isPlaced": true,
+  "boss": false,
+  "armor": null,
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 1
+    }
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 2
+  }
+}

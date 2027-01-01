@@ -1,0 +1,328 @@
+{
+  "kind": "spell",
+  "address": "restore-health",
+  "name": "Restore Health",
+  "addition": null,
+  "icon": {
+    "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+    "tint": "#ff7979ff"
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Restore Health",
+        "address": "slate-of-restore-health"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Restores 30 Health over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  21
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Restore Health",
+        "address": "slate-of-restore-health"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Restores 62 Health over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  41
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Restore Health",
+        "address": "scroll-of-restore-health"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Restores 85 Health over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Restore Health",
+        "address": "slate-of-restore-health"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Restores 105 Health over 12 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 40
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  61
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  7
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 4,
+      "minimumSkill": 40,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Supreme Restore Health",
+        "address": "slate-of-restore-health"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Restores 162 Health over 10 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 75
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  81
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 200,
+      "cooldown": 4,
+      "minimumSkill": 75,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Restore Health",
+        "address": "scroll-of-restore-health"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Restores 128 Health over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  90
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

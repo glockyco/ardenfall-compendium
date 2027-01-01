@@ -1,0 +1,982 @@
+{
+  "groups": [
+    {
+      "id": "levels",
+      "heading": "Levels",
+      "texts": []
+    },
+    {
+      "id": "deeds",
+      "heading": "Things to do",
+      "texts": []
+    },
+    {
+      "id": "quests",
+      "heading": "Quests",
+      "texts": [
+        {
+          "mark": null,
+          "text": "The ending of a quest decides which achievement you get.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "You keep it when you load an older save, so save before the end to get the others too.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "\"Beneath the Beacon's Glow\" and \"Dying Light\" lock each other out.",
+          "links": [
+            {
+              "text": "Beneath the Beacon's Glow",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Beneath the Beacon's Glow",
+                "address": "beneath-the-beacons-glow"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Dying Light",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Dying Light",
+                "address": "dying-light"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "all": [
+    {
+      "kind": "achievement",
+      "address": "outsider",
+      "name": "Outsider",
+      "key": "LEVEL_5",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Reach level 5.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "It takes 508 XP.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "game-mechanics#levels"
+      ],
+      "group": "levels",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "wanderer",
+      "name": "Wanderer",
+      "key": "LEVEL_10",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Reach level 10.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "It takes 2,392 XP.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "game-mechanics#levels"
+      ],
+      "group": "levels",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "adventurer",
+      "name": "Adventurer",
+      "key": "LEVEL_15",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Reach level 15.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "It takes 5,883 XP.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "game-mechanics#levels"
+      ],
+      "group": "levels",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "pathfinder",
+      "name": "Pathfinder",
+      "key": "LEVEL_20",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Reach level 20.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "It takes 11,090 XP.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "game-mechanics#levels"
+      ],
+      "group": "levels",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "civilization-at-last",
+      "name": "Civilization At Last",
+      "key": "ENTER_BISAWA",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Arrive in Bisawa.",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "places/bisawa"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "rule-breaker",
+      "name": "Rule Breaker",
+      "key": "QUEST_BEAST_SKIP",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Reach Akaga while the Giant Creature still blocks the pass.",
+          "links": [
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "You can't get it anymore after any ending of \"Between a rock and a hard place\".",
+          "links": [
+            {
+              "text": "Between a rock and a hard place",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Between a rock and a hard place",
+                "address": "between-a-rock-and-a-hard-place"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": true
+    },
+    {
+      "kind": "achievement",
+      "address": "homecooked-meal",
+      "name": "Homecooked Meal",
+      "key": "DO_COOK_MEAL",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Cook a meal or brew tea.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "You can use the Cooking Pot in Bisawa, and you know how to make Common Cooked Meat from the start.",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Common Cooked Meat",
+              "item": {
+                "name": "Cooked Meat",
+                "address": "cooked-meat"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": "Common"
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "game-mechanics#brewing"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "book-wazumo",
+      "name": "Book Wazumo",
+      "key": "GAIN_READ_BOOKS_LOW",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Read 10 different books.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "Letters and notes don't count.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "items/kinds/books"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "potion-master",
+      "name": "Potion Master",
+      "key": "GAIN_RECIPES_LOW",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Learn 10 potion recipes.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "Recipes for food and tea don't count.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "items/kinds/recipes"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "public-intoxication",
+      "name": "Public Intoxication",
+      "key": "DO_GET_DRUNK",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Talk to someone while you're drunk.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "Drink alcohol right beside them, such as Sunran Koji, because the effect only lasts 20 seconds.",
+          "links": [
+            {
+              "text": "Sunran Koji",
+              "item": {
+                "name": "Sunran Koji",
+                "address": "sunran-koji"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "items/kinds/food"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "under-their-nose",
+      "name": "Under Their Nose",
+      "key": "DO_STEAL_INVISIBLE",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Steal something while Invisibility or Shroud is active on you.",
+          "links": [
+            {
+              "text": "Invisibility",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": {
+                "name": "Invisibility",
+                "address": "invisibility"
+              },
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Shroud",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": {
+                "name": "Shroud",
+                "address": "shroud"
+              },
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "You can also pickpocket someone.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "game-mechanics#bounty"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "piercing-from-the-heavens",
+      "name": "Piercing from the Heavens",
+      "key": "DO_KILL_LEVITATION",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Kill someone while you levitate.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "You can use the spell Levitation or a Potion of Levitation.",
+          "links": [
+            {
+              "text": "Levitation",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": {
+                "name": "Levitation",
+                "address": "levitation"
+              },
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Potion of Levitation",
+              "item": {
+                "name": "Potion of Levitation",
+                "address": "potion-of-levitation"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "spells/levitation"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "skin-of-a-killer",
+      "name": "Skin Of A Killer",
+      "key": "GAIN_FULL_ENCHANTS",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Wear enchanted armor on your head, chest, hands, legs and feet at the same time.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "items/kinds/armor"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "severing-the-thread-of-prophecy",
+      "name": "Severing the Thread of Prophecy",
+      "key": "KILL_IMPORTANT_NPC",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Fail a quest by killing someone whom it needs.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "Save first, so that you can load the game and keep the quest.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "quests"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "housekeeper",
+      "name": "Housekeeper",
+      "key": "GAIN_HOME",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Buy the house near Akaga from Kiyasodan Osoga.",
+          "links": [
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Kiyasodan Osoga",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Kiyasodan Osoga",
+                "address": "kiyasodan-osoga"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "It costs 8,000 Diyuul. He only sells it to you if your reputation with Akaga is Loved or better, or if you have repaired the Beacon.",
+          "links": [
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": {
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "people/kiyasodan-osoga"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "grandmaster",
+      "name": "Grandmaster",
+      "key": "GAIN_SKILL_MAX",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Raise a skill to 100.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "The last point has to come from a level-up, not from a trainer or a book.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "character"
+      ],
+      "group": "deeds",
+      "isSecret": false,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "freedom-at-last",
+      "name": "Freedom at Last",
+      "key": "QUEST_BEAST_PEACEFUL",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Get the Giant Creature out of the pass alive.",
+          "links": [
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#serene-end",
+        "quests/between-a-rock-and-a-hard-place#mysterious-end"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "that-solves-it",
+      "name": "That Solves It",
+      "key": "QUEST_BEAST_KILL",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Kill the Giant Creature.",
+          "links": [
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#chaotic-end",
+        "quests/between-a-rock-and-a-hard-place#crushing-end"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "slaughterhouse",
+      "name": "Slaughterhouse",
+      "key": "QUEST_BEAST_CHAOS",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Anger the Giant Creature.",
+          "links": [
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#violent-end"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "a-salty-snack",
+      "name": "A Salty Snack",
+      "key": "QUEST_JELLYFISH_EAT",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Eat the jellyfish instead of making a wish.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "quests/a-lantern-for-the-sea#a-salty-snack"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "a-bright-future",
+      "name": "A Bright Future",
+      "key": "QUEST_AKAGA_LIGHTHOUSE_REPAIR",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Repair the Beacon of Akaga.",
+          "links": [
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/beneath-the-beacons-glow"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "for-our-homeland",
+      "name": "For Our Homeland",
+      "key": "QUEST_AKAGA_LIGHTHOUSE_DESTROY",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Blow up the Beacon of Akaga.",
+          "links": [
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/dying-light"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "winds-laid-bare",
+      "name": "Winds Laid Bare",
+      "key": "QUEST_ISHGANA_PEACE",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Convince Chief Renhai to work with outsiders.",
+          "links": [
+            {
+              "text": "Chief Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/where-the-wind-blows#the-village-makes-peace"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "law-and-mist",
+      "name": "Law and Mist",
+      "key": "QUEST_ISHGANA_ISOLATION",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Convince Chief Renhai to hide Ishgana from the world.",
+          "links": [
+            {
+              "text": "Chief Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/where-the-wind-blows#the-village-goes-into-hiding"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    },
+    {
+      "kind": "achievement",
+      "address": "warring-whirlwind",
+      "name": "Warring Whirlwind",
+      "key": "QUEST_ISHGANA_CHAOS",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Convince Chief Renhai to defend Ishgana with forbidden magic.",
+          "links": [
+            {
+              "text": "Chief Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/where-the-wind-blows#the-village-uses-forbidden-magic"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "isMissable": false
+    }
+  ]
+}

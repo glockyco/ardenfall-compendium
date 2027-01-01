@@ -19,7 +19,6 @@ describe("measured in the game", () => {
     const curve: Curve = {
       attribute: null,
       skill: [float(0.7), float(1.2)],
-      together: "plus",
       tooLow: 0.5,
     };
     const share = shareOf(
@@ -66,7 +65,7 @@ describe("measured in the game", () => {
       below: float(below),
       helped: 1,
     };
-    const locks = { skill: "thievery", attribute: null, most: 10, levels: [level], step: float(0.1), hidden: float(0.08) }; // prettier-ignore
+    const locks = { skill: "thievery", attribute: "perception", most: 10, levels: [level], step: float(0.1), hidden: float(0.08) }; // prettier-ignore
     const chances = [1, 3, 8, 10, 15, 16, 20, 30, 31].map((skill) => lockChance(locks, level, skill, 5)); // prettier-ignore
     chances.forEach(({ shown, real }, at) => {
       expect(real).toBeCloseTo(measured[at]!, 5);

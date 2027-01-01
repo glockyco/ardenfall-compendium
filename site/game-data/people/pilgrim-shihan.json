@@ -1,0 +1,500 @@
+{
+  "kind": "person",
+  "address": "pilgrim-shihan",
+  "name": "Pilgrim Shihan",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Gunozabyu Temple",
+        "address": "gunozabyu-temple"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Pilgrim Shihan",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Gunozabyu Temple",
+      "address": "gunozabyu-temple"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Pilgrim Shihan in the Gunozabyu Temple",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Pilgrim Shihan",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Cuirass",
+        "address": "simple-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Pilgrim Shihan",
+          "kind": "kill",
+          "text": "Pilgrim Shihan wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Gloves",
+        "address": "simple-gloves-worn-on-the-hands"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Pilgrim Shihan",
+          "kind": "kill",
+          "text": "Pilgrim Shihan wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Pants",
+        "address": "simple-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Pilgrim Shihan",
+          "kind": "kill",
+          "text": "Pilgrim Shihan wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Have you come to visit the shrine, too?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Leave me to pay my respects to the spirits in peace, please.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with him is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I am honored that your feet would lead you to the same shrine as mine, viasha.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with him is Disliked or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Stay away from me. Your deeds make the spirits angry.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What brings you to Akaga?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I came to Akaga to pay respects at Gunozabyu's shrine. My path led along the old pilgrim's road from Norakoji. I must say, the road has seen better days.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "But perhaps that is part of the challenge: a pilgrimage should come with hardship, after all. I'm grateful for the trials the spirits lay before me.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 71.4,
+          "y": 48.8,
+          "z": -996.6
+        },
+        "ground": {
+          "x": 71.4,
+          "z": -996.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": 69.7,
+              "z": -998.6
+            },
+            {
+              "x": 73.8,
+              "z": -997.6
+            },
+            {
+              "x": 73.1,
+              "z": -994.7
+            },
+            {
+              "x": 69,
+              "z": -995.7
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "rest",
+        "doing": "Prays",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Gunozabyu Temple",
+          "address": "gunozabyu-temple"
+        },
+        "spot": {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        },
+        "ground": {
+          "x": 75.4,
+          "z": -1020.7,
+          "radius": null,
+          "corners": [
+            {
+              "x": 53.9,
+              "z": -1036.2
+            },
+            {
+              "x": 101.8,
+              "z": -1023
+            },
+            {
+              "x": 97,
+              "z": -1005.3
+            },
+            {
+              "x": 49,
+              "z": -1018.5
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 71.4,
+      "z": -996.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": 69.7,
+          "z": -998.6
+        },
+        {
+          "x": 73.8,
+          "z": -997.6
+        },
+        {
+          "x": 73.1,
+          "z": -994.7
+        },
+        {
+          "x": 69,
+          "z": -995.7
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Yi'toya",
+        "called": "Yi'toya"
+      },
+      {
+        "name": "Begari qul Begari",
+        "called": "Begari qul Begari"
+      },
+      {
+        "name": "Thorne Abazar",
+        "called": "Thorne Abazar"
+      },
+      {
+        "name": "Eman qul Rasharut",
+        "called": "Eman qul Rasharut"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

@@ -1,0 +1,280 @@
+{
+  "kind": "item",
+  "address": "crimsonflower-gloves",
+  "name": "Crimsonflower Gloves",
+  "addition": null,
+  "alsoCalled": [
+    "Alfshir Crimsonflower Gloves",
+    "Crimsonflower Gloves of the Imperial Tithe"
+  ],
+  "type": "Heavy Armor",
+  "icon": {
+    "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimsonflower Gloves",
+      "label": "Plain",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Hands",
+        "twoHanded": false,
+        "value": 150,
+        "weight": 5,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Alfshir Crimsonflower Gloves",
+      "label": "Alfshir Crimsonflower Gloves",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Hands",
+        "twoHanded": false,
+        "value": 150,
+        "weight": 5,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Alfshir's Fury",
+            "text": "Increases Attack Speed by 2.5%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_armor",
+                "minimum": 30
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Alfshir's Fury"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Crimsonflower Gloves of the Imperial Tithe",
+      "label": "Crimsonflower Gloves of the Imperial Tithe",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Hands",
+        "twoHanded": false,
+        "value": 150,
+        "weight": 5,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Kill",
+            "from": "Imperial Tithe",
+            "text": "Restores 3.7 Health over 1 second. Restores 3.7 Mana over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_armor",
+                "minimum": 30
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null,
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Imperial Tithe"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

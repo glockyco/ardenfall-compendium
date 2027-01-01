@@ -1,0 +1,69 @@
+{
+  "kind": "item",
+  "address": "smudged-poem",
+  "name": "Smudged Poem",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Note",
+  "icon": {
+    "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Smudged Poem",
+      "label": null,
+      "icon": {
+        "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 2,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "The Pale Hands that stole my heart\nHer fingers glistened in the moonlight\nPale as one could be\nHer arms long and taunt\nTwisting wild and free\n\nThe river shifting round her\nThe water split apart\nAnd all I could think of\nAre the hands that stole my heart"
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -1,0 +1,703 @@
+{
+  "kind": "person",
+  "address": "tsubaki-clerk-aratsa",
+  "name": "Tsubaki Clerk Aratsa",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -123.6,
+          "y": 47.1,
+          "z": -707
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Tsubaki Clerk Aratsa",
+      "level": 1,
+      "health": 94,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "quests": [
+      "A Bone to Pick",
+      "Cart before the Yanaki"
+    ],
+    "tells": [],
+    "first": "Tsubaki Clerk Aratsa starts the quests \"A Bone to Pick\" and \"Cart before the Yanaki\" in the Tsubaki Hold of Administrative Enforcement",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Tsubaki Otsoboro"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [
+    {
+      "item": {
+        "name": "Document 32A",
+        "address": "document-32a"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Cart before the Yanaki"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Cart before the Yanaki\".",
+          "short": "Quest: Cart before the Yanaki",
+          "moment": null,
+          "during": "Cart before the Yanaki"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Measuring Device",
+        "address": "measuring-device"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Cart before the Yanaki"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Cart before the Yanaki\".",
+          "short": "Quest: Cart before the Yanaki",
+          "moment": null,
+          "during": "Cart before the Yanaki"
+        }
+      ]
+    }
+  ],
+  "takes": [
+    {
+      "item": {
+        "name": "Document 32A",
+        "address": "document-32a"
+      },
+      "count": 1,
+      "quest": "Cart before the Yanaki"
+    },
+    {
+      "item": {
+        "name": "Measuring Device",
+        "address": "measuring-device"
+      },
+      "count": 1,
+      "quest": "Cart before the Yanaki"
+    }
+  ],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "A Bone to Pick",
+      "conditions": []
+    },
+    {
+      "quest": "Cart before the Yanaki",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Ancient Tsukasa Viewing Lenses",
+        "address": "ancient-tsukasa-viewing-lenses"
+      },
+      "version": null,
+      "type": "Mask",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Tsubaki Clerk Aratsa",
+          "kind": "kill",
+          "text": "Tsubaki Clerk Aratsa wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Tsubaki Clerk Aratsa",
+          "kind": "kill",
+          "text": "Tsubaki Clerk Aratsa wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Shoes",
+        "address": "pearl-lichen-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Tsubaki Clerk Aratsa",
+          "kind": "kill",
+          "text": "Tsubaki Clerk Aratsa wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "A Bone to Pick",
+      "stages": [
+        "before",
+        "during"
+      ]
+    },
+    {
+      "quest": "Cart before the Yanaki",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "State your business.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Can you tell me the purpose of this place?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He lets out the tired sigh of a man who had to answer this question far too many times.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "This is Clan Tsubaki's Hold of Administrative Enforcement. We handle matters of law, taxation, licensing, and anything else that falls under our jurisdiction within the Navarakanlu Treaty Region and bordering Tsubaki territory.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If you have any taxable goods to declare, you do it here. Require a specific license? Inquire here. You were ordered to pay a fine for violating regulations in Tsubaki territory? Pay it here.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If you have nothing to declare, pay, or register, leave me to my work please. I have much paperwork to deal with, not to mention the other issues that have been cropping up lately.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I saw a large orb floating above a rooftop here. Can you tell me what that is?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Ask the guards assigned to it, they can tell you more. All I know is that it's an ancient Tsukasa mechanism and as such, not within my area of responsibility.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "That's a lot of paperwork you got there.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "It is.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "What's it about?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Forms, licenses, passports. Various legal documentation, mostly related to taxation and tariff. Nothing that should concern a citizen, unless you have something to submit yourself.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Need any help with it?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "No. Now please leave me to it.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Indeed.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He sighs.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Unless you have something important to discuss, let me get back to work.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Is there anything I might have to declare?",
+              "needs": []
+            }
+          ],
+          "after": "Can you tell me the purpose of this place?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I'll refrain from rifling through your pockets, for I neither have the time nor is it within my responsibility to conduct investigations. If you have a wagon, you need to ensure its wheels are within regulation.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Although you look more like a mercenary to me than a merchant. Perhaps you have entered some ruins of our Tsukasa ancestors on your journeys? If so, any artifacts you unearthed must be registered with and catalogued by the archaeological office.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Apart from that, if you have conducted any business within this area and have profits to declare, I can assist you with the filing of your taxes, should you require it. For a fee, of course.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -168.7,
+          "y": 54.3,
+          "z": -718.6
+        },
+        "ground": {
+          "x": -168.7,
+          "z": -718.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": -178.3,
+              "z": -709
+            },
+            {
+              "x": -177.6,
+              "z": -728.9
+            },
+            {
+              "x": -159.2,
+              "z": -728.3
+            },
+            {
+              "x": -159.9,
+              "z": -708.4
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -123.8,
+          "y": 45.8,
+          "z": -706.5
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -168.7,
+      "z": -718.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": -178.3,
+          "z": -709
+        },
+        {
+          "x": -177.6,
+          "z": -728.9
+        },
+        {
+          "x": -159.2,
+          "z": -728.3
+        },
+        {
+          "x": -159.9,
+          "z": -708.4
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Handler Hara",
+        "called": "Handler Hara"
+      },
+      {
+        "name": "War Hand",
+        "called": "a War Hand"
+      },
+      {
+        "name": "Handler Nuru",
+        "called": "Handler Nuru"
+      },
+      {
+        "name": "War Hand",
+        "called": "a War Hand"
+      },
+      {
+        "name": "Manager Kumanosuki",
+        "called": "Manager Kumanosuki"
+      },
+      {
+        "name": "Stranger (Tsubaki Otsoboro)",
+        "called": "the Stranger (Tsubaki Otsoboro)"
+      },
+      {
+        "name": "Technician Sukaru",
+        "called": "Technician Sukaru"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

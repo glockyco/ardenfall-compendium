@@ -1,0 +1,184 @@
+{
+  "kind": "spell",
+  "address": "muffle",
+  "name": "Muffle",
+  "addition": null,
+  "icon": {
+    "sha256": "6a70a87e582ff4792594e1b3c9aea57273c33af1fb7a39017e8e88840a8cf728",
+    "tint": null
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Standard Muffle",
+        "address": "slate-of-muffle"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Muffle on you.",
+          "grows": null
+        },
+        {
+          "text": "Muffles footsteps by 1.4% over 216 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  150
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Muted Path",
+        "address": "scroll-of-muted-path"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Muffle on you.",
+          "grows": null
+        },
+        {
+          "text": "Muffles footsteps by 2.8% over 356 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  2
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  250
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Muffle",
+        "address": "slate-of-muffle"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Muffle on you.",
+          "grows": null
+        },
+        {
+          "text": "Muffles footsteps by 3% over 380 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  2
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  250
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

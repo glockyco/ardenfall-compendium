@@ -1,0 +1,203 @@
+{
+  "kind": "item",
+  "address": "door-key",
+  "name": "Door Key",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Key",
+  "icon": {
+    "sha256": "e7f837246840dde88bd6b9915e5e00c91d6c882e864915c97fa789a48dd938a0",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "You can find it in 2 places in the Sharabyu Ruins.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Sharabyu Ruins",
+      "address": "sharabyu-ruins"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Door Key",
+      "label": null,
+      "icon": {
+        "sha256": "e7f837246840dde88bd6b9915e5e00c91d6c882e864915c97fa789a48dd938a0",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 133.9,
+              "y": 68.9,
+              "z": -204.8
+            },
+            {
+              "map": "world",
+              "x": 132.2,
+              "y": 67.3,
+              "z": -192.7
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [
+      {
+        "name": "Door",
+        "owners": [],
+        "place": {
+          "name": "Sharabyu Ruins",
+          "address": "sharabyu-ruins",
+          "region": "Shisivi Wood",
+          "entrances": []
+        },
+        "spot": {
+          "map": "world",
+          "x": 133.5,
+          "y": 67,
+          "z": -205
+        }
+      }
+    ],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

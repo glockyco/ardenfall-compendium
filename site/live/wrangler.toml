@@ -1,0 +1,13 @@
+# The site that everyone sees. Only `scripts/deploy.ts` publishes it, because it refuses what may not go live.
+name = "ardenfall-compendium-site"
+compatibility_date = "2026-05-07"
+workers_dev = false
+
+[[routes]]
+pattern = "ardenfall.compendiums.org"
+custom_domain = true
+
+# Files only. There is no `main`, so no code runs for a request.
+[assets]
+directory = "../build"
+not_found_handling = "404-page"

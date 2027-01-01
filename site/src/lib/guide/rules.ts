@@ -1,4 +1,4 @@
-// The page "Game Mechanics" of the full game. rules-sources.md beside this file names the evidence. Every number and
+// The page "Game Mechanics". rules-sources.md beside this file names the evidence. Every number and
 // every name of a person or an item comes in through `RuleFacts`, so new documents change the page without a change here.
 import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
 import type { TopicText } from "./topics.ts";

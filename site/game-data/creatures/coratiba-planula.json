@@ -1,0 +1,183 @@
+{
+  "kind": "creature",
+  "address": "coratiba-planula",
+  "name": "Coratiba Planula",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -119.6,
+          "y": 52.3,
+          "z": -862.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "name": "Coratiba Planula",
+      "level": 3,
+      "health": 40,
+      "physicalArmor": 2,
+      "magicArmor": 4,
+      "experience": 3,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Teleport",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Coratiba Planula lives northwest of the Nasuke Homestead.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 2 damage or a spell of 4 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Venuki Jaw",
+        "address": "venuki-jaw"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Venuki Leaf",
+        "address": "venuki-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 1
+    }
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

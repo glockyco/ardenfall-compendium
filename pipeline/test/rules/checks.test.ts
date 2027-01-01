@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { checkThreshold, type Difficulty } from "../../src/rules/checks.ts";
+import { checkExperience, checkThreshold, type Difficulty } from "../../src/rules/checks.ts";
 import { balance } from "../snapshot/support.ts";
 
 const sample = balance([
@@ -36,6 +36,18 @@ test("an attribute check runs from the first level to the cap and rounds a half 
   // Three tenths of the way is 8.5 for medium and 10.5 for high.
   expect(threshold(10, "medium", true)).toBe(8);
   expect(threshold(10, "high", true)).toBe(10);
+});
+
+test("a passed check gives one and a half times the number of a skill, and that of an attribute itself", () => {
+  const of = (level: number, difficulty: Difficulty, isAttribute: boolean) =>
+    checkExperience(sample, { level, stat: { difficulty, isAttribute } });
+  // Of 15 and 45, the halves of 22.5 and 67.5 go to the even number.
+  expect(of(10, "low", false)).toBe(22);
+  expect(of(10, "high", false)).toBe(68);
+  expect(of(1, "medium", true)).toBe(7);
+  // A check with a number of its own still counts as the fourth difficulty: 120 * 0.484, rounded up to 60.
+  expect(of(10, "custom", false)).toBe(90);
+  expect(checkExperience(sample, { level: 10, stat: null })).toBe(22);
 });
 
 test("a missing level cap stops the calculation", () => {

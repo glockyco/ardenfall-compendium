@@ -1,0 +1,516 @@
+{
+  "kind": "creature",
+  "address": "coratiba",
+  "name": "Coratiba",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island northeast of Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -167.6,
+          "y": 112.3,
+          "z": -1063.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -119.6,
+          "y": 52.3,
+          "z": -862.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -168.3,
+          "y": 56.3,
+          "z": -988.3
+        },
+        {
+          "map": "world",
+          "x": -254.4,
+          "y": 42,
+          "z": -983
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3163.4,
+          "y": 62.8,
+          "z": 3796.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "forms": [
+        "Level 4"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 11 m above the paths there.",
+          "short": "about 11 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 11,
+          "to": 11
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "name": "Coratiba",
+      "level": 3,
+      "health": 100,
+      "physicalArmor": 6,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 1,
+              "volleys": 2,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 13,
+              "volleys": 2,
+              "isAround": true,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 14.4,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 4",
+      "name": "Coratiba",
+      "level": 4,
+      "health": 100,
+      "physicalArmor": 6,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 1,
+              "volleys": 2,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 13,
+              "volleys": 2,
+              "isAround": true,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 14.4,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Coratiba lives northwest of the Nasuke Homestead, in Sinang Hollow, in the Bubbledew Cavern and on the floating island northeast of Bisawa.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 6 damage or a spell of 10 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Venuki Jaw",
+        "address": "venuki-jaw"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 3
+    },
+    {
+      "item": {
+        "name": "Venuki Leaf",
+        "address": "venuki-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 3
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island northeast of Bisawa",
+        "address": "bisawa"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Venuki Leaf",
+            "address": "venuki-leaf"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Venuki Jaw",
+            "address": "venuki-jaw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Venuki Leaf",
+            "address": "venuki-leaf"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Venuki Jaw",
+            "address": "venuki-jaw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Venuki Leaf",
+            "address": "venuki-leaf"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Venuki Jaw",
+            "address": "venuki-jaw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

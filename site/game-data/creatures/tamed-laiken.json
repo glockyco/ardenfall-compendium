@@ -1,0 +1,282 @@
+{
+  "kind": "creature",
+  "address": "tamed-laiken",
+  "name": "Tamed Laiken",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Beast Breaker Camp",
+        "address": "beast-breaker-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 43,
+          "y": 41,
+          "z": -658.8
+        },
+        {
+          "map": "world",
+          "x": 71.9,
+          "y": 41,
+          "z": -651.2
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.8,
+          "y": 34.9,
+          "z": -737.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 5",
+      "name": "Tamed Laiken",
+      "level": 5,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Katanas and daggers",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 0.5
+        },
+        {
+          "against": "Greataxes, greatswords, shortbows, throwing stars and throwing blades",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Tamed Laiken lives in the Beast Breaker Camp and west of the Tsubaki Hold of Administrative Enforcement.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Laiken Claws",
+        "address": "laiken-claws"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 2
+    },
+    {
+      "item": {
+        "name": "Laiken Teeth",
+        "address": "laiken-teeth"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Beast Breaker Camp",
+        "address": "beast-breaker-camp"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Laiken Claws",
+            "address": "laiken-claws"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 3,
+            "to": 3
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Laiken Teeth",
+            "address": "laiken-teeth"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

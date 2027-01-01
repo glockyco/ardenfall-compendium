@@ -1,0 +1,246 @@
+{
+  "kind": "faction",
+  "address": "arakasha-otsoboro",
+  "name": "Arakasha Otsoboro",
+  "icon": {
+    "sha256": "381bd9f821af9db1f539f11c96757ab3dfed6ca380f476427019534c68da1e9e",
+    "tint": null
+  },
+  "about": [
+    {
+      "text": {
+        "mark": null,
+        "text": "One of the Otsoboros, the clans that own the land of Ardenfall. They rule the Plains of Gan.",
+        "links": [
+          {
+            "text": "Plains of Gan",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Plains of Gan",
+              "address": "plains-of-gan"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Chief Renhai",
+          "address": "chief-renhai"
+        },
+        {
+          "kind": "person",
+          "name": "Tai Abaza",
+          "address": "tai-abaza"
+        }
+      ],
+      "books": [],
+      "isWord": true
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "They hate the Sazziad Empire. Tai Abaza says that they see themselves as the rightful lords of all Ardenfall.",
+        "links": [
+          {
+            "text": "Tai Abaza",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Tai Abaza",
+              "address": "tai-abaza"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Tai Abaza",
+          "address": "tai-abaza"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "Officer Ajashi says that they fought the Empire to the end, and that they only keep to the Treaty of Akaga because an Arakasha always keeps his word.",
+        "links": [
+          {
+            "text": "Officer Ajashi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Officer Ajashi",
+              "address": "officer-ajashi"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Officer Ajashi",
+          "address": "officer-ajashi"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    }
+  ],
+  "home": {
+    "kind": "place",
+    "name": "Utsu-Ara Watchtower",
+    "address": "utsu-ara-watchtower"
+  },
+  "gains": [],
+  "losses": [
+    {
+      "page": null,
+      "item": null,
+      "quests": [],
+      "brief": null,
+      "text": "Its people tell you rumors.",
+      "only": "Its people only tell you rumors",
+      "without": "Its people no longer tell you rumors.",
+      "step": "Disliked",
+      "isPersonal": true
+    },
+    {
+      "page": {
+        "kind": "person",
+        "name": "Metalsmith Kita",
+        "address": "metalsmith-kita"
+      },
+      "item": null,
+      "quests": [],
+      "brief": "a shop",
+      "text": "Metalsmith Kita sells to you.",
+      "only": "Metalsmith Kita only sells to you",
+      "without": "Metalsmith Kita no longer sells to you.",
+      "step": "Disliked",
+      "isPersonal": false
+    }
+  ],
+  "raises": [
+    {
+      "quest": "Dying Light",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        100
+      ]
+    },
+    {
+      "quest": "Between The Lines",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        50
+      ]
+    },
+    {
+      "quest": "Flowers On Their Grave",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    }
+  ],
+  "lowers": [],
+  "worn": [
+    {
+      "name": "Arakasha Armor",
+      "items": [
+        {
+          "name": "Arakashi Robes",
+          "address": "arakashi-robes"
+        },
+        {
+          "name": "Arakashi Shoes",
+          "address": "arakashi-shoes"
+        }
+      ],
+      "amount": 20
+    }
+  ],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Arakasha Guard",
+      "address": "arakasha-guard"
+    },
+    {
+      "kind": "person",
+      "name": "Arakasha Guard Kata",
+      "address": "arakasha-guard-kata"
+    },
+    {
+      "kind": "person",
+      "name": "Monk Koi",
+      "address": "monk-koi"
+    },
+    {
+      "kind": "person",
+      "name": "Officer Ajashi",
+      "address": "officer-ajashi"
+    },
+    {
+      "kind": "person",
+      "name": "Powder Master",
+      "address": "powder-master"
+    },
+    {
+      "kind": "person",
+      "name": "Shrinemaiden Norie",
+      "address": "shrinemaiden-norie"
+    }
+  ],
+  "traders": []
+}

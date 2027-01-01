@@ -1,0 +1,277 @@
+{
+  "kind": "item",
+  "address": "pants-light-armor",
+  "name": "Pants",
+  "addition": "light armor",
+  "alsoCalled": [],
+  "type": "Light Armor",
+  "icon": {
+    "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "You get them by killing the Cowled Elf in Adventurer's Camp behind a locked door (Hard).",
+    "version": null,
+    "kind": "person",
+    "page": {
+      "kind": "person",
+      "name": "Cowled Elf",
+      "address": "cowled-elf"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Adventurer's Camp",
+      "address": "adventurers-camp"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": [],
+      "kind": "locked",
+      "text": "Behind a locked door (Hard).",
+      "short": "Behind a locked door (Hard)",
+      "of": "door",
+      "where": "Behind a locked door (Hard)",
+      "opens": "You need a lockpick (Hard).",
+      "level": "Hard",
+      "isByHours": false,
+      "isCrime": false
+    }
+  },
+  "versions": [
+    {
+      "name": "Pants",
+      "label": null,
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Legs",
+        "twoHanded": false,
+        "value": 40,
+        "weight": 6,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 4,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "500 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Cowled Elf",
+          "page": {
+            "kind": "person",
+            "name": "Cowled Elf",
+            "address": "cowled-elf"
+          },
+          "place": {
+            "name": "Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -554.4,
+              "y": 63.9,
+              "z": -721.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door (Hard).",
+              "short": "Behind a locked door (Hard)",
+              "of": "door",
+              "where": "Behind a locked door (Hard)",
+              "opens": "You need a lockpick (Hard).",
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Cowled Elf",
+              "kind": "kill",
+              "text": "The Cowled Elf wears them. Kill him and take them from his body.",
+              "also": "You can also kill him and take them from his body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

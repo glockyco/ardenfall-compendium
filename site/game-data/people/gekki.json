@@ -1,0 +1,3051 @@
+{
+  "kind": "person",
+  "address": "gekki",
+  "name": "Gekki",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Near the start of the game",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -394.9,
+          "y": 30.6,
+          "z": -1128.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -181.3,
+          "y": 41.4,
+          "z": -985.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "later",
+          "text": "Moves here once you have talked to him near the start of the game.",
+          "short": "After you talk to him near the start of the game",
+          "moment": {
+            "relation": "after",
+            "clause": "you have talked to him near the start of the game",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Gekki",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "quests": [],
+    "tells": [
+      "Moves here once you have talked to him near the start of the game."
+    ],
+    "first": "Gekki sells jewelry, slates, potions and more in Sinang Hollow once you have talked to him near the start of the game",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [
+    {
+      "item": {
+        "name": "Under the Shade of the Limbs of Akaga",
+        "address": "under-the-shade-of-the-limbs-of-akaga"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 5,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 6,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.75,
+          "to": 0.75
+        },
+        "any": 0.75
+      },
+      "price": 156,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Calm",
+        "address": "slate-of-calm"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.7037,
+          "to": 0.7037
+        },
+        "any": 0.7037
+      },
+      "price": 62,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Charm",
+        "address": "slate-of-charm"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.7037,
+          "to": 0.7037
+        },
+        "any": 0.7037
+      },
+      "price": 62,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fear",
+        "address": "slate-of-fear"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.7037,
+          "to": 0.7037
+        },
+        "any": 0.7037
+      },
+      "price": 62,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5556,
+          "to": 0.5556
+        },
+        "any": 0.5556
+      },
+      "price": 31,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Stealth",
+        "address": "potion-of-enhance-stealth"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": 31,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Thievery",
+        "address": "potion-of-enhance-thievery"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": 31,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Ring",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 31,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Amulet of Hopping",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 60,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 187,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Amulet of the Current",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 60,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 187,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Amulet of the Deep",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 60,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 187,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Clotting",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Health",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Kind Words",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Night Eye",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of the Yanaki",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Vigor",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Chopping",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Mixing",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Power",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Slicing",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Ring of the Archer",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Tides",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Whispers",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of Light Fingers",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 936,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of the Hollow",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 936,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of the Tomb",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 936,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Bone Ring of Calling",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 780,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Bone Ring of the Bound",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 780,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Bone Ring of the Gravefed",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 780,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Bone Ring of Arcane Resistance",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 312,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Haste",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Mage-Skin",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Quick Casting",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Gravecaller",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Hunter",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Magistrate",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Oasis",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Vizier",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Thorns",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Tithes",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Agility",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Berserk",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Grace",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Intellect",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Might",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Precision",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Rampage",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Silver Tongue",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Swift Blade",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of the Assassin",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of the Last Stand",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of the Unbroken",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Vanishing",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Potent Shell Amulet of Adrenaline",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 624,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Potent Shell Amulet of Pumice",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 624,
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Potent Shell Amulet of Pure Blood",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 624,
+      "conditions": []
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 500,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": true
+  },
+  "gives": [
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs the Vagabond trait.",
+          "short": "Vagabond trait",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "the Vagabond trait",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs a female character or Strength 6.",
+          "short": "A female character or Strength 6",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "a female character or Strength 6",
+            "isEither": true
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Shoes",
+        "address": "pearl-lichen-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs the Vagabond trait.",
+          "short": "Vagabond trait",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "the Vagabond trait",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs a female character or Strength 6.",
+          "short": "A female character or Strength 6",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "a female character or Strength 6",
+            "isEither": true
+          },
+          "until": null
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Gekki",
+          "kind": "kill",
+          "text": "Gekki wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dyamu Gemstone",
+        "address": "dyamu-gemstone"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Gekki",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Shoes",
+        "address": "pearl-lichen-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Gekki",
+          "kind": "kill",
+          "text": "Gekki wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 13,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Gekki",
+          "kind": "kill",
+          "text": "Gekki carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "My name is Gekki. Once of fine company, now of wet sand and poor luck. I'd shake your hand, but I suspect we're both beyond ceremony.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah! Someone still breathing - praise the waves! I was starting to think the ocean had decided I'd make a fine meal...",
+                  "isAct": false
+                },
+                {
+                  "text": "He coughs, pushing himself upright.",
+                  "isAct": true
+                },
+                {
+                  "text": "We need to find help!",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "replies",
+          "replies": [
+            {
+              "asks": [
+                {
+                  "text": "Judging by the birds flocking overhead, there must be civilization nearby. Do you know where we are?",
+                  "needs": [
+                    "Needs the Survivalist trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Good observation. The gulls keep close to the coves where the fishermen dock. We're on the Surumi Coast - Tsubaki lands.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Civilization's a generous word for what you'll find in the bays and coral forests - but someone should be able to help.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Your aura is ragged, and yet seems calmed by our surroundings. You must know where we are.",
+                  "needs": [
+                    "Needs the Mystic trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You're a mystic, I take it - a seer, perhaps. Call it what you will, your perception is correct.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Southern Aruden -",
+                          "isAct": false
+                        },
+                        {
+                          "text": "Cough! Cough!",
+                          "isAct": true
+                        },
+                        {
+                          "text": "- the Surumi Coast to be exact. Bright Coral Trees over thickets of painted Wind Kelp.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "I do not fear the horrors of the deep - for I have seen far worse things.",
+                  "needs": [
+                    "Needs the Occultist trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "That's not courage, friend - that's misfortune. You've gazed into dark places too long... though perhaps we both have.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Your green robes are those of the Tsubaki Clan, who rules this region.",
+                  "needs": [
+                    "Needs the Scholar trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "That's right. I am of very close relation to House Tsubaki. Close enough to be in the clan - close enough to have great reach here on the Surumi Coast.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "That's a very expensive robe you have - you must be quite wealthy.",
+                  "needs": [
+                    "Needs the Capitalist trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "effects",
+                  "effects": [
+                    {
+                      "text": "+50 reputation with Gekki",
+                      "item": null,
+                      "quest": null
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Good eye. With sight that sharp, you must be of higher stock than a commoner.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Hah! Weakling. I'm surprised you crawled out alive.",
+                  "needs": [
+                    "Needs the Brute trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Mock all you like - as long as I live to hear the joke. Listen well.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I am kin to House Tsubaki, who rule these shores. Help me find someone who still draws breath, and I'll see you well received in the cities of the coast.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "replies",
+                  "replies": [
+                    {
+                      "asks": [
+                        {
+                          "text": "[Punch him in the face]",
+                          "needs": [
+                            "Needs the Brute trait."
+                          ]
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Tiring of the elf's prattle, you decide you've heard enough. You draw back, then drive your fist square into his forehead with all the force you can muster.",
+                                  "isAct": true
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "asks": [
+                        {
+                          "text": "Tell me where we are if you're so familiar.",
+                          "needs": []
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Southern Aruden -",
+                                  "isAct": false
+                                },
+                                {
+                                  "text": "Cough! Cough!",
+                                  "isAct": true
+                                },
+                                {
+                                  "text": "- the Surumi Coast to be exact. I'll spare my usual poetics on the landscape... something tells me they would be lost on you.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "asks": [
+                        {
+                          "text": "Tsubaki? Is that supposed to mean something to me?",
+                          "needs": []
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "A very close blood to my family.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "House Tsubaki rules the Southern Coast of Aruden, and I have reach in its cities. Get me to safety and you'll be properly compensated.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "That's enough for now. I've no more breath to waste on details.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "asks": [
+                        {
+                          "text": "[Leave him to die] I care not for the word of an aristocrat. Save your lies and crawl out on your own.",
+                          "needs": []
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "effects",
+                          "effects": [
+                            {
+                              "text": "-100 reputation with Gekki",
+                              "item": null,
+                              "quest": null
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "The elf begins to panic.",
+                                  "isAct": true
+                                },
+                                {
+                                  "text": "WAIT! YOU CAN'T JUST LEAVE ME HERE! STOP!",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "asks": [
+                        {
+                          "text": "Sorry. You're going to have to help yourself.",
+                          "needs": [
+                            "Needs the Aristocrat trait."
+                          ]
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "You insolent little peon! Perhaps you didn't hear me - I am Tsubaki blood! You will not leave me here!",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Fetch help at once, or I'll see you imprisoned so deep your only company will be insects.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "replies",
+                          "replies": [
+                            {
+                              "asks": [
+                                {
+                                  "text": "Settle down, I'm not leaving you yet. I need to ask about this fog before I leave.",
+                                  "needs": []
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "He exhales sharply, the anger in his eyes giving way to weary frustration.",
+                                          "isAct": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "I know this much - we had a fool for a captain. Every Sazziad mariner knows this bay is forbidden until Akaga's beacon is repaired.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "We've all heard the tales of the fog, even watched it from afar -",
+                                          "isAct": false
+                                        },
+                                        {
+                                          "text": "he breaks off with a ragged cough, one hand pressed to his chest",
+                                          "isAct": true
+                                        },
+                                        {
+                                          "text": "- but I never imagined it held such unnatural power.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Gekki hacks a wet cough.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "There's a small cave tucked into the cliffs - east of the camp, then north up the hill. It's veiled in vines, but you could cut those away.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I brought an old katana up the hill to make the attempt, but my arms failed me. I abandoned it in the vines and returned to the fire.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Please, hurry.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Very nice outfit you have on. Looks... expensive. Pearl Lichen, is it?",
+                  "needs": [
+                    "Needs the Vagabond trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "It is, and it's mine. Admire from a distance.",
+                          "isAct": false
+                        },
+                        {
+                          "text": "His smile thins; the air tightens a notch.",
+                          "isAct": true
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "W - we should really focus on getting out of here...",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "replies",
+                  "replies": [
+                    {
+                      "asks": [
+                        {
+                          "text": "Come now. If an old / a young woman is to brave the cold on your behalf, surely you can spare her your robe?",
+                          "needs": [
+                            "Needs a female character."
+                          ]
+                        },
+                        {
+                          "text": "I think it might look better on me.",
+                          "needs": [
+                            "Needs Strength 6."
+                          ]
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "I suppose I've little choice. Take them - they're little use to me dead. Please, if you find someone - send help.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "effects",
+                          "effects": [
+                            {
+                              "text": "You get Pearl Lichen Robes",
+                              "item": {
+                                "name": "Pearl Lichen Robes",
+                                "address": "pearl-lichen-robes"
+                              },
+                              "quest": null
+                            },
+                            {
+                              "text": "You get Pearl Lichen Shoes",
+                              "item": {
+                                "name": "Pearl Lichen Shoes",
+                                "address": "pearl-lichen-shoes"
+                              },
+                              "quest": null
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "replies",
+                          "replies": [
+                            {
+                              "asks": [
+                                {
+                                  "text": "Help yourself, fool. You laugh hysterically at his gullibility.",
+                                  "needs": []
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "You insolent little peon! I am kin to House Tsubaki! You will not leave me here. Fetch help at once, or I'll see you imprisoned so deep your only company will be insects.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "asks": [
+                        {
+                          "text": "With possessions like that you must be someone pretty important.",
+                          "needs": []
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "I'm kin to House Tsubaki - a cousin branch.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "asks": [
+                        {
+                          "text": "Easy now. I was only speaking of the craft - no need to stiffen like I've drawn a blade.",
+                          "needs": []
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Yes, well... as I said, perhaps we should focus on getting out of here and finding help...",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "replies",
+                          "replies": [
+                            {
+                              "asks": [
+                                {
+                                  "text": "Are you all right?",
+                                  "needs": []
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "I endure. I won't be able to leave the bay without support, though - so do the sensible thing and find others. I'd just be a weight at your ankle.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "asks": [
+                                {
+                                  "text": "Speaking of the fog, do you know anything about it?",
+                                  "needs": []
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "I know that we had a fool of a captain, every Sazziad mariner knows this bay is off limits until Akaga's beacon is repaired.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "We've all heard the tales of the fog, even watched it from afar -",
+                                          "isAct": false
+                                        },
+                                        {
+                                          "text": "He doubles briefly with a ragged cough",
+                                          "isAct": true
+                                        },
+                                        {
+                                          "text": "- yet I never thought it wielded such unnatural power.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "replies",
+                          "replies": [
+                            {
+                              "asks": [
+                                {
+                                  "text": "Fine company, I'll warrant. Most men clad in Pearl Lichen have others lay their fires for them. You know these shores, then?",
+                                  "needs": [
+                                    "Needs the Vagabond trait."
+                                  ]
+                                },
+                                {
+                                  "text": "I'm impressed you managed to make such a camp in your condition.",
+                                  "needs": [
+                                    "Needs the Survivalist trait."
+                                  ]
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "I was raised here on the Surumi Coast. I can't place the inlet, no - but these materials can be found all across southern Aruden. A camp like this is second nature.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "I'd rather not impose, but I'm in no shape to travel. If you can bring help back, I'll make it worth your trouble.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "asks": [
+                                {
+                                  "text": "We shouldn't linger. I fear the dead have claimed this bay as their own.",
+                                  "needs": [
+                                    "Needs the Mystic trait."
+                                  ]
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "I agree wholeheartedly. On that note - I'd rather not impose, but I'm in no shape to travel. If you can bring help back, I'll make it worth your trouble.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "asks": [
+                                {
+                                  "text": "Fine company, you say? Which House claims you, Gekki?",
+                                  "needs": [
+                                    "Needs the Aristocrat trait."
+                                  ]
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "My house is called, 'Migi.' Near blood to House Tsubaki, proprietors of this land.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "Speaking of which - I'm in no shape to travel. If you can bring help back, I'll make it worth your trouble.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "replies",
+                                  "replies": [
+                                    {
+                                      "asks": [
+                                        {
+                                          "text": "Yes, yes, the fog. What can you tell me about that?",
+                                          "needs": []
+                                        }
+                                      ],
+                                      "beats": [
+                                        {
+                                          "kind": "says",
+                                          "lines": [
+                                            {
+                                              "speaker": null,
+                                              "parts": [
+                                                {
+                                                  "text": "The fog remains yet, if you look out in the distance, as it has remained for many, many seasons.",
+                                                  "isAct": false
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "speaker": null,
+                                              "parts": [
+                                                {
+                                                  "text": "We had a fool of a captain, every Sazziad mariner knows this bay is off limits until Akaga's beacon is repaired.",
+                                                  "isAct": false
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "asks": [
+                                        {
+                                          "text": "Do you remember how we got here?",
+                                          "needs": []
+                                        }
+                                      ],
+                                      "beats": [
+                                        {
+                                          "kind": "says",
+                                          "lines": [
+                                            {
+                                              "speaker": null,
+                                              "parts": [
+                                                {
+                                                  "text": "I... don't know - some bizarre storm. I'd returned to my chambers and all was fine, then I woke to a frenzy, unable to see anything.",
+                                                  "isAct": false
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "speaker": null,
+                                              "parts": [
+                                                {
+                                                  "text": "I stepped out and the deck was breaking - boards flying, a twister howling through a sickly green fog -",
+                                                  "isAct": false
+                                                },
+                                                {
+                                                  "text": "He coughs uncontrollably for a moment",
+                                                  "isAct": true
+                                                },
+                                                {
+                                                  "text": "- then I was hurled over.",
+                                                  "isAct": false
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "speaker": null,
+                                              "parts": [
+                                                {
+                                                  "text": "After that I remember very little... A plank careening down through the water, a sharp crack to the head, a bright flash... nothing. I woke on the beach, staring up at the sky.",
+                                                  "isAct": false
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "asks": [
+                                        {
+                                          "text": "I'm reluctant to go anywhere with this fog looming.",
+                                          "needs": []
+                                        }
+                                      ],
+                                      "beats": [
+                                        {
+                                          "kind": "says",
+                                          "lines": [
+                                            {
+                                              "speaker": null,
+                                              "parts": [
+                                                {
+                                                  "text": "The fog has been here for many, many seasons - I'm afraid you won't be able to wait that out.",
+                                                  "isAct": false
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "speaker": null,
+                                              "parts": [
+                                                {
+                                                  "text": "We've all heard the tales, even watched the fog from afar -",
+                                                  "isAct": false
+                                                },
+                                                {
+                                                  "text": "He doubles briefly with a ragged cough",
+                                                  "isAct": true
+                                                },
+                                                {
+                                                  "text": "- yet I never thought it wielded such unnatural power.",
+                                                  "isAct": false
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "replies",
+                          "replies": [
+                            {
+                              "asks": [
+                                {
+                                  "text": "If you're familiar with this region - tell me what manner of fog this is.",
+                                  "needs": []
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "Normal? Yes. Natural? No. The Empire marked this bay off-limits until Akaga's beacon is restored. Either our captain didn't get word, or he's an absolute fool.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "asks": [
+                                {
+                                  "text": "Survival's a numbers game - and mine improve when I'm alone. You'll have to find your own way out.",
+                                  "needs": []
+                                }
+                              ],
+                              "beats": [
+                                {
+                                  "kind": "says",
+                                  "lines": [
+                                    {
+                                      "speaker": null,
+                                      "parts": [
+                                        {
+                                          "text": "You would abandon me? I am kin to House Tsubaki - not some stray to be left for the gulls! You think your skin is worth more than mine? Fool! You'll die out there, and I'll be laughing when the sea takes you.",
+                                          "isAct": false
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "replies",
+                                  "replies": [
+                                    {
+                                      "asks": [
+                                        {
+                                          "text": "I'll alert others to your location if I come across them.",
+                                          "needs": []
+                                        }
+                                      ],
+                                      "beats": [
+                                        {
+                                          "kind": "says",
+                                          "lines": [
+                                            {
+                                              "speaker": null,
+                                              "parts": [
+                                                {
+                                                  "text": "If you truly mean that, I can give you direction out of this bay to where you may find others.",
+                                                  "isAct": false
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "You seem surprisingly well off, judging by the journey we just had.",
+                  "needs": [
+                    "Needs the Apothecary trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Well, yes. I may have used an elixir to heal my wounds. I suppose you'll be wanting a potion as well... mm... fine. I have a stash next to that grey rock over there. Take what you need. I suppose.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "I march through pain, regardless of rain, frigid waters, or strange magic.",
+                  "needs": [
+                    "Needs the Mercenary trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Hah! Well you seem to be in stronger spirits than I.",
+                          "isAct": false
+                        },
+                        {
+                          "text": "He hacks out another cough.",
+                          "isAct": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Who are you?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "My name is Gekki. Once of fine company, now of wet sand and poor luck. I'd shake your hand, but I suspect we're both beyond ceremony.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "replies",
+          "replies": [
+            {
+              "asks": [
+                {
+                  "text": "How are you so sure of our location?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I'm kin to House Tsubaki - a cousin branch. I was raised along this shoreline; its look is unmistakable to me.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Are you feeling well enough to answer some questions?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Yes - briefly. Make them worthwhile.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Where are we?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Southern Aruden. Specifically, the Surumi Coast.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Where did you say the cave mouth was?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "East of us, then north up the hill - it's quite close. The entrance is covered in vines, but they can easily be sliced away with the weapon embedded in it.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Near the start of the game",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -394.9,
+          "y": 30.6,
+          "z": -1128.5
+        },
+        "ground": {
+          "x": -394.9,
+          "z": -1128.5,
+          "radius": 5,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

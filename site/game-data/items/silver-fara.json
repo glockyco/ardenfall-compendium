@@ -1,0 +1,1476 @@
+{
+  "kind": "item",
+  "address": "silver-fara",
+  "name": "Silver Fara",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": {
+    "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "It grows in 6 places in Lucentmere.",
+    "version": null,
+    "kind": "plant",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Lucentmere",
+      "address": "lucentmere"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Silver Fara",
+      "label": null,
+      "icon": {
+        "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 25,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -332.6,
+              "y": 32.7,
+              "z": -861.6
+            },
+            {
+              "map": "world",
+              "x": -351.2,
+              "y": 31.5,
+              "z": -820.2
+            },
+            {
+              "map": "world",
+              "x": -346.8,
+              "y": 31.1,
+              "z": -845.5
+            },
+            {
+              "map": "world",
+              "x": -362.3,
+              "y": 31.2,
+              "z": -868
+            },
+            {
+              "map": "world",
+              "x": -348.5,
+              "y": 30.8,
+              "z": -843
+            },
+            {
+              "map": "world",
+              "x": -351.2,
+              "y": 31.2,
+              "z": -844.8
+            }
+          ],
+          "count": 6,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "West of Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -437,
+              "y": 39.1,
+              "z": -857.5
+            },
+            {
+              "map": "world",
+              "x": -430.5,
+              "y": 37.8,
+              "z": -840.7
+            },
+            {
+              "map": "world",
+              "x": -432,
+              "y": 32.9,
+              "z": -830.3
+            },
+            {
+              "map": "world",
+              "x": -403.4,
+              "y": 32.1,
+              "z": -844.1
+            },
+            {
+              "map": "world",
+              "x": -431.1,
+              "y": 37.8,
+              "z": -842.4
+            },
+            {
+              "map": "world",
+              "x": -428.9,
+              "y": 37.8,
+              "z": -842.2
+            }
+          ],
+          "count": 6,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "South of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -430.9,
+              "y": 32.1,
+              "z": -788.6
+            },
+            {
+              "map": "world",
+              "x": -436.5,
+              "y": 32.1,
+              "z": -812.4
+            },
+            {
+              "map": "world",
+              "x": -417.6,
+              "y": 40.9,
+              "z": -801.4
+            },
+            {
+              "map": "world",
+              "x": -427.2,
+              "y": 41.7,
+              "z": -775.3
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Northwest of Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -403.1,
+              "y": 38.8,
+              "z": -808.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southeast of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -404.8,
+              "y": 41.4,
+              "z": -796.6
+            },
+            {
+              "map": "world",
+              "x": -404.1,
+              "y": 32.3,
+              "z": -777.2
+            },
+            {
+              "map": "world",
+              "x": -408.9,
+              "y": 41.1,
+              "z": -790.5
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Northeast of Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -308.5,
+              "y": 34.4,
+              "z": -795.5
+            },
+            {
+              "map": "world",
+              "x": -314,
+              "y": 39.3,
+              "z": -788.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southwest of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -447.3,
+              "y": 41.8,
+              "z": -776.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "East of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -387.8,
+              "y": 32.4,
+              "z": -751.9
+            },
+            {
+              "map": "world",
+              "x": -390.3,
+              "y": 32.5,
+              "z": -773.2
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.5,
+              "y": 42.1,
+              "z": -756.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southeast of Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -504,
+              "y": 45.9,
+              "z": -746.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Northeast of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -382,
+              "y": 29.7,
+              "z": -715
+            },
+            {
+              "map": "world",
+              "x": -380.7,
+              "y": 32.3,
+              "z": -732
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "South of the Meiji Teahouse",
+            "address": "meiji-teahouse",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -436.9,
+              "y": 35.3,
+              "z": -730.9
+            },
+            {
+              "map": "world",
+              "x": -439.9,
+              "y": 33,
+              "z": -721.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -134.6,
+              "y": 44.5,
+              "z": -828
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "East of Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -498.9,
+              "y": 46.2,
+              "z": -728.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southwest of the Meiji Teahouse",
+            "address": "meiji-teahouse",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -458,
+              "y": 34.3,
+              "z": -720.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "East of the Meiji Teahouse",
+            "address": "meiji-teahouse",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -371.3,
+              "y": 26.3,
+              "z": -703.7
+            },
+            {
+              "map": "world",
+              "x": -403.5,
+              "y": 26.7,
+              "z": -716.2
+            },
+            {
+              "map": "world",
+              "x": -425.9,
+              "y": 25.5,
+              "z": -701.9
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southwest of the Pagitulo Aquafields",
+            "address": "pagitulo-aquafields",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -365.5,
+              "y": 26.3,
+              "z": -702.3
+            },
+            {
+              "map": "world",
+              "x": -366.5,
+              "y": 27.4,
+              "z": -706.2
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "South of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -123.7,
+              "y": 46.6,
+              "z": -799.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Northeast of the Meiji Teahouse",
+            "address": "meiji-teahouse",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -418.3,
+              "y": 23.9,
+              "z": -686.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southwest of the Traveling Caravan",
+            "address": "traveling-caravan-west-of-pagitulo-aquafields",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -392.4,
+              "y": 25,
+              "z": -673
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southwest of the Small Cavern",
+            "address": "small-cavern-in-arawasi-crags",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -42,
+              "y": 38.3,
+              "z": -755.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "East of the Wind Beast Remains",
+            "address": "wind-beast-remains",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -54.8,
+              "y": 36.8,
+              "z": -707
+            },
+            {
+              "map": "world",
+              "x": -56.7,
+              "y": 37,
+              "z": -707.5
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "North of the Wind Beast Remains",
+            "address": "wind-beast-remains",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -97.4,
+              "y": 35.6,
+              "z": -652.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Northwest of the Small Cavern",
+            "address": "small-cavern-in-arawasi-crags",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -35.3,
+              "y": 33.2,
+              "z": -669
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -64,
+              "y": 32.5,
+              "z": -630.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -12.5,
+              "y": 66.9,
+              "z": -565.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -81.9,
+              "y": 36.1,
+              "z": -506
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "North of the Caravan Merchant",
+            "address": "caravan-merchant",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 81.2,
+              "y": 40,
+              "z": -554
+            },
+            {
+              "map": "world",
+              "x": 82.3,
+              "y": 39,
+              "z": -556.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [
+      {
+        "recipe": {
+          "name": "Moonlight Tea",
+          "address": "moonlight-tea-recipe"
+        },
+        "count": 1,
+        "as": "Hard"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Fire Resistance",
+          "address": "potion-of-fire-resistance-recipe"
+        },
+        "count": 1,
+        "as": "Hard"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Frost Resistance",
+          "address": "potion-of-frost-resistance-recipe"
+        },
+        "count": 1,
+        "as": "Hard"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Lover's Passion",
+          "address": "potion-of-lovers-passion-recipe"
+        },
+        "count": 3,
+        "as": "Hard"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Physical Protection",
+          "address": "potion-of-physical-protection-recipe"
+        },
+        "count": 1,
+        "as": "Hard"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Poison Resistance",
+          "address": "potion-of-poison-resistance-recipe"
+        },
+        "count": 1,
+        "as": "Hard"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Shock Resistance",
+          "address": "potion-of-shock-resistance-recipe"
+        },
+        "count": 1,
+        "as": "Hard"
+      }
+    ],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

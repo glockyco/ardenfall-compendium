@@ -274,10 +274,10 @@
   }
   function press(mark: PlaceMark | undefined) {
     if (mark?.into) return enter(mark.into);
-    if (mark && !mark.row) return;
-    tie.pick(mark?.row);
-    const row = rows.find(({ id }) => id === mark?.row);
-    if (row) lifted = liftedFor(mark!.range, lifted, floors);
+    // A press on the ground is mostly a slip, so the choice stays.
+    if (!mark?.row) return;
+    tie.pick(mark.row);
+    lifted = liftedFor(mark.range, lifted, floors);
   }
 
   /** What the reader has asked for before the map was there. */

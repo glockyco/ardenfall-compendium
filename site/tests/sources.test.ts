@@ -11,7 +11,7 @@ import { amountHere, crimeOf, eachValueOf, easiest, holdersOf, leftOut, odds, ra
 
 const condition = (kind: PlainCondition["kind"], short: string): PlainCondition => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const taken = (kind: TakeCondition["kind"], members: Partial<TakeCondition> = {}): TakeCondition => ({ ...condition("theft", "Kill them"), kind, isInPockets: false, isInPocketsUnworn: false, isWorn: false, who: null, also: "", ...members }); // prettier-ignore
-const locked = (level: string): LockCondition => ({ ...condition("theft", `Lockpick: ${level}`), kind: "locked", of: "itself", where: "Locked", opens: `Opens with a lockpick (${level}).`, isOpenable: true, level, isByHours: false, isCrime: false }); // prettier-ignore
+const locked = (level: string): LockCondition => ({ ...condition("theft", `Lockpick: ${level}`), kind: "locked", of: "itself", where: "Locked", opens: `Opens with a lockpick (${level}).`, level, isByHours: false, isCrime: false }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
   kind: "container",
   from: "Chest",

@@ -1,0 +1,110 @@
+{
+  "kind": "item",
+  "address": "scroll-of-greater-target-restore-health",
+  "name": "Scroll of Greater Target Restore Health",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Alteration Magic Scroll",
+  "icon": {
+    "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+    "tint": null
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Scroll of Greater Target Restore Health",
+      "label": null,
+      "icon": {
+        "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Restores 128 Health for the target over 14 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    90
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Target Restore Health",
+            "address": "target-restore-health"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

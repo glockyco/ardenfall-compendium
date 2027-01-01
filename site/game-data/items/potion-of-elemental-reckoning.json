@@ -1,0 +1,376 @@
+{
+  "kind": "item",
+  "address": "potion-of-elemental-reckoning",
+  "name": "Potion of Elemental Reckoning",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Potion",
+  "icon": {
+    "sha256": "8692374e5a3fcdfb2afbf60d16e161dab0974179bcbcc8213c1b19f07d5793d6",
+    "tint": "#ff7675ff"
+  },
+  "easiest": {
+    "text": "You can brew it with Alchemy 20 or more.",
+    "version": null,
+    "kind": "recipe",
+    "page": null,
+    "place": null,
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "skill",
+      "text": "With Alchemy 20 or more.",
+      "short": "Alchemy 20 or more",
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": [],
+      "isMet": false
+    }
+  },
+  "versions": [
+    {
+      "name": "Potion of Elemental Reckoning",
+      "label": null,
+      "icon": {
+        "sha256": "8692374e5a3fcdfb2afbf60d16e161dab0974179bcbcc8213c1b19f07d5793d6",
+        "tint": "#ff7675ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 90,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "+191% Incoming Elemental Damage over 30 seconds. Enhances the Elemental Magic skill by 14 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    100
+                  ],
+                  "among": null,
+                  "isInverse": true,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null,
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "elemental_magic",
+            "points": {
+              "by": [
+                0,
+                25
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Elemental Weakness",
+            "level": 100,
+            "seconds": 30
+          },
+          {
+            "effect": "Enhance Elemental Magic",
+            "level": 25,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Elemental Reckoning",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy 20 or more.",
+              "short": "Alchemy 20 or more",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": false
+            },
+            {
+              "kind": "learn",
+              "how": "from the Potion of Elemental Reckoning Recipe",
+              "text": "You learn it from the Potion of Elemental Reckoning Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Elemental Reckoning Recipe",
+                  "address": "potion-of-elemental-reckoning-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Elemental Reckoning",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Elemental Reckoning",
+                  "address": "potion-of-elemental-reckoning"
+                },
+                "skill": {
+                  "from": 20,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 2,
+                "name": "Burning",
+                "items": [
+                  {
+                    "name": "Brightcap",
+                    "address": "brightcap"
+                  },
+                  {
+                    "name": "Fufu Leaf",
+                    "address": "fufu-leaf"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "name": "Cold",
+                "items": [
+                  {
+                    "name": "Niko Claw",
+                    "address": "niko-claw"
+                  },
+                  {
+                    "name": "Niko Teeth",
+                    "address": "niko-teeth"
+                  }
+                ]
+              },
+              {
+                "count": 2,
+                "name": "Wind",
+                "items": [
+                  {
+                    "name": "Arohari Foot",
+                    "address": "arohari-foot"
+                  },
+                  {
+                    "name": "Buni Root",
+                    "address": "buni-root"
+                  },
+                  {
+                    "name": "Itsaru Feathers",
+                    "address": "itsaru-feathers"
+                  },
+                  {
+                    "name": "Niko Wing",
+                    "address": "niko-wing"
+                  },
+                  {
+                    "name": "Pearl Lichen",
+                    "address": "pearl-lichen"
+                  },
+                  {
+                    "name": "Porani Puff",
+                    "address": "porani-puff"
+                  },
+                  {
+                    "name": "Whistlethorn",
+                    "address": "whistlethorn"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

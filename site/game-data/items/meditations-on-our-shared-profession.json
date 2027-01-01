@@ -1,0 +1,70 @@
+{
+  "kind": "item",
+  "address": "meditations-on-our-shared-profession",
+  "name": "Meditations On Our Shared Profession",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Meditations On Our Shared Profession",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Meditations On Our Shared Profession\nA Guide to Your Future Career in Thievery, by Javi Kato.",
+            "Lesson 1: Appropriate Dress\n\nWhile it is unlikely that your exploits will bring you into intimate contact with the sharp end of a sword, taking precautions against such an eventuality is a must. Personal defence is one of the most valuable tools in the armoury of a successful thief, and is thus one of your primary concerns now that your superiors will be mobilising to remove you. To think that the practical requirements of armour must cramp personal style, however, is a potentially fatal misapprehension.\n\nThere are any number of smithies and tanners across Ardenfall that can be utilised to create discreet, comfortable and even stylish armour for the discerning scoundrel. I myself recommend commissioning treated leather with steel banding for structure. This style of armour is lightweight, resistant to arrows and able to hide a gut if you so require. The real draw of this personal protective layer, however, is that it can be fitted below your usual Kimono. The concealed nature of this style of armour is one of its most important strengths, as it will allow you to appear less prepared for a fight than you are in reality.\nAnother factor in this arsenal of clothing is footwear. While you may wish to emulate the open-toed and fashionable style of many Sazziad shoes, the closed boot of traditional Karu cordwainers is generally considered the practical choice, both in terms of versatility across different grades of terrain and opportunity to conceal weapons. But why, I hear you ask, would I need to hide blades upon my person? Well, dear novice, the answer is simple:\nEveryone wants to kill a thief.\n\nIf you are skimming this volume for its most pertinent piece of advice, then heed it here: You should always dress in such a way as to make killing you as hard as possible, while maintaining the appearance of not knowing people want you dead.\nIt is this policy alone that has kept me alive through close shaves and near misses uncountable, and will doubtless do the same for you, assuming you survive the trials to come.\nAnd speaking of those trials, perhaps it is time to elaborate as to what exactly you will come up against in the coming days, dear novice, for it is assured to be the hardest challenge you have ever faced."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

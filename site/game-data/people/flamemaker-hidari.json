@@ -1,0 +1,1205 @@
+{
+  "kind": "person",
+  "address": "flamemaker-hidari",
+  "name": "Flamemaker Hidari",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -272,
+          "y": 43.2,
+          "z": -423.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Flamemaker Hidari",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [
+      "Cleaned Up"
+    ],
+    "tells": [],
+    "first": "Flamemaker Hidari starts the quest \"Cleaned Up\" in Ishgana",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [
+    {
+      "item": {
+        "name": "Soap",
+        "address": "soap"
+      },
+      "count": 1,
+      "quest": "Cleaned Up"
+    }
+  ],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Cleaned Up",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Flamemaker Hidari",
+          "kind": "kill",
+          "text": "Flamemaker Hidari wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Flamemaker Hidari",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Boots",
+        "address": "wind-wizard-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Flamemaker Hidari",
+          "kind": "kill",
+          "text": "Flamemaker Hidari wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "Cleaned Up",
+      "stages": [
+        "before",
+        "during"
+      ]
+    },
+    {
+      "quest": "A Breath of Fresh Air",
+      "stages": [
+        "during"
+      ]
+    }
+  ],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The elf with the smoking hair either doesn't hear you, or is ignoring you.",
+                  "isAct": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What are you working on so vigorously?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Fireworks! It's my ordained job you see. Blessed be the Ori Tree.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "At night you can see everyone's faces beam in the moonlight, gleefully awaiting the dazzling display of crackling gunpowder and flashing lights.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Oh what a display, seeing their joyous faces lit up in vibrant hues.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He sighs pleasantly for a moment.",
+                      "isAct": true
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I truly love what I do.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "How about you viasha, what is it that you do?",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "I'd rather hear more of what you do.",
+                      "needs": [
+                        "Needs Charisma 7."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "effects",
+                      "effects": [
+                        {
+                          "text": "+50 reputation with Flamemaker Hidari",
+                          "item": null,
+                          "quest": null
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Well, I love experimenting with different ingredients to see what new patterns and colors I can cause in the sky.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Every festival I try to out-do the year before.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Hopefully there is a festival this year ...",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Renhai's been talking about cancelling it on account of the condition the Ori Tree is in.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I fancy myself an alchemist.",
+                      "needs": [
+                        "Needs the Apothecary trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A fellow mixer of reagents! I suppose you have exploded a few things in your time too, then.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Be sure to share your poultices on your travels!",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I live by blade.",
+                      "needs": [
+                        "Needs the Mercenary trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Admirable! A soldier's walk is a difficult one, no doubt.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The guard duty sounds especially tedious ...",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I'm a student of the world. I travel and gather information.",
+                      "needs": [
+                        "Needs the Scholar trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A life-long learner! I imagine you must be thrilled to be putting all that knowledge to use on your travels.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I search for the deeper mysteries. Commune with the unseen realms.",
+                      "needs": [
+                        "Needs the Mystic trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "How cryptic! I could only imagine the things you have seen. Try not to spend too much time with er... whatever strange entities you might find!",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Mysticism surely can't be good for your health.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I don't really do anything specific, honestly.",
+                      "needs": [
+                        "Needs the Vagabond trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Ah, a romantic nomad! That's the life for me.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Although I must say, it is certainly difficult carrying all of these explosives around.",
+                              "isAct": false
+                            },
+                            {
+                              "text": "He laughs.",
+                              "isAct": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I travel the land making deals.",
+                      "needs": [
+                        "Needs the Capitalist trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Hmm, a mind for business and coin! Maybe you can share my fireworks with the world!",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "'Hidari', they will cry out, as my fireworks pierce the sky.",
+                              "isAct": false
+                            },
+                            {
+                              "text": "He sighs with delight at the thought.",
+                              "isAct": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Magic. You open your fist quickly, creating a momentary, but bright flash of fire from your palm.",
+                      "needs": [
+                        "Needs the Occultist trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "effects",
+                      "effects": [
+                        {
+                          "text": "+50 reputation with Flamemaker Hidari",
+                          "item": null,
+                          "quest": null
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A weaver of magic! You must have such an interesting view of the world!",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "To peer into the arcane, what a delight! Just don't spend too much time indoors reading all those stuffy tomes.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I dabble in many trades.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "An all-rounder! You know... our tribe could use more types like that...",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "In what way is that any of your business?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Well then! I guess I was prying where I shouldn't. Forgive me.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I do whatever I please. Certainly not what a tree tells me to do.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Ah ... My apologies, I seem to have struck a nerve.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A change of subject, maybe?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "effects",
+                      "effects": [
+                        {
+                          "text": "-30 reputation with Ishgana Wind Wizards",
+                          "item": null,
+                          "quest": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I hope with all of my heart that you follow the winds that guide you on your path.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He closes his eyes and gently bows his head to you.",
+                      "isAct": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "[Discern firework reagents] Are you adding in Kimashi parts?!",
+              "needs": [
+                "Needs the Apothecary trait."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Oh!",
+                      "isAct": false
+                    },
+                    {
+                      "text": "His face sparkles with excitement at the mention of his craft.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "You've an excellent understanding of alchemical mixtures I see!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "However, it is not quite from a Kimashi itself, er, well... kind of!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "As you may know, a Kimashi tree nest forms a kind of glowing red fruit. When this fruit falls to the ground it takes shape and forms into various types of Kimashi.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I simply pick the fruit before it falls to the ground! Quite a dangerous ordeal...",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "But the brilliant explosions it creates are...",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He looks up, framing the sky with awkward hand gestures.",
+                      "isAct": true
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "SUBLIME!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "It's rare to meet others knowledgeable about the craft of fiery joy! Er, that is to say... fireworks.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Where the Wind Blows",
+          "answers": [
+            {
+              "ask": "I'd rather hear more of what you do.",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Just wait until you see what I have in store for you this year.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "I'd rather hear more of what you do.",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I must humbly admit, it will be hard to out-do the most recent festival!",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "I solve mysteries and hunt down criminals. Just like I'm going to hunt down whatever took your village's wizards.",
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "effects",
+                  "effects": [
+                    {
+                      "text": "+50 reputation with Flamemaker Hidari",
+                      "item": null,
+                      "quest": null
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Ah, so you're the bounty hunter that's taken on the case of the disappearances!",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I heard one strolled this way not too long ago - it must have been you!",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Even in its weakened state, the Ori provides its miracles.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "You don't seem as bothered about the disappearances as everyone else.",
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Bothered?",
+                          "isAct": false
+                        },
+                        {
+                          "text": "He blinks, a pinch of powder hovering over the mortar.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Oh... well, I suppose everyone is up in arms about it. But I don't concern myself with such things.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I just stay in the village, clear of the road or forest. Everything I need is right here.",
+                          "isAct": false
+                        },
+                        {
+                          "text": "The elf draws your attention to the mass of black powder and ingredients spread out before him.",
+                          "isAct": true
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Renhai, our leader, would know more. You should ask her, she's always looking out for us.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        },
+        "ground": {
+          "x": -281.4,
+          "z": -462.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -275.2,
+              "z": -457.6
+            },
+            {
+              "x": -286.2,
+              "z": -456.2
+            },
+            {
+              "x": -287.6,
+              "z": -467.4
+            },
+            {
+              "x": -276.6,
+              "z": -468.8
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 12,
+        "act": "work",
+        "doing": "Works at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        },
+        "ground": {
+          "x": -281.4,
+          "z": -462.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -275.2,
+              "z": -457.6
+            },
+            {
+              "x": -286.2,
+              "z": -456.2
+            },
+            {
+              "x": -287.6,
+              "z": -467.4
+            },
+            {
+              "x": -276.6,
+              "z": -468.8
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -287.6,
+          "y": 44.7,
+          "z": -455.4
+        },
+        "ground": {
+          "x": -287.6,
+          "z": -455.4,
+          "radius": 12,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -281.4,
+      "z": -462.5,
+      "radius": null,
+      "corners": [
+        {
+          "x": -275.2,
+          "z": -457.6
+        },
+        {
+          "x": -286.2,
+          "z": -456.2
+        },
+        {
+          "x": -287.6,
+          "z": -467.4
+        },
+        {
+          "x": -276.6,
+          "z": -468.8
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 12,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

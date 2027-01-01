@@ -12,7 +12,7 @@ export function homeWorld() {
   const [width, height] = [east - west, north - south];
   const right = (x: number) => ((x - west) / width) * 100;
   const down = (y: number) => ((north - y) / height) * 100;
-  const named = (name: string, address: string, x: number, y: number) => ({ name, href: placePath({ name, address }), right: right(x), down: down(y) }); // prettier-ignore
+  const named = (name: string, address: string, x: number, y: number) => ({ name, href: placePath({ address }), right: right(x), down: down(y) }); // prettier-ignore
   const towns = places.outdoors
     .filter(({ address }) => placeDocuments.get(address)?.type === "Settlement")
     .map(({ name, address, centre }) => named(name, address, centre.x, centre.z));

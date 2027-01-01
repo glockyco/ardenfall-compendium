@@ -1,0 +1,240 @@
+{
+  "kind": "item",
+  "address": "bury-me-with-the-trees",
+  "name": "Bury Me With The Trees",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "You can find it in Sinang Hollow.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Bury Me With The Trees",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "A book bound with dried leaves protecting the delicate handwritten pages.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Bury Me With The Trees\n\nI am but a simple woman born to a simple family. My blood carries no renown, yet my ancestors’ feet have trodden Aruden’s ground for just as long as the greatest of clans.\nFor as long as I remember, I have been fascinated by plants. They grow from the same soil we tread, their leaf-like spirits the purest expression of Aruden’s soul. By my twentieth year, I had learned to understand their voices, their soft whispers in the rustling wind. By my thirtieth, I had learned to make them understand mine.\nAll who wander through the forests of our lands know how animated the plants are, how their leaves wave in strange patterns, their bark vibrates with an inner voice. Some even attack those who wander too close to their roots, but even the most hostile of plants can be reasoned with if you know their speech.\nWe all know, too, how the spirits of the dead can merge with a tree and be rooted forever where it grows. For a time, our ancestors buried their dead with plants, so their spirits may live on in their green stalks full of life. Nowadays, we prefer to let the spirits of our deceased roam free, moving with the winds as they please, but every Karu has an ancestor whose spirit still dwells within the bark of an ancient tree, where our forests are oldest and few living souls dare tread.\nI traced my ancestry to the Wahasi forest, where long ago my father’s father’s father’s father lived and died as a hunter. His remains were buried with the trees, and still today his spirit resides with the one whose roots once drank him. I wished to hear his voice, wished to feel his presence through the bark, so I set out to wander through the woods in search of the tree that held him.\nAt the edge of the forest, I already heard their excited whispers in the wind, asking what strange creature was about to enter their ancient realm. I removed my boots, as to better connect to the plants through my soles, and left them in the soil for eager roots to claim. Perhaps what spirit was left of the Yanaki whose leather they were made of could become part of a tree and find new life in its companionship.\nI headed deeper into the woods, my feet touching roots, my hands brushing against bark. Under my touch I felt the soft vibrations trees communicate by. With soft hums, I asked questions in melodies they understood. Among them was one who carried my heartbeat; where could he be found?\nThe trees recognized the rhythm of my heart. They were familiar with the sound my hair made in the wind. The sweat on my palms and soles was flavored like the dew upon certain ancient leaves. They directed me towards my goal, and I allowed my feet to carry me on their own, following the vibrations that coursed through the earth where roots ran below.\nThe tree of my father’s father’s father’s father was the most beautiful thing that ever graced my two eyes. Tall, with a strong trunk and thick, heavy bark, its leaves of verdant green hiding ripe red fruits that smelled sweeter than the berry-wine of Norakoji.\nI approached my ancestor’s tree and placed a hand on it. It was like touching home, a place of deep longing I yearned for in my heart. I felt the texture of his spirit under my fingertips, and when I hugged the tree it was as if I hugged my own father back when I was a little girl in our fishing hut at the sea and he returned from a week-long trip, my heart glowing in joy at having him back.\nJust so it was with my long-lost ancestor, buried here with the tree. Yet it felt strange, also, for it was not only him, but the tree as well. They were together, united, two spirits merged into one, experiencing the world with the same senses. The tree knew all of what it meant to be Karu, and my ancestor knew all of what it meant to be a tree. The tree’s leaves were his eyes open to the sun, the tree’s bark his skin sensitive to the wind. Its roots were his feet, planted firmly in the soil, more steadfast than the most pious shrine maiden’s.\nAnd so I sat down and talked. I told him of my life, of the young elf back home who loved me, planning to one day give me a child so our line may live on. I told him about the sea and fog that had encroached upon it, the life of a fisherman which wasn’t all too different from a hunter’s, and the coral forest near Bisawa whose plants look so different yet feel so similar to the trees of Wahasi, about the many times I went to hunt Ogobi there and how I shared their meat with the Coratiba to keep them at peace. I told him about the strange dust-skinned elves from the east, about the wine of Norakoji which I all too often liked to indulge in, about the beautiful temples that were built all across the land to honor the great spirits, all about our beautiful Aruden that I thought he might wish to know. And he listened, and so did the tree, and I felt the vibrations of its heartbeat pounding in the rhythm of the tales I told.\nI remained with my ancestor-tree until it went dark, and when I made to go, it spoke to me with rustling leaves and groaning bark, asking me to stay. The woods are dangerous at night, and it offered to protect me under its canopy. The warmth of its spirit made me feel safe, and so I slept in its embrace, rising only when the sun kissed its leaves awake in the morning.\nI wrapped my arms around its trunk once more, placed a kiss upon its bark, and said goodbye the tree within which lived the spirit of my ancestor. In the early sunlight I walked home, my feet still bare, eager to feel the whispers of roots wherever they stepped. Alive are all plants, but so much more when within dwells a spirit of our own!\nStill today, even though I live far away, my eyes glance wistfully to where Wahasi grows. And perhaps, one day, when my spirit loses its grasp on my flesh, I too may let myself be buried with a tree and become one with its roots."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -265.1,
+              "y": 49.8,
+              "z": -1021.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Bookseller",
+          "page": {
+            "kind": "person",
+            "name": "Bookseller",
+            "address": "bookseller"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -132.7,
+              "y": 46.6,
+              "z": -707.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 156,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Bookseller",
+          "address": "bookseller"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

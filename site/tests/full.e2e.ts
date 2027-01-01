@@ -88,6 +88,9 @@ mapTest(
     await page.mouse.click(box.x + spot.x, box.y + spot.y);
     await expect(mark).toHaveAttribute("aria-pressed", "true");
     await expect(mark).toBeFocused();
+    // A press on the ground beside it is mostly a slip.
+    await page.mouse.click(box.x + 30, box.y + 30);
+    await expect(mark).toHaveAttribute("aria-pressed", "true");
   },
 );
 
@@ -102,9 +105,9 @@ const versions = readdirSync(folder)
   .flatMap(({ address, obtainable, versions }) =>
     versions.flatMap(({ name, facts }) => {
       const damage = damageOf(facts);
-      const { scale, addsToBow, weight } = facts;
+      const { scale, weight } = facts;
       if (damage === null || !obtainable) return [];
-      return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer, addsToBow)) }]; // prettier-ignore
+      return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer)) }]; // prettier-ignore
     }),
   )
   .toSorted((a, b) => b.damage - a.damage);

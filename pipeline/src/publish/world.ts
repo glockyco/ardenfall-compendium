@@ -412,7 +412,7 @@ export class World {
       const { centre, name } = nearest.place;
       // Every player knows this spot, and nobody knows yet where the nearest place is.
       if (this.fromStart(this.ground(position)) < AT_START)
-        return outdoors(START_SPOT.main, nearest.place);
+        return outdoors(START_SPOT, nearest.place);
       return outdoors(
         isAtDoor
           ? `Near ${placeNamed(door.name)}`

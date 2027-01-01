@@ -1,0 +1,159 @@
+{
+  "kind": "item",
+  "address": "darvaki-club",
+  "name": "Darvaki Club",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Heavy Weapon",
+  "icon": {
+    "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Darvaki Club",
+      "label": "Durability 250 hits",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 15,
+        "weight": 5,
+        "damage": 0,
+        "shot": null,
+        "heavyAttackDamage": 0,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "250 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Darvaki Club",
+      "label": "Durability 350 hits",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 15,
+        "weight": 5,
+        "damage": 0,
+        "shot": null,
+        "heavyAttackDamage": 0,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "350 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

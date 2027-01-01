@@ -30,7 +30,7 @@
           "also": [],
           "instead": [],
           "places": [],
-          "experience": 9
+          "experience": { "from": 9, "to": 9 }
         }
       ]
     },
@@ -47,7 +47,7 @@
           "item": null,
           "from": "Merla Thistlewick",
           "reply": "(Snorf Friend) \"Your snorf looks well fed.\"",
-          "experience": 9,
+          "experience": { "from": 9, "to": 9 },
           "page": {
             "kind": "person",
             "name": "Merla Thistlewick",

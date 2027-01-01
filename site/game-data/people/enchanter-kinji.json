@@ -1,0 +1,3206 @@
+{
+  "kind": "person",
+  "address": "enchanter-kinji",
+  "name": "Enchanter Kinji",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -227.1,
+          "y": 45.6,
+          "z": -386.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -262.3,
+          "y": 43.3,
+          "z": -430.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Enchanter Kinji",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [
+      "Where the Wind Blows"
+    ],
+    "tells": [
+      "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\"."
+    ],
+    "first": "Enchanter Kinji sells armor, weapons, jewelry and more in Ishgana, but only once you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Forceful Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8025,
+          "to": 0.8025
+        },
+        "any": 0.8025
+      },
+      "price": 1123,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Quickdraw Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8025,
+          "to": 0.8025
+        },
+        "any": 0.8025
+      },
+      "price": 1123,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stalker's Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8025,
+          "to": 0.8025
+        },
+        "any": 0.8025
+      },
+      "price": 1123,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Barbed Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 5,
+        "to": 30
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ember Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 5,
+        "to": 30
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rime Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 5,
+        "to": 30
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spark Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 5,
+        "to": 30
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Forceful Winged Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4138,
+          "to": 0.4138
+        },
+        "any": 0.4138
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rallying Winged Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4138,
+          "to": 0.4138
+        },
+        "any": 0.4138
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Bulwark Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4138,
+          "to": 0.4138
+        },
+        "any": 0.4138
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Thunder Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4138,
+          "to": 0.4138
+        },
+        "any": 0.4138
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Calling",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Deftness",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Flame Shield",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Frost Shield",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Haste",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Second Wind",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Storm Shield",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Clotting",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Health",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Kind Words",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Night Eye",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of the Yanaki",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Vigor",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Barbed Steel Wing Throwing Blade",
+        "address": "steel-wing-throwing-blade"
+      },
+      "version": null,
+      "type": "Throwing Blade",
+      "value": 15,
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 47,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Venom Steel Wing Throwing Blade",
+        "address": "steel-wing-throwing-blade"
+      },
+      "version": null,
+      "type": "Throwing Blade",
+      "value": 15,
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 47,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rime Steel Wing Throwing Star",
+        "address": "steel-wing-throwing-star"
+      },
+      "version": null,
+      "type": "Throwing Star",
+      "value": 12,
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 37,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spark Steel Wing Throwing Star",
+        "address": "steel-wing-throwing-star"
+      },
+      "version": null,
+      "type": "Throwing Star",
+      "value": 12,
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 37,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Berserk Greataxe of Wings",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 175,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2275,
+          "to": 0.2275
+        },
+        "any": 0.2275
+      },
+      "price": 546,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rampaging Winged Greataxe",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 175,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2275,
+          "to": 0.2275
+        },
+        "any": 0.2275
+      },
+      "price": 546,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Greataxe of Flame",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 175,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2275,
+          "to": 0.2275
+        },
+        "any": 0.2275
+      },
+      "price": 546,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sundering Winged Greataxe",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 175,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2275,
+          "to": 0.2275
+        },
+        "any": 0.2275
+      },
+      "price": 546,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Dagger of Venom",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2275,
+          "to": 0.2275
+        },
+        "any": 0.2275
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Swift Winged Dagger",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2275,
+          "to": 0.2275
+        },
+        "any": 0.2275
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Dagger of Cruelty",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2275,
+          "to": 0.2275
+        },
+        "any": 0.2275
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Thunder Dagger",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2275,
+          "to": 0.2275
+        },
+        "any": 0.2275
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Altering Arohari Woven Robes",
+        "address": "arohari-woven-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 1247,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Robes of Magical Thorns",
+        "address": "arohari-woven-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 1247,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Elemental Arohari Woven Robes",
+        "address": "arohari-woven-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 1247,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Siphoning Arohari Woven Robes",
+        "address": "arohari-woven-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 1247,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Warded Arohari Woven Robes",
+        "address": "arohari-woven-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 1247,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Hood of Quick Casting",
+        "address": "arohari-woven-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Hood of the Mana Well",
+        "address": "arohari-woven-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Brimming Arohari Woven Hood",
+        "address": "arohari-woven-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Conjuring Arohari Woven Hood",
+        "address": "arohari-woven-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Mind Bending Arohari Woven Hood",
+        "address": "arohari-woven-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Altering Arohari Woven Gloves",
+        "address": "arohari-woven-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Gloves of Conjuring Focus",
+        "address": "arohari-woven-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Gloves of Elemental Focus",
+        "address": "arohari-woven-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Shoes of Vanishing",
+        "address": "arohari-woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Conjuring Arohari Woven Gloves",
+        "address": "arohari-woven-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Elemental Arohari Woven Shoes",
+        "address": "arohari-woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Mind Bending Arohari Woven Shoes",
+        "address": "arohari-woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shadowveiled Arohari Woven Shoes",
+        "address": "arohari-woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spellbreaking Arohari Woven Gloves",
+        "address": "arohari-woven-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Windborne Arohari Woven Shoes",
+        "address": "arohari-woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1855,
+          "to": 0.1855
+        },
+        "any": 0.1855
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 500,
+    "share": 29,
+    "otherShare": null,
+    "takesStolen": false
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Arohari Amulet",
+        "address": "arohari-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enchanter Kinji",
+          "kind": "kill",
+          "text": "Enchanter Kinji wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enchanter Kinji",
+          "kind": "kill",
+          "text": "Enchanter Kinji wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Enchanter Kinji",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Boots",
+        "address": "wind-wizard-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enchanter Kinji",
+          "kind": "kill",
+          "text": "Enchanter Kinji wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hello, [your name]. Did you need something?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "I would like an item enchanted.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Present me with the subject.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Where the Wind Blows",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I hear what they say about you in Ishgana, [your name], but that doesn't change the fact that you saved my life.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I'm Kinji, the local enchanter, no time for proper introductions earlier, I'm certain you understand.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You're always welcome in my enchantment shop.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "[your name]! Wonderful to see you again! Truly, wonderful! Thank you for getting me out of that ghastly ruin!",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I'm Kinji, the local enchanter, no time for proper introductions earlier, I'm certain you understand.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "For the right price I can speak life into any dead pieces of steel or cloth.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "How's life back in Ishgana?",
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "cases",
+                  "cases": [
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "It's a shame that Ninsei won't be around anymore ... the mood around town isn't quite the same without him.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Groanings of an old yanaki aside, I'm glad to be home, [your name]. Thank you for asking.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "effects",
+                          "effects": [
+                            {
+                              "text": "+10 reputation with Enchanter Kinji",
+                              "item": null,
+                              "quest": null
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Not exactly paradise, but a stay in a dank ruin can certainly reorient your perspective.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Groanings of an old yanaki aside, I'm glad to be home, [your name]. Thank you for asking.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "effects",
+                          "effects": [
+                            {
+                              "text": "+10 reputation with Enchanter Kinji",
+                              "item": null,
+                              "quest": null
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -222.6,
+          "y": 47.7,
+          "z": -378.8
+        },
+        "ground": {
+          "x": -222.6,
+          "z": -378.8,
+          "radius": null,
+          "corners": [
+            {
+              "x": -229,
+              "z": -374.2
+            },
+            {
+              "x": -227.3,
+              "z": -385.1
+            },
+            {
+              "x": -216.2,
+              "z": -383.4
+            },
+            {
+              "x": -218,
+              "z": -372.4
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "shop",
+        "doing": "Keeps the shop",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -246,
+          "y": 47,
+          "z": -479.4
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -222.6,
+      "z": -378.8,
+      "radius": null,
+      "corners": [
+        {
+          "x": -229,
+          "z": -374.2
+        },
+        {
+          "x": -227.3,
+          "z": -385.1
+        },
+        {
+          "x": -216.2,
+          "z": -383.4
+        },
+        {
+          "x": -218,
+          "z": -372.4
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

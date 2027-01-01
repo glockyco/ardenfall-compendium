@@ -1,0 +1,1195 @@
+{
+  "kind": "person",
+  "address": "port-guard-zeregh",
+  "name": "Port Guard Zeregh",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Golden Flower Docks",
+        "address": "golden-flower-docks"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 51.2,
+          "y": 32.9,
+          "z": -1070.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 15,
+        "to": 15
+      },
+      "forms": [
+        "Level 15"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 15",
+      "name": "Port Guard Zeregh",
+      "level": 15,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Golden Flower Docks",
+      "address": "golden-flower-docks"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Port Guard Zeregh at the Golden Flower Docks",
+    "others": []
+  },
+  "race": "Sand Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Sazziad Empire",
+    "Akaga"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Goldenflower Chestplate",
+        "address": "goldenflower-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Port Guard Zeregh",
+          "kind": "kill",
+          "text": "Port Guard Zeregh wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greaves",
+        "address": "goldenflower-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Port Guard Zeregh",
+          "kind": "kill",
+          "text": "Port Guard Zeregh wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Port Guard Zeregh",
+          "kind": "kill",
+          "text": "Port Guard Zeregh carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Helmet",
+        "address": "goldenflower-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Port Guard Zeregh",
+          "kind": "kill",
+          "text": "Port Guard Zeregh wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Boots",
+        "address": "goldenflower-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Port Guard Zeregh",
+          "kind": "kill",
+          "text": "Port Guard Zeregh wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Gloves",
+        "address": "goldenflower-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Port Guard Zeregh",
+          "kind": "kill",
+          "text": "Port Guard Zeregh wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Port Guard Zeregh",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "I was here when the very foundation of the lighthouse was laid. The things I've seen ... these people desperately needed the civilizing touch of our Imperial hand.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Oh? A new face? No ships have docked in weeks. Tell me, vagrant - how did you arrive at my port? The Empire does not tolerate stowaways.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "replies",
+          "replies": [
+            {
+              "asks": [
+                {
+                  "text": "Shipwrecked - we couldn't see anything through the fog. I crawled through a cave on the eastern hill to get here.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "cases",
+                  "cases": [
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Tch. That's what sailing blind through the fog gets you. If there were others, I doubt they were as lucky as you.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": "If you're a Nayyar Elf (Sand Elf)",
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Hmph. A Sand Elf, shipwrecked so close to my port? Unfortunate. Did all survive?",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "replies",
+                  "replies": [
+                    {
+                      "asks": [
+                        {
+                          "text": "Only myself and one other survived - as far as I know.",
+                          "needs": []
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Then count yourself fortunate. The sea claims its own, and few crawl back from its grasp - don't go expecting sympathy, though.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "asks": [
+                        {
+                          "text": "I don't know if anyone else made it. Will you send for help? A search party perhaps?",
+                          "needs": [
+                            "Needs a Nayyar Elf (Sand Elf) character."
+                          ]
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Come now, you should know better than that, gurdayul/gurdayat - we'd only rescue a Sazziad vessel.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Whatever vessel you were aboard, it was no Sazziad ship. We've rerouted all ship traffic until the Beacon is repaired.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Even if it were ... there's most likely nothing left but driftwood and bones.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "asks": [
+                        {
+                          "text": "Will you not help? There could be others.",
+                          "needs": []
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Hah. You think we have men to spare chasing ghosts in the fog? That wasn't a Sazziad ship that sank - because we've rerouted all ships away from here until the Beacon is repaired.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "If there were others, they'll either crawl out on their own, or they won't.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "At any rate, you've satisfied my questions. Unless there's more you wish to say, be on your way - I have a port to keep.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "replies",
+                  "replies": [
+                    {
+                      "asks": [
+                        {
+                          "text": "You stand unmoved. Do these lives truly mean so little to you?",
+                          "needs": []
+                        }
+                      ],
+                      "beats": [
+                        {
+                          "kind": "effects",
+                          "effects": [
+                            {
+                              "text": "+10 reputation with Sazziad Empire",
+                              "item": null,
+                              "quest": null
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Do not demand sentiment from a soldier. The sea takes its share, as it always has. My duty is not to fight the tide, but to keep what is Sazziad above water.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Any other thoughts you'd like to share?",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "And in whose name do you question me?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The Sazziad Empire, of course.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Who else would I serve but the living embodiment of celestial will? Your local Ardenfall authorities? Ha! Good joke.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "cases",
+                  "cases": [
+                    {
+                      "when": "If you're a Karu Elf",
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "It's clear that Ardenfall doesn't put much stock in educating its lower classes - even so, it's baffling that you didn't recognize the gleaming gold of Sazziad armor at a glance.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Our radiance illuminates even the dullest backwater hovels.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": "If you're a Nayyar Elf (Sand Elf)",
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Were you hit on the head, perchance? It's hard to imagine a Sand Elf anywhere in the world that can't recognize a Sazziad soldier at a glance.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Why have no ships docked?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Our Beacon has stood dark for at least a full moon cycle. There is no excuse for such neglect. By the heavens, its keeper is a Nayyar - one would think he'd take greater pride in his craft.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Yes?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What are you here to guard against?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "While the ports of our Empire bring prosperity and progress, they also attract much riff-raff.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Persons without documentation trying to cross the border, smugglers with illegal items sewn into their coats ... there are many who think free trade means they can ignore the regulations.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "And most of the locals still haven't been properly civilized. These dullards walk across the dock touching everything they see, or they show up drunk and cause a scene.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "For the sake of public order, no drunkards are allowed around the dock.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "How long has the port been in Akaga?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Must've been about a decade now. A mere scratch on the scrolls of time - like everything we build, it shall stand for centuries to come, just like our glorious Empire itself.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Why is the port so important?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Just look at what it's done to Akaga.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "The guard spreads his arms.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "You don't want to know what it was like here before we arrived - a collection of hovels smelling of stale fish.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I was here when the very foundation of the lighthouse was laid. The things I've seen ... these people desperately needed the civilizing touch of our Imperial hand.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Ask Osoga, their Shoksu, what Akaga was before our ships came. He owes his very office to the port.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Your work seems important.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "effects",
+                      "effects": [
+                        {
+                          "text": "+30 reputation with Sazziad Empire",
+                          "item": null,
+                          "quest": null
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I assure you it is of the utmost importance.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Along with luxuries these people could never have dreamed of, our port brought high culture to a town that sorely needed it.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Aye, so you've seen your share of trouble and then some?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I watched two fisher women stand barefoot in an alley covered in spilled fish guts, holding a conversation as if nothing was wrong ...",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "To let such filthy offal touch their bare skin - utterly barbaric! Don't they know bare feet should only ever touch soft carpets and lush vegetation?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Aye, the Empire's a shining Beacon, and you're its proudest pawn.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The elf laughs.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Better a proud pawn than a lost soul without purpose!",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Go roll around in the mud with the rest of the gutterborn, vagabond.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "effects",
+                      "effects": [
+                        {
+                          "text": "-30 reputation with Sazziad Empire",
+                          "item": null,
+                          "quest": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "BY GRACE AND PETAL AND ROOT! WHAT IN THE THOUSAND HEAVENS JUST HAPPENED?!",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The Beacon is gone! By all the stars in heaven, I've never seen such a catastrophe!",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "What is it? I'm incredibly busy.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "What will the port guards do now that the Beacon is gone?",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Truly, I have no idea. The Empire invested piles of Diyuul into this lighthouse. Had specialists from the capital come over to install the Beacon. I don't think they'll rebuild it anytime soon.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Perhaps we'll abandon the idea of turning Akaga into a port entirely. Wasn't such a good idea, after all, it seems. Looks like we'll just have to make do with the ports on the northern coastline.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "And this place will go back to being a backwater village nobody cares about. Good riddance.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "How long has the port been in Akaga?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The port? Near ten years. The lighthouse came later. I watched them lay the first stone.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I would have sworn by every star in heaven that tower would outlive me.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Golden Flower Docks",
+          "address": "golden-flower-docks"
+        },
+        "spot": {
+          "map": "world",
+          "x": 51.2,
+          "y": 32.9,
+          "z": -1070.1
+        },
+        "ground": {
+          "x": 51.2,
+          "z": -1070.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": 31.3,
+              "z": -1079.1
+            },
+            {
+              "x": 71,
+              "z": -1079.1
+            },
+            {
+              "x": 71,
+              "z": -1061.2
+            },
+            {
+              "x": 31.3,
+              "z": -1061.2
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

@@ -1,4 +1,3 @@
-import type { Pocket } from "./character/pockets.ts";
 import type { Reach, Spot } from "../../../../pipeline/src/publish/document.ts";
 import type { Area } from "#lib/map/area.ts";
 import type { CardItem } from "./cards.ts";
@@ -76,15 +75,10 @@ export interface Row {
   round?: RowSpot[];
 }
 
-/** A row with a price, its hours or what sets it apart. */
+/** A row with a price or its hours. */
 export interface PlaceRow extends Row {
   value?: string;
   unit?: string;
-  tags?: { text: string; isCrime?: boolean }[];
-}
-/** Something in a pocket. The chance to take it follows the reader's character. */
-export interface PocketRow extends PlaceRow {
-  pocket: Pocket;
 }
 
 export interface Part {

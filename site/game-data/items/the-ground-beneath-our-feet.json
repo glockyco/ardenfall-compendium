@@ -1,0 +1,70 @@
+{
+  "kind": "item",
+  "address": "the-ground-beneath-our-feet",
+  "name": "The Ground Beneath Our Feet",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "The Ground Beneath Our Feet",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "The Ground Beneath Our Feet\nShrine Maiden Namika",
+            "To those who only walk in shoes, the whole world will feel like it is made of leather. To those who never walk at all, the world does not exist.\nAs our feet connect us to the earth and the foundations of our beliefs, it is important that we use them. If you never journey out, how can you know the land that is your home? Walk with purpose, feel the ground beneath your feet, and you will come to know it more deeply than the most erudite philosophers.\nI have traveled across Aruden many times, crossing from the northern to the southern coast, visiting many scared shrines on the way. Whenever it was safe to do so, I wandered off the road to feel the ground as it has always been, with no elf-made flagstones to cover what was gifted by nature. I lost many pairs of boots on these journeys, as I usually took them off to have no barrier between my skin and the earth – and then forgot to pick them up again, so focused was I on the sensations of earth and grass and rock and brook under my soles.\nThis is the purpose of pilgrimage: to travel across the land and feel it as you walk, to follow the same roads our ancestors walked, the hills their yanaki grazed on, the mountains that stand stronger than any fortress. The destination is not the shrine you wish to visit, but the journey itself.\nOn my travels, I met many Karu young and old, rich and poor. Those who live in the land, farming ganura or herding yanaki, have a deep knowledge running through their veins, given to them by the land they cross every day. They walk out to field and pasture, and even if they wear sturdy boots, the soil communicates with them by touch. They have never read a book about herbology, yet know the purpose of every plant that grows around them.\nLikewise, widely-traveled merchants have a wisdom of the road, knowing always where to go, their feet certain even when eyes cannot see, navigating without error through the densest mist. Although I had to laugh at the silly superstition of a trader from the northern coast, it revealed a deep connection to his land: whenever he left home, he would pour a handful of earth from his very own garden into his socks, so his feet remained in contact with his native soil throughout the journey. How much this says about the strong foundation of his beliefs!\nBut when I crossed through Norakoji, I met ignorance in every street. Self-proclaimed scholars called me a simple rural priestess, my opinion not worth considering for I had not read the latest research papers published in their house of wisdom. Pompous poets whose verses plodded more tediously than a lame yanaki pulling too heavy a wagon considered themselves masters of their art when every herder I met in Gan composed more compelling songs while watching his animals graze under the moonlight.\nThe self-obsession and arrogance of these city-elves is easy to explain: those whose feet have never touched earth can only hold erroneous beliefs. Among city-dwellers, few ever leave the walls of their constructed home, never even lay eyes on the wide plains and tall mountains that shape our land. The only ground they ever touched is wooden board and cobbled stones! Even the soil of their small courtyard gardens, the only naked earth within their walls, has been touched and turned and worked so many times that it has nothing more in common with the wild earth it once had been.\nThe only way to know the land is to walk it. The only way to affirm good beliefs is to ponder them as you wander. Those who remain inside and never let their feet know the touch of Aruden’s wide and beautiful earth will never find enlightenment, even if their city has a shrine more extravagant than any other.\nThus, wander far and wander wide! And should you ever visit my shrine, reflect upon the journey that brought you here; and when you go, keep your eyes and mind on the road and ever wander, for only the fickle foot dreads winding path."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

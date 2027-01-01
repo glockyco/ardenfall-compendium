@@ -1,0 +1,1543 @@
+{
+  "kind": "item",
+  "address": "cultist-mask",
+  "name": "Cultist Mask",
+  "addition": null,
+  "alsoCalled": [
+    "Bloodcaster's Cultist Mask",
+    "Cultist Mask of Night Eye",
+    "Cultist Mask of the Crimson Heart"
+  ],
+  "type": "Mage Armor",
+  "icon": {
+    "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "A Crimson Serpent Invoker in the Shattered Sanctum drops it when killed.",
+    "version": null,
+    "kind": "person",
+    "page": {
+      "kind": "person",
+      "name": "Crimson Serpent Invoker",
+      "address": "crimson-serpent-invoker"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Shattered Sanctum",
+      "address": "shattered-sanctum"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Cultist Mask",
+      "label": "No added mana",
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "250 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Cult Leader Hebichi",
+          "page": {
+            "kind": "person",
+            "name": "Cult Leader Hebichi",
+            "address": "cult-leader-hebichi"
+          },
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 161.5,
+              "y": 69.1,
+              "z": -216
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Cult Leader Hebichi",
+              "kind": "take",
+              "text": "Cult Leader Hebichi wears it, and you can take it from his body.",
+              "also": "You can also take it from his body.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Cultist Mask",
+      "label": "+40 Maximum Mana",
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 0,
+        "addedMana": 40,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "250 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Crimson Serpent Invoker",
+          "page": {
+            "kind": "person",
+            "name": "Crimson Serpent Invoker",
+            "address": "crimson-serpent-invoker"
+          },
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -524.7,
+              "y": 39.9,
+              "z": -906.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a Crimson Serpent Invoker",
+              "kind": "take",
+              "text": "A Crimson Serpent Invoker wears it, and you can take it from his body.",
+              "also": "You can also take it from his body.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Cultist Mask",
+      "label": "+60 Maximum Mana",
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 0,
+        "addedMana": 60,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "250 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Crimson Serpent Invoker",
+          "page": {
+            "kind": "person",
+            "name": "Crimson Serpent Invoker",
+            "address": "crimson-serpent-invoker"
+          },
+          "place": {
+            "name": "West of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -4.1,
+              "y": 43.7,
+              "z": -211.2
+            },
+            {
+              "map": "world",
+              "x": 0.5,
+              "y": 43.8,
+              "z": -205.5
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a Crimson Serpent Invoker",
+              "kind": "take",
+              "text": "They wear it, and you can take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Crimson Serpent Disciple",
+          "page": {
+            "kind": "person",
+            "name": "Crimson Serpent Disciple",
+            "address": "crimson-serpent-disciple"
+          },
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 146.8,
+              "y": 66.9,
+              "z": -188.8
+            },
+            {
+              "map": "world",
+              "x": 133.8,
+              "y": 66.6,
+              "z": -189.7
+            },
+            {
+              "map": "world",
+              "x": 85.7,
+              "y": 62.1,
+              "z": -214
+            },
+            {
+              "map": "world",
+              "x": 102.4,
+              "y": 65.2,
+              "z": -187.9
+            },
+            {
+              "map": "world",
+              "x": 92.7,
+              "y": 62.2,
+              "z": -223.3
+            },
+            {
+              "map": "world",
+              "x": 98.7,
+              "y": 64.6,
+              "z": -234.8
+            }
+          ],
+          "count": 6,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a Crimson Serpent Disciple",
+              "kind": "take",
+              "text": "They wear it, and you can take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Crimson Serpent Invoker",
+          "page": {
+            "kind": "person",
+            "name": "Crimson Serpent Invoker",
+            "address": "crimson-serpent-invoker"
+          },
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 88.7,
+              "y": 65.8,
+              "z": -178.4
+            },
+            {
+              "map": "world",
+              "x": 91.2,
+              "y": 65.7,
+              "z": -176.6
+            },
+            {
+              "map": "world",
+              "x": 130.9,
+              "y": 66.8,
+              "z": -187.2
+            },
+            {
+              "map": "world",
+              "x": 90.6,
+              "y": 68.4,
+              "z": -210.9
+            },
+            {
+              "map": "world",
+              "x": 85.7,
+              "y": 62.1,
+              "z": -220
+            },
+            {
+              "map": "world",
+              "x": 125.7,
+              "y": 66.9,
+              "z": -220.5
+            },
+            {
+              "map": "world",
+              "x": 152.5,
+              "y": 69,
+              "z": -177.8
+            },
+            {
+              "map": "world",
+              "x": 155,
+              "y": 69,
+              "z": -177.5
+            }
+          ],
+          "count": 8,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a Crimson Serpent Invoker",
+              "kind": "take",
+              "text": "They wear it, and you can take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "North of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 139.7,
+              "y": 62.1,
+              "z": -64.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.9,
+              "to": 0.9
+            },
+            "any": 0.9
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Cultist Mask",
+      "label": "+100 Maximum Mana",
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 0,
+        "addedMana": 100,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "250 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Disciple",
+          "page": null,
+          "place": {
+            "name": "Twisted Hollow",
+            "address": "twisted-hollow",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -63,
+              "y": 38.9,
+              "z": -116.9
+            },
+            {
+              "map": "world",
+              "x": -66.9,
+              "y": 38.4,
+              "z": -113
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.9,
+              "to": 0.9
+            },
+            "any": 0.99
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 12.8,
+              "y": 34,
+              "z": -74.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.9,
+              "to": 0.9
+            },
+            "any": 0.9
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Disciple",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 22.8,
+              "y": 34.5,
+              "z": -66.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.9,
+              "to": 0.9
+            },
+            "any": 0.9
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "North of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 137.5,
+              "y": 61.5,
+              "z": -61.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.9,
+              "to": 0.9
+            },
+            "any": 0.9
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bloodcaster's Cultist Mask",
+      "label": "Bloodcaster's Cultist Mask",
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "250 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": "Below 50% Health",
+            "from": "Bloodcaster",
+            "text": "Increases spell power by 8.3%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "intelligence",
+                "skill": "mage_armor",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Bloodcaster"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Crimson Serpent Alchemist",
+          "page": {
+            "kind": "person",
+            "name": "Crimson Serpent Alchemist",
+            "address": "crimson-serpent-alchemist"
+          },
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 123.6,
+              "y": 66.9,
+              "z": -221.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "the Crimson Serpent Alchemist",
+              "kind": "take",
+              "text": "The Crimson Serpent Alchemist wears it, and you can take it from her body.",
+              "also": "You can also take it from her body.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Disciple",
+          "page": null,
+          "place": {
+            "name": "Twisted Hollow",
+            "address": "twisted-hollow",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -63,
+              "y": 38.9,
+              "z": -116.9
+            },
+            {
+              "map": "world",
+              "x": -66.9,
+              "y": 38.4,
+              "z": -113
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.06556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 12.8,
+              "y": 34,
+              "z": -74.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.03333
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Disciple",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 22.8,
+              "y": 34.5,
+              "z": -66.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.03333
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "North of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 139.7,
+              "y": 62.1,
+              "z": -64.8
+            },
+            {
+              "map": "world",
+              "x": 137.5,
+              "y": 61.5,
+              "z": -61.8
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.06556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Cultist Mask of Night Eye",
+      "label": "Cultist Mask of Night Eye",
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "250 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Night Eye",
+            "text": "Raises your night vision.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Night Eye"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Disciple",
+          "page": null,
+          "place": {
+            "name": "Twisted Hollow",
+            "address": "twisted-hollow",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -63,
+              "y": 38.9,
+              "z": -116.9
+            },
+            {
+              "map": "world",
+              "x": -66.9,
+              "y": 38.4,
+              "z": -113
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.06556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 12.8,
+              "y": 34,
+              "z": -74.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.03333
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Disciple",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 22.8,
+              "y": 34.5,
+              "z": -66.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.03333
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "North of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 139.7,
+              "y": 62.1,
+              "z": -64.8
+            },
+            {
+              "map": "world",
+              "x": 137.5,
+              "y": 61.5,
+              "z": -61.8
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.06556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Cultist Mask of the Crimson Heart",
+      "label": "Cultist Mask of the Crimson Heart",
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "250 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Crimson Heart",
+            "text": "Enhances the Intellect attribute by 1.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "intelligence",
+                "skill": "mage_armor",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    1
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "intelligence",
+            "points": {
+              "by": [
+                0,
+                1
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "enchantment",
+              "attribute": "intelligence",
+              "skill": "mage_armor",
+              "minimum": 0
+            },
+            "seconds": null
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Crimson Heart"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Disciple",
+          "page": null,
+          "place": {
+            "name": "Twisted Hollow",
+            "address": "twisted-hollow",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -63,
+              "y": 38.9,
+              "z": -116.9
+            },
+            {
+              "map": "world",
+              "x": -66.9,
+              "y": 38.4,
+              "z": -113
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.06556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 12.8,
+              "y": 34,
+              "z": -74.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.03333
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Disciple",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 22.8,
+              "y": 34.5,
+              "z": -66.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.03333
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Crimson Serpent Invoker",
+          "page": null,
+          "place": {
+            "name": "North of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 139.7,
+              "y": 62.1,
+              "z": -64.8
+            },
+            {
+              "map": "world",
+              "x": 137.5,
+              "y": 61.5,
+              "z": -61.8
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03333,
+              "to": 0.03333
+            },
+            "any": 0.06556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -1,0 +1,321 @@
+{
+  "kind": "item",
+  "address": "crimsonflower-helmet",
+  "name": "Crimsonflower Helmet",
+  "addition": null,
+  "alsoCalled": [
+    "Crimsonflower Helmet of the Petal Gaze",
+    "Vizier's Crimsonflower Helmet"
+  ],
+  "type": "Heavy Armor",
+  "icon": {
+    "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimsonflower Helmet",
+      "label": "Plain",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 300,
+        "weight": 6,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 6,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Crimsonflower Helmet of the Petal Gaze",
+      "label": "Crimsonflower Helmet of the Petal Gaze",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 300,
+        "weight": 6,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 6,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Petal Gaze",
+            "text": "Raises your night vision. Restore 1 Breath.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_armor",
+                "minimum": 30
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    8
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Petal Gaze"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Vizier's Crimsonflower Helmet",
+      "label": "Vizier's Crimsonflower Helmet",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 300,
+        "weight": 6,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 6,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Vizier's Countenance",
+            "text": "Enhances the Charisma attribute by 1. Enhances the Speech skill by 2.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_armor",
+                "minimum": 30
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    3
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "charisma",
+            "points": {
+              "by": [
+                0,
+                3
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "enchantment",
+              "attribute": "strength",
+              "skill": "heavy_armor",
+              "minimum": 30
+            },
+            "seconds": null
+          },
+          {
+            "stat": "speech",
+            "points": {
+              "by": [
+                0,
+                15
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "enchantment",
+              "attribute": "strength",
+              "skill": "heavy_armor",
+              "minimum": 30
+            },
+            "seconds": null
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Vizier's Countenance"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

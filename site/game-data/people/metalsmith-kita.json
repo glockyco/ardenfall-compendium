@@ -1,0 +1,2602 @@
+{
+  "kind": "person",
+  "address": "metalsmith-kita",
+  "name": "Metalsmith Kita",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Smithy",
+        "address": "utsu-ara-smithy"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -374.7,
+          "y": 45.2,
+          "z": -182.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Metalsmith Kita",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Utsu-Ara Smithy",
+      "address": "utsu-ara-smithy"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Metalsmith Kita sells weapons, armor, throwing weapons and more in the Utsu-Ara Smithy",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [],
+  "sells": [
+    {
+      "item": {
+        "name": "Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 500,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 3,
+      "amount": {
+        "from": 20,
+        "to": 40
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 9,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Barbed Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 15,
+        "to": 80
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6836,
+          "to": 0.6836
+        },
+        "any": 0.6836
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ember Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 15,
+        "to": 80
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6836,
+          "to": 0.6836
+        },
+        "any": 0.6836
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rime Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 15,
+        "to": 80
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6836,
+          "to": 0.6836
+        },
+        "any": 0.6836
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spark Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 15,
+        "to": 80
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6836,
+          "to": 0.6836
+        },
+        "any": 0.6836
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Throwing Blade",
+        "address": "steel-wing-throwing-blade"
+      },
+      "version": null,
+      "type": "Throwing Blade",
+      "value": 7,
+      "amount": {
+        "from": 5,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": 22,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Throwing Star",
+        "address": "steel-wing-throwing-star"
+      },
+      "version": null,
+      "type": "Throwing Star",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Dagger",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Greataxe",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Katana",
+        "address": "steel-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Chestplate",
+        "address": "arohari-feather-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Cuirass",
+        "address": "arohari-plate-cuirass"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Greaves",
+        "address": "arohari-feather-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 120,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 374,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Greaves",
+        "address": "arohari-plate-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 120,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 374,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Helmet",
+        "address": "arohari-feather-helmet"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Helm",
+        "address": "arohari-plate-helm"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Boots",
+        "address": "arohari-feather-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Gloves",
+        "address": "arohari-feather-gloves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Boots",
+        "address": "arohari-plate-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Gloves",
+        "address": "arohari-plate-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Barbed Steel Wing Throwing Blade",
+        "address": "steel-wing-throwing-blade"
+      },
+      "version": null,
+      "type": "Throwing Blade",
+      "value": 15,
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 47,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Venom Steel Wing Throwing Blade",
+        "address": "steel-wing-throwing-blade"
+      },
+      "version": null,
+      "type": "Throwing Blade",
+      "value": 15,
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 47,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rime Steel Wing Throwing Star",
+        "address": "steel-wing-throwing-star"
+      },
+      "version": null,
+      "type": "Throwing Star",
+      "value": 12,
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 37,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spark Steel Wing Throwing Star",
+        "address": "steel-wing-throwing-star"
+      },
+      "version": null,
+      "type": "Throwing Star",
+      "value": 12,
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 37,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Berserk Greataxe of Wings",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 175,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 546,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rampaging Winged Greataxe",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 175,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 546,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Greataxe of Flame",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 175,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 546,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sundering Winged Greataxe",
+        "address": "steel-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 175,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 546,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Flowing Winged Katana",
+        "address": "steel-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Forceful Winged Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rallying Winged Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Dagger of Venom",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Swift Winged Dagger",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Vengeful Winged Katana",
+        "address": "steel-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Bulwark Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Dagger of Cruelty",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Frostblade",
+        "address": "steel-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Katana of the Last Stand",
+        "address": "steel-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Thunder Dagger",
+        "address": "steel-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Winged Thunder Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 515,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 1000,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": false
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Arakashi Robes",
+        "address": "arakashi-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Metalsmith Kita",
+          "kind": "kill",
+          "text": "Metalsmith Kita wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arakashi Shoes",
+        "address": "arakashi-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Metalsmith Kita",
+          "kind": "kill",
+          "text": "Metalsmith Kita wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "The Arakasha tries to underpay me, but I know my value. I walked away once, and they came back on their knees, begging for my craft. Ha!",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I am busy, citizen. What do you need?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What is it you do here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Are you blind? I work the furnace, rain or shine. Steel shaped by my hands.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "When she isn't working",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I work the furnace, rain or shine. Steel shaped by my hands.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The Arakasha tries to underpay me, but I know my value. I walked away once, and they came back on their knees, begging for my craft. Ha!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I originally hail from Norakoji, but after my mentorship there, was sent here.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What do you have for sale?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Grumbles.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "I'm working day and night to supply our soldiers, and now outsiders want to trade as well? I suppose my items are high quality.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Fine. Take a look.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Arakasha Otsoboro is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Ha! Wouldn't you like to know. I'm afraid my employer is unhappy with you - good riddance.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "When she isn't working",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Right now? Nothing. Come back to me when I'm manning the furnace and I might be in the mood to trade.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Utsu-Ara Watchtower",
+          "address": "utsu-ara-watchtower"
+        },
+        "spot": {
+          "map": "world",
+          "x": -366.2,
+          "y": 63.9,
+          "z": -224.7
+        },
+        "ground": {
+          "x": -366.2,
+          "z": -224.7,
+          "radius": null,
+          "corners": [
+            {
+              "x": -378.6,
+              "z": -234.5
+            },
+            {
+              "x": -358.5,
+              "z": -238.6
+            },
+            {
+              "x": -353.7,
+              "z": -214.8
+            },
+            {
+              "x": -373.8,
+              "z": -210.7
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Utsu-Ara Smithy",
+          "address": "utsu-ara-smithy"
+        },
+        "spot": {
+          "map": "world",
+          "x": -374.7,
+          "y": 45.2,
+          "z": -182.2
+        },
+        "ground": {
+          "x": -374.7,
+          "z": -182.2,
+          "radius": 13.5,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -366.2,
+      "z": -224.7,
+      "radius": null,
+      "corners": [
+        {
+          "x": -378.6,
+          "z": -234.5
+        },
+        {
+          "x": -358.5,
+          "z": -238.6
+        },
+        {
+          "x": -353.7,
+          "z": -214.8
+        },
+        {
+          "x": -373.8,
+          "z": -210.7
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Arakasha Guard",
+        "called": "an Arakasha Guard"
+      },
+      {
+        "name": "Powder Master",
+        "called": "the Powder Master"
+      },
+      {
+        "name": "Officer Ajashi",
+        "called": "Officer Ajashi"
+      },
+      {
+        "name": "Arakasha Guard",
+        "called": "an Arakasha Guard"
+      },
+      {
+        "name": "Arakasha Guard",
+        "called": "an Arakasha Guard"
+      },
+      {
+        "name": "Arakasha Guard",
+        "called": "an Arakasha Guard"
+      },
+      {
+        "name": "Arakasha Guard",
+        "called": "an Arakasha Guard"
+      },
+      {
+        "name": "Arakasha Guard",
+        "called": "an Arakasha Guard"
+      }
+    ],
+    "empty": []
+  },
+  "closed": [
+    {
+      "from": 0,
+      "to": 6
+    }
+  ]
+}

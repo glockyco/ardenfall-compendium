@@ -1,0 +1,325 @@
+{
+  "kind": "item",
+  "address": "daggerhead-fish",
+  "name": "Daggerhead Fish",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Food",
+  "icon": {
+    "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+    "tint": "#77cbe0ff"
+  },
+  "easiest": {
+    "text": "You can find it in 9 places in Akaga.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Daggerhead Fish",
+      "label": null,
+      "icon": {
+        "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": "A common Wetland freshwater fish",
+        "slot": null,
+        "twoHanded": false,
+        "value": 15,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "from": null,
+            "text": "Restores 180 Health over 30 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Restore Health",
+            "level": 180,
+            "seconds": 30
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 9.4,
+              "y": 29.8,
+              "z": -1100.9
+            },
+            {
+              "map": "world",
+              "x": 9.3,
+              "y": 29.9,
+              "z": -1101.8
+            },
+            {
+              "map": "world",
+              "x": 5.5,
+              "y": 30.5,
+              "z": -1102.4
+            },
+            {
+              "map": "world",
+              "x": 59.7,
+              "y": 47,
+              "z": -981
+            },
+            {
+              "map": "world",
+              "x": 61.8,
+              "y": 46.9,
+              "z": -980.4
+            },
+            {
+              "map": "world",
+              "x": 61.6,
+              "y": 46.7,
+              "z": -980.5
+            },
+            {
+              "map": "world",
+              "x": 65,
+              "y": 47,
+              "z": -977.5
+            },
+            {
+              "map": "world",
+              "x": 65.4,
+              "y": 46.9,
+              "z": -975.4
+            },
+            {
+              "map": "world",
+              "x": 65.4,
+              "y": 46.7,
+              "z": -975.7
+            }
+          ],
+          "count": 9,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "West of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -254,
+              "y": 36.2,
+              "z": -737.4
+            },
+            {
+              "map": "world",
+              "x": -253.1,
+              "y": 36.1,
+              "z": -738.8
+            },
+            {
+              "map": "world",
+              "x": -253.2,
+              "y": 35.9,
+              "z": -738.6
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -88.8,
+              "y": 37.8,
+              "z": -777.6
+            },
+            {
+              "map": "world",
+              "x": -89.7,
+              "y": 37.7,
+              "z": -778.8
+            },
+            {
+              "map": "world",
+              "x": -89.6,
+              "y": 37.5,
+              "z": -778.7
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

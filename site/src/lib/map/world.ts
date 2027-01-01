@@ -17,11 +17,10 @@ import {
 } from "./atlas.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
 import { gathered, gatheringScale, isHeap } from "./heap.ts";
-import { placeLabels, placeNear, type Box } from "./labels.ts";
+import { placeLabels, placeNear, type Box, type Side } from "./labels.ts";
 import { groundsOf, type Drawn } from "./ground.ts";
 import { colourOf, dots, paths, signs, type Atlas, type Colour, type Sign } from "./layers.ts";
 import { markAt } from "./marks.ts";
-import type { Side } from "./pins.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { closestOf } from "./tiles.ts";
 import { layersOf, type Trace } from "./traces.ts";
