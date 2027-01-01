@@ -42,23 +42,21 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, how to assign items with a controller, and whether you can still pass the Giant Creature by sea.
 - [ ] Look at Arakasha Stronghold and Utsu-Ara Smithy, and describe what is there.
 - [ ] Answer what the texts about places couldn't say. The spots are x, height and z:
-  - Small Cavern southwest of Ishgana: does the heap of bones outside (-430, 41, -588) talk and sell spells of necromancy, and does the man inside (-2919, 52, 3650) admit that the voice is his? The export has both talks, but nothing that starts their quest, so our page only shows a nameless stranger.
+  - Small Cavern southwest of Ishgana: does the man inside (-2919, 52, 3650), whom the game calls Takechi Hachiro, admit that the voice outside is his? The heap of bones at (-430, 41, -588) talks and sells. The reply that unmasks the voice didn't appear with Conjuring Magic 30. The export has both talks, but nothing that starts their quest, so our page only shows a nameless stranger.
   - Sari Outlook: where in Akaga does the way up to (-19, 52, -1097) begin?
-  - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest, and where does the way over the loose ground at (2722, 77, 4019) lead?
+  - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest? They yield to fire.
   - Haneyura Temple of the Flower: how do you get to the bandit at (-143, 73, -123), who isn't in the tower?
-  - Katsowa Coastal Cavern: do the red sparks at (2602, 34, -782) heal, and is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
+  - Katsowa Coastal Cavern: is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
   - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
-  - Korsa Niru Temple Ruins: does the black ball at (-452, 79, 73) shoot, and who is the stranger of level 13 at (-451, 65, 70)?
-  - Waterlogged Cavern: does the water run off, and can you reach the Fallen Star at (2462, 13, 25) only then?
-  - Small Gaps: where do they lead? Chasm (145, 23, -1026), Sinang Hollow (-251, 54, -928), Small Cavern north of Akaga (19, 42, -704), and the four in the Shattered Sanctum: (-541, 42, -896), (-538, 42, -898), (-540, 41, -905) and (-538, 41, -902). The export doesn't say it.
-  - West of Ishgana: where does the Rope Anchor at (-468, 60, -484) lead, and do you lose a Yanaki Hair Rope there? The files say that you get one.
-  - Bloodbound Hearts: merge with the one at (-525, 46, -903) in the Shattered Sanctum (Alteration Magic 25), and destroy one with Strength 10. Does the red dome disappear, do people treat you differently, and can you merge with a second heart?
-  - Wazumo Ruin: do the holes in the walls take you to the other halls?
+  - Korsa Niru Temple Ruins: does the black ball at (-452, 79, 73) shoot? A character near it got the effect Shock, but outlaws are in the tower, too.
+  - Waterlogged Cavern: can you reach the Fallen Star at (2462, 13, 25) only after the water has run off?
+  - Chasm: where does the Small Gap at (145, 23, -1026) lead? A script didn't find it in two tries.
+  - Bloodbound Hearts: do people talk to you differently after you have merged with one? The game says that they will.
   - Sharabyu Ruins: where is the way down to the captives at (142, 67, -231)?
   - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
   - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
   - Kawasi Plantation: what do Ami and Ore Kawasi grow, and how do you get to the chest on the floating island at (-444, 199, -243)? The place has no text.
-  - Katsowa Coastal Cavern, for the page about the first hour: see the stave from (2615, 34, -728) break the blue vines at (2581, 41, -886), and try a Scroll of Standard Ice Spike on them. We know from the files that they yield to frost only. Walk hurt into the red sparks at (2602, 34, -782) from outside. The files say that they heal about 50 health when you step in. The page tells of them once somebody has seen it.
+  - Katsowa Coastal Cavern, for the page about the first hour: try a Scroll of Standard Ice Spike on the blue vines at (2581, 41, -886). The stave breaks them.
   - Pictures for three steps of the first hour, as `photos/quests/first-hour/<name>.png`: `vines` at (-372, 39, -1098) on the beach, `stave` with the camera at (2615, 36, -734) and the look at (2615, 34, -728), and `blue-vines` with the camera at (2580, 40, -878) and the look at (2580, 38, -886). Then name them in `start/first-hour.md`.
   - Katsowa Coastal Cavern: how do you get up to the two Potions of Standard Levitation at (2675, 45, -909)? Jumping over the rocks at (2666, 38, -913) ends at a height of 42.
   - Strange Cavern under the first beach: what is in the Pirate's Chest at (-580, 31, -1154)? The way in is the opening at (-527, 2, -1210), and you come up at (-584, 24, -1159).
