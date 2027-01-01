@@ -1,0 +1,576 @@
+{
+  "kind": "place",
+  "address": "traveling-caravan-northeast-of-ishgana",
+  "name": "Traveling Caravan",
+  "addition": "northeast of Ishgana",
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Traveling Caravan is northeast of Ishgana in the Plains of Gan.",
+  "whereabouts": "Northeast of Ishgana, in the Plains of Gan",
+  "about": [],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -132.5,
+    "y": 57.1,
+    "z": -353.1
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Traveler Ise",
+      "page": {
+        "kind": "person",
+        "name": "Traveler Ise",
+        "address": "traveler-ise"
+      },
+      "spot": {
+        "map": "world",
+        "x": -132.8,
+        "y": 43.4,
+        "z": -348.4
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Traveler Ise",
+      "page": {
+        "kind": "person",
+        "name": "Traveler Ise",
+        "address": "traveler-ise"
+      },
+      "spot": {
+        "map": "world",
+        "x": -132.8,
+        "y": 43.4,
+        "z": -348.4
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "who": "Traveler Ise",
+      "page": {
+        "kind": "person",
+        "name": "Traveler Ise",
+        "address": "traveler-ise"
+      },
+      "spot": {
+        "map": "world",
+        "x": -132.8,
+        "y": 43.4,
+        "z": -348.4
+      },
+      "price": 70,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": null
+    }
+  ],
+  "doors": [],
+  "people": [
+    {
+      "name": "Traveler Ise",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -132.8,
+          "y": 43.4,
+          "z": -348.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Traveler Ise",
+        "address": "traveler-ise"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Tame Yanaki",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.4,
+          "y": 43.6,
+          "z": -348.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -79.6,
+          "y": 37.4,
+          "z": -245.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 9, 120 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Southeast of the Traveling Caravan",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -71.2,
+          "y": 51.8,
+          "z": -383.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 5, 65 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -79.6,
+          "y": 37.4,
+          "z": -245.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 9, 100 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Traveling Caravan",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -88,
+          "y": 40.4,
+          "z": -265.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Longcap",
+        "address": "longcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Traveling Caravan",
+      "count": 6,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -70.5,
+          "y": 36.5,
+          "z": -308.1
+        },
+        {
+          "map": "world",
+          "x": -32.7,
+          "y": 37.5,
+          "z": -295.2
+        },
+        {
+          "map": "world",
+          "x": -90.6,
+          "y": 37.5,
+          "z": -280.9
+        },
+        {
+          "map": "world",
+          "x": -47.3,
+          "y": 36.3,
+          "z": -289.3
+        },
+        {
+          "map": "world",
+          "x": -93.8,
+          "y": 37.5,
+          "z": -296
+        },
+        {
+          "map": "world",
+          "x": -69.3,
+          "y": 35.9,
+          "z": -284
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Longcap",
+        "address": "longcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "East of the Traveling Caravan",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -73.8,
+          "y": 47.3,
+          "z": -355
+        },
+        {
+          "map": "world",
+          "x": -73.4,
+          "y": 47.8,
+          "z": -352.8
+        },
+        {
+          "map": "world",
+          "x": -76.1,
+          "y": 46.9,
+          "z": -353.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of the Traveling Caravan",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -72.5,
+          "y": 51.9,
+          "z": -382.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Whistlethorn",
+        "address": "whistlethorn"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Traveling Caravan",
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -47.5,
+          "y": 36.2,
+          "z": -303.5
+        },
+        {
+          "map": "world",
+          "x": -94.7,
+          "y": 38.1,
+          "z": -288
+        },
+        {
+          "map": "world",
+          "x": -84,
+          "y": 37.6,
+          "z": -296.8
+        },
+        {
+          "map": "world",
+          "x": -56.7,
+          "y": 35.7,
+          "z": -276.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [],
+  "nothing": null
+}

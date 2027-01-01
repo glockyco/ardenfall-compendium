@@ -1,0 +1,63 @@
+{
+  "kind": "item",
+  "address": "beast-plush",
+  "name": "Beast Plush",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Plush",
+  "icon": {
+    "sha256": "a9d4353b2b050730b25769e3f442b51f39bb839cf1e3b954ff245cd87ad6dae9",
+    "tint": "#ddd976ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Beast Plush",
+      "label": null,
+      "icon": {
+        "sha256": "a9d4353b2b050730b25769e3f442b51f39bb839cf1e3b954ff245cd87ad6dae9",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": "You took the plunge early, and got rewarded.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": "It's meant as a gift for people who played the Demo, but even they don't get it.",
+  "onlyInFiles": 0
+}

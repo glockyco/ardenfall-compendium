@@ -13,7 +13,6 @@ import {
   creation,
   creatures,
   factions,
-  guesses,
   items,
   people,
   placeDocuments,
@@ -25,32 +24,25 @@ import {
   questUrl,
   words,
 } from "./documents.server.ts";
-import { pageNamed, wordsPath, wordUrl } from "./glossary.server.ts";
+import { pageNamed, wordUrl } from "./glossary.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { enchantments, purposeOf } from "./enchantments.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import { character, demoPath, isDemo } from "#lib/build.ts";
+import { character } from "#lib/build.ts";
 import { rulesRoute } from "#lib/site.ts";
-import { title as demoTitle } from "#lib/guide/demo.ts";
 import { title as rulesTitle } from "#lib/guide/topics.ts";
-import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
-import { places } from "#lib/guide/places.ts";
-import { demoGuide } from "./demoguide.server.ts";
 import { type Piece, textOf } from "./links.ts";
-import { textAbout } from "./houses.server.ts";
 import { contentOf } from "./places.server.ts";
 import { regionOf } from "./regions.server.ts";
 import { atPlace, capitalized, lower, NO_WAY } from "./words.ts";
 import { lorePath, loreUrl, pictureFor, questions } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
-import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
+import { figureOf, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
-import { beforeId, CAVERN, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
 import { HANDS, kindsWith, listUrl, slotUrl, typeUrl } from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
-import { ruleWords } from "../guide/rulewords.ts";
-import { rulesPage } from "./rulespage.server.ts";
+import { rulesPage } from "./gamerules.server.ts";
 import {
   asking,
   common,
@@ -62,32 +54,20 @@ import {
   wordsOf,
 } from "./search.ts";
 import {
-  described,
-  early,
-  fullWords,
-  guessing,
   handWords,
   itemWords,
   lists,
   losable,
   openProblems,
-  pageWords as demoWords,
+  pageWords,
   questList,
   restWords,
   serviceWords,
   trainerWords,
-  travelList,
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
 import { easiest, easiestOf, idOf, rankOf, type Source } from "./sources.ts";
 import { isTable } from "./track.ts";
-/** What players type to find a page or a part of one. The Demo has its own rules, and so its own words for them. */
-const pageWords: Record<string, string> = isDemo
-  ? { ...demoWords }
-  : { ...demoWords, ...ruleWords };
-if (!isDemo)
-  for (const [address, said] of Object.entries(fullWords))
-    pageWords[address] = [pageWords[address], said].filter(Boolean).join(" ");
 /** By which players look for someone whose name they don't know: what they wear, and that they trade. */
 const seenOn = ({ carries, sells }: PersonDocument) =>
   toldIn(
@@ -109,20 +89,8 @@ const readIn = (versions: ItemDocument["versions"]): [] | [string] => {
 const inAll = (all: readonly (readonly Piece[])[]) => all.map(textOf).join(" ");
 
 type Quest = Parameters<typeof guideOf>[0] & { name: string; steps: readonly { title: string }[] };
-/** What players look for in front of a cave by a name of their own, with the row that tells of it. */
-const spotsBefore = (address: string, name: string): Other[] => {
-  const { spots = {}, called = {} } = (isDemo && places[address]?.before) || {};
-  return Object.entries(called).map(([key, [title, words]]): Other => {
-    const at = Object.keys(spots).indexOf(key);
-    if (at < 0) throw new Error(`no row of ${name} tells of the spot ${key}`);
-    return [title, beforeId(at), name, words];
-  });
-};
-
 /** The part of a page with the quests that start in a town, another place or a region, for "quests westford". */
 function questsAt(place: PlaceDocument): Other[] {
-  // The written pages of the Demo have parts of their own.
-  if (textAbout(place.address)) return [];
   const { lists, below } = contentOf(place);
   const has = place.type === "Region" ? regionOf(place.address).quests.length > 0 : [...lists, ...below].some(({ id }) => id === "quests"); // prettier-ignore
   return has ? [[`Quests ${atPlace(titleOf(place))}`, "quests", place.region?.name ?? ""]] : [];
@@ -252,21 +220,10 @@ export function searchIndex(): SearchIndex {
       at(kinds, typeOf(place) ?? "Place"),
       view ? at(icons, view) : -1,
       around,
-      [...spotsBefore(address, name), ...questsAt(place)],
+      questsAt(place),
       "",
       checkedIn(({ place: where }) => where === address),
     ]);
-  }
-  for (const [path, address] of isDemo && hasIslands
-    ? ([
-        [islandsPath, ISLANDS],
-        [cavernPath, CAVERN],
-      ] as const)
-    : []) {
-    // prettier-ignore
-    const { name, picture } = placeCard(address);
-    const view = viewOf(picture);
-    entries.push([path, name, at(kinds, "Place"), view ? at(icons, view) : -1, "Bisawa", []]); // prettier-ignore
   }
   for (const someone of [...people.values(), ...creatures.values()]) {
     const { kind, address, name, places } = someone;
@@ -369,41 +326,15 @@ export function searchIndex(): SearchIndex {
   const slots = new Set([...items.values()].flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.slot ?? []))); // prettier-ignore
   for (const [slot, called] of Object.entries(HANDS))
     if (slots.has(slot)) entries.push([slotUrl(slot), `${called} weapons`, at(kinds, "List of items"), -1, "Weapons", [], `${handWords[slot]} ${itemWords["weapons"]}`]); // prettier-ignore
-  // The guide and the page about the rules tell of the Demo.
-  if (demoPath) {
-    const { parts, scene } = demoGuide();
-    const view = (photo: Photo | undefined) => {
-      const look = viewOf(photo);
-      return look ? at(icons, look) : -1;
-    };
-    entries.push([demoPath, demoTitle, at(kinds, "Guide"), view(scene), "", []]);
-    for (const { id, title, pictures, text, sections } of parts)
-      entries.push([
-        `${demoPath}#${id}`,
-        title,
-        at(kinds, demoTitle),
-        view(pictures[0] ?? scene),
-        "",
-        [
-          ...sections.map(({ id: own, title: name, text: said }): Other => [name, own, title, pageWords[`${demoPath}#${own}`] ?? "", toldIn(inAll(said))]), // prettier-ignore
-        ],
-        "",
-        toldIn(inAll(text)),
-      ]);
-  }
   /** Whoever types the whole name of one that gives an ending away has it already or read of it. */
   const secrets = achievements.filter(({ isSecret }) => isSecret).map(({ name, address }): Other => [name, address, "", "", "", "outcome"]); // prettier-ignore
   /** Every enchantment by its name and by the word in the names of its items, with what it is for. */
   const each = enchantments.map((one): Other => [one.name, one.id, purposeOf(one), `enchantment ${one.called ?? ""}`.trim()]); // prettier-ignore
-  // The Demo has nobody who takes a player elsewhere or trains one.
-  const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
-  if (!isDemo)
-    for (const { name, others, meanings } of words)
-      // Whoever looks for a place or a faction wants its page.
-      if (pageNamed(name) === undefined && !closedPlaces.some((place) => place.name === name))
-        entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
-  if (questions.size > 0)
-    entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
+  for (const { name, others, meanings } of words)
+    // Whoever looks for a place or a faction wants its page.
+    if (pageNamed(name) === undefined && !closedPlaces.some((place) => place.name === name))
+      entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
+  entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
   for (const question of questions.values()) {
     const { address, title, intro, exchanges, search } = question;
     const said = exchanges.flat().flatMap(({ person, book, quote, note }) => [(person ?? book)!.name, quote, note?.text ?? ""]); // prettier-ignore
@@ -412,27 +343,21 @@ export function searchIndex(): SearchIndex {
   for (const { name } of closedPlaces)
     entries.push([closedPath, name, at(kinds, "Place"), -1, CLOSED, [], "", "", UNOBTAINABLE]);
   const lost = lostOf();
-  const own = isDemo
-    ? [early]
-    : [
-        ...(guesses.length > 0 ? [guessing] : []),
-        described,
-        ...(lost.isMostly || lost.atRisk > 0 ? [losable] : []),
-      ];
+  const own = lost.isMostly || lost.atRisk > 0 ? [losable] : [];
   for (const { name, href, kind, words: told } of [...lists, ...own])
-    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath) && (words.length > 0 || href !== wordsPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], told]); // prettier-ignore
+    entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], told]); // prettier-ignore
   // A list of the same name stands before the rule.
-  const { topics, effects: groups } = rulesPage;
+  const { topics, drawings } = rulesPage;
   // Each effect has an address, as the notes do.
-  const effects = groups.flatMap((group) => group.effects.map(({ id, name, look, pieces }) => ({ id, title: name, look, pieces }))); // prettier-ignore
-  for (const { id, title, advice, lead, notes, emblem } of topics)
+  const effects = drawings.effects.flatMap((group) => group.effects.map(({ id, name, look, pieces }) => ({ id, title: name, look, pieces }))); // prettier-ignore
+  for (const { id, title, advice, lead, notes, icon } of topics)
     entries.push([
       `${rulesRoute}#${id}`,
       title,
       at(kinds, rulesTitle),
-      at(icons, emblem.picture ? viewOf(emblem.picture)! : emblem.icon!),
+      at(icons, icon),
       "",
-      (id === "effects" ? effects : notes).map((note): Other => [note.title, note.id, title, pageWords[`${rulesRoute}#${note.id}`] ?? "", toldIn(textOf(note.pieces)), undefined, "look" in note ? at(icons, note.look) : undefined]), // prettier-ignore
+      (id === "effects" ? effects : notes.map((note) => ({ ...note, look: undefined }))).map((note): Other => [note.title, note.id, title, pageWords[`${rulesRoute}#${note.id}`] ?? "", toldIn(textOf(note.pieces)), undefined, note.look ? at(icons, note.look) : undefined]), // prettier-ignore
       "",
       toldIn(inAll([advice, lead])),
     ]);
@@ -453,7 +378,6 @@ export function searchIndex(): SearchIndex {
     if (entry && versions.some(({ facts }) => /\bwhile Resting\b/.test(facts.description ?? ""))) entry[6] = restWords; // prettier-ignore
   }
   for (const [url, words] of Object.entries(pageWords)) {
-    // prettier-ignore
     // A quest without a page of its own shares the address of whoever starts it.
     const entry = entries.find((each) => each[0] === url);
     if (entry) entry[6] = [entry[6], words].filter(Boolean).join(" ");

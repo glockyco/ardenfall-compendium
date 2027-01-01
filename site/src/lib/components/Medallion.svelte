@@ -1,18 +1,15 @@
 <script lang="ts">
-  import type { Tone } from "#lib/map/pins.ts";
-
   /** An achievement icon in a painted ring. Give the size with `--medallion`. */
   interface Props {
     /** Without one, a question mark stands for an achievement that a reader hasn't asked for. */
     icon?: string | undefined;
-    tone: Tone | "creature";
-    /** A ring without a meaning is quiet. */
-    isPlain?: boolean;
+    /** A ring in color, for one that stands out from the others. */
+    isGolden?: boolean;
   }
-  const { icon, tone, isPlain = false }: Props = $props();
+  const { icon, isGolden = false }: Props = $props();
 </script>
 
-<span style:--tone={isPlain ? "var(--line-control)" : `var(--tone-${tone})`}>
+<span style:--tone={isGolden ? "var(--tone-blossom)" : "var(--line-control)"}>
   {#if icon}<img src={icon} alt="" width="192" height="192" loading="lazy" />
   {:else}<b aria-hidden="true">?</b>{/if}
 </span>

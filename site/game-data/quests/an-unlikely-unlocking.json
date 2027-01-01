@@ -1,0 +1,1092 @@
+{
+  "kind": "quest",
+  "address": "an-unlikely-unlocking",
+  "name": "An Unlikely Unlocking",
+  "opening": "Marihisha starts this quest in Adventurer's Camp.",
+  "about": "I stumbled across an unlikely scene. Some overly ambitious 'adventurers' captured a Black Moth agent and locked him inside a cage. The adventurers claim they wish to learn how to lockpick from the Black Moth agent but have been refused. They have implored me to resolve this mess.",
+  "starts": [
+    {
+      "name": "Marihisha",
+      "page": {
+        "kind": "person",
+        "name": "Marihisha",
+        "address": "marihisha"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Adventurer's Camp",
+        "address": "adventurers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -543.2,
+          "y": 63.3,
+          "z": -728.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Marihisha, Cowled Elf, Bahkini or Utashgu dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Marihisha",
+          "address": "marihisha"
+        },
+        {
+          "kind": "person",
+          "name": "Cowled Elf",
+          "address": "cowled-elf"
+        },
+        {
+          "kind": "person",
+          "name": "Bahkini",
+          "address": "bahkini"
+        },
+        {
+          "kind": "person",
+          "name": "Utashgu",
+          "address": "utashgu"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Convince Black Moth agent to aid adventurers",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Cowled Elf",
+          "page": {
+            "kind": "person",
+            "name": "Cowled Elf",
+            "address": "cowled-elf"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Adventurer's Camp",
+        "address": "adventurers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -554.4,
+          "y": 63.9,
+          "z": -721.9
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Persuade the Black Moth agent to teach the adventurers how to lock pick.]",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs Charisma 10.",
+                    "short": "Charisma 10",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "Charisma 10",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Cowled Elf",
+                    "address": "cowled-elf"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "The art of lockpicking is not nearly as difficult as it sounds. Perhaps I can lend a hand.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs Thievery 20.",
+                    "short": "Thievery 20",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "Thievery 20",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Marihisha",
+                    "address": "marihisha"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": "Quickly, before I change my mind.",
+            "outcome": [
+              {
+                "text": "The quest goes on.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              }
+            ],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "do",
+                "before": [],
+                "label": "Help Black Moth escape",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": []
+              }
+            ],
+            "ends": true,
+            "fails": true,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "The quest fails.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              }
+            ],
+            "changes": [],
+            "journal": [
+              "I decided they were all ridiculous and I wanted no more part in their charades. It is over."
+            ],
+            "steps": [],
+            "rewards": []
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to the Ambitious Leader",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Marihisha",
+          "page": {
+            "kind": "person",
+            "name": "Marihisha",
+            "address": "marihisha"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Adventurer's Camp",
+        "address": "adventurers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -543.2,
+          "y": 63.3,
+          "z": -728.2
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Explain to the adventurer that the Black Moth agent agreed to aid them.]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Marihisha",
+                    "address": "marihisha"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "The art of lockpicking is not nearly as difficult as it sounds. Perhaps I can lend a hand.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs Thievery 20.",
+                    "short": "Thievery 20",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "Thievery 20",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Marihisha",
+                    "address": "marihisha"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": "No locked treasure chest will be safe from us! The time to plunder and adventure is upon us!",
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Deliver a killing blow to the Black Moth agent.]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Cowled Elf",
+                    "address": "cowled-elf"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": true,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "The quest fails.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              },
+              {
+                "text": "Cowled Elf dies.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Cowled Elf",
+                    "address": "cowled-elf"
+                  }
+                ],
+                "about": {
+                  "kind": "death",
+                  "whose": [
+                    "Cowled Elf"
+                  ]
+                }
+              }
+            ],
+            "changes": [],
+            "journal": [
+              "I decided they were all ridiculous and I wanted no more part in their charades. It is over."
+            ],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Force the bars open with your brawn.]",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs Strength 10.",
+                    "short": "Strength 10",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "Strength 10",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Cowled Elf",
+                    "address": "cowled-elf"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": true,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "The quest fails.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              }
+            ],
+            "changes": [
+              {
+                "text": "Cowled Elf is gone for good.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Cowled Elf",
+                    "address": "cowled-elf"
+                  }
+                ],
+                "about": null
+              }
+            ],
+            "journal": [
+              "I decided they were all ridiculous and I wanted no more part in their charades. It is over."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "300 Diyuul",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "50 XP",
+                "item": null,
+                "standing": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "550 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [
+    {
+      "people": [
+        {
+          "name": "Marihisha",
+          "page": {
+            "kind": "person",
+            "name": "Marihisha",
+            "address": "marihisha"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Adventurer's Camp",
+        "address": "adventurers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -543.2,
+          "y": 63.3,
+          "z": -728.2
+        }
+      ],
+      "ways": [],
+      "after": [],
+      "rewards": [
+        {
+          "text": "250 Diyuul",
+          "item": null,
+          "standing": null
+        },
+        {
+          "text": "50 XP",
+          "item": null,
+          "standing": null
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "text": "Cowled Elf is gone for good.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Cowled Elf",
+          "address": "cowled-elf"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "early": [],
+  "ending": [
+    "I helped resolve that unlikely captive situation without too much panic. After that encounter, I wonder how long they will stay out of trouble for?"
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Three would-be adventurers have locked up a Black Moth agent because he won't teach them how to pick locks. They ask you to settle it.",
+        "links": []
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Marihisha in Adventurer's Camp",
+          "links": [
+            {
+              "text": "Marihisha",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Marihisha",
+                "address": "marihisha"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Adventurer's Camp",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Adventurer's Camp",
+                "address": "adventurers-camp"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "Charisma 10, Thievery 20 or Strength 10",
+          "links": []
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "the-adventurers-learn-to-pick-locks",
+        "name": "The adventurers learn to pick locks",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Charisma 10 or Thievery 20",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "550 Diyuul and 100 XP, then another 250 Diyuul and 50 XP when you talk to Marihisha again",
+              "links": [
+                {
+                  "text": "Marihisha",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Marihisha",
+                    "address": "marihisha"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "you-break-the-agent-out",
+        "name": "You break the agent out",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Strength 10",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "300 Diyuul and 50 XP, and the quest fails",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "you-kill-him",
+        "name": "You kill him",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "No reward, and the quest fails",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "After the quest, the agent is gone for good, no matter how it ends.",
+        "links": []
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Marihisha in Adventurer's Camp",
+          "links": [
+            {
+              "text": "Marihisha",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Marihisha",
+                "address": "marihisha"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Adventurer's Camp",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Adventurer's Camp",
+                "address": "adventurers-camp"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-adventurers-learn-to-pick-locks",
+          "you-break-the-agent-out",
+          "you-kill-him"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He asks you to change the agent's mind.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Offer to teach them yourself",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-adventurers-learn-to-pick-locks"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "With Thievery 20, you can teach the adventurers to pick locks, which completes the quest at once.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Go to the agent",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-adventurers-learn-to-pick-locks",
+              "you-break-the-agent-out",
+              "you-kill-him"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Tell Marihisha that you will help.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "steps",
+            "isNumbered": true,
+            "parts": [
+              {
+                "id": null,
+                "alt": "An elf in a black hood sits in an iron cage on the grass",
+                "path": [],
+                "title": {
+                  "mark": null,
+                  "text": "Talk to the agent in the cage",
+                  "links": []
+                },
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-adventurers-learn-to-pick-locks",
+                  "you-break-the-agent-out",
+                  "you-kill-him"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Start by asking him how he got there.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/an-unlikely-unlocking/cage",
+                "at": "people/cowled-elf",
+                "spots": [],
+                "below": "decision",
+                "isNumbered": false,
+                "parts": [
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "title": {
+                      "mark": null,
+                      "text": "Persuade him to teach the adventurers",
+                      "links": []
+                    },
+                    "isOptional": false,
+                    "losesQuest": false,
+                    "gets": [],
+                    "endings": [
+                      "the-adventurers-learn-to-pick-locks"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "This takes Charisma 10. Tell Marihisha about it afterwards.",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": [],
+                    "folds": []
+                  },
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "title": {
+                      "mark": null,
+                      "text": "Break him out",
+                      "links": []
+                    },
+                    "isOptional": false,
+                    "losesQuest": false,
+                    "gets": [],
+                    "endings": [
+                      "you-break-the-agent-out"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "You need Strength 10 to force the bars open.",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": [],
+                    "folds": []
+                  },
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "title": {
+                      "mark": null,
+                      "text": "Kill him",
+                      "links": []
+                    },
+                    "isOptional": false,
+                    "losesQuest": false,
+                    "gets": [],
+                    "endings": [
+                      "you-kill-him"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Choose \"Deliver a killing blow to the Black Moth agent\".",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": [],
+                    "folds": []
+                  }
+                ],
+                "folds": []
+              }
+            ],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Marihisha once more",
+          "links": [
+            {
+              "text": "Marihisha",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Marihisha",
+                "address": "marihisha"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-adventurers-learn-to-pick-locks"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He thanks you and pays you another 250 Diyuul.",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "The quest failed at the cage",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [
+          "the-adventurers-learn-to-pick-locks",
+          "you-break-the-agent-out",
+          "you-kill-him"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The quest fails if you force the bars open or kill the agent.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You only complete it if the adventurers learn to pick locks.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You opened the cage with a lockpick, and nothing happened",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-adventurers-learn-to-pick-locks",
+          "you-break-the-agent-out",
+          "you-kill-him"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The agent stays in the open cage, and the quest goes on as before. Talk to him and choose what happens to him.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Marihisha, the agent or one of the other two is dead",
+          "links": [
+            {
+              "text": "Marihisha",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Marihisha",
+                "address": "marihisha"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-adventurers-learn-to-pick-locks",
+          "you-break-the-agent-out",
+          "you-kill-him"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start the quest anymore, and it fails if you are already on it.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

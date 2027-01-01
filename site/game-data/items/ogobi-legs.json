@@ -1,0 +1,1696 @@
+{
+  "kind": "item",
+  "address": "ogobi-legs",
+  "name": "Ogobi Legs",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": {
+    "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "The Red Ogobi in the Katsowa Coastal Cavern drops them when killed.",
+    "version": null,
+    "kind": "creature",
+    "page": {
+      "kind": "creature",
+      "name": "Red Ogobi",
+      "address": "red-ogobi"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Ogobi Legs",
+      "label": null,
+      "icon": {
+        "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": "Delicate and salty flesh is buried within these shielded legs.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Near the start of the game",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2581,
+              "y": 33.1,
+              "z": -849.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Treasured Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Treasured Ogobi",
+            "address": "treasured-ogobi"
+          },
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Near the start of the game",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2672.2,
+              "y": 34,
+              "z": -892.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Treasured Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Waterlogged Cavern",
+            "address": "waterlogged-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Lucentmere",
+                "address": "lucentmere",
+                "spot": {
+                  "map": "world",
+                  "x": -357.7,
+                  "y": 24,
+                  "z": -836.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2470.7,
+              "y": 20.8,
+              "z": 28.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -65.8,
+              "y": 42.5,
+              "z": -803.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Snippy",
+          "page": {
+            "kind": "creature",
+            "name": "Snippy",
+            "address": "snippy"
+          },
+          "place": {
+            "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -88.8,
+              "y": 36.1,
+              "z": -781.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Snippy",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -55.7,
+              "y": 40.7,
+              "z": -782.7
+            },
+            {
+              "map": "world",
+              "x": -66.7,
+              "y": 36.4,
+              "z": -767.3
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Southwest of the Small Cavern",
+            "address": "small-cavern-in-arawasi-crags",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -39.6,
+              "y": 39.3,
+              "z": -788.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1581.2,
+              "y": -1.5,
+              "z": 3663.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1621.1,
+              "y": -0.5,
+              "z": 3664.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Small Cavern",
+            "address": "small-cavern-in-arawasi-crags",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 47.1,
+              "y": 39,
+              "z": -719.3
+            },
+            {
+              "map": "world",
+              "x": 46.2,
+              "y": 38.9,
+              "z": -707.2
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "Northeast of the Beast Breaker Camp",
+            "address": "beast-breaker-camp",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 90.7,
+              "y": 38.5,
+              "z": -625.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Overburdened Treasured Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Overburdened Treasured Ogobi",
+            "address": "overburdened-treasured-ogobi"
+          },
+          "place": {
+            "name": "Floating island southeast of Bisawa",
+            "address": "bisawa",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -114.9,
+              "y": 123.1,
+              "z": -1236.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "an Overburdened Treasured Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Floating island southeast of Bisawa",
+            "address": "bisawa",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -104.6,
+              "y": 123.1,
+              "z": -1229.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -426.8,
+              "y": 42.5,
+              "z": -768.7
+            },
+            {
+              "map": "world",
+              "x": -427.3,
+              "y": 41.6,
+              "z": -768.2
+            },
+            {
+              "map": "world",
+              "x": -426.8,
+              "y": 41.6,
+              "z": -769.2
+            },
+            {
+              "map": "world",
+              "x": -426.5,
+              "y": 41.6,
+              "z": -768.5
+            },
+            {
+              "map": "world",
+              "x": -428.3,
+              "y": 41.9,
+              "z": -762.3
+            }
+          ],
+          "count": 5,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.7627
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Ogobi",
+          "page": null,
+          "place": {
+            "name": "Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -424.6,
+              "y": 41.6,
+              "z": -768.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Red Ogobi",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1539.9,
+              "y": 0.4,
+              "z": 3662.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "Southwest of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -461.7,
+              "y": 33.2,
+              "z": -814.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "West of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -101.8,
+              "y": 52.1,
+              "z": -927.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Red Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "East of Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -245.1,
+              "y": 42.1,
+              "z": -802.8
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "Northeast of Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -291.7,
+              "y": 32.8,
+              "z": -771
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "North of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -424,
+              "y": 35.7,
+              "z": -743
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "Northeast of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -364.3,
+              "y": 32.4,
+              "z": -728.2
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "South of the Pagitulo Aquafields",
+            "address": "pagitulo-aquafields",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -307.1,
+              "y": 40.9,
+              "z": -703.1
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Appears once you have killed the first ones here and left for a while.",
+              "short": "Appears once you have killed the first ones there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "South of the Pagitulo Aquafields",
+            "address": "pagitulo-aquafields",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -307.1,
+              "y": 40.9,
+              "z": -703.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "North of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -155.8,
+              "y": 40.6,
+              "z": -636.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Appears once you have killed the first ones here and left for a while.",
+              "short": "Appears once you have killed the first ones there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Windswept Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Windswept Ogobi",
+            "address": "windswept-ogobi"
+          },
+          "place": {
+            "name": "North of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -155.8,
+              "y": 40.6,
+              "z": -636.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Windswept Ogobi",
+              "kind": "take",
+              "text": "Take them from their bodies.",
+              "also": "You can also take them from their bodies.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [
+      {
+        "recipe": {
+          "name": "Potion of Glass Wind",
+          "address": "potion-of-glass-wind-recipe"
+        },
+        "count": 2,
+        "as": "Weak"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Muffle",
+          "address": "potion-of-muffle-recipe"
+        },
+        "count": 3,
+        "as": "Weak"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Tsubalo's Anchor of Mana",
+          "address": "potion-of-tsubalos-anchor-of-mana-recipe"
+        },
+        "count": 3,
+        "as": "Weak"
+      }
+    ],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

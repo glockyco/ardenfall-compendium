@@ -1,8 +1,7 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, isDemo, titled } from "#lib/build.ts";
+  import { game, titled } from "#lib/build.ts";
   import MenuSuns from "#lib/components/MenuSuns.svelte";
-  import DemoDrawing from "#lib/full/mechanics/DemoDrawing.svelte";
   import RuleDrawing from "#lib/full/mechanics/RuleDrawing.svelte";
   import Topic from "#lib/full/mechanics/Topic.svelte";
   import Page from "#lib/full/Page.svelte";
@@ -16,18 +15,11 @@
 
 <Head
   title={titled(`${title} and controls`)}
-  description="How to heal, {isDemo
-    ? 'block'
-    : 'save'}, pick locks, cast spells, get rid of a bounty and {isDemo
-    ? 'trade'
-    : 'brew'} in {game}, with all controls."
+  description="How to heal, save, pick locks, cast spells, get rid of a bounty and brew in {game}, with all controls."
   path={rulesRoute}
 />
 
-{#snippet drawing(id: string)}
-  {#if data.demo}<DemoDrawing {id} data={data.demo} />
-  {:else if data.full}<RuleDrawing {id} data={data.full} />{/if}
-{/snippet}
+{#snippet drawing(id: string)}<RuleDrawing {id} data={data.drawings} />{/snippet}
 {#snippet below()}
   <div class="topics">
     <MenuSuns

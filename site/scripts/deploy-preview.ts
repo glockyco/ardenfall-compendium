@@ -1,43 +1,28 @@
-// Builds the site of the full game and publishes it behind a password, for people who may see it before its release.
+// Builds the site from `game-data` and publishes it behind a password, for people who may see it before its release.
 //
-//   bun run --cwd site deploy:preview <snapshot> <capture of the map> <photos> --dry-run   does everything except publishing
-//   bun run --cwd site deploy:preview <snapshot> <capture of the map> <photos>             replaces the preview
-//
-// <photos> is the folder of the chosen pictures, with a folder for each kind of page.
+//   bun run --cwd site deploy:preview --dry-run   does everything except publishing
+//   bun run --cwd site deploy:preview             replaces the preview
 //
 // It can't touch ardenfall.compendiums.org. It takes no name and no address, reads both from
-// `preview/wrangler.toml`, and stops when that file shares one of them with `wrangler.toml` of the public site.
-import { existsSync } from "node:fs";
-import { rm, symlink } from "node:fs/promises";
-import { join, resolve } from "node:path";
+// `preview/wrangler.toml`, and stops when that file shares one of them with `live/wrangler.toml` of the public site.
+import { join } from "node:path";
+import { protectedBuild as build } from "./build.ts";
 import { addressOf, filesOf, missing, problemsOf } from "./files.ts";
+import { gameData } from "./gamedata.ts";
 import { releaseOf } from "./release.ts";
 
 const flags = Bun.argv.slice(2);
+if (flags.some((flag) => flag !== "--dry-run"))
+  throw new Error("usage: deploy:preview [--dry-run]");
 const dryRun = flags.includes("--dry-run");
-const folders = flags.filter((flag) => flag !== "--dry-run");
-const [snapshot, capture, photos] = folders;
-if (
-  !snapshot ||
-  !capture ||
-  !photos ||
-  folders.length > 3 ||
-  folders.some((folder) => folder.startsWith("-"))
-)
-  // prettier-ignore
-  throw new Error("usage: deploy:preview <snapshot> <capture of the map> <photos> [--dry-run]");
-for (const folder of folders)
-  if (!existsSync(folder)) throw new Error(`there is no folder ${resolve(folder)}`);
 
 const site = join(import.meta.dirname, "..");
-const root = join(site, "..");
-const documents = join(site, ".svelte-kit/preview-documents");
-const build = join(site, ".svelte-kit/preview");
 const config = "preview/wrangler.toml";
 
-async function run(cwd: string, ...command: string[]) {
+async function run(...command: string[]) {
   console.warn(`\n> ${command.join(" ")}`);
-  const code = await Bun.spawn(command, { cwd, stdio: ["inherit", "inherit", "inherit"] }).exited;
+  const code = await Bun.spawn(command, { cwd: site, stdio: ["inherit", "inherit", "inherit"] })
+    .exited;
   if (code !== 0) throw new Error(`${command.join(" ")} failed with exit code ${code}`);
 }
 
@@ -50,7 +35,7 @@ const configOf = async (path: string) =>
 
 /** The origin of the preview, after a check that it has nothing in common with the public site. */
 async function previewOrigin(): Promise<string> {
-  const [own, live] = await Promise.all([configOf(config), configOf("wrangler.toml")]);
+  const [own, live] = await Promise.all([configOf(config), configOf("live/wrangler.toml")]);
   const taken = new Set(live.routes.map(({ pattern }) => pattern));
   const [route, ...others] = own.routes;
   if (!route || others.length > 0) throw new Error(`${config} has to name exactly one address`);
@@ -74,14 +59,16 @@ const request = (address: string, cookie = "") =>
   fetch(address, { redirect: "manual", headers: { "Cache-Control": "no-cache", Cookie: cookie } });
 
 /** What anyone can open without the password. */
-const openFiles = (origin: string, files: readonly string[]) =>
-  problemsOf(files, async (file) => {
+const openFiles = async (origin: string, files: readonly string[]) => {
+  const open = await problemsOf(files, async (file) => {
     const path = addressOf(file);
     const response = await request(origin + path);
     const isRefused =
       response.status === 401 && (await response.text()).includes('type="password"');
     return isRefused ? "" : `${path} answers ${response.status} without the password`;
   });
+  return [...open.values()];
+};
 
 /** Serves the build on this computer and tries every file without a password, with a wrong one and with the right one. */
 async function checkLocally(files: readonly string[]) {
@@ -113,23 +100,22 @@ async function checkLocally(files: readonly string[]) {
     const forged = cookie.replace(/.$/, (last) => (last === "0" ? "1" : "0"));
 
     const problems = await openFiles(origin, files);
-    problems.push(
-      ...(await problemsOf(files, async (file) => {
-        const path = addressOf(file);
-        const refused = await request(origin + path, forged);
-        await refused.body?.cancel();
-        if (refused.status !== 401) return `${path} answers ${refused.status} to a forged cookie`;
-        const response = await request(origin + path, cookie);
-        const served = Buffer.from(await response.arrayBuffer());
-        if (response.status !== (path === missing ? 404 : 200))
-          return `${path} answers ${response.status} with the password`;
-        if (!response.headers.get("X-Robots-Tag")?.includes("noindex"))
-          return `${path} doesn't keep search engines away`;
-        return served.equals(await Bun.file(build + file).bytes())
-          ? ""
-          : `${path} differs from the build`;
-      })),
-    );
+    const shut = await problemsOf(files, async (file) => {
+      const path = addressOf(file);
+      const refused = await request(origin + path, forged);
+      await refused.body?.cancel();
+      if (refused.status !== 401) return `${path} answers ${refused.status} to a forged cookie`;
+      const response = await request(origin + path, cookie);
+      const served = Buffer.from(await response.arrayBuffer());
+      if (response.status !== (path === missing ? 404 : 200))
+        return `${path} answers ${response.status} with the password`;
+      if (!response.headers.get("X-Robots-Tag")?.includes("noindex"))
+        return `${path} doesn't keep search engines away`;
+      return served.equals(await Bun.file(build + file).bytes())
+        ? ""
+        : `${path} differs from the build`;
+    });
+    problems.push(...shut.values());
     if (problems.length > 0)
       throw new Error(`the password doesn't work:\n${problems.slice(0, 60).join("\n")}`);
     console.warn(`\nAll ${files.length} files need the password.`);
@@ -144,22 +130,17 @@ const problem = await problemOf();
 if (problem && !dryRun) throw new Error(problem);
 if (problem) console.warn(`This preview couldn't be published now. ${problem}`);
 
-await run(root, "bun", "run", "pipeline/src/publish.ts", "protected", resolve(snapshot), "pipeline/plays-full", "pipeline/guides-full", resolve(capture), documents); // prettier-ignore
-const { game, version } = releaseOf(documents);
-if (game !== "main") throw new Error(`${snapshot} is no export of the full game`);
-// A publication leaves the photos of the one before.
-await rm(join(documents, "photos"), { force: true });
-await symlink(resolve(photos), join(documents, "photos"));
-await run(site, "bun", "run", "build:full", documents, join(resolve(snapshot), "images"), build);
+const { version } = releaseOf(gameData);
+await run("bun", "run", "build", "--protected");
 const files = await filesOf(build);
 await checkLocally(files);
 
 if (dryRun) {
-  await run(site, "wrangler", "deploy", "--config", config, "--dry-run");
+  await run("wrangler", "deploy", "--config", config, "--dry-run");
   console.warn(`\nDry run, nothing published. The preview would stand at ${origin}.`);
 } else {
   const commit = (await Bun.$`git log -1 --format=${"%h %s"}`.cwd(site).text()).trim();
-  await run(site, "wrangler", "deploy", "--config", config, "--message", `${commit} (game ${version})`); // prettier-ignore
+  await run("wrangler", "deploy", "--config", config, "--message", `${commit} (game ${version})`); // prettier-ignore
   // A new address can take minutes to answer. One file shows when it does, because every request runs the Worker, and a
   // free account has 100,000 of those a day for all of its sites.
   let open = await openFiles(origin, files.slice(0, 1));

@@ -1,0 +1,122 @@
+{
+  "kind": "item",
+  "address": "beacon-lantern-mechanism",
+  "name": "Beacon Lantern Mechanism",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Quest item",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#6fa4e9ff"
+  },
+  "easiest": {
+    "text": "It is in a crate southeast of the Tsubaki Hold of Administrative Enforcement.",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Beacon Lantern Mechanism",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#6fa4e9ff"
+      },
+      "facts": {
+        "description": "A collection of golden parts.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": true,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -71.1,
+              "y": 34.7,
+              "z": -765.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": [
+      {
+        "quest": "Beneath the Beacon's Glow",
+        "text": "You can show it to Khosh qul Zesh.",
+        "people": [
+          "Khosh qul Zesh"
+        ]
+      },
+      {
+        "quest": null,
+        "text": "You can use it at the lantern mechanism at the Sazziad Lighthouse.",
+        "people": []
+      }
+    ]
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

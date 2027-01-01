@@ -1,0 +1,1529 @@
+{
+  "kind": "item",
+  "address": "verdant-sheen-greaves",
+  "name": "Verdant Sheen Greaves",
+  "addition": null,
+  "alsoCalled": [
+    "Verdant Sheen Greaves of the Haste Edict",
+    "Verdant Sheen Greaves of the Unbroken Line"
+  ],
+  "type": "Light Armor",
+  "icon": {
+    "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "You get them by killing Tsubaki Blademaster Kenza in Akaga.",
+    "version": null,
+    "kind": "person",
+    "page": {
+      "kind": "person",
+      "name": "Tsubaki Blademaster Kenza",
+      "address": "tsubaki-blademaster-kenza"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Verdant Sheen Greaves",
+      "label": "Plain",
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Legs",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 8,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "addsToBow": false,
+        "physicalArmor": 2,
+        "magicArmor": 2,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 15,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "500 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Tsubaki Blademaster Kenza",
+          "page": {
+            "kind": "person",
+            "name": "Tsubaki Blademaster Kenza",
+            "address": "tsubaki-blademaster-kenza"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 64.8,
+              "y": 44.5,
+              "z": -998.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Tsubaki Blademaster Kenza",
+              "kind": "kill",
+              "text": "Tsubaki Blademaster Kenza wears them. Kill her and take them from her body.",
+              "also": "You can also kill her and take them from her body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Handler Hara",
+          "page": {
+            "kind": "person",
+            "name": "Handler Hara",
+            "address": "handler-hara"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -160.6,
+              "y": 48.4,
+              "z": -702.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Handler Hara",
+              "kind": "kill",
+              "text": "Handler Hara wears them. Kill her and take them from her body.",
+              "also": "You can also kill her and take them from her body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Handler Nuru",
+          "page": {
+            "kind": "person",
+            "name": "Handler Nuru",
+            "address": "handler-nuru"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -160.6,
+              "y": 48.4,
+              "z": -702.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Handler Nuru",
+              "kind": "kill",
+              "text": "Handler Nuru wears them. Kill him and take them from his body.",
+              "also": "You can also kill him and take them from his body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -142.9,
+              "y": 47,
+              "z": -712.2
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "North of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 26.5,
+              "y": 42.7,
+              "z": -862.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.15,
+              "to": 0.15
+            },
+            "any": 0.315
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -83.9,
+              "y": 35.9,
+              "z": -512.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.15,
+              "to": 0.15
+            },
+            "any": 0.315
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northeast of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 74.3,
+              "y": 43,
+              "z": -518.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.15,
+              "to": 0.15
+            },
+            "any": 0.315
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Verdant Sheen Greaves of the Haste Edict",
+      "label": "Verdant Sheen Greaves of the Haste Edict",
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Legs",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 8,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "addsToBow": false,
+        "physicalArmor": 2,
+        "magicArmor": 2,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 15,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "500 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Edict of Haste",
+            "text": "Increases Sprinting Speed by 1.2%. Sprinting costs you 2.5% less Stamina.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_armor",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Edict of Haste"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Tsubaki Warhand Rosanjin",
+          "page": {
+            "kind": "person",
+            "name": "Tsubaki Warhand Rosanjin",
+            "address": "tsubaki-warhand-rosanjin"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 64.8,
+              "y": 44.5,
+              "z": -998.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Tsubaki Warhand Rosanjin",
+              "kind": "kill",
+              "text": "Tsubaki Warhand Rosanjin wears them. Kill him and take them from his body.",
+              "also": "You can also kill him and take them from his body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "North of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 26.5,
+              "y": 42.7,
+              "z": -862.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.008333,
+              "to": 0.008333
+            },
+            "any": 0.02458
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -83.9,
+              "y": 35.9,
+              "z": -512.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.008333,
+              "to": 0.008333
+            },
+            "any": 0.02458
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northeast of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 74.3,
+              "y": 43,
+              "z": -518.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.008333,
+              "to": 0.008333
+            },
+            "any": 0.02458
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Verdant Sheen Greaves of the Unbroken Line",
+      "label": "Verdant Sheen Greaves of the Unbroken Line",
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Legs",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 8,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "addsToBow": false,
+        "physicalArmor": 2,
+        "magicArmor": 2,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 15,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "500 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": "Above 75% Health",
+            "from": "Unbroken Line",
+            "text": "Increases Damage by 1.9%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_armor",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Unbroken Line"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "North of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 26.5,
+              "y": 42.7,
+              "z": -862.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.008333,
+              "to": 0.008333
+            },
+            "any": 0.02458
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -83.9,
+              "y": 35.9,
+              "z": -512.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.008333,
+              "to": 0.008333
+            },
+            "any": 0.02458
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northeast of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 74.3,
+              "y": 43,
+              "z": -518.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.008333,
+              "to": 0.008333
+            },
+            "any": 0.02458
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They wear them. Kill them and take them from their bodies.",
+              "also": "You can also kill them and take them from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

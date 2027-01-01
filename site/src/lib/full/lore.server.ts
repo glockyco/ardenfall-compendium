@@ -20,7 +20,7 @@ import { askId } from "./talk.ts";
 export const lorePath = "/lore";
 export const loreUrl = (address: string) => `${lorePath}/${address}`;
 /** The questions by their address. Empty for a game whose documents hold none. */
-export const questions = new Map(lore?.questions.map((one) => [one.address, one]));
+export const questions = new Map(lore.questions.map((one) => [one.address, one]));
 const questionAt = (address: string): LoreQuestionDocument => {
   const question = questions.get(address);
   if (!question) throw new Error(`there is no question ${address}`);
@@ -88,7 +88,7 @@ function cardOf(address: string): CardItem {
 
 /** The part of the list that has a question. */
 function aboutOf(address: string): Named {
-  const { title } = lore!.groups.find((one) => one.questions.includes(address))!;
+  const { title } = lore.groups.find((one) => one.questions.includes(address))!;
   return { name: title.replace(/^The\b/, "the"), href: `${lorePath}#${slug(title)}` };
 }
 
@@ -114,7 +114,7 @@ export function loreAt(address: string): LoreView {
 }
 
 export function loreList() {
-  const { description, post, groups, books } = lore!;
+  const { description, post, groups, books } = lore;
   return {
     description,
     post,

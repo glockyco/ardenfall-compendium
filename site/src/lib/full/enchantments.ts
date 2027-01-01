@@ -1,9 +1,4 @@
-import {
-  type GrownText,
-  type Scale,
-  type Share,
-  textAt,
-} from "../../../../pipeline/src/rules/scaling.ts";
+import { type GrownText, type Scale, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { merged } from "./effects.ts";
 import { shortText } from "./effecttext.ts";
 import { slug } from "./marks.ts";
@@ -55,7 +50,7 @@ export interface Purpose {
 /** What an enchantment does for a character on several items, from the weakest to the strongest of them. */
 export function doneOn(
   all: readonly (readonly GrownText[])[],
-  shareFor: (scale: Scale) => Share,
+  shareFor: (scale: Scale) => number,
 ): string {
   const lines = (all[0] ?? []).map((_, at) =>
     merged(all.flatMap((texts) => (texts[at] ? [textAt(texts[at], shareFor)] : []))),

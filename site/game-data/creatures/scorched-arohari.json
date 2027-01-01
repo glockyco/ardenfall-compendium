@@ -1,0 +1,585 @@
+{
+  "kind": "creature",
+  "address": "scorched-arohari",
+  "name": "Scorched Arohari",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -153.3,
+          "y": 44.7,
+          "z": -7.5
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Wisp Field",
+        "address": "wisp-field"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -435.3,
+          "y": 89.5,
+          "z": 240
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 77.9,
+          "y": 61.5,
+          "z": -439.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look down, about 10 m below the paths there.",
+          "short": "about 10 m below the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "below",
+          "from": 10,
+          "to": 10
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 8",
+      "name": "Scorched Arohari",
+      "level": 8,
+      "health": 338,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 88,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 2,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 7,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 80,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Magic",
+          "share": 0.3
+        },
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 9",
+      "name": "Scorched Arohari",
+      "level": 9,
+      "health": 338,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 88,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 2,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 7,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 80,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Magic",
+          "share": 0.3
+        },
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Scorched Arohari lives north of the Haneyura Temple of the Flower, northwest of the Wisp Field and northeast of the Asagyashu Arohari Ruins.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": null,
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 3
+    },
+    {
+      "item": {
+        "name": "Arohari Foot",
+        "address": "arohari-foot"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.75,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 2
+    },
+    {
+      "item": {
+        "name": "Arohari Feather",
+        "address": "arohari-feather"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 2,
+      "amount": {
+        "from": 2,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 2
+    },
+    {
+      "item": {
+        "name": "Arohari Head",
+        "address": "arohari-head"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04762,
+          "to": 0.04762
+        },
+        "any": 0.04762
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Wisp Field",
+        "address": "wisp-field"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Arohari Feather",
+            "address": "arohari-feather"
+          },
+          "version": null,
+          "type": "Arrow",
+          "value": 2,
+          "amount": {
+            "from": 3,
+            "to": 3
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Arohari Foot",
+            "address": "arohari-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Arohari Feather",
+            "address": "arohari-feather"
+          },
+          "version": null,
+          "type": "Arrow",
+          "value": 2,
+          "amount": {
+            "from": 2,
+            "to": 10
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.4375,
+              "to": 0.4375
+            },
+            "any": 0.4375
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Arohari Head",
+            "address": "arohari-head"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.04762,
+              "to": 0.04762
+            },
+            "any": 0.04762
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Arohari Foot",
+            "address": "arohari-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

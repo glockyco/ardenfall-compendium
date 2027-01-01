@@ -1,0 +1,80 @@
+{
+  "kind": "item",
+  "address": "sales-ledger",
+  "name": "Sales Ledger",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Sales Ledger",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "A worn ledger full of records.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 5,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Sales of: YEAR 20, MONTH 1\n\nGanura - x3 - 9g\n\nGanura - x3 - 9g\n\nGanura - x12 - 28g",
+            "Sales of: YEAR 20, MONTH 2\n\nYanaki Milk - x1 - 7g\n\nGanura - x1 - 3g\n\nGanura - x3 - 9g",
+            "Sales of: YEAR 20, MONTH 3\n\nGanura - x4 - 12g\n\nYanaki Milk -x2 14g\n\nGanura -x1 - 3g",
+            "/ / /\n\nSpecial Item - 854g\n\nSpecial Item - 230g\n\nSpecial Item - 567g\n\nSpecial Item - 86g\n\nSpecial Item - 345g\n\nSpecial Item - 854g"
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": [
+      {
+        "quest": null,
+        "text": "You need it for a reply to Yoichi Shuncho.",
+        "people": [
+          "Yoichi Shuncho"
+        ]
+      }
+    ]
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

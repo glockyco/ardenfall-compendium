@@ -1,5 +1,5 @@
 import type { CharacterDocument } from "../../../../../pipeline/src/publish/document.ts";
-import type { Scale, Share } from "../../../../../pipeline/src/rules/scaling.ts";
+import type { Scale } from "../../../../../pipeline/src/rules/scaling.ts";
 import { type Change, pointsOf, shortOf } from "./changes.ts";
 import type { Named } from "../links.ts";
 import type { StatView } from "./stats.server.ts";
@@ -29,7 +29,7 @@ export interface Check {
 /** What the browser needs to say what points bring. */
 type Row = Pick<StatView, "stat" | "followers" | "locks"> & { checks: readonly Check[] };
 type Rules = Pick<CharacterDocument, "most" | "curves">;
-type ShareAt = (scale: Scale, points: number) => Share;
+type ShareAt = (scale: Scale, points: number) => number;
 
 /** Whether a player gets it without luck, theft or killing. */
 export const isSure = ({ share }: { share: number }) => share === 1;

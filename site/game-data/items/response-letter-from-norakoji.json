@@ -1,0 +1,191 @@
+{
+  "kind": "item",
+  "address": "response-letter-from-norakoji",
+  "name": "Response Letter From Norakoji",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Note",
+  "icon": {
+    "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "You can find it in the Asagyashu Arohari Ruins.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Asagyashu Arohari Ruins",
+      "address": "asagyashu-arohari-ruins"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Response Letter From Norakoji",
+      "label": null,
+      "icon": {
+        "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 2,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "May Taihosho bless your grounds with his shining rays and Arshakazi’s breath blow your troubles henceward.\nLet me open with my heartfelt wishes for your well-being and the prosperity of your temple. It has long been a site of pilgrimage for our people, and the spirits that dwell near it have given many blessings unto house Arakasha, for which we are eternally grateful. Know that not one member of our great clan has forgotten about you and the devotion you display by your work and meditations. Your deeds are ever pleasing to the gaze of sun and moons.\nHowever, I must ask you to suffer privation a little while longer and make do with what you manage to procure by the labor of your own hands and feet. The spirits shall witness your suffering and grant you their favor should you persevere. So have the efforts of those who face hardship ever been rewarded.\nI assure you that Lord Jigya’s heart aches with sorrow at the thought that your temple, so beloved by his father, lies in disrepair and sees fewer visitors to make sacrifice with every passing year. Every letter you sent him he has read with his own two eyes. Every request you made he has pondered night after night, desperate to find a way to fulfill it. Yet for all his will, he lacks the means. What funds we have are needed to keep our own temple in good repair and our own spirits well pleased with sacrifice.\nUnder the current circumstances, house Arakasha is not able to fulfill your requests. Under Lord Jigya’s father, your temple relied much on Arakasha funding, yet now it must find a way to support itself by its own means. Our own temple in Norakoji – much more humble than yours in size – is itself in need of a new bell tower, an extension of the old sleeping quarters to accommodate the newly founded local monastic orders, a larger garden for the pleasure of our local spirits, and several miscellaneous renovations that take precedence over any outside investments at the periphery of Arakasha land. I am sure you understand.\nMay all your endeavors be blessed and fruitful.\n\nWith kindest regards,\nIseshi Yori, Shrine Maiden of Arsha-hasi Whose Bells Ring Golden In The Wind, Great Temple of Norakoji"
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 4.4,
+              "y": 60.2,
+              "z": -590.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -4,19 +4,15 @@ import { readdirSync, readFileSync, rmdirSync, rmSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { defineConfig } from "vite";
-import { publicProblem, releaseOf } from "./scripts/release.ts";
+import { releaseOf } from "./scripts/release.ts";
 
-// `build` makes the public site from the documents in `demo`. `build:full` names the documents of the full
-// compendium, which must stay behind a password, and where the site goes. An empty variable counts as none.
-const documents = (process.env.COMPENDIUM_DOCUMENTS ||= join(import.meta.dirname, "demo"));
+// `scripts/build.ts` names other documents, where the site goes and who may see it. Without that, as for `dev`, this is
+// everyone's site from `game-data`.
+const documents = (process.env.COMPENDIUM_DOCUMENTS ||= join(import.meta.dirname, "game-data"));
 process.env.COMPENDIUM_IMAGES ||= join(documents, "images");
 const output = process.env.COMPENDIUM_OUTPUT;
 const release = releaseOf(documents);
-// wrangler.toml publishes the folder `build`, so nothing else may get there.
-if (!output) {
-  const problem = publicProblem(documents);
-  if (problem) throw new Error(`the public site can't show this: ${problem}`);
-}
+const isPublic = process.env.COMPENDIUM_AUDIENCE !== "protected";
 
 /**
  * Every link loads a whole page (`data-sveltekit-reload` in app.html), so nobody asks for the data of a page as a file
@@ -49,7 +45,7 @@ const oneAudience = {
   markup: ({ content }: { content: string }) => ({
     code: content.replace(
       /\{#if isIndexed\}((?:(?!\{[#/]if)[^])*)\{:else\}((?:(?!\{[#/]if)[^])*)\{\/if\}/g,
-      (_, open: string, closed: string) => (release.audience === "public" ? open : closed),
+      (_, open: string, closed: string) => (isPublic ? open : closed),
     ),
   }),
 };
@@ -71,19 +67,16 @@ export default defineConfig({
     },
   },
   define: {
-    __INDEXED__: JSON.stringify(release.audience === "public"),
-    __DEMO__: JSON.stringify(release.game === "demo"),
+    __INDEXED__: JSON.stringify(isPublic),
     __DESCRIBED__: JSON.stringify({ version: release.version, exported: release.exported }),
     __CHARACTER__: readFileSync(join(documents, "character.json"), "utf8"),
   },
-  // The guide shows icons from here. The dev server gives out no file of a folder that it doesn't know.
-  server: { fs: { allow: [join(import.meta.dirname, "demo")] } },
   plugins: [
     sveltekit({
       preprocess: oneAudience,
       // Every page is a file. An address without one gets the prerendered 404.html, which
       // `not_found_handling` in wrangler.toml serves with status 404.
-      // A site without the page about the rules leaves its route out, which isn't `strict`.
+      // The preview behind a password leaves out the pictures for links, which isn't `strict`.
       // `compare.ts` sees when the page of a document is missing.
       adapter: pagesOnly({ ...(output ? { pages: output } : {}), strict: false }),
       // The 404 page answers at any depth, so its files need addresses from the root.

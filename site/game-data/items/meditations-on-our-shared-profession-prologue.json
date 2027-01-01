@@ -1,0 +1,70 @@
+{
+  "kind": "item",
+  "address": "meditations-on-our-shared-profession-prologue",
+  "name": "Meditations On Our Shared Profession - Prologue",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Meditations On Our Shared Profession - Prologue",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Meditations On Our Shared Profession\nA Guide to Your Future Career in Thievery, by Javi Kato.",
+            "Foreword\n\nNow that you have come into possession of this guide, you face a choice. It’s not one you need to make at the outset; it will likely take at least a few hours for the scroll’s previous owner to discover it’s missing. Regardless, while you peruse these pages I urge you to think about your future, as it is very likely the abilities you demonstrated in the theft of this work will soon catch the attention of certain interested parties.\n\nThe choice I am talking about is simple: Will you join the Black Moth, or fall in with its many victims?\n\nTo briefly allay the panic this ultimatum has likely caused, allow me to explain. You’ve likely heard of me in your time here: Javi Kato, the Jail Breaker, Lord of the unsavoury. Or perhaps you’ve heard of my deeds? The Great Sap Heist? The Sacking of Irisu? A thief who has done proper research on me before stealing my memoir will know that The Day Of Broken Chains is a tale of which I am particularly fond. They never did discover where I hid that rope…\n\nI digress; The ultimatum. My exploits have enabled me to join a group of like-minded individuals operating across Kivindara and seeing as you most likely didn’t steal this from a corpse, you’ve just made an enemy of one of this group’s members. Fear not, dear reader, you shan’t die without a chance to bargain. When the agents of our mutual acquaintances inevitably catch up with you, you will be presented with the choice I mentioned earlier. I highly recommend not choosing death, that would be unfortunate for you, and less pleasant than you’d expect (Take it from me; I’ve died thrice in my long years in this world).\nAssuming you make the choice to join us, you’ll be presented with a series of tests to prove your worth. While the vain amongst you are likely now thinking you’ll be able to pass these with ease, those sensible enough to know the folly in that will be pleased to know that I have laid out the skills required on the following pages. They will take a few rounds of practice to master, but I am confident that anyone who can steal this text from its previous owner and evade my colleagues long enough to study it properly will prevail against our… exams.\n\nFare well, potential neophyte, you may want to invest in some discreet armour.\n\n- Javi Kato, Criminal Extraordinaire."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

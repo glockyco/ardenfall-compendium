@@ -61,17 +61,10 @@
   {#each notes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
 {/snippet}
 
-{#snippet flown(isOpen: boolean)}
-  {#if sources.flight?.isOpen === isOpen}
-    <p><Pieces pieces={sources.flight.pieces} /></p>
-  {/if}
-{/snippet}
-
 {#if sources.rows.length > 0}
   <div class="flow">
     {@render above(sources.notes)}
     {@render list(sources.rows)}
-    {@render flown(true)}
   </div>
 {/if}
 {#if others > 0}
@@ -82,6 +75,5 @@
         {@render list(rows)}
       </Part>
     {/each}
-    {@render flown(false)}
   </More>
 {/if}

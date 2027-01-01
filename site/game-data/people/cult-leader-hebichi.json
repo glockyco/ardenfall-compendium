@@ -1,0 +1,398 @@
+{
+  "kind": "person",
+  "address": "cult-leader-hebichi",
+  "name": "Cult Leader Hebichi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 161.5,
+          "y": 69.1,
+          "z": -216
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 10",
+      "name": "Cult Leader Hebichi",
+      "level": 10,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Sharabyu Ruins",
+      "address": "sharabyu-ruins"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Cult Leader Hebichi in the Sharabyu Ruins",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": {
+    "level": {
+      "from": 10,
+      "to": 10
+    },
+    "health": {
+      "from": 156,
+      "to": 156
+    },
+    "hit": null
+  },
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Cultist Robes",
+        "address": "cultist-robes"
+      },
+      "version": "No added mana",
+      "type": "Mage Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "Cult Leader Hebichi wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "Cult Leader Hebichi carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Boots",
+        "address": "boots-light-armor"
+      },
+      "version": "No skill",
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "Cult Leader Hebichi wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Mask",
+        "address": "cultist-mask"
+      },
+      "version": "No added mana",
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "Cult Leader Hebichi wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Magic Protection",
+        "address": "slate-of-magic-protection"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Physical Protection",
+        "address": "slate-of-physical-protection"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "stand",
+        "doing": "Stands in one spot",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Sharabyu Ruins",
+          "address": "sharabyu-ruins"
+        },
+        "spot": {
+          "map": "world",
+          "x": 161.5,
+          "y": 69.1,
+          "z": -216
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

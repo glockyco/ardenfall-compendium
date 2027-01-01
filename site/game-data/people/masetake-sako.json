@@ -1,0 +1,819 @@
+{
+  "kind": "person",
+  "address": "masetake-sako",
+  "name": "Masetake Sako",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Masetake Sako",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Masetake Sako in Akaga",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Masetake Sako",
+          "kind": "kill",
+          "text": "Masetake Sako wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Boots",
+        "address": "suromi-fisher-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Masetake Sako",
+          "kind": "kill",
+          "text": "Masetake Sako wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Cuirass",
+        "address": "suromi-fisher-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Masetake Sako",
+          "kind": "kill",
+          "text": "Masetake Sako wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Masetake Sako",
+          "kind": "kill",
+          "text": "Masetake Sako wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Masetake Sako",
+          "kind": "kill",
+          "text": "Masetake Sako wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Basket",
+        "address": "basket"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Masetake Sako",
+          "kind": "kill",
+          "text": "Masetake Sako wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The elf smells of cheap booze. He addresses you with a grumbled tone.",
+                  "isAct": true
+                },
+                {
+                  "text": "No ships in weeks, and still the foreigners crawl up out of the sea. It never ends.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The Viridian Flame's up the hill, vemani - go bother them.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If you're a Nayyar Elf (Sand Elf)",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "By the Brothers -",
+                  "isAct": false
+                },
+                {
+                  "text": "The hungover elf groans.",
+                  "isAct": true
+                },
+                {
+                  "text": "Another Nayyar.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The Viridian Flame's up the hill, vemani - go bother them.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What is it, vemani?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah, [your name]. What is it?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "How long have you lived in Akaga?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Quite a while now - moved in just before they built that accursed Beacon.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "It's still a more relaxing life than Garkai, but before they turned it into a bustling port, Akaga was a true paradise.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Do I detect a hint of displeasure in your demeanor?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A vemani is a vemani. You take from Aruden, just the same.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It's Sazzis like you that ruined Akaga. I wish your people stayed where they came from.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Beneath the Beacon's Glow",
+          "answers": [
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The elf reeks of cheap drink.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "For a few blessed weeks, I could hear the tide come in. Then some fool went and lit that damned Beacon again.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The Viridian Flame's up the hill, vemani - go bother them.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The elf reeks of cheap drink.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "That damned Beacon's gone, and still the tide brings you lot ashore.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The Viridian Flame's up the hill, vemani - go bother them.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -2.9,
+          "y": 35.8,
+          "z": -1087.1
+        },
+        "ground": {
+          "x": -2.9,
+          "z": -1087.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": -3.4,
+              "z": -1080.4
+            },
+            {
+              "x": -9.3,
+              "z": -1085
+            },
+            {
+              "x": -2.4,
+              "z": -1093.8
+            },
+            {
+              "x": 3.5,
+              "z": -1089.1
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 12,
+        "act": "fish",
+        "doing": "Fishes",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        },
+        "ground": {
+          "x": 6.6,
+          "z": -1113.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": -9.9,
+              "z": -1138
+            },
+            {
+              "x": 23.1,
+              "z": -1138
+            },
+            {
+              "x": 23.1,
+              "z": -1088.3
+            },
+            {
+              "x": -9.9,
+              "z": -1088.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 12,
+        "to": 18,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        },
+        "ground": {
+          "x": 17.8,
+          "z": -1036.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": 25.3,
+              "z": -1027.9
+            },
+            {
+              "x": 9,
+              "z": -1029.3
+            },
+            {
+              "x": 10.3,
+              "z": -1044.3
+            },
+            {
+              "x": 26.5,
+              "z": -1042.9
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -2.2,
+          "y": 33.9,
+          "z": -1113.4
+        },
+        "ground": {
+          "x": -2.2,
+          "z": -1113.4,
+          "radius": null,
+          "corners": [
+            {
+              "x": 3.6,
+              "z": -1104.3
+            },
+            {
+              "x": -7.9,
+              "z": -1104.2
+            },
+            {
+              "x": -8.1,
+              "z": -1122.5
+            },
+            {
+              "x": 3.4,
+              "z": -1122.6
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -2.9,
+      "z": -1087.1,
+      "radius": null,
+      "corners": [
+        {
+          "x": -3.4,
+          "z": -1080.4
+        },
+        {
+          "x": -9.3,
+          "z": -1085
+        },
+        {
+          "x": -2.4,
+          "z": -1093.8
+        },
+        {
+          "x": 3.5,
+          "z": -1089.1
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Enakashu Sako",
+        "called": "Enakashu Sako"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

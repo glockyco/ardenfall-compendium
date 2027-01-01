@@ -1,0 +1,567 @@
+{
+  "kind": "person",
+  "address": "ogobi-farmer",
+  "name": "Ogobi Farmer",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -282.9,
+          "y": 35.3,
+          "z": -655.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Ogobi Farmer",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Pagitulo Aquafields",
+      "address": "pagitulo-aquafields"
+    },
+    "quests": [
+      "The Stolen Queen"
+    ],
+    "tells": [],
+    "first": "The Ogobi Farmer starts the quest \"The Stolen Queen\" in the Pagitulo Aquafields",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [
+    {
+      "item": {
+        "name": "Ogobi Queen Eggs",
+        "address": "ogobi-queen-eggs"
+      },
+      "count": 1,
+      "quest": "The Stolen Queen"
+    }
+  ],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "The Stolen Queen",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Ogobi Farmer",
+          "kind": "kill",
+          "text": "The Ogobi Farmer wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Cuirass",
+        "address": "suromi-fisher-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Ogobi Farmer",
+          "kind": "kill",
+          "text": "The Ogobi Farmer wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Ogobi Farmer",
+          "kind": "kill",
+          "text": "The Ogobi Farmer wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Ogobi Farmer",
+          "kind": "kill",
+          "text": "The Ogobi Farmer wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Basket",
+        "address": "basket"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Ogobi Farmer",
+          "kind": "kill",
+          "text": "The Ogobi Farmer wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "You are standing on my family's Aquafields. We raise the creatures from larvae to the age best for eating. The beast's droppings also ensure our Ganura is of the highest quality.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Bows slightly",
+                  "isAct": true
+                },
+                {
+                  "text": "Do you need something, Ameki?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When it rains",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Shiver",
+                  "isAct": true
+                },
+                {
+                  "text": "These chill rains are good for the Ogobi, but not ideal to work in. What do you need, outsider?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "In clear weather",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Holds hand out and allows a floating bubbledew to land in her hand, disappearing with a small pop.",
+                  "isAct": true
+                },
+                {
+                  "text": "The thicker the bubble, the better the coating. Too much however, and the creature will be weighed down. Will you be a weight on my shoulders, outsider?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Why are there Ogobi without their shells here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The farmer's serious face flickers with pride.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "You are standing on my family's Aquafields. We raise the creatures from larvae to the age best for eating. The beast's droppings also ensure our Ganura is of the highest quality.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Don't Ogobi rely on the salt of the sea and travel to the ocean every spring?",
+              "needs": [
+                "Needs the Apothecary trait."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The farmer nods.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "You are learned, I see. Yes, salt is an important element of an Ogobi's diet. They naturally get it from the ocean or the bubbledew in the air, but many need to travel to the ocean every spring to revitalize themselves.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Our Ogobi do not need to travel to the ocean - we bring the salt to them. Go on - test our waters! It will have the taste of the sea!",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Pagitulo Aquafields",
+          "address": "pagitulo-aquafields"
+        },
+        "spot": {
+          "map": "world",
+          "x": -286.7,
+          "y": 40,
+          "z": -637.8
+        },
+        "ground": {
+          "x": -286.7,
+          "z": -637.8,
+          "radius": null,
+          "corners": [
+            {
+              "x": -281.3,
+              "z": -641.8
+            },
+            {
+              "x": -281,
+              "z": -634.3
+            },
+            {
+              "x": -292.1,
+              "z": -633.8
+            },
+            {
+              "x": -292.4,
+              "z": -641.4
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Pagitulo Aquafields",
+          "address": "pagitulo-aquafields"
+        },
+        "spot": {
+          "map": "world",
+          "x": -282.9,
+          "y": 35.3,
+          "z": -655.3
+        },
+        "ground": {
+          "x": -282.9,
+          "z": -655.3,
+          "radius": 17.8,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -286.7,
+      "z": -637.8,
+      "radius": null,
+      "corners": [
+        {
+          "x": -281.3,
+          "z": -641.8
+        },
+        {
+          "x": -281,
+          "z": -634.3
+        },
+        {
+          "x": -292.1,
+          "z": -633.8
+        },
+        {
+          "x": -292.4,
+          "z": -641.4
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Karu Elf",
+        "called": "a Karu Elf"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

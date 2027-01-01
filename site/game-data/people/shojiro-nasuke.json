@@ -1,0 +1,628 @@
+{
+  "kind": "person",
+  "address": "shojiro-nasuke",
+  "name": "Shojiro Nasuke",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -14.9,
+          "y": 46.7,
+          "z": -919
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Shojiro Nasuke",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Nasuke Homestead",
+      "address": "nasuke-homestead"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Shojiro Nasuke at the Nasuke Homestead",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [
+    {
+      "item": {
+        "name": "Akagian Fabric",
+        "address": "akagian-fabric"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Yugen's Contract",
+              "address": "yugens-contract"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "You hand over Yugen's Contract.",
+          "short": "Hand over Yugen's Contract",
+          "kind": "needs",
+          "ask": {
+            "form": "gives",
+            "words": "Yugen's Contract",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "The Caravan's New Clothes"
+          ],
+          "people": [
+            "Kioko Nasuke"
+          ],
+          "kind": "quest",
+          "text": "Available once you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\".",
+          "short": "Quest: The Caravan's New Clothes",
+          "moment": {
+            "relation": "once",
+            "clause": "you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Signed Contract",
+        "address": "signed-contract"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Yugen's Contract",
+              "address": "yugens-contract"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "You hand over Yugen's Contract.",
+          "short": "Hand over Yugen's Contract",
+          "kind": "needs",
+          "ask": {
+            "form": "gives",
+            "words": "Yugen's Contract",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "The Caravan's New Clothes"
+          ],
+          "people": [
+            "Kioko Nasuke"
+          ],
+          "kind": "quest",
+          "text": "Available once you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\".",
+          "short": "Quest: The Caravan's New Clothes",
+          "moment": {
+            "relation": "once",
+            "clause": "you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "takes": [
+    {
+      "item": {
+        "name": "Yugen's Contract",
+        "address": "yugens-contract"
+      },
+      "count": 1,
+      "quest": "The Caravan's New Clothes"
+    }
+  ],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Yushisa Silk Robes",
+        "address": "yushisa-silk-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Shojiro Nasuke",
+          "kind": "kill",
+          "text": "Shojiro Nasuke wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yushisa Silk Shoes",
+        "address": "yushisa-silk-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Shojiro Nasuke",
+          "kind": "kill",
+          "text": "Shojiro Nasuke wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Basket",
+        "address": "basket"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Shojiro Nasuke",
+          "kind": "kill",
+          "text": "Shojiro Nasuke wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "A practical one, where we raise what we can feed and plant what can grow. Not one of these plantations that focus only on one thing, until the soil is no longer good.",
+  "talks": [
+    {
+      "who": null,
+      "first": [],
+      "others": [
+        {
+          "when": "If you're a Nayyar Elf (Sand Elf)",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Sorry, I have work to do.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I'd hurry on back to the desert if I were you, Sazzi.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When it rains",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Thank the spirits for this rain. The crops needed it.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If you're a Karu Elf",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Konawai, viasha. What can I do for you?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If you're a Dwarf",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Don't see many dwarves around these parts, aside from the mercenaries.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Was there something you needed?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What kind of farm is this?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A practical one, where we raise what we can feed and plant what can grow. Not one of these plantations that focus only on one thing, until the soil is no longer good.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I have yanaki, a patch of beruto flowers, ganura paddies and a field of seiko cotton. It's hard work to care for all that, but you'd never catch me moving up to the cities.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Those up in Norakoji and Tonaki don't understand our simple life, and I don't understand theirs.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I can see why you'd grow grain and raise cattle, but why grow the flowers?",
+              "needs": []
+            }
+          ],
+          "after": "What kind of farm is this?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "For decoration - adds a speck of color to my property.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He laughs.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Of course, they're more than that. Beruto flowers have a lovely scent, and some alchemists will pay good coin for their petals.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I heard the city folk use them to make perfume. Strange people, those. Why'd you want to smell like a flower, instead of an honest day's work?",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Nasuke Homestead",
+          "address": "nasuke-homestead"
+        },
+        "spot": {
+          "map": "world",
+          "x": 5.4,
+          "y": 52,
+          "z": -913.8
+        },
+        "ground": {
+          "x": 5.4,
+          "z": -913.8,
+          "radius": null,
+          "corners": [
+            {
+              "x": -0.9,
+              "z": -920.9
+            },
+            {
+              "x": 11.7,
+              "z": -920.9
+            },
+            {
+              "x": 11.7,
+              "z": -906.8
+            },
+            {
+              "x": -0.9,
+              "z": -906.8
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Nasuke Homestead",
+          "address": "nasuke-homestead"
+        },
+        "spot": {
+          "map": "world",
+          "x": -14.9,
+          "y": 46.7,
+          "z": -919
+        },
+        "ground": {
+          "x": -14.9,
+          "z": -919,
+          "radius": 12,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 5.4,
+      "z": -913.8,
+      "radius": null,
+      "corners": [
+        {
+          "x": -0.9,
+          "z": -920.9
+        },
+        {
+          "x": 11.7,
+          "z": -920.9
+        },
+        {
+          "x": 11.7,
+          "z": -906.8
+        },
+        {
+          "x": -0.9,
+          "z": -906.8
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Kioko Nasuke",
+        "called": "Kioko Nasuke"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

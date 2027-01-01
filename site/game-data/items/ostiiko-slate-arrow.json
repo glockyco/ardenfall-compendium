@@ -1,0 +1,236 @@
+{
+  "kind": "item",
+  "address": "ostiiko-slate-arrow",
+  "name": "Ostiiko Slate Arrow",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Arrow",
+  "icon": {
+    "sha256": "9d8329120061f45af4c1f271af6b4c3d6f3ca29883a145e21264379c0e8ffdc4",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": {
+    "text": "You can find it in 6 places in the Haneyura Temple of the Flower.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Haneyura Temple of the Flower",
+      "address": "haneyura-temple-of-the-flower"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Ostiiko Slate Arrow",
+      "label": null,
+      "icon": {
+        "sha256": "9d8329120061f45af4c1f271af6b4c3d6f3ca29883a145e21264379c0e8ffdc4",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Quiver",
+        "twoHanded": false,
+        "value": 2,
+        "weight": 0.1,
+        "damage": 9,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "bow",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": true,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [
+          {
+            "label": "Chance to pick it up again",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Haneyura Temple of the Flower",
+            "address": "haneyura-temple-of-the-flower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -187.6,
+              "y": 47.8,
+              "z": -66.4
+            },
+            {
+              "map": "world",
+              "x": -187.6,
+              "y": 45.8,
+              "z": -66.4
+            },
+            {
+              "map": "world",
+              "x": -188.4,
+              "y": 46.8,
+              "z": -66.3
+            },
+            {
+              "map": "world",
+              "x": -187.8,
+              "y": 47.9,
+              "z": -67.2
+            },
+            {
+              "map": "world",
+              "x": -188.2,
+              "y": 47.8,
+              "z": -67.7
+            }
+          ],
+          "count": 6,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 4
+}

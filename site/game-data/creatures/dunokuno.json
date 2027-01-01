@@ -1,0 +1,2413 @@
+{
+  "kind": "creature",
+  "address": "dunokuno",
+  "name": "Dunokuno",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2576.4,
+          "y": 35.8,
+          "z": -881.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.8,
+          "y": 44.6,
+          "z": -819.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -42.8,
+          "y": 47.2,
+          "z": -846.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -273.4,
+          "y": 43.7,
+          "z": -989.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -99.7,
+          "y": 46.5,
+          "z": -878.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3094.5,
+          "y": 52.2,
+          "z": 3836.9
+        },
+        {
+          "map": "interior",
+          "x": -3091.8,
+          "y": 52.7,
+          "z": 3842.3
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "forms": [
+        "Level 4, 60 health",
+        "Level 4, 85 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -19.5,
+          "y": 42,
+          "z": -465.2
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, Strengthened",
+        "Level 5, without an effect"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -19.5,
+          "y": 42,
+          "z": -465.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, Burning"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Small Cavern",
+        "address": "small-cavern-in-arawasi-crags"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -3.7,
+          "y": 37.6,
+          "z": -698.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, without an effect"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -318.4,
+          "y": 32.7,
+          "z": -850.7
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, Strengthened",
+        "Level 6, without an effect"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -318.4,
+          "y": 32.7,
+          "z": -850.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, Burning"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Shattered Sanctum",
+        "address": "shattered-sanctum"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -530.2,
+          "y": 45.8,
+          "z": -818.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, without an effect"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -406.4,
+          "y": 32.6,
+          "z": -884.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, without an effect"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bone Charmer Cave",
+        "address": "bone-charmer-cave"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1586.1,
+          "y": -0.3,
+          "z": 3633
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Very Easy).",
+          "short": "Behind a locked door (Very Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 141.7,
+          "y": 75.4,
+          "z": -226.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 6 m above the paths there.",
+          "short": "about 6 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 6,
+          "to": 6
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Dunokuno",
+      "level": 1,
+      "health": 60,
+      "physicalArmor": 5,
+      "magicArmor": 6,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 18.2,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 9.1,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": [
+        "Weakened"
+      ]
+    },
+    {
+      "label": "Level 3",
+      "name": "Dunokuno",
+      "level": 3,
+      "health": 60,
+      "physicalArmor": 5,
+      "magicArmor": 6,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 26,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 4, 60 health",
+      "name": "Dunokuno",
+      "level": 4,
+      "health": 60,
+      "physicalArmor": 5,
+      "magicArmor": 6,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 26,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 4, 85 health",
+      "name": "Dunokuno",
+      "level": 4,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, without an effect",
+      "name": "Dunokuno",
+      "level": 5,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, Strengthened",
+      "name": "Strengthened Dunokuno",
+      "level": 5,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": [
+        "Strengthened"
+      ]
+    },
+    {
+      "label": "Level 5, Burning",
+      "name": "Burning Dunokuno",
+      "level": 5,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": [
+        "Burning"
+      ]
+    },
+    {
+      "label": "Level 6, without an effect",
+      "name": "Dunokuno",
+      "level": 6,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 6, Strengthened",
+      "name": "Strengthened Dunokuno",
+      "level": 6,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": [
+        "Strengthened"
+      ]
+    },
+    {
+      "label": "Level 6, Burning",
+      "name": "Burning Dunokuno",
+      "level": 6,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": [
+        "Burning"
+      ]
+    },
+    {
+      "label": "Level 7",
+      "name": "Strengthened Dunokuno",
+      "level": 7,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": [
+        "Strengthened"
+      ]
+    },
+    {
+      "label": "Level 9",
+      "name": "Strengthened Dunokuno",
+      "level": 9,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": [
+        "Strengthened"
+      ]
+    }
+  ],
+  "opening": "The Dunokuno lives in the Katsowa Coastal Cavern, northwest and west of the Nasuke Homestead and in 9 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 5 to 9 damage or a spell of 6 to 10 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 1"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 5 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 3"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 5 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 4, 60 health",
+        "Level 4, 85 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 5 to 9 damage or a spell of 6 to 10 damage, depending on its level. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, Strengthened",
+        "Level 5, without an effect"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, Burning"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, without an effect"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, Strengthened",
+        "Level 6, without an effect"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, Burning"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, without an effect"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Dunokuno Shell Plates",
+        "address": "dunokuno-shell-plates"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3333,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 13
+    },
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 15
+    },
+    {
+      "item": {
+        "name": "Dunokuno Spicules",
+        "address": "dunokuno-spicules"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 18
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Shattered Sanctum",
+        "address": "shattered-sanctum"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Dunokuno Shell Plates",
+            "address": "dunokuno-shell-plates"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lucentmere",
+        "address": "lucentmere"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Dunokuno Shell Plates",
+            "address": "dunokuno-shell-plates"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Lucentmere",
+        "address": "lucentmere"
+      },
+      "count": 3,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        },
+        {
+          "item": {
+            "name": "Dunokuno Shell Plates",
+            "address": "dunokuno-shell-plates"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Shell Plates",
+            "address": "dunokuno-shell-plates"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 1
+            },
+            "any": 1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 1
+            },
+            "any": 1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Dunokuno Shell Plates",
+            "address": "dunokuno-shell-plates"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Small Cavern",
+        "address": "small-cavern-in-arawasi-crags"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Dunokuno Shell Plates",
+            "address": "dunokuno-shell-plates"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "count": 3,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        },
+        {
+          "item": {
+            "name": "Dunokuno Shell Plates",
+            "address": "dunokuno-shell-plates"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Shell Plates",
+            "address": "dunokuno-shell-plates"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bone Charmer Cave",
+        "address": "bone-charmer-cave"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Dunokuno Spicules",
+            "address": "dunokuno-spicules"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

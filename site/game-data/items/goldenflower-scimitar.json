@@ -1,0 +1,546 @@
+{
+  "kind": "item",
+  "address": "goldenflower-scimitar",
+  "name": "Goldenflower Scimitar",
+  "addition": null,
+  "alsoCalled": [
+    "Flowing Petalblade",
+    "Keen Petalblade",
+    "Petalblade of the Last Stand",
+    "Vengeful Petalblade"
+  ],
+  "type": "Light Weapon",
+  "icon": {
+    "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Goldenflower Scimitar",
+      "label": "Plain",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 300,
+        "weight": 9,
+        "damage": 23,
+        "shot": null,
+        "heavyAttackDamage": 27.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Flowing Petalblade",
+      "label": "Flowing Petalblade",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1280,
+        "weight": 9,
+        "damage": 23,
+        "shot": null,
+        "heavyAttackDamage": 27.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": "Flowing Strikes",
+            "text": "Increases Speed by 3.1% for 2 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Flowing Strikes"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Keen Petalblade",
+      "label": "Keen Petalblade",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1280,
+        "weight": 9,
+        "damage": 23,
+        "shot": null,
+        "heavyAttackDamage": 27.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Keen",
+            "text": "Increases Crit Chance by 3.1%",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Keen"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Petalblade of the Last Stand",
+      "label": "Petalblade of the Last Stand",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1280,
+        "weight": 9,
+        "damage": 23,
+        "shot": null,
+        "heavyAttackDamage": 27.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "Below 30% Health",
+            "from": "Last Stand",
+            "text": "Increases Damage by 5%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    40
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Last Stand"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Vengeful Petalblade",
+      "label": "Vengeful Petalblade",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1280,
+        "weight": 9,
+        "damage": 23,
+        "shot": null,
+        "heavyAttackDamage": 27.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "When Hit",
+            "from": "Retribution",
+            "text": "Increases Damage by 3.1% for 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Retribution"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

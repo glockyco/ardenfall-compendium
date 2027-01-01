@@ -1,0 +1,386 @@
+{
+  "kind": "place",
+  "address": "meiji-teahouse",
+  "name": "Meiji Teahouse",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Meiji Teahouse is southwest of Ishgana in the Wahasi Forest.",
+  "whereabouts": "Southwest of Ishgana, in the Wahasi Forest",
+  "about": [
+    {
+      "mark": null,
+      "text": "Teabrewer Meiji has lived in these woods all her life and brews tea from what she finds in the bushes around her house.",
+      "links": [
+        {
+          "text": "Teabrewer Meiji",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Teabrewer Meiji",
+            "address": "teabrewer-meiji"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "She sells it to visitors, and on some days she has the recipes, too.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Wahasi Forest",
+    "address": "wahasi-forest"
+  },
+  "centre": {
+    "map": "world",
+    "x": -444.2,
+    "y": 29.2,
+    "z": -707.7
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -444.2,
+          "y": 28.4,
+          "z": -705.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Teabrewer Meiji",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -444.9,
+          "y": 28.4,
+          "z": -707.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Teabrewer Meiji",
+        "address": "teabrewer-meiji"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Javak",
+      "where": "Southwest of the Meiji Teahouse",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -482.7,
+          "y": 37.9,
+          "z": -738.2
+        },
+        {
+          "map": "world",
+          "x": -483.4,
+          "y": 37.9,
+          "z": -735.5
+        },
+        {
+          "map": "world",
+          "x": -480.8,
+          "y": 37.9,
+          "z": -736.2
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 6, 46 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [
+    {
+      "merchant": "Teabrewer Meiji",
+      "page": {
+        "kind": "person",
+        "name": "Teabrewer Meiji",
+        "address": "teabrewer-meiji"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -444.9,
+          "y": 28.4,
+          "z": -707.5
+        }
+      ],
+      "sells": [
+        "Drinks",
+        "Recipes"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [],
+  "plants": [
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "East of the Meiji Teahouse",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -371.3,
+          "y": 26.3,
+          "z": -703.7
+        },
+        {
+          "map": "world",
+          "x": -403.5,
+          "y": 26.7,
+          "z": -716.2
+        },
+        {
+          "map": "world",
+          "x": -425.9,
+          "y": 25.5,
+          "z": -701.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "South of the Meiji Teahouse",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -436.9,
+          "y": 35.3,
+          "z": -730.9
+        },
+        {
+          "map": "world",
+          "x": -439.9,
+          "y": 33,
+          "z": -721.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Meiji Teahouse",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -458,
+          "y": 34.3,
+          "z": -720.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Meiji Teahouse",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -418.3,
+          "y": 23.9,
+          "z": -686.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Cache",
+      "where": "North of the Meiji Teahouse",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -447.2,
+          "y": 24.5,
+          "z": -691.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "West of the Meiji Teahouse",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -465.8,
+          "y": 32.3,
+          "z": -707
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

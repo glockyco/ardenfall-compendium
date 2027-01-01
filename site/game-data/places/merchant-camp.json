@@ -1,0 +1,899 @@
+{
+  "kind": "place",
+  "address": "merchant-camp",
+  "name": "Merchant Camp",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Merchant Camp is north of Ishgana in the Plains of Gan.",
+  "whereabouts": "North of Ishgana, in the Plains of Gan",
+  "about": [
+    {
+      "mark": null,
+      "text": "A thief stole an heirloom from the merchant Tai Abaza, and she won't travel on with her husband Sadegh until she has it back.",
+      "links": [
+        {
+          "text": "Tai Abaza",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Tai Abaza",
+            "address": "tai-abaza"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Sadegh",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Sadegh qul Abaza",
+            "address": "sadegh-qul-abaza"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Offer to get it for her to begin \"Out of their Hands\".",
+      "links": [
+        {
+          "text": "Out of their Hands",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Out of their Hands",
+            "address": "out-of-their-hands"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -240.5,
+    "y": 39.1,
+    "z": 37.5
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "where": "East of the Merchant Camp",
+      "here": {
+        "map": "world",
+        "x": -151.8,
+        "y": 39.8,
+        "z": 50.8
+      },
+      "there": {
+        "map": "interior",
+        "x": 113.1,
+        "y": 27.3,
+        "z": -1099.6
+      },
+      "out": {
+        "door": "Chasm",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Sadegh qul Abaza",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -239.5,
+          "y": 42.9,
+          "z": 26.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sadegh qul Abaza",
+        "address": "sadegh-qul-abaza"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Stranger",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -240.2,
+          "y": 42.5,
+          "z": 20.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Tai Abaza",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -243,
+          "y": 42.7,
+          "z": 20.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Tai Abaza",
+        "address": "tai-abaza"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Outlaw",
+      "where": "North of the Merchant Camp",
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": -233,
+          "y": 45,
+          "z": 102.3
+        },
+        {
+          "map": "world",
+          "x": -232.4,
+          "y": 45.2,
+          "z": 109.5
+        },
+        {
+          "map": "world",
+          "x": -243.3,
+          "y": 45.1,
+          "z": 95.5
+        },
+        {
+          "map": "world",
+          "x": -242.3,
+          "y": 45.7,
+          "z": 106.7
+        },
+        {
+          "map": "world",
+          "x": -224.2,
+          "y": 45.5,
+          "z": 109.5
+        }
+      ],
+      "conditions": [],
+      "most": 5,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 8, 125 health, up to 7 damage",
+        "Level 8, 156 health, up to 10 damage",
+        "Level 8, 187 health, up to 12 damage"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Alpha Laiken",
+      "where": "Northeast of the Merchant Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -163.6,
+          "y": 46.4,
+          "z": 118.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 8, 150 health"
+      ]
+    },
+    {
+      "name": "Bunayu",
+      "where": "West of the Merchant Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.7,
+          "y": 45.5,
+          "z": 46
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Bunayu",
+        "address": "bunayu"
+      },
+      "forms": [
+        "Level 8, 172 health"
+      ]
+    },
+    {
+      "name": "Bunayu",
+      "where": "Northeast of the Merchant Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -163.6,
+          "y": 46.4,
+          "z": 118.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Bunayu",
+        "address": "bunayu"
+      },
+      "forms": [
+        "Level 8, 203 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "Southwest of the Merchant Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -290.4,
+          "y": 43.4,
+          "z": -31.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 8, Poisonous, 102 health",
+        "Level 8, Swift, 102 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Northwest of the Merchant Camp",
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": -292.2,
+          "y": 39.5,
+          "z": 69.3
+        },
+        {
+          "map": "world",
+          "x": -281.8,
+          "y": 39.6,
+          "z": 95.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 8,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 8, 65 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Northeast of the Merchant Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -163.6,
+          "y": 46.4,
+          "z": 118.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 8, 130 health"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "South of the Merchant Camp",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.5,
+          "y": 42.6,
+          "z": -2
+        },
+        {
+          "map": "world",
+          "x": -244.8,
+          "y": 42.6,
+          "z": 1.5
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 8"
+      ]
+    },
+    {
+      "name": "Tanayu",
+      "where": "Northeast of the Merchant Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -163.6,
+          "y": 46.4,
+          "z": 118.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tanayu",
+        "address": "tanayu"
+      },
+      "forms": [
+        "Level 8, 150 health"
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "quest": "Out of their Hands",
+      "from": "Tai Abaza",
+      "page": {
+        "kind": "person",
+        "name": "Tai Abaza",
+        "address": "tai-abaza"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -243,
+          "y": 42.7,
+          "z": 20.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [],
+  "finds": [],
+  "plants": [
+    {
+      "item": {
+        "name": "Longcap",
+        "address": "longcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Near the Chasm",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -154.4,
+          "y": 39.4,
+          "z": 49
+        },
+        {
+          "map": "world",
+          "x": -153.8,
+          "y": 39.4,
+          "z": 49.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Merchant Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 46.9,
+          "z": 105.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -249.3,
+          "y": 43,
+          "z": 33.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": "North of the Merchant Camp",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -229.4,
+          "y": 45.1,
+          "z": 107.4
+        },
+        {
+          "map": "world",
+          "x": -232.7,
+          "y": 45.3,
+          "z": 101.1
+        },
+        {
+          "map": "world",
+          "x": -228.9,
+          "y": 45.2,
+          "z": 104.3
+        },
+        {
+          "map": "world",
+          "x": -233.7,
+          "y": 45.1,
+          "z": 111.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "East of the Merchant Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -193.7,
+          "y": 34.4,
+          "z": 22.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "North of the Merchant Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -238.5,
+          "y": 45.5,
+          "z": 96.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "Northwest of the Merchant Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -289.4,
+          "y": 39.3,
+          "z": 77.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "West of the Merchant Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -270,
+          "y": 42.5,
+          "z": 25.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "North of the Merchant Camp",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.9,
+          "y": 45.9,
+          "z": 111.7
+        },
+        {
+          "map": "world",
+          "x": -237.9,
+          "y": 46.6,
+          "z": 111.7
+        },
+        {
+          "map": "world",
+          "x": -238.8,
+          "y": 45.9,
+          "z": 111.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Reinforced Chest",
+      "where": "North of the Merchant Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -231.8,
+          "y": 45.4,
+          "z": 100.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard). You can also open it with Strength 9 or Athletics 40.",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard), Strength 9 or Athletics 40.",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

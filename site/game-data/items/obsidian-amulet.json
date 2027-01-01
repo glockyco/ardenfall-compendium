@@ -1,0 +1,214 @@
+{
+  "kind": "item",
+  "address": "obsidian-amulet",
+  "name": "Obsidian Amulet",
+  "addition": null,
+  "alsoCalled": [
+    "Obsidian Amulet of Basalt",
+    "Obsidian Amulet of the Lavawalker",
+    "Obsidian Amulet of the Magma Heart"
+  ],
+  "type": "Amulet",
+  "icon": {
+    "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Obsidian Amulet",
+      "label": "Plain",
+      "icon": {
+        "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Neck",
+        "twoHanded": false,
+        "value": 80,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 0,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Obsidian Amulet of Basalt",
+      "label": "Obsidian Amulet of Basalt",
+      "icon": {
+        "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Neck",
+        "twoHanded": false,
+        "value": 300,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 0,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": "Basalt Skin",
+            "text": "Increases Physical Damage Threshold by 4.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Basalt Skin"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Obsidian Amulet of the Lavawalker",
+      "label": "Obsidian Amulet of the Lavawalker",
+      "icon": {
+        "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Neck",
+        "twoHanded": false,
+        "value": 300,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 0,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": "Lavawalker",
+            "text": "+20% Fire Damage Resistance. Increases Health by 15. +10% Incoming Frost Damage.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Lavawalker"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Obsidian Amulet of the Magma Heart",
+      "label": "Obsidian Amulet of the Magma Heart",
+      "icon": {
+        "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Neck",
+        "twoHanded": false,
+        "value": 300,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 0,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "When Hit, burns the attacker",
+            "from": "Magma Heart",
+            "text": "Applies 10 Fire Damage over 3 seconds. +10% Incoming Frost Damage.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Magma Heart"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

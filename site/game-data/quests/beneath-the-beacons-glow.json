@@ -1,0 +1,1419 @@
+{
+  "kind": "quest",
+  "address": "beneath-the-beacons-glow",
+  "name": "Beneath the Beacon's Glow",
+  "opening": "Khosh qul Zesh starts this quest in Akaga.",
+  "about": "A beacon keeper in Akaga named Khosh has asked me to take a look at his broken Beacon.",
+  "starts": [
+    {
+      "name": "Khosh qul Zesh",
+      "page": {
+        "kind": "person",
+        "name": "Khosh qul Zesh",
+        "address": "khosh-qul-zesh"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.5,
+          "y": 43,
+          "z": -1102.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "You can start \"Dying Light\" during this quest, but you can only complete one of the two.",
+      "quest": {
+        "name": "Dying Light",
+        "address": "dying-light"
+      },
+      "pages": [],
+      "about": null
+    },
+    {
+      "text": "If Khosh qul Zesh dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Khosh qul Zesh",
+          "address": "khosh-qul-zesh"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [
+    {
+      "quest": {
+        "name": "Plates Left Bare",
+        "address": "plates-left-bare"
+      },
+      "when": "After \"Repair the Beacon's Lens\""
+    },
+    {
+      "quest": {
+        "name": "Between The Lines",
+        "address": "between-the-lines"
+      },
+      "when": "After this quest"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Go to the general store and inquire about the Beacon parts",
+      "optional": true,
+      "journal": [],
+      "people": [
+        {
+          "name": "Yoichi Shuncho",
+          "page": {
+            "kind": "person",
+            "name": "Yoichi Shuncho",
+            "address": "yoichi-shuncho"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Track down the Sazziad courier",
+      "optional": true,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -68.8,
+          "y": 36,
+          "z": -767
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Read the journal you found on the courier's body",
+      "optional": true,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -68.5,
+          "y": 35.8,
+          "z": -768.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find replacement Lantern Mechanism",
+      "optional": false,
+      "journal": [
+        "Khosh the beacon keeper told me that the general store would be at the bottom of the hill near the port. He also told me to look for two Ogobi statues in front of the building."
+      ],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Beacon Lantern Mechanism",
+            "address": "beacon-lantern-mechanism"
+          },
+          "count": 1,
+          "way": "It is in a crate southeast of the Tsubaki Hold of Administrative Enforcement.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -71.1,
+          "y": 34.7,
+          "z": -765.7
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find replacement Lens",
+      "optional": false,
+      "journal": [
+        "Now that I've found one of the Beacon's parts myself, there's little point in visiting the general store."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Beast Breaker Camp",
+        "address": "beast-breaker-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 40,
+          "y": 41,
+          "z": -681
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [
+        {
+          "title": "Show Khosh the part you've located",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Beacon Lens",
+                "address": "beacon-lens"
+              },
+              "count": 1,
+              "way": "You can find it in the Beast Breaker Camp.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Beast Breaker Camp",
+            "address": "beast-breaker-camp"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 40,
+              "y": 41,
+              "z": -681
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        },
+        {
+          "title": "Locate which camp the Laiken ran to",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Beacon Lens",
+                "address": "beacon-lens"
+              },
+              "count": 1,
+              "way": "You can find it in the Beast Breaker Camp.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Beast Breaker Camp",
+            "address": "beast-breaker-camp"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 40,
+              "y": 41,
+              "z": -681
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        }
+      ],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Repair the Beacon's Lantern Mechanism",
+      "optional": false,
+      "journal": [
+        "I talked to the keeper of the Beacon of Akaga, Khosh qul Zesh. According to him, a rough storm that happened about a month ago damaged the Beacon's Lantern Mechanism and shattered its reflective Lens, rendering it almost functionless."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sazziad Lighthouse",
+        "address": "sazziad-lighthouse"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.9,
+          "y": 75.1,
+          "z": -1120.8
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Repair the Beacon's Lens",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sazziad Lighthouse",
+        "address": "sazziad-lighthouse"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.9,
+          "y": 75.1,
+          "z": -1120.8
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "After this you can't start \"Plates Left Bare\" anymore.",
+          "quest": {
+            "name": "Plates Left Bare",
+            "address": "plates-left-bare"
+          },
+          "pages": [],
+          "about": null
+        }
+      ]
+    },
+    {
+      "title": "Tell Khosh qul Zesh that you've repaired the Beacon",
+      "optional": false,
+      "journal": [
+        "The new Lantern Mechanism installed with no issues. Khosh will be excited to hear."
+      ],
+      "people": [
+        {
+          "name": "Khosh qul Zesh",
+          "page": {
+            "kind": "person",
+            "name": "Khosh qul Zesh",
+            "address": "khosh-qul-zesh"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.5,
+          "y": 43,
+          "z": -1102.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "After this you can't start \"Between The Lines\" anymore.",
+          "quest": {
+            "name": "Between The Lines",
+            "address": "between-the-lines"
+          },
+          "pages": [],
+          "about": null
+        }
+      ]
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "400 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "250 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+5 reputation with Akaga",
+      "item": null,
+      "standing": {
+        "faction": "Akaga",
+        "by": 5
+      }
+    },
+    {
+      "text": "+30 reputation with Sazziad Empire",
+      "item": null,
+      "standing": {
+        "faction": "Sazziad Empire",
+        "by": 30
+      }
+    },
+    {
+      "text": "+50 reputation with Khosh qul Zesh",
+      "item": null,
+      "standing": {
+        "faction": "Khosh qul Zesh",
+        "by": 50
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [
+    {
+      "text": "On the roads you can meet a Sazziad Nobleman who trades with you.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "Artisan Ayarva no longer trades with you.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        }
+      ],
+      "about": {
+        "kind": "service",
+        "who": "Artisan Ayarva",
+        "service": "shop",
+        "isLost": true
+      }
+    },
+    {
+      "text": "The prices of Metalsmith Sagyo, Fishmonger Yungi, the Fisherman and Fishmonger Payana rise by up to 5%.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        }
+      ],
+      "about": {
+        "kind": "prices",
+        "whose": [
+          "Metalsmith Sagyo",
+          "Fishmonger Yungi",
+          "Fisherman",
+          "Fishmonger Payana"
+        ],
+        "way": "rise"
+      }
+    },
+    {
+      "text": "Yoichi Shuncho's prices fall by 20% once you've talked to him again.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "early": [],
+  "ending": [
+    "It is stunning to see the bright light of the Beacon beam out across the sea once again."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "The Beacon of Akaga is broken. Find two parts for its keeper Khosh and repair it.",
+        "links": [
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Khosh",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Khosh qul Zesh",
+              "address": "khosh-qul-zesh"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Khosh qul Zesh at the Beacon in Akaga, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Khosh qul Zesh",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Khosh qul Zesh",
+                "address": "khosh-qul-zesh"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Locks you out of",
+        "value": {
+          "mark": null,
+          "text": "\"Dying Light\", \"Between The Lines\" and \"Plates Left Bare\"",
+          "links": [
+            {
+              "text": "Dying Light",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Dying Light",
+                "address": "dying-light"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Between The Lines",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Between The Lines",
+                "address": "between-the-lines"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Plates Left Bare",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Plates Left Bare",
+                "address": "plates-left-bare"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 400 Diyuul, 250 XP, +30 reputation with the Empire, +5 with Akaga and +50 reputation with Khosh qul Zesh.",
+        "links": [
+          {
+            "text": "Empire",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Sazziad Empire",
+              "address": "sazziad-empire"
+            },
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "version": null
+          },
+          {
+            "text": "Khosh qul Zesh",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Khosh qul Zesh",
+              "address": "khosh-qul-zesh"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "mark": null,
+        "text": "Yoichi's prices fall by 20% once you have talked to him again after the quest.",
+        "links": [
+          {
+            "text": "Yoichi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Yoichi Shuncho",
+              "address": "yoichi-shuncho"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "Sagyo, both fishmongers and the fisherman raise their prices by up to 5%.",
+        "links": [
+          {
+            "text": "Sagyo",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Metalsmith Sagyo",
+              "address": "metalsmith-sagyo"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "Artisan Ayarva no longer sells to you, but she still repairs your things.",
+        "links": [
+          {
+            "text": "Artisan Ayarva",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Artisan Ayarva",
+              "address": "artisan-ayarva"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "Kiyasodan Osoga sells you the house near Akaga for 8,000 Diyuul, even if your reputation with Akaga is low.",
+        "links": [
+          {
+            "text": "Kiyasodan Osoga",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Kiyasodan Osoga",
+              "address": "kiyasodan-osoga"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "The green fog near Akaga's pier disappears.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "On the roads you can meet a Sazziad Nobleman who trades with you.",
+        "links": [
+          {
+            "text": "Sazziad Nobleman",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Sazziad Nobleman",
+              "address": "sazziad-nobleman"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Khosh",
+          "links": [
+            {
+              "text": "Khosh",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Khosh qul Zesh",
+                "address": "khosh-qul-zesh"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is at the Beacon from 6:00 to midnight. Tell him that the Beacon seems dim.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "He sends you to Yoichi in the general store to ask about the parts, but you can skip this and get the parts right away.",
+            "links": [
+              {
+                "text": "Yoichi",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Yoichi Shuncho",
+                  "address": "yoichi-shuncho"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "If you do go to the store, Sagyo stops you on the way and offers you \"Dying Light\".",
+            "links": [
+              {
+                "text": "Sagyo",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Metalsmith Sagyo",
+                  "address": "metalsmith-sagyo"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Dying Light",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Dying Light",
+                  "address": "dying-light"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get the Beacon Lantern Mechanism",
+          "links": [
+            {
+              "text": "Beacon Lantern Mechanism",
+              "item": {
+                "name": "Beacon Lantern Mechanism",
+                "address": "beacon-lantern-mechanism"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "beacon-lantern-mechanism",
+          "couriers-journal"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "It is in a crate next to a dead courier, by the water below the bridge southeast of the Tsubaki Hold of Administrative Enforcement.",
+            "links": [
+              {
+                "text": "Tsubaki Hold of Administrative Enforcement",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Tsubaki Hold of Administrative Enforcement",
+                  "address": "tsubaki-hold-of-administrative-enforcement"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "You will run into Ogobi there.",
+            "links": [
+              {
+                "text": "Ogobi",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Red Ogobi",
+                  "address": "red-ogobi"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -71.1,
+            "y": 34.7,
+            "z": -765.7
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get the Beacon Lens",
+          "links": [
+            {
+              "text": "Beacon Lens",
+              "item": {
+                "name": "Beacon Lens",
+                "address": "beacon-lens"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "beacon-lens"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You find the lens in the Beast Breaker Camp, north of Akaga.",
+            "links": [
+              {
+                "text": "Beast Breaker Camp",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Beast Breaker Camp",
+                  "address": "beast-breaker-camp"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": 40,
+            "y": 41,
+            "z": -681
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Put both parts into the Beacon",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Install them at the top of the tower.",
+            "links": []
+          },
+          {
+            "mark": "Point of no return",
+            "text": "After this you can't complete \"Dying Light\" anymore, and you can't start \"Between The Lines\" or \"Plates Left Bare\".",
+            "links": [
+              {
+                "text": "Dying Light",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Dying Light",
+                  "address": "dying-light"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Between The Lines",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Between The Lines",
+                  "address": "between-the-lines"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Plates Left Bare",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Plates Left Bare",
+                  "address": "plates-left-bare"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": 96.9,
+            "y": 75.1,
+            "z": -1120.8
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Khosh",
+          "links": [
+            {
+              "text": "Khosh",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Khosh qul Zesh",
+                "address": "khosh-qul-zesh"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell him that you've repaired the Beacon, and he pays you.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You found the parts before you met Khosh",
+          "links": [
+            {
+              "text": "Khosh",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Khosh qul Zesh",
+                "address": "khosh-qul-zesh"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Show them to him, and he sends you up the tower right away.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You don't want to give up \"Plates Left Bare\"",
+          "links": [
+            {
+              "text": "Plates Left Bare",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Plates Left Bare",
+                "address": "plates-left-bare"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Start it before you install the lens in the Beacon. You can complete it afterwards.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "As a Nayyar Elf (Sand Elf) you can only complete one of the two, because you first have to destroy the Beacon in \"Dying Light\".",
+            "links": [
+              {
+                "text": "Dying Light",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Dying Light",
+                  "address": "dying-light"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Khosh is dead",
+          "links": [
+            {
+              "text": "Khosh",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Khosh qul Zesh",
+                "address": "khosh-qul-zesh"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

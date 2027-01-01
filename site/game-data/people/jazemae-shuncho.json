@@ -1,0 +1,506 @@
+{
+  "kind": "person",
+  "address": "jazemae-shuncho",
+  "name": "Jazemae Shuncho",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Jazemae Shuncho",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Jazemae Shuncho in Akaga",
+    "others": []
+  },
+  "race": "Sand Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Yushisa Silk Robes",
+        "address": "yushisa-silk-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Jazemae Shuncho",
+          "kind": "kill",
+          "text": "Jazemae Shuncho wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yushisa Silk Shoes",
+        "address": "yushisa-silk-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Jazemae Shuncho",
+          "kind": "kill",
+          "text": "Jazemae Shuncho wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "I was here on brief business when I met my husband and decided to stay. I've been in Ardenfall for five years now.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hello. Can I help you?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I'm Jazemae Shuncho. My husband and I keep the general store here in Akaga.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Who's your husband?",
+              "needs": []
+            }
+          ],
+          "after": "Who are you?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "His name is Yoichi. He has stepped away from the store for now.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You don't look like you're from around here.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Neither do you. A traveler like I used to be, perhaps? I hail from Saeaqan.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Karu Elf",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "That's because I hail from Saeaqan.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I was here on brief business when I met my husband and decided to stay. I've been in Ardenfall for five years now. You never know where you end up dropping your anchor...",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        },
+        "ground": {
+          "x": 17.8,
+          "z": -1036.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": 25.3,
+              "z": -1027.9
+            },
+            {
+              "x": 9,
+              "z": -1029.3
+            },
+            {
+              "x": 10.3,
+              "z": -1044.3
+            },
+            {
+              "x": 26.5,
+              "z": -1042.9
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 12,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 59,
+          "y": 45.8,
+          "z": -970.5
+        },
+        "ground": {
+          "x": 59,
+          "z": -970.5,
+          "radius": 4,
+          "corners": []
+        },
+        "round": []
+      },
+      {
+        "from": 12,
+        "to": 18,
+        "act": "work",
+        "doing": "Sweeps",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        },
+        "ground": {
+          "x": 17.8,
+          "z": -1036.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": 25.3,
+              "z": -1027.9
+            },
+            {
+              "x": 9,
+              "z": -1029.3
+            },
+            {
+              "x": 10.3,
+              "z": -1044.3
+            },
+            {
+              "x": 26.5,
+              "z": -1042.9
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Golden Flower Docks",
+          "address": "golden-flower-docks"
+        },
+        "spot": {
+          "map": "world",
+          "x": 37.9,
+          "y": 32.8,
+          "z": -1084.9
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 17.8,
+      "z": -1036.1,
+      "radius": null,
+      "corners": [
+        {
+          "x": 25.3,
+          "z": -1027.9
+        },
+        {
+          "x": 9,
+          "z": -1029.3
+        },
+        {
+          "x": 10.3,
+          "z": -1044.3
+        },
+        {
+          "x": 26.5,
+          "z": -1042.9
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Yoichi Shuncho",
+        "called": "Yoichi Shuncho"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { isDemo, isIndexed } from "#lib/build.ts";
+  import { dataDay, gameVersion, isIndexed } from "#lib/build.ts";
   import { compendiumMark } from "#lib/pictures.ts";
   import Mark from "./Mark.svelte";
-  import { aboutPath, compendiums, contactUrl, demoUrl, discordUrl, gameUrl, guideUrl, reportUrl, siteName, supportUrl } from "#lib/site.ts"; // prettier-ignore
+  import { aboutPath, compendiums, contactUrl, discordUrl, gameUrl, guideUrl, reportUrl, siteName, supportUrl } from "#lib/site.ts"; // prettier-ignore
 
   const links = [
     { name: "About", href: aboutPath },
@@ -10,9 +10,7 @@
     { name: "Ko-fi", href: supportUrl },
     // It is public, like the list for mistakes, so the preview doesn't lead there.
     ...(isIndexed ? [{ name: "Steam guide", href: guideUrl }] : []),
-    isDemo
-      ? { name: "Demo on Steam", href: demoUrl }
-      : { name: "Ardenfall on Steam", href: gameUrl },
+    { name: "Ardenfall on Steam", href: gameUrl },
     { name: "Ardenfall Discord", href: discordUrl },
   ];
 </script>
@@ -41,7 +39,10 @@
     <ul>
       {#each links as { name, href } (href)}<li><a {href}>{name}</a></li>{/each}
     </ul>
-    <p>A fan-made project. Ardenfall and its artwork belong to Spellcast Studios.</p>
+    <p>
+      Data from version {gameVersion} of the game, read on {dataDay}. A fan-made project. Ardenfall
+      and its artwork belong to Spellcast Studios.
+    </p>
   </div>
 </footer>
 

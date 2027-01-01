@@ -1,0 +1,2167 @@
+{
+  "kind": "quest",
+  "address": "dying-light",
+  "name": "Dying Light",
+  "opening": "Metalsmith Sagyo starts this quest in Akaga.",
+  "about": "I just spoke with the metallurgist of Akaga. He has a plan to destroy the Beacon. He wants me to meet him at a spot called 'Sari Outlook' to go over it.",
+  "starts": [
+    {
+      "name": "Metalsmith Sagyo",
+      "page": {
+        "kind": "person",
+        "name": "Metalsmith Sagyo",
+        "address": "metalsmith-sagyo"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.5,
+          "y": 33.1,
+          "z": -1059.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Only during the quest \"Beneath the Beacon's Glow\", from the step \"Go to the general store and inquire about the Beacon parts\" on.",
+      "quest": {
+        "name": "Beneath the Beacon's Glow",
+        "address": "beneath-the-beacons-glow"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "continue",
+        "isForSome": false
+      }
+    }
+  ],
+  "closes": [
+    {
+      "text": "You can complete either this quest or \"Beneath the Beacon's Glow\", but not both.",
+      "quest": {
+        "name": "Beneath the Beacon's Glow",
+        "address": "beneath-the-beacons-glow"
+      },
+      "pages": [],
+      "about": null
+    },
+    {
+      "text": "If Metalsmith Sagyo dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [
+    {
+      "quest": {
+        "name": "Between The Lines",
+        "address": "between-the-lines"
+      },
+      "when": "After this quest"
+    },
+    {
+      "quest": {
+        "name": "Plates Left Bare",
+        "address": "plates-left-bare"
+      },
+      "when": "After this quest, if you are a Nayyar Elf (Sand Elf)"
+    }
+  ],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Meet the metallurgist at the hill across from the Beacon",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sari Outlook",
+        "address": "sari-outlook"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.5,
+          "y": 51,
+          "z": -1094.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Listen to the plan",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sari Outlook",
+        "address": "sari-outlook"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.5,
+          "y": 51,
+          "z": -1094.2
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "I'm listening. Tell me the plan.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Metalsmith Sagyo",
+                    "address": "metalsmith-sagyo"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Show Raw Moon Crystal] You mean this?",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Metalsmith Sagyo",
+                    "address": "metalsmith-sagyo"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "I understand the plan. I'll go to the Temple and retrieve the Moon Crystal.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Metalsmith Sagyo",
+                    "address": "metalsmith-sagyo"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": "Then we will watch. For when the moons fill the sky, the Beacon shall fill the water of the bay.",
+            "outcome": [
+              {
+                "text": "The quest goes on.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              }
+            ],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Refuse] No, this is more than I expected. I'm out.",
+                "then": [
+                  "Yes. That is my choice."
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Metalsmith Sagyo",
+                    "address": "metalsmith-sagyo"
+                  }
+                ]
+              }
+            ],
+            "ends": true,
+            "fails": true,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "The quest fails.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              },
+              {
+                "text": "Metalsmith Sagyo attacks you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Metalsmith Sagyo",
+                    "address": "metalsmith-sagyo"
+                  }
+                ],
+                "about": null
+              }
+            ],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": []
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Go to the Arohari Temple",
+      "optional": false,
+      "journal": [
+        "Sagyo described an old temple to the north high on a plateau that contains a large Moon Crystal, a stone that has odd energetic reactions in the light of the moons."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 15.2,
+          "y": 59.4,
+          "z": -558.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find the main tower of the complex",
+      "optional": false,
+      "journal": [
+        "I have found the Arohari Temple. There is a tower somewhere in the complex that has the Moon Crystal."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.2,
+          "y": 73.3,
+          "z": -576.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Retrieve the Moon Crystal",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Raw Moon Crystal",
+            "address": "raw-moon-crystal"
+          },
+          "count": 1,
+          "way": "You can find it in the Asagyashu Arohari Ruins behind a locked door. You need the Sanai Arohari Tower Key.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.6,
+          "y": 92.7,
+          "z": -577.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Tell Sagyo you have the Moon Crystal",
+      "optional": false,
+      "journal": [
+        "Before continuing with the plan, I should inform Sagyo I have the crystal."
+      ],
+      "people": [
+        {
+          "name": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sari Outlook",
+        "address": "sari-outlook"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.5,
+          "y": 51,
+          "z": -1094.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Go to the Beacon",
+      "optional": false,
+      "journal": [
+        "I have to find a way into the Beacon's cellar during the day so I can place the Moon Crystal in its fuel pump."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sazziad Lighthouse",
+        "address": "sazziad-lighthouse"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 97.7,
+          "y": 40.3,
+          "z": -1113
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find a way into the Beacon's cellar",
+      "optional": false,
+      "journal": [
+        "According to Sagyo, the cellar door will be locked."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sazziad Lighthouse",
+        "address": "sazziad-lighthouse"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 103,
+          "y": 40.8,
+          "z": -1114.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Lighthouse Cellar Key",
+              "address": "lighthouse-cellar-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy). The Lighthouse Cellar Key opens it too.",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need the Lighthouse Cellar Key or a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Go to the fuel pump",
+      "optional": false,
+      "journal": [
+        "Now that I've unlocked the cellar, I need to make my way down and find the fuel crystal storage to overload the Beacon's fuel pump."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sazziad Lighthouse",
+        "address": "sazziad-lighthouse"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 83.4,
+          "y": 31.7,
+          "z": -1116.1
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Place the Moon Crystal in fuel pump",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sazziad Lighthouse",
+        "address": "sazziad-lighthouse"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 83.4,
+          "y": 31.7,
+          "z": -1116.1
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Meet Sagyo at the rendezvous point",
+      "optional": false,
+      "journal": [
+        "The Moon Crystal is in the fuel pump; the plan is in motion. The time has come to return to Sagyo."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sari Outlook",
+        "address": "sari-outlook"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -17.3,
+          "y": 50.7,
+          "z": -1096.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Speak with Sagyo",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sari Outlook",
+        "address": "sari-outlook"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.5,
+          "y": 51,
+          "z": -1094.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to Sagyo at night",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sari Outlook",
+        "address": "sari-outlook"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.5,
+          "y": 51,
+          "z": -1094.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Only from 20:00 to 6:00.",
+          "short": "20:00 to 6:00",
+          "hours": "20:00 to 6:00",
+          "share": null
+        }
+      ],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Save the beacon keeper",
+      "optional": true,
+      "journal": [
+        "The Beacon will explode come nightfall, but if I leave the keeper here, he'll surely perish in the blast."
+      ],
+      "people": [
+        {
+          "name": "Khosh qul Zesh",
+          "page": {
+            "kind": "person",
+            "name": "Khosh qul Zesh",
+            "address": "khosh-qul-zesh"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.5,
+          "y": 43,
+          "z": -1102.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Talk to Metalsmith Sagyo",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sari Outlook",
+        "address": "sari-outlook"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.5,
+          "y": 51,
+          "z": -1094.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "250 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "250 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "-5 reputation with Akaga",
+      "item": null,
+      "standing": {
+        "faction": "Akaga",
+        "by": -5
+      }
+    },
+    {
+      "text": "-30 reputation with Sazziad Empire",
+      "item": null,
+      "standing": {
+        "faction": "Sazziad Empire",
+        "by": -30
+      }
+    },
+    {
+      "text": "+100 reputation with Arakasha Otsoboro",
+      "item": null,
+      "standing": {
+        "faction": "Arakasha Otsoboro",
+        "by": 100
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [
+    {
+      "text": "Khosh qul Zesh stays in Akaga from then on.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Khosh qul Zesh",
+          "address": "khosh-qul-zesh"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "You can't get into the Beacon Room at the Sazziad Lighthouse anymore.",
+      "quest": null,
+      "pages": [],
+      "about": null
+    },
+    {
+      "text": "The prices of Yoichi Shuncho and Fujimaru Moramoa rise by up to 10%.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        }
+      ],
+      "about": {
+        "kind": "prices",
+        "whose": [
+          "Yoichi Shuncho",
+          "Fujimaru Moramoa"
+        ],
+        "way": "rise"
+      }
+    },
+    {
+      "text": "The prices of Sadegh qul Abaza, the Bookseller and the Sazziad Merchant rise by up to 6%.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Sadegh qul Abaza",
+          "address": "sadegh-qul-abaza"
+        },
+        {
+          "kind": "person",
+          "name": "Bookseller",
+          "address": "bookseller"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        }
+      ],
+      "about": {
+        "kind": "prices",
+        "whose": [
+          "Sadegh qul Abaza",
+          "Bookseller",
+          "Sazziad Merchant"
+        ],
+        "way": "rise"
+      }
+    },
+    {
+      "text": "Metalsmith Sagyo's prices fall by 20% once you've talked to him again.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "From then on Metalsmith Sagyo also sells Dagger of Gunozabyu's Blessings, Greataxe of Gunozabyu's Blessings, Greatsword of Gunozabyu's Blessings, Katana of Gunozabyu's Blessings or Shortbow of Gunozabyu's Blessings.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "Yoichi Shuncho's prices rise by another 20% once you've talked to him.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "early": [],
+  "ending": [
+    "The mission was a success. The Beacon of Akaga is no more."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [
+      {
+        "page": "people/metalsmith-sagyo",
+        "text": {
+          "mark": null,
+          "text": "Once you've agreed to help him, he waits at Sari Outlook by day and by night until the quest is over.",
+          "links": [
+            {
+              "text": "Sari Outlook",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Sari Outlook",
+                "address": "sari-outlook"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "fight": null
+      }
+    ],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Metalsmith Sagyo wants to blow up the Beacon of Akaga and needs your help.",
+        "links": [
+          {
+            "text": "Metalsmith Sagyo",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Metalsmith Sagyo",
+              "address": "metalsmith-sagyo"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Metalsmith Sagyo in Akaga, during \"Beneath the Beacon's Glow\"",
+          "links": [
+            {
+              "text": "Metalsmith Sagyo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Metalsmith Sagyo",
+                "address": "metalsmith-sagyo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Beneath the Beacon's Glow",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Beneath the Beacon's Glow",
+                "address": "beneath-the-beacons-glow"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Needs",
+        "value": {
+          "mark": null,
+          "text": "A lockpick, or the key from Khosh",
+          "links": [
+            {
+              "text": "Khosh",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Khosh qul Zesh",
+                "address": "khosh-qul-zesh"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Locks you out of",
+        "value": {
+          "mark": null,
+          "text": "\"Beneath the Beacon's Glow\", from step 5 on",
+          "links": [
+            {
+              "text": "Beneath the Beacon's Glow",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Beneath the Beacon's Glow",
+                "address": "beneath-the-beacons-glow"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "khosh-lives",
+        "name": "Khosh lives",
+        "facts": [
+          {
+            "label": "Khosh",
+            "value": {
+              "mark": null,
+              "text": "Moves to Akaga for good and no longer speaks to you",
+              "links": [
+                {
+                  "text": "Akaga",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Akaga",
+                    "address": "akaga"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "khosh-dies",
+        "name": "Khosh dies",
+        "facts": [
+          {
+            "label": "Khosh",
+            "value": {
+              "mark": null,
+              "text": "Dies in the explosion",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 250 Diyuul, 250 XP, +100 reputation with Arakasha Otsoboro, -30 with the Empire and -5 with Akaga.",
+        "links": [
+          {
+            "text": "Arakasha Otsoboro",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Arakasha Otsoboro",
+              "address": "arakasha-otsoboro"
+            },
+            "version": null
+          },
+          {
+            "text": "Empire",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Sazziad Empire",
+              "address": "sazziad-empire"
+            },
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "mark": null,
+        "text": "Sadegh, the Bookseller and the Sazziad Merchant raise their prices by up to 6%, and Fujimaru by up to 10%.",
+        "links": [
+          {
+            "text": "Sadegh",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Sadegh qul Abaza",
+              "address": "sadegh-qul-abaza"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Bookseller",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Bookseller",
+              "address": "bookseller"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Sazziad Merchant",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Sazziad Merchant",
+              "address": "sazziad-merchant"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Fujimaru",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Fujimaru Moramoa",
+              "address": "fujimaru-moramoa"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "You can't enter the Beacon Room anymore.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "Sagyo now also sells weapons with Gunozabyu's Blessings, and his prices fall by 20% once you have talked to him again after the quest.",
+        "links": [
+          {
+            "text": "Sagyo",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Metalsmith Sagyo",
+              "address": "metalsmith-sagyo"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "Yoichi's prices rise by up to 10%, and by another 20% once you've talked to him.",
+        "links": [
+          {
+            "text": "Yoichi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Yoichi Shuncho",
+              "address": "yoichi-shuncho"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "You can start \"Between The Lines\", and as a Nayyar Elf (Sand Elf) also \"Plates Left Bare\".",
+        "links": [
+          {
+            "text": "Between The Lines",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": {
+              "name": "Between The Lines",
+              "address": "between-the-lines"
+            },
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Plates Left Bare",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": {
+              "name": "Plates Left Bare",
+              "address": "plates-left-bare"
+            },
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tell Sagyo that you'll hear his plan",
+          "links": [
+            {
+              "text": "Sagyo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Metalsmith Sagyo",
+                "address": "metalsmith-sagyo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You first have to start \"Beneath the Beacon's Glow\" with Khosh.",
+            "links": [
+              {
+                "text": "Beneath the Beacon's Glow",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Beneath the Beacon's Glow",
+                  "address": "beneath-the-beacons-glow"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Khosh",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Khosh qul Zesh",
+                  "address": "khosh-qul-zesh"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Sagyo then stops you on your way down to the general store.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If you ask him for time to think, you can find him in the Akagashi Workshop from 6:00 to midnight.",
+            "links": [
+              {
+                "text": "Akagashi Workshop",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Akagashi Workshop",
+                  "address": "akagashi-workshop"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Meet him at Sari Outlook",
+          "links": [
+            {
+              "text": "Sari Outlook",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Sari Outlook",
+                "address": "sari-outlook"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The outlook is across the bay from the Beacon.",
+            "links": []
+          },
+          {
+            "mark": "Last chance to refuse",
+            "text": "If you say no here, he attacks you and the quest fails.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get the Raw Moon Crystal",
+          "links": [
+            {
+              "text": "Raw Moon Crystal",
+              "item": {
+                "name": "Raw Moon Crystal",
+                "address": "raw-moon-crystal"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "raw-moon-crystal",
+          "sanai-arohari-tower-key"
+        ],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "It is in the Asagyashu Arohari Ruins, on a hill far north of Akaga and almost at Ishgana. The way up begins in a gully at the northeast corner of the hill, below the larger building.",
+            "links": [
+              {
+                "text": "Asagyashu Arohari Ruins",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Asagyashu Arohari Ruins",
+                  "address": "asagyashu-arohari-ruins"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Ishgana",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The door of the tower is sealed and can't be picked, so you need the key, which is upstairs in the building east of the tower. Take the stairs outside on its north side, go through the door at the top and jump over the gap to the next door. The key lies on a crate in the room behind it.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "The crystal is at the top of the tower. You get Levitation in the middle of the ground floor. Float up along the wall with the door, because the only gap in the floor above is there. In the middle of the upper floor you get Levitation again, which carries you up to the crystal.",
+            "links": [
+              {
+                "text": "Levitation",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": {
+                  "name": "Levitation",
+                  "address": "levitation"
+                },
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -16.6,
+            "y": 92.7,
+            "z": -577.6
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Show the crystal to Sagyo",
+          "links": [
+            {
+              "text": "crystal",
+              "item": {
+                "name": "Raw Moon Crystal",
+                "address": "raw-moon-crystal"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Sagyo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Metalsmith Sagyo",
+                "address": "metalsmith-sagyo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is still at Sari Outlook.",
+            "links": [
+              {
+                "text": "Sari Outlook",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sari Outlook",
+                  "address": "sari-outlook"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "none",
+        "at": "places/sari-outlook",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Put the crystal into the fuel pump by day",
+          "links": [
+            {
+              "text": "crystal",
+              "item": {
+                "name": "Raw Moon Crystal",
+                "address": "raw-moon-crystal"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "lighthouse-cellar-key"
+        ],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The pump is in the cellar of the Beacon.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "The lock of the cellar door is Very Easy to pick.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can also get the key from Khosh if you tell him that something down there will help you repair the Beacon.",
+            "links": [
+              {
+                "text": "Khosh",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Khosh qul Zesh",
+                  "address": "khosh-qul-zesh"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": "Only from 6:00 to 20:00",
+            "text": "At night the crystal explodes at once and kills you.",
+            "links": []
+          },
+          {
+            "mark": "Point of no return",
+            "text": "After this you can't complete \"Beneath the Beacon's Glow\" anymore.",
+            "links": [
+              {
+                "text": "Beneath the Beacon's Glow",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Beneath the Beacon's Glow",
+                  "address": "beneath-the-beacons-glow"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": 103,
+            "y": 40.8,
+            "z": -1114.2
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Visit Khosh in the Beacon",
+          "links": [
+            {
+              "text": "Khosh",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Khosh qul Zesh",
+                "address": "khosh-qul-zesh"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He works there from 6:00 to midnight.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Warn him",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "khosh-lives"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Tell him that the Beacon is going to explode, and repeat it until he leaves.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Say nothing",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "khosh-dies"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Leave him at work and go on with step 7.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Sagyo at night",
+          "links": [
+            {
+              "text": "Sagyo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Metalsmith Sagyo",
+                "address": "metalsmith-sagyo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Talk to him at Sari Outlook between 20:00 and 6:00.",
+            "links": [
+              {
+                "text": "Sari Outlook",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sari Outlook",
+                  "address": "sari-outlook"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Then talk to him once more for your reward.",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": "places/sari-outlook",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You refused Sagyo's plan",
+          "links": [
+            {
+              "text": "Sagyo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Metalsmith Sagyo",
+                "address": "metalsmith-sagyo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "If you say no at Sari Outlook, he attacks you and the quest fails.",
+            "links": [
+              {
+                "text": "Sari Outlook",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sari Outlook",
+                  "address": "sari-outlook"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You already have the crystal",
+          "links": [
+            {
+              "text": "crystal",
+              "item": {
+                "name": "Raw Moon Crystal",
+                "address": "raw-moon-crystal"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Show it to Sagyo when he tells you the plan, and skip steps 3 and 4.",
+            "links": [
+              {
+                "text": "Sagyo",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Metalsmith Sagyo",
+                  "address": "metalsmith-sagyo"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You already repaired the Beacon for Khosh",
+          "links": [
+            {
+              "text": "Khosh",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Khosh qul Zesh",
+                "address": "khosh-qul-zesh"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start this quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Sagyo is dead",
+          "links": [
+            {
+              "text": "Sagyo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Metalsmith Sagyo",
+                "address": "metalsmith-sagyo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "khosh-lives",
+          "khosh-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "kind": "person",
+  "address": "technician-sukaru",
+  "name": "Technician Sukaru",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -145.8,
+          "y": 51.5,
+          "z": -729.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Very Easy",
+          "isByHours": true,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Technician Sukaru",
+      "level": 1,
+      "health": 94,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Technician Sukaru in the Tsubaki Hold of Administrative Enforcement",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Tsubaki Otsoboro"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Ancient Tsukasa Viewing Lenses",
+        "address": "ancient-tsukasa-viewing-lenses"
+      },
+      "version": null,
+      "type": "Mask",
+      "value": 100,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Technician Sukaru",
+          "kind": "kill",
+          "text": "Technician Sukaru wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Technician Sukaru",
+          "kind": "kill",
+          "text": "Technician Sukaru wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Shoes",
+        "address": "pearl-lichen-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Technician Sukaru",
+          "kind": "kill",
+          "text": "Technician Sukaru wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Earrings",
+        "address": "shell-earrings"
+      },
+      "version": null,
+      "type": "Earring",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Technician Sukaru",
+          "kind": "kill",
+          "text": "Technician Sukaru wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "I used to be an engineer before I became an archaeologist. I'm pretty good with languages too.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hello! Have anything interesting for me to look at?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Kato Sukaru, Tasahika's assistant. I handle the most important artifacts...",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He throws a glance at his superior.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Well, the ones the Tsubaki leadership considers most important. Tasahika wouldn't agree. She has a fondness for the mundane.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I used to be an engineer before I became an archaeologist. I'm pretty good with languages too. So, naturally, I specialized on Tsukasa machinery and linguistics. Hand me ancient machinery or inscriptions and I'm happy as a kawamoku in the muck. Anything else is better looked at by Tasahika.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about Tsukasa linguistics?",
+              "needs": []
+            }
+          ],
+          "after": "Who are you?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Oh, their poetry is fascinating! Strict meter, but arrhythmic. Always catches you off guard, even if you know what's coming. I like it. Almost like a machine deliberately designed to confound.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "They also wrote great riddles. My favorite literary genre. Whenever I'm handed a scroll or tablet of riddles, they keep me up all night! Almost like figuring out the inner workings of a machine. Lovely.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "What our investors value the most, however, are technical manuals, spell scrolls, anything that gives us information about Tsukasa magic and technology. You'd think those would be my favorite texts, being an engineer at all, but I find them a little boring. Especially the spells. Not my thing.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Prose is fine, too, but the Tsukasa were a little long winded in anything that isn't poetry or technical writing. Particularly their letters. Half the page is taken up by rigid formal salutations before you're even told what it's about. What a waste of ink.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Anyway, if you find any ancient texts, I'm always happy to take a look.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me of Tsukasa machinery?",
+              "needs": []
+            }
+          ],
+          "after": "Who are you?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Beautiful specimens! If we could replicate their technology... spirits, what we could achieve! That sphere you see floating outside? It's what we came to call a",
+                      "isAct": false
+                    },
+                    {
+                      "text": "Watchful Eye",
+                      "isAct": true
+                    },
+                    {
+                      "text": ". It can be told to identify intruders and fend them off with an arcane weapon far beyond anything we're capable of constructing.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The weapon is fascinating enough, but what truly has me excited is the machine's autonomy. You see, it has some form of spirit in it - many Tsukasa artifacts do - and it doesn't just blindly follow your commands. It seems to have... I don't know... opinions? Feelings? By the spirits, isn't that exciting?!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I've held other artifacts like it. Things that respond to speech, things that can be set to perform their own tasks, so many useful tools and weapons. Alas, I haven't yet figured out",
+                      "isAct": false
+                    },
+                    {
+                      "text": "how",
+                      "isAct": true
+                    },
+                    {
+                      "text": "they were made, but every time I get to examine one I become giddy like a maiden at her wedding day.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He glances at his superior again.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Ahem. Perhaps I shouldn't spill too much. Most of our research is not intended for public dissemination. Yet. So I can't share any details. Just... if you find any Tsukasa machinery, bring it here and let me have a look. Please.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -168.7,
+          "y": 54.3,
+          "z": -718.6
+        },
+        "ground": {
+          "x": -168.7,
+          "z": -718.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": -178.3,
+              "z": -709
+            },
+            {
+              "x": -177.6,
+              "z": -728.9
+            },
+            {
+              "x": -159.2,
+              "z": -728.3
+            },
+            {
+              "x": -159.9,
+              "z": -708.4
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -145.8,
+          "y": 51.5,
+          "z": -729.5
+        },
+        "ground": {
+          "x": -145.8,
+          "z": -729.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -136.4,
+              "z": -721.1
+            },
+            {
+              "x": -155.8,
+              "z": -721.8
+            },
+            {
+              "x": -155.2,
+              "z": -737.8
+            },
+            {
+              "x": -135.8,
+              "z": -737.1
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -168.7,
+      "z": -718.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": -178.3,
+          "z": -709
+        },
+        {
+          "x": -177.6,
+          "z": -728.9
+        },
+        {
+          "x": -159.2,
+          "z": -728.3
+        },
+        {
+          "x": -159.9,
+          "z": -708.4
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Handler Hara",
+        "called": "Handler Hara"
+      },
+      {
+        "name": "War Hand",
+        "called": "a War Hand"
+      },
+      {
+        "name": "Handler Nuru",
+        "called": "Handler Nuru"
+      },
+      {
+        "name": "War Hand",
+        "called": "a War Hand"
+      },
+      {
+        "name": "Manager Kumanosuki",
+        "called": "Manager Kumanosuki"
+      },
+      {
+        "name": "Tsubaki Clerk Aratsa",
+        "called": "Tsubaki Clerk Aratsa"
+      },
+      {
+        "name": "Stranger (Tsubaki Otsoboro)",
+        "called": "the Stranger (Tsubaki Otsoboro)"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

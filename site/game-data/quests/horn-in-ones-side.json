@@ -1,0 +1,646 @@
+{
+  "kind": "quest",
+  "address": "horn-in-ones-side",
+  "name": "Horn in one's side",
+  "opening": "A Bone Charmer starts this quest southwest of the Tsubaki Hold of Administrative Enforcement.",
+  "about": null,
+  "starts": [
+    {
+      "name": "Bone Charmer",
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer",
+        "address": "bone-charmer"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -221.8,
+          "y": 57.9,
+          "z": -813.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Bone Charmer dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Obtain the horn from the wind beast's skeleton",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Wind Beast's Horn",
+            "address": "wind-beasts-horn"
+          },
+          "count": 1,
+          "way": "The House of Wisdom Antiquarian gives it to you at the Wind Beast Remains if you have Speech 45 or Strength 11.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Wind Beast Remains",
+        "address": "wind-beast-remains"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -102.1,
+          "y": 37.9,
+          "z": -692.1
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "You can also steal the Wind Beast's Horn, but House of Wisdom Antiquarian attacks you if he catches you.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "House of Wisdom Antiquarian",
+              "address": "house-of-wisdom-antiquarian"
+            }
+          ],
+          "about": null
+        }
+      ]
+    },
+    {
+      "title": "Return the horn to the bone charmer",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -221.8,
+          "y": 57.9,
+          "z": -813.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "50 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "Bone Ring of Arcane Resistance",
+      "item": {
+        "name": "Bone Ring of Arcane Resistance",
+        "address": "bone-ring"
+      },
+      "standing": null
+    },
+    {
+      "text": "+50 reputation with Bone Charmer",
+      "item": null,
+      "standing": {
+        "faction": "Bone Charmer",
+        "by": 50
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "A Bone Charmer wants the horn of a dead wind beast, but a scholar is guarding the skeleton.",
+        "links": [
+          {
+            "text": "Bone Charmer",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Bone Charmer",
+              "address": "bone-charmer"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "horn",
+            "item": {
+              "name": "Wind Beast's Horn",
+              "address": "wind-beasts-horn"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "A Bone Charmer southwest of the Tsubaki Hold of Administrative Enforcement",
+          "links": [
+            {
+              "text": "Bone Charmer",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Bone Charmer",
+                "address": "bone-charmer"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Tsubaki Hold of Administrative Enforcement",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Tsubaki Hold of Administrative Enforcement",
+                "address": "tsubaki-hold-of-administrative-enforcement"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "Speech 45 or Strength 11",
+          "links": []
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get a Bone Ring of Arcane Resistance, 50 XP and +50 reputation with the Bone Charmer.",
+        "links": [
+          {
+            "text": "Bone Ring of Arcane Resistance",
+            "item": {
+              "name": "Bone Ring",
+              "address": "bone-ring"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": "Bone Ring of Arcane Resistance"
+          },
+          {
+            "text": "Bone Charmer",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Bone Charmer",
+              "address": "bone-charmer"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask the Bone Charmer about the horn",
+          "links": [
+            {
+              "text": "Bone Charmer",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Bone Charmer",
+                "address": "bone-charmer"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "horn",
+              "item": {
+                "name": "Wind Beast's Horn",
+                "address": "wind-beasts-horn"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He mentions it when you ask him what he is doing out here.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You find him southwest of the Tsubaki Hold of Administrative Enforcement.",
+            "links": [
+              {
+                "text": "Tsubaki Hold of Administrative Enforcement",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Tsubaki Hold of Administrative Enforcement",
+                  "address": "tsubaki-hold-of-administrative-enforcement"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get the horn at the Wind Beast Remains",
+          "links": [
+            {
+              "text": "horn",
+              "item": {
+                "name": "Wind Beast's Horn",
+                "address": "wind-beasts-horn"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Wind Beast Remains",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Wind Beast Remains",
+                "address": "wind-beast-remains"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "wind-beasts-horn"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Ask the House of Wisdom Antiquarian what he is doing.",
+            "links": [
+              {
+                "text": "House of Wisdom Antiquarian",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "House of Wisdom Antiquarian",
+                  "address": "house-of-wisdom-antiquarian"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "You can get the horn in any of these ways:",
+            "links": []
+          }
+        ],
+        "picture": "people/house-of-wisdom-antiquarian",
+        "at": "people/house-of-wisdom-antiquarian",
+        "spots": [],
+        "below": "ways",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Talk him out of it",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You need Speech 45.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Scare him",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You need Strength 11.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Steal it",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "He attacks you if he catches you.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Bring it to the Bone Charmer",
+          "links": [
+            {
+              "text": "Bone Charmer",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Bone Charmer",
+                "address": "bone-charmer"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Talk to him and hand over the horn.",
+            "links": [
+              {
+                "text": "horn",
+                "item": {
+                  "name": "Wind Beast's Horn",
+                  "address": "wind-beasts-horn"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "The Bone Charmer is dead",
+          "links": [
+            {
+              "text": "Bone Charmer",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Bone Charmer",
+                "address": "bone-charmer"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,794 @@
+{
+  "kind": "place",
+  "address": "traveling-caravan-west-of-pagitulo-aquafields",
+  "name": "Traveling Caravan",
+  "addition": "west of the Pagitulo Aquafields",
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Traveling Caravan is southwest of Ishgana in the Arawasi Crags.",
+  "whereabouts": "Southwest of Ishgana, in the Arawasi Crags",
+  "about": [],
+  "region": {
+    "kind": "place",
+    "name": "Arawasi Crags",
+    "address": "arawasi-crags"
+  },
+  "centre": {
+    "map": "world",
+    "x": -371.2,
+    "y": 47.8,
+    "z": -626.4
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "who": "Stranger",
+      "page": null,
+      "spot": {
+        "map": "world",
+        "x": -376.5,
+        "y": 38.4,
+        "z": -626.5
+      },
+      "price": 25,
+      "arrival": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Stranger",
+      "page": null,
+      "spot": {
+        "map": "world",
+        "x": -376.5,
+        "y": 38.4,
+        "z": -626.5
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "who": "Stranger",
+      "page": null,
+      "spot": {
+        "map": "world",
+        "x": -376.5,
+        "y": 38.4,
+        "z": -626.5
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": null
+    }
+  ],
+  "doors": [],
+  "people": [
+    {
+      "name": "Stranger",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -376.5,
+          "y": 38.4,
+          "z": -626.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": null,
+      "forms": []
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Tame Yanaki",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -373.2,
+          "y": 38.1,
+          "z": -630.8
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 6"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -346,
+          "y": 27.9,
+          "z": -608.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 6, 120 health"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "Near the Small Cavern",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -433.3,
+          "y": 41.2,
+          "z": -609.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 6, 120 health"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "North of the Traveling Caravan",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -362,
+          "y": 49.2,
+          "z": -602.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 6, 60 health"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -343.1,
+          "y": 49.7,
+          "z": -590.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 7, 60 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -346,
+          "y": 27.9,
+          "z": -608.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 6, 100 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Near the Small Cavern",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -433.3,
+          "y": 41.2,
+          "z": -609.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 6, 100 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [
+    {
+      "merchant": "Merchant",
+      "page": null,
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -376.5,
+          "y": 38.4,
+          "z": -626.5
+        }
+      ],
+      "sells": [
+        "Potions",
+        "Jewelry",
+        "Miscellaneous",
+        "Armor",
+        "Slates",
+        "Weapons",
+        "Arrows",
+        "Throwing weapons",
+        "Staves",
+        "Throwing potions"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "Yanaki Hide Hood",
+        "address": "yanaki-hide-hood"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "kind": "body",
+      "from": "Body of Yan Herder",
+      "where": "East of the Traveling Caravan",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -335.8,
+          "y": 28.6,
+          "z": -612.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yan Herder Knife",
+        "address": "yan-herder-knife"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 40,
+      "kind": "body",
+      "from": "Body of Yan Herder",
+      "where": "East of the Traveling Caravan",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -335.8,
+          "y": 28.6,
+          "z": -612.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scrap of Paper",
+        "address": "scrap-of-paper"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "body",
+      "from": "Body of Yan Herder",
+      "where": "East of the Traveling Caravan",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -335.8,
+          "y": 28.6,
+          "z": -612.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "South of the Traveling Caravan",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -367.3,
+          "y": 24,
+          "z": -689.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Near the Small Cavern",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -418.8,
+          "y": 37.4,
+          "z": -611.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Traveling Caravan",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -392.4,
+          "y": 25,
+          "z": -673
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -377.2,
+          "y": 38.9,
+          "z": -620.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -376.1,
+          "y": 38.9,
+          "z": -620
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -344.8,
+          "y": 28.1,
+          "z": -614.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Tame Yanaki",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -341.8,
+          "y": 27.9,
+          "z": -612.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Tame Yanaki Baby",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -337.8,
+          "y": 28.2,
+          "z": -608.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Yan Herder",
+      "where": "East of the Traveling Caravan",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -335.8,
+          "y": 28.6,
+          "z": -612.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -352.6,
+          "y": 53.1,
+          "z": -595.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Northeast of the Traveling Caravan",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -340.6,
+          "y": 27.8,
+          "z": -608
+        },
+        {
+          "map": "world",
+          "x": -344.7,
+          "y": 28.1,
+          "z": -613.4
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

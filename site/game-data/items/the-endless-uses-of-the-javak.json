@@ -1,0 +1,69 @@
+{
+  "kind": "item",
+  "address": "the-endless-uses-of-the-javak",
+  "name": "The Endless Uses of the Javak",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "The Endless Uses of the Javak",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "The Endless Uses of the JavakThe Javak is a creature native to the lands of Ardenfall, and are generally found in the western Wetlands.\n\nThe natives of the land have found an immense number of uses for this animal. This includes the hide, which is used for clothing, shoes, and belts. The javak flap is especially useful due to its intricate structure: it can be boiled for potions that create a weak paralysis effect. The bones are can be sharpened into crude weapons, and also be ground up for medical purposes.\n\nWhile the meat isn't exactly enjoyable to eat, it is fully edible. The fangs of a javak are often used for masks and other fashion-related decoration."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

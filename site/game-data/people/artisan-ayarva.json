@@ -1,0 +1,2405 @@
+{
+  "kind": "person",
+  "address": "artisan-ayarva",
+  "name": "Artisan Ayarva",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.5,
+          "y": 33,
+          "z": -1060.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Artisan Ayarva",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Artisan Ayarva repairs your things in Akaga and sells jewelry",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Potent Shell Amulet",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.75,
+          "to": 0.75
+        },
+        "any": 0.75
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet of Hopping",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 60,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 187,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet of the Current",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 60,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 187,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet of the Deep",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 60,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 187,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Clotting",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Health",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Kind Words",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Night Eye",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of the Yanaki",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Amulet of Vigor",
+        "address": "simple-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Chopping",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Mixing",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Power",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Slicing",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of the Archer",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Tides",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Whispers",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1565,
+          "to": 0.1565
+        },
+        "any": 0.1565
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Haste",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Mage-Skin",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Quick Casting",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Gravecaller",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Hunter",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Magistrate",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Oasis",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of the Vizier",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Thorns",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet of Tithes",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Agility",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Berserk",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Grace",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Intellect",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Might",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Precision",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Rampage",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Silver Tongue",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Swift Blade",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of the Assassin",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of the Last Stand",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of the Unbroken",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Vanishing",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 1559,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potent Shell Amulet of Adrenaline",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potent Shell Amulet of Pumice",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potent Shell Amulet of Pure Blood",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0503,
+          "to": 0.0503
+        },
+        "any": 0.0503
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 250,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": false
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [
+    {
+      "kind": "repair",
+      "price": 1,
+      "free": null,
+      "from": null,
+      "upTo": null
+    }
+  ],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Artisan Ayarva",
+          "kind": "kill",
+          "text": "Artisan Ayarva wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shirt",
+        "address": "shirt"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Artisan Ayarva",
+          "kind": "kill",
+          "text": "Artisan Ayarva wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pants",
+        "address": "pants-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Artisan Ayarva",
+          "kind": "kill",
+          "text": "Artisan Ayarva wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Tidings, outsider. My forge handles repairs, if that's why you've come.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Akaga is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah, [your name]! What can I do for you?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Disliked",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Hated or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "You have some nerve coming here. I will not render repairs for the likes of you. If that's why you've come, take your business elsewhere.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Do you bring work for me?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What materials do you work with?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I work primarily with shells. Ena gathers them from the bay and delivers fresh supply to Sagyo and me almost daily.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Akaga is Hated or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I work primarily with shells. Not that it matters to you, outsider.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Can you repair my items?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "chance",
+                      "cases": [
+                        {
+                          "when": null,
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Let's see the damage.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "when": null,
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Very well.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Akaga is Hated or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I already told you - I have no dealings with you. Take your equipment elsewhere for repairs.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Akaga is Accepted or better",
+                  "beats": [
+                    {
+                      "kind": "chance",
+                      "cases": [
+                        {
+                          "when": null,
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "My humble tools are at your service.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "when": null,
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Of course. Let me see what needs work.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "You know where to find me.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I wish to purchase your wares.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Fine.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": "I wish to purchase your wares.",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "She nods.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Why, of course. Since that Beacon's fall, the true residents of Akaga breathe easier once more.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quest": "Beneath the Beacon's Glow",
+          "answers": [
+            {
+              "ask": "I wish to purchase your wares.",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "She regards you coldly.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "My wares are not given lightly. If you think coin alone opens this door, you misunderstand this place.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 19.4,
+          "y": 36.7,
+          "z": -1053.9
+        },
+        "ground": {
+          "x": 19.4,
+          "z": -1053.9,
+          "radius": null,
+          "corners": [
+            {
+              "x": 24.5,
+              "z": -1058.3
+            },
+            {
+              "x": 25.4,
+              "z": -1050.8
+            },
+            {
+              "x": 14.4,
+              "z": -1049.6
+            },
+            {
+              "x": 13.5,
+              "z": -1057
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akagashi Workshop",
+          "address": "akagashi-workshop"
+        },
+        "spot": {
+          "map": "world",
+          "x": 7.2,
+          "y": 34.3,
+          "z": -1054.5
+        },
+        "ground": {
+          "x": 7.2,
+          "z": -1054.5,
+          "radius": 2,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 19.4,
+      "z": -1053.9,
+      "radius": null,
+      "corners": [
+        {
+          "x": 24.5,
+          "z": -1058.3
+        },
+        {
+          "x": 25.4,
+          "z": -1050.8
+        },
+        {
+          "x": 14.4,
+          "z": -1049.6
+        },
+        {
+          "x": 13.5,
+          "z": -1057
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Metalsmith Sagyo",
+        "called": "Metalsmith Sagyo"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

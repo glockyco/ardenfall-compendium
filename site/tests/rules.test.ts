@@ -7,7 +7,7 @@ import { fullBuild } from "../playwright.config.ts";
 import { rulesRoute } from "../src/lib/site.ts";
 import { saidIn } from "./pages.ts";
 
-test("the page tells the numbers of its own game and not those of the Demo", async () => {
+test("the page tells the numbers of its documents", async () => {
   const load = (path: string) => readFile(join(import.meta.dirname, path), "utf8");
   const { saving, bounties, blocking, moving, growth } = JSON.parse(await load("full/documents/basics.json")) as RulesDocument; // prettier-ignore
   const text = saidIn(await load(`../${fullBuild}${rulesRoute}.html`)).replace(/[|\s]+/g, " ");

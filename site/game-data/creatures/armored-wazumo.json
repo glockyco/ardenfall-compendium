@@ -1,0 +1,884 @@
+{
+  "kind": "creature",
+  "address": "armored-wazumo",
+  "name": "Armored Wazumo",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Wazumo Ruin",
+        "address": "wazumo-ruin"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2836.1,
+          "y": 12.4,
+          "z": 3304.3
+        },
+        {
+          "map": "interior",
+          "x": -2822.4,
+          "y": -2.2,
+          "z": 3175
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Lost Vein",
+        "address": "lost-vein"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -60.8,
+          "y": 47.5,
+          "z": 105
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Lost Vein",
+        "address": "lost-vein"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -87.7,
+          "y": 47.3,
+          "z": 107.9
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 80.6,
+          "y": 11.7,
+          "z": -1071.2
+        },
+        {
+          "map": "interior",
+          "x": 76.9,
+          "y": 21.7,
+          "z": -1091.8
+        },
+        {
+          "map": "interior",
+          "x": 78.6,
+          "y": 21.9,
+          "z": -1089.3
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, attacks with a blow when it wakes, teleports, strikes and shots",
+        "Level 9, attacks with teleports, strikes and shots"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 115.6,
+          "y": 50.1,
+          "z": -279.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, attacks with teleports, strikes and shots"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Armored Wazumo",
+      "level": 1,
+      "health": 169,
+      "physicalArmor": 18,
+      "magicArmor": 20,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Teleport",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 25,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Pull",
+              "level": 1,
+              "seconds": 1,
+              "helps": false
+            },
+            {
+              "effect": "Stunned",
+              "level": 1,
+              "seconds": 3,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Magic",
+          "share": -0.25
+        },
+        {
+          "against": "Physical",
+          "share": 0.2
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 8",
+      "name": "Armored Wazumo",
+      "level": 8,
+      "health": 169,
+      "physicalArmor": 18,
+      "magicArmor": 20,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Teleport",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 25,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Pull",
+              "level": 1,
+              "seconds": 1,
+              "helps": false
+            },
+            {
+              "effect": "Stunned",
+              "level": 1,
+              "seconds": 3,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Magic",
+          "share": -0.25
+        },
+        {
+          "against": "Physical",
+          "share": 0.2
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 9, attacks with teleports, strikes and shots",
+      "name": "Armored Wazumo",
+      "level": 9,
+      "health": 169,
+      "physicalArmor": 18,
+      "magicArmor": 20,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Teleport",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 25,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Pull",
+              "level": 1,
+              "seconds": 1,
+              "helps": false
+            },
+            {
+              "effect": "Stunned",
+              "level": 1,
+              "seconds": 3,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Magic",
+          "share": -0.25
+        },
+        {
+          "against": "Physical",
+          "share": 0.2
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 9, attacks with a blow when it wakes, teleports, strikes and shots",
+      "name": "Armored Wazumo",
+      "level": 9,
+      "health": 169,
+      "physicalArmor": 18,
+      "magicArmor": 20,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Waking",
+          "damage": 50,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Teleport",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 25,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Pull",
+              "level": 1,
+              "seconds": 1,
+              "helps": false
+            },
+            {
+              "effect": "Stunned",
+              "level": 1,
+              "seconds": 3,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Magic",
+          "share": -0.25
+        },
+        {
+          "against": "Physical",
+          "share": 0.2
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Armored Wazumo lives in the Wazumo Ruin, in Lost Vein and in 3 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 18 damage or a spell of 20 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "High Quality Wazumo Egg Sac",
+        "address": "wazumo-egg-sac"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 4
+    },
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 2
+    },
+    {
+      "item": {
+        "name": "Low Quality Wazumo Egg Sac",
+        "address": "wazumo-egg-sac"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 2
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Lost Vein",
+        "address": "lost-vein"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "High Quality Wazumo Egg Sac",
+            "address": "wazumo-egg-sac"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 100,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1429,
+              "to": 0.1429
+            },
+            "any": 0.1429
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Low Quality Wazumo Egg Sac",
+            "address": "wazumo-egg-sac"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1429,
+              "to": 0.1429
+            },
+            "any": 0.1429
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Lost Vein",
+        "address": "lost-vein"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "High Quality Wazumo Egg Sac",
+            "address": "wazumo-egg-sac"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 100,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1429,
+              "to": 0.1429
+            },
+            "any": 0.1429
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Low Quality Wazumo Egg Sac",
+            "address": "wazumo-egg-sac"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1429,
+              "to": 0.1429
+            },
+            "any": 0.1429
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "count": 1,
+      "drops": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Wazumo Ruin",
+        "address": "wazumo-ruin"
+      },
+      "count": 2,
+      "drops": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "count": 3,
+      "drops": [
+        {
+          "item": {
+            "name": "High Quality Wazumo Egg Sac",
+            "address": "wazumo-egg-sac"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 100,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 2
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "mixed",
+    "wakes": null,
+    "sees": 28
+  }
+}

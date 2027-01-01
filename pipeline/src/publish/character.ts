@@ -122,7 +122,6 @@ export function publishCharacter({ snapshot, rules }: LoadedSnapshot): Character
     pockets: {
       skill: "thievery",
       attribute: "perception",
-      helps: true,
       add: number("RPGBalance.pickpocketAdd"),
       target: pair("Target"),
       weight: pair("ItemWeight"),

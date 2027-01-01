@@ -1,0 +1,4726 @@
+{
+  "kind": "place",
+  "address": "akaga",
+  "name": "Akaga",
+  "addition": null,
+  "type": "Settlement",
+  "isDungeon": false,
+  "opening": "Akaga is a settlement on the Suromi Southern Coast, east of Bisawa.",
+  "whereabouts": "Settlement on the Suromi Southern Coast, east of Bisawa",
+  "about": [
+    {
+      "mark": null,
+      "text": "Akaga was a fishing village until the Sazziad Empire built the port and the Beacon, and its people still quarrel about both.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Some blame the Beacon for the green fog on the sea, but the soldiers of the Empire say that it keeps the fog out of the bay.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "You decide whether to repair or destroy the Beacon.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "People in Akaga will tell you that the dark arches over the roofs are the legs of Gunozabyu, the Great Ogobi.",
+      "links": [
+        {
+          "text": "Ogobi",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Ogobi",
+            "address": "ogobi"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": {
+    "map": "world",
+    "x": 45.1,
+    "y": 44,
+    "z": -1010.2
+  },
+  "places": [
+    {
+      "kind": "place",
+      "name": "Akagashi Workshop",
+      "address": "akagashi-workshop"
+    },
+    {
+      "kind": "place",
+      "name": "Golden Flower Docks",
+      "address": "golden-flower-docks"
+    },
+    {
+      "kind": "place",
+      "name": "Gunozabyu Temple",
+      "address": "gunozabyu-temple"
+    },
+    {
+      "kind": "place",
+      "name": "Sari Outlook",
+      "address": "sari-outlook"
+    },
+    {
+      "kind": "place",
+      "name": "Sazziad Lighthouse",
+      "address": "sazziad-lighthouse"
+    },
+    {
+      "kind": "place",
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-northeast-of-akaga"
+    }
+  ],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "where": null,
+      "here": {
+        "map": "world",
+        "x": 7,
+        "y": 35.6,
+        "z": -991.1
+      },
+      "there": {
+        "map": "world",
+        "x": 6.7,
+        "y": 50.2,
+        "z": -994.4
+      },
+      "out": {
+        "door": "Trapdoor",
+        "conditions": []
+      },
+      "in": {
+        "door": "Trapdoor",
+        "conditions": [
+          {
+            "items": [
+              {
+                "name": "Shoksu's Key",
+                "address": "shoksus-key"
+              }
+            ],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Locked (Medium). Shoksu's Key opens it too.",
+            "short": "Locked (Medium)",
+            "of": "itself",
+            "where": "Locked (Medium)",
+            "opens": "You need Shoksu's Key or a lockpick (Medium).",
+            "level": "Medium",
+            "isByHours": false,
+            "isCrime": false
+          },
+          {
+            "kind": "theft",
+            "text": "Opening this lock is a crime, even with the key.",
+            "short": "Crime",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ]
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Stranger",
+      "page": null,
+      "spot": {
+        "map": "world",
+        "x": -376.5,
+        "y": 38.4,
+        "z": -626.5
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -281.2,
+        "y": 44.5,
+        "z": -438.4
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Traveler Ise",
+      "page": {
+        "kind": "person",
+        "name": "Traveler Ise",
+        "address": "traveler-ise"
+      },
+      "spot": {
+        "map": "world",
+        "x": -132.8,
+        "y": 43.4,
+        "z": -348.4
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -248.1,
+        "y": 44.6,
+        "z": -429.6
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-north-of-hakiya-wazumo-plantation"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Roku Takamaro",
+      "page": {
+        "kind": "person",
+        "name": "Roku Takamaro",
+        "address": "roku-takamaro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -524,
+        "y": 42.5,
+        "z": -12.1
+      },
+      "price": 80,
+      "arrival": null,
+      "conditions": [],
+      "refusal": null
+    }
+  ],
+  "doors": [
+    {
+      "name": "Cell Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 114.3,
+          "y": 42.2,
+          "z": -1116.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium). From the inside, it opens without a key.",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium). From the inside, it opens without a key.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 21.7,
+          "y": 42.3,
+          "z": -1013.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Hard). From the inside, it opens without a key.",
+          "short": "Locked (Very Hard)",
+          "of": "itself",
+          "where": "Locked (Very Hard)",
+          "opens": "You need a lockpick (Very Hard). From the inside, it opens without a key.",
+          "level": "Very Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Medium). Opening it is a crime.",
+          "short": "Behind a locked door (Medium)",
+          "of": "door",
+          "where": "Behind a locked door (Medium)",
+          "opens": "You need a lockpick (Medium). Opening it is a crime.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        }
+      ]
+    },
+    {
+      "name": "Fish Hut",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": 20.8,
+          "y": 33.6,
+          "z": -1055.4
+        },
+        {
+          "map": "world",
+          "x": 19.5,
+          "y": 33.3,
+          "z": -1069.2
+        },
+        {
+          "map": "world",
+          "x": 1.9,
+          "y": 34.1,
+          "z": -1058
+        },
+        {
+          "map": "world",
+          "x": 55.5,
+          "y": 36,
+          "z": -1049.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Nobleman's Residence",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 25.9,
+          "y": 52.2,
+          "z": -966.7
+        },
+        {
+          "map": "world",
+          "x": 24.6,
+          "y": 42.2,
+          "z": -1017.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium). From the inside, it opens without a key.",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium). From the inside, it opens without a key.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Observer's Quarters",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 69.5,
+          "y": 35.1,
+          "z": -1054.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Observer's Key",
+              "address": "observers-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard). The Observer's Key opens it too.",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need the Observer's Key or a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime, even with the key.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Osoga Residence",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.2,
+          "y": 50,
+          "z": -988.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Shoksu's Key",
+              "address": "shoksus-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked from midnight to 6:00 (Medium). Shoksu's Key opens it too. From the inside, it opens without a key.",
+          "short": "Locked midnight to 6:00",
+          "of": "itself",
+          "where": "Locked from midnight to 6:00 (Medium)",
+          "opens": "You need Shoksu's Key or a lockpick (Medium). From the inside, it opens without a key.",
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime, even with the key.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Sako Fish Hut",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -2.8,
+          "y": 32.8,
+          "z": -1085.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Sazziad Barracks",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 114.2,
+          "y": 42.4,
+          "z": -1107.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Shuncho General Store",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 24.9,
+          "y": 40,
+          "z": -1037.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked from midnight to 6:00 (Medium). From the inside, it opens without a key.",
+          "short": "Locked midnight to 6:00",
+          "of": "itself",
+          "where": "Locked from midnight to 6:00 (Medium)",
+          "opens": "You need a lockpick (Medium). From the inside, it opens without a key.",
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Takeo Fish Hut",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -4.1,
+          "y": 33.2,
+          "z": -1073.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Beacon",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 94.6,
+          "y": 40.8,
+          "z": -1104.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 0.7,
+          "y": 30.8,
+          "z": -1111.9
+        },
+        {
+          "map": "world",
+          "x": 60.4,
+          "y": 47.5,
+          "z": -998
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Lightkeeper's Home",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 104.6,
+          "y": 41.3,
+          "z": -1087.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Viridian Flame Inn",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 56.5,
+          "y": 43.5,
+          "z": -998.9
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Aia Moramoa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Aia Moramoa",
+        "address": "aia-moramoa"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Artisan Ayarva",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.5,
+          "y": 33,
+          "z": -1060.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Artisan Ayarva",
+        "address": "artisan-ayarva"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Begari qul Begari",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 71.4,
+          "y": 48.8,
+          "z": -996.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Begari qul Begari",
+        "address": "begari-qul-begari"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Ein Yoshihaida",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 61.1,
+          "y": 46.2,
+          "z": -981.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Ein Yoshihaida",
+        "address": "ein-yoshihaida"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Eman qul Rasharut",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Eman qul Rasharut",
+        "address": "eman-qul-rasharut"
+      },
+      "forms": [
+        "Level 6"
+      ]
+    },
+    {
+      "name": "Enakashu Sako",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Enakashu Sako",
+        "address": "enakashu-sako"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Fisherman",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": 65.4,
+          "y": 44.7,
+          "z": -973.7
+        },
+        {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        },
+        {
+          "map": "world",
+          "x": 61.1,
+          "y": 46.2,
+          "z": -981.6
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Fisherman",
+        "address": "fisherman"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Fishmonger Payana",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 66.1,
+          "y": 46.2,
+          "z": -976.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Fishmonger Payana",
+        "address": "fishmonger-payana"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Fishmonger Yungi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 61.1,
+          "y": 46.2,
+          "z": -981.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Fishmonger Yungi",
+        "address": "fishmonger-yungi"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Fujimaru Moramoa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 57.8,
+          "y": 44.1,
+          "z": -996.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Fujimaru Moramoa",
+        "address": "fujimaru-moramoa"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Guro",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 46.5,
+          "y": 38.7,
+          "z": -1037.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Guro",
+        "address": "guro"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Jazemae Shuncho",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Jazemae Shuncho",
+        "address": "jazemae-shuncho"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Khosh qul Zesh",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.5,
+          "y": 43,
+          "z": -1102.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Khosh qul Zesh",
+        "address": "khosh-qul-zesh"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Khosh qul Zesh",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 99.1,
+          "y": 40.7,
+          "z": -1102.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once Metalsmith Sagyo has talked to you after the explosion in the quest \"Dying Light\".",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "until",
+            "clause": "Metalsmith Sagyo has talked to you after the explosion in the quest \"Dying Light\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Khosh qul Zesh",
+        "address": "khosh-qul-zesh"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Khosh qul Zesh",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 34.7,
+          "y": 38.9,
+          "z": -1032.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once Khosh has left the Beacon after your warning in the quest \"Dying Light\".",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "until",
+            "clause": "Khosh has left the Beacon after your warning in the quest \"Dying Light\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Khosh qul Zesh",
+        "address": "khosh-qul-zesh"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Kiyasodan Osoga",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 9.6,
+          "y": 46.9,
+          "z": -989.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Kiyasodan Osoga",
+        "address": "kiyasodan-osoga"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Kiyonori Takeo",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Kiyonori Takeo",
+        "address": "kiyonori-takeo"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Masetake Sako",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Masetake Sako",
+        "address": "masetake-sako"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Metalsmith Sagyo",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.5,
+          "y": 33.1,
+          "z": -1059.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Metalsmith Sagyo",
+        "address": "metalsmith-sagyo"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Nanami Osoga",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 20.5,
+          "y": 49.6,
+          "z": -985.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Nanami Osoga",
+        "address": "nanami-osoga"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Nobleman",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": 28,
+          "y": 41.4,
+          "z": -1012.7
+        },
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        },
+        {
+          "map": "world",
+          "x": 28.6,
+          "y": 51,
+          "z": -970.6
+        }
+      ],
+      "conditions": [],
+      "most": 4,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Nobleman",
+        "address": "nobleman"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Observer Arayim",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 69.3,
+          "y": 34.9,
+          "z": -1059.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Observer Arayim",
+        "address": "observer-arayim"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Sazziad Merchant",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 42.3,
+          "y": 33.5,
+          "z": -1109.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Merchant",
+        "address": "sazziad-merchant"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Sazziad Port Guard",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 47.9,
+          "y": 41.5,
+          "z": -1004.8
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 15,
+        "to": 15
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Port Guard",
+        "address": "sazziad-port-guard"
+      },
+      "forms": [
+        "Level 15"
+      ]
+    },
+    {
+      "name": "Sazziad Worker",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 33.2,
+          "y": 33.4,
+          "z": -1115.8
+        },
+        {
+          "map": "world",
+          "x": 42.8,
+          "y": 33.3,
+          "z": -1114.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Worker",
+        "address": "sazziad-worker"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Starmapper Sinae",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 77.2,
+          "y": 36.5,
+          "z": -1080.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Starmapper Sinae",
+        "address": "starmapper-sinae"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Thorne Abazar",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Thorne Abazar",
+        "address": "thorne-abazar"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Toyoshi Seiesnsui",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 80.2,
+          "y": 45.3,
+          "z": -970.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Toyoshi Seiesnsui",
+        "address": "toyoshi-seiesnsui"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Traveling Merchant",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Traveling Merchant",
+        "address": "traveling-merchant"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Tsubaki Blademaster Kenza",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 20,
+        "to": 20
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Tsubaki Blademaster Kenza",
+        "address": "tsubaki-blademaster-kenza"
+      },
+      "forms": [
+        "Level 20"
+      ]
+    },
+    {
+      "name": "Tsubaki Warhand Rosanjin",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Tsubaki Warhand Rosanjin",
+        "address": "tsubaki-warhand-rosanjin"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Yoichi Shuncho",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Yoichi Shuncho",
+        "address": "yoichi-shuncho"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Yugen the Silk",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 81.8,
+          "y": 45.2,
+          "z": -965.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Yugen the Silk",
+        "address": "yugen-the-silk"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Tame Yanaki",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 86.2,
+          "y": 43,
+          "z": -986.4
+        },
+        {
+          "map": "world",
+          "x": 86.7,
+          "y": 43,
+          "z": -996.3
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Giant Creature",
+      "where": "Southwest of Akaga",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -78.5,
+          "y": 42.9,
+          "z": -1078.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Giant Creature",
+        "address": "giant-creature"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "quest": "Beneath the Beacon's Glow",
+      "from": "Khosh qul Zesh",
+      "page": {
+        "kind": "person",
+        "name": "Khosh qul Zesh",
+        "address": "khosh-qul-zesh"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.5,
+          "y": 43,
+          "z": -1102.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Disenchanted",
+      "from": "Eman qul Rasharut",
+      "page": {
+        "kind": "person",
+        "name": "Eman qul Rasharut",
+        "address": "eman-qul-rasharut"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Dying Light",
+      "from": "Metalsmith Sagyo",
+      "page": {
+        "kind": "person",
+        "name": "Metalsmith Sagyo",
+        "address": "metalsmith-sagyo"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.5,
+          "y": 33.1,
+          "z": -1059.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "The Caravan's New Clothes",
+      "from": "Yugen the Silk",
+      "page": {
+        "kind": "person",
+        "name": "Yugen the Silk",
+        "address": "yugen-the-silk"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 81.8,
+          "y": 45.2,
+          "z": -965.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [
+    {
+      "merchant": "Artisan Ayarva",
+      "page": {
+        "kind": "person",
+        "name": "Artisan Ayarva",
+        "address": "artisan-ayarva"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.5,
+          "y": 33,
+          "z": -1060.3
+        }
+      ],
+      "sells": [
+        "Jewelry"
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "needs",
+          "text": "Sells to you only until you complete \"Beneath the Beacon's Glow\".",
+          "short": "Until the end of Beneath the Beacon's Glow",
+          "ask": null,
+          "until": "Beneath the Beacon's Glow"
+        }
+      ]
+    },
+    {
+      "merchant": "Fisherman",
+      "page": {
+        "kind": "person",
+        "name": "Fisherman",
+        "address": "fisherman"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 61.1,
+          "y": 46.2,
+          "z": -981.6
+        }
+      ],
+      "sells": [
+        "Food"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Fishmonger Payana",
+      "page": {
+        "kind": "person",
+        "name": "Fishmonger Payana",
+        "address": "fishmonger-payana"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 66.1,
+          "y": 46.2,
+          "z": -976.6
+        }
+      ],
+      "sells": [
+        "Food"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Fishmonger Yungi",
+      "page": {
+        "kind": "person",
+        "name": "Fishmonger Yungi",
+        "address": "fishmonger-yungi"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 61.1,
+          "y": 46.2,
+          "z": -981.6
+        }
+      ],
+      "sells": [
+        "Food"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Fujimaru Moramoa",
+      "page": {
+        "kind": "person",
+        "name": "Fujimaru Moramoa",
+        "address": "fujimaru-moramoa"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 57.8,
+          "y": 44.1,
+          "z": -996.6
+        }
+      ],
+      "sells": [
+        "Drinks"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Metalsmith Sagyo",
+      "page": {
+        "kind": "person",
+        "name": "Metalsmith Sagyo",
+        "address": "metalsmith-sagyo"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.5,
+          "y": 33.1,
+          "z": -1059.7
+        }
+      ],
+      "sells": [
+        "Weapons",
+        "Armor",
+        "Arrows"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Sazziad Merchant",
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Merchant",
+        "address": "sazziad-merchant"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 42.3,
+          "y": 33.5,
+          "z": -1109.6
+        }
+      ],
+      "sells": [
+        "Armor",
+        "Potions",
+        "Jewelry",
+        "Perfumes"
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "merchant": "Yoichi Shuncho",
+      "page": {
+        "kind": "person",
+        "name": "Yoichi Shuncho",
+        "address": "yoichi-shuncho"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 17.8,
+          "y": 44.8,
+          "z": -1036.1
+        }
+      ],
+      "sells": [
+        "Potions",
+        "Jewelry",
+        "Miscellaneous",
+        "Recipes",
+        "Slates",
+        "Throwing potions",
+        "Armor",
+        "Staves"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Yugen the Silk",
+      "page": {
+        "kind": "person",
+        "name": "Yugen the Silk",
+        "address": "yugen-the-silk"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 81.8,
+          "y": 45.2,
+          "z": -965.5
+        }
+      ],
+      "sells": [
+        "Clothing"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "Incident Report - Broken Equipment",
+        "address": "incident-report-broken-equipment"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 0,
+      "kind": "person",
+      "from": "Tsubaki Warhand Rosanjin",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Tsubaki Warhand Rosanjin",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Berserk Tide Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 87.9,
+          "y": 77.5,
+          "z": -993.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Only there from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Strange Package",
+        "address": "strange-package"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "gift",
+      "from": "Strange Bag",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.9,
+          "y": 35.8,
+          "z": -1045.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Observer's Key",
+              "address": "observers-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard). Opening it is a crime. The Observer's Key opens it too.",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need the Observer's Key or a lockpick (Hard). Opening it is a crime.",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": true
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Akaga House Key",
+        "address": "akaga-house-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "gift",
+      "from": "Kiyasodan Osoga",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 9.6,
+          "y": 46.9,
+          "z": -989.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs a reputation of Loved or better with Akaga. You don't need that once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "A reputation of Loved or better with Akaga, or the quest \"Beneath the Beacon's Glow\"",
+          "items": [],
+          "factions": [
+            "Akaga"
+          ],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "ask": null,
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "You hand over 8,000 Diyuul.",
+          "short": "Hand over 8,000 Diyuul",
+          "kind": "needs",
+          "ask": {
+            "form": "gives",
+            "words": "8,000 Diyuul",
+            "isEither": false
+          },
+          "until": null
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Observer's Key",
+        "address": "observers-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "person",
+      "from": "Observer Arayim",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 69.3,
+          "y": 34.9,
+          "z": -1059.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Observer Arayim",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shoksu's Key",
+        "address": "shoksus-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 9.5,
+          "y": 50.6,
+          "z": -989.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 2,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Blade of the Sacred Ogobi",
+        "address": "blade-of-the-sacred-ogobi"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 100,
+      "kind": "person",
+      "from": "Metalsmith Sagyo",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.5,
+          "y": 33.1,
+          "z": -1059.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Metalsmith Sagyo",
+          "kind": "kill",
+          "text": "Metalsmith Sagyo carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dagger of Gunozabyu's Blessings",
+        "address": "dagger-of-gunozabyus-blessings"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 75,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 25.5,
+          "y": 52.6,
+          "z": -957.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Medium). Opening it is a crime.",
+          "short": "Behind a locked door (Medium)",
+          "of": "door",
+          "where": "Behind a locked door (Medium)",
+          "opens": "You need a lockpick (Medium). Opening it is a crime.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Navarakanlu Land Rights Treaty",
+        "address": "navarakanlu-land-rights-treaty"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 10.9,
+          "y": 36.1,
+          "z": -988.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Shoksu's Key",
+              "address": "shoksus-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind two doors. One is only locked from midnight to 6:00. The other one is always locked (Medium). Opening it is a crime. Shoksu's Key opens it too.",
+          "short": "Behind two doors",
+          "of": "door",
+          "where": "Behind two doors",
+          "opens": "One is only locked from midnight to 6:00. The other one is always locked (Medium). Opening it is a crime. Shoksu's Key opens it too.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Password",
+        "address": "password"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "gift",
+      "from": "Eman qul Rasharut",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": null,
+          "during": "Disenchanted"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Weathered note",
+        "address": "weathered-note"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "person",
+      "from": "Khosh qul Zesh",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.5,
+          "y": 43,
+          "z": -1102.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Khosh qul Zesh",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Where To Look",
+        "address": "where-to-look"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.8,
+          "y": 40.4,
+          "z": -1031.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shrine Offering",
+        "address": "shrine-offering"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "container",
+      "from": "Basket",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 47,
+          "y": 38.2,
+          "z": -1038.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Plates Left Bare"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Plates Left Bare\".",
+          "short": "Quest: Plates Left Bare",
+          "moment": null,
+          "during": "Plates Left Bare"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yugen's Contract",
+        "address": "yugens-contract"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": "Yugen the Silk",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 81.8,
+          "y": 45.2,
+          "z": -965.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "The Caravan's New Clothes"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"The Caravan's New Clothes\".",
+          "short": "Quest: The Caravan's New Clothes",
+          "moment": null,
+          "during": "The Caravan's New Clothes"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -5.6,
+          "y": 31.5,
+          "z": -1094.4
+        },
+        {
+          "map": "world",
+          "x": 30.7,
+          "y": 20.1,
+          "z": -1097.5
+        },
+        {
+          "map": "world",
+          "x": 35.9,
+          "y": 20.1,
+          "z": -1100.2
+        },
+        {
+          "map": "world",
+          "x": 70,
+          "y": 40.1,
+          "z": -1035.5
+        },
+        {
+          "map": "world",
+          "x": 38.2,
+          "y": 51.8,
+          "z": -963
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 7.6,
+          "y": 40.9,
+          "z": -1044.7
+        },
+        {
+          "map": "world",
+          "x": 24.1,
+          "y": 41.7,
+          "z": -1007.5
+        },
+        {
+          "map": "world",
+          "x": 8.5,
+          "y": 49.3,
+          "z": -1003.2
+        },
+        {
+          "map": "world",
+          "x": 75.8,
+          "y": 42.8,
+          "z": -1001.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sargitsu Jelly",
+        "address": "sargitsu-jelly"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 72.7,
+          "y": 43.6,
+          "z": -993.1
+        },
+        {
+          "map": "world",
+          "x": 11.5,
+          "y": 40.1,
+          "z": -1040
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 6 days.",
+          "short": "Back after 6 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Seashell",
+        "address": "seashell"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -1.5,
+          "y": 31.8,
+          "z": -1094.3
+        },
+        {
+          "map": "world",
+          "x": 19.6,
+          "y": 31.9,
+          "z": -1083.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 10,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -10.8,
+          "y": 28.7,
+          "z": -1105.2
+        },
+        {
+          "map": "world",
+          "x": 37,
+          "y": 29.8,
+          "z": -1097.3
+        },
+        {
+          "map": "world",
+          "x": 75.9,
+          "y": 30.1,
+          "z": -1083
+        },
+        {
+          "map": "world",
+          "x": 23.4,
+          "y": 29.2,
+          "z": -1081.7
+        },
+        {
+          "map": "world",
+          "x": 41.4,
+          "y": 25.8,
+          "z": -1118.3
+        },
+        {
+          "map": "world",
+          "x": 20.5,
+          "y": 29.3,
+          "z": -1083.8
+        },
+        {
+          "map": "world",
+          "x": 31.2,
+          "y": 26.3,
+          "z": -1118.3
+        },
+        {
+          "map": "world",
+          "x": 33.2,
+          "y": 24.6,
+          "z": -1118.1
+        },
+        {
+          "map": "world",
+          "x": 38.7,
+          "y": 21.8,
+          "z": -1118
+        },
+        {
+          "map": "world",
+          "x": 37,
+          "y": 27.6,
+          "z": -1107.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "South of Akaga",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 19.6,
+          "y": 20.2,
+          "z": -1173.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 7,
+      "spots": [
+        {
+          "map": "world",
+          "x": -5.2,
+          "y": 30.8,
+          "z": -1106.4
+        },
+        {
+          "map": "world",
+          "x": -6.4,
+          "y": 30.8,
+          "z": -1107
+        },
+        {
+          "map": "world",
+          "x": -5.7,
+          "y": 30.8,
+          "z": -1107.1
+        },
+        {
+          "map": "world",
+          "x": 56.6,
+          "y": 43.6,
+          "z": -995.7
+        },
+        {
+          "map": "world",
+          "x": 71.1,
+          "y": 44.7,
+          "z": -993.4
+        },
+        {
+          "map": "world",
+          "x": 71.2,
+          "y": 43.6,
+          "z": -993.8
+        },
+        {
+          "map": "world",
+          "x": 71,
+          "y": 43.6,
+          "z": -992.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": 115.8,
+          "y": 42.4,
+          "z": -1111.5
+        },
+        {
+          "map": "world",
+          "x": 115.3,
+          "y": 42.4,
+          "z": -1112.2
+        },
+        {
+          "map": "world",
+          "x": 114.4,
+          "y": 42.4,
+          "z": -1111.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Medium). Opening it is a crime.",
+          "short": "Behind a locked door (Medium)",
+          "of": "door",
+          "where": "Behind a locked door (Medium)",
+          "opens": "You need a lockpick (Medium). Opening it is a crime.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 57.6,
+          "y": 43.6,
+          "z": -994.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 47,
+          "y": 38.2,
+          "z": -1038.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 17.9,
+          "y": 40.1,
+          "z": -1041.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": 22.5,
+          "y": 43,
+          "z": -1010.2
+        },
+        {
+          "map": "world",
+          "x": 23.6,
+          "y": 42.5,
+          "z": -1011.3
+        },
+        {
+          "map": "world",
+          "x": 21.9,
+          "y": 43,
+          "z": -1010.2
+        },
+        {
+          "map": "world",
+          "x": 24.2,
+          "y": 42.5,
+          "z": -1011.3
+        },
+        {
+          "map": "world",
+          "x": 24.4,
+          "y": 43,
+          "z": -1012.5
+        },
+        {
+          "map": "world",
+          "x": 24,
+          "y": 43.6,
+          "z": -1011.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind two locked doors (Medium, then Very Hard). Opening them is a crime.",
+          "short": "Behind two locked doors (Medium, then Very Hard)",
+          "of": "door",
+          "where": "Behind two locked doors (Medium, then Very Hard)",
+          "opens": "Opening them is a crime.",
+          "level": "Very Hard",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": 20,
+          "y": 40.4,
+          "z": -1042.2
+        },
+        {
+          "map": "world",
+          "x": 9.2,
+          "y": 50.8,
+          "z": -989.3
+        },
+        {
+          "map": "world",
+          "x": 9.7,
+          "y": 51.4,
+          "z": -990.6
+        },
+        {
+          "map": "world",
+          "x": 9.3,
+          "y": 51.9,
+          "z": -989.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": 25.5,
+          "y": 52.6,
+          "z": -956.9
+        },
+        {
+          "map": "world",
+          "x": 16.9,
+          "y": 43.1,
+          "z": -1015.4
+        },
+        {
+          "map": "world",
+          "x": 15.6,
+          "y": 43.1,
+          "z": -1019.7
+        },
+        {
+          "map": "world",
+          "x": 15.6,
+          "y": 44.1,
+          "z": -1019.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Medium). Opening it is a crime.",
+          "short": "Behind a locked door (Medium)",
+          "of": "door",
+          "where": "Behind a locked door (Medium)",
+          "opens": "You need a lockpick (Medium). Opening it is a crime.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 76.5,
+          "y": 36.3,
+          "z": -1051.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [
+            {
+              "name": "Observer's Key",
+              "address": "observers-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard). Opening it is a crime. The Observer's Key opens it too.",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need the Observer's Key or a lockpick (Hard). Opening it is a crime.",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.5,
+          "y": 53.7,
+          "z": -961.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard).",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Medium). Opening it is a crime.",
+          "short": "Behind a locked door (Medium)",
+          "of": "door",
+          "where": "Behind a locked door (Medium)",
+          "opens": "You need a lockpick (Medium). Opening it is a crime.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.3,
+          "y": 41,
+          "z": -1042.3
+        },
+        {
+          "map": "world",
+          "x": 19,
+          "y": 41,
+          "z": -1030.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 24.2,
+          "y": 42.2,
+          "z": -1013.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard).",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind two locked doors (Medium, then Very Hard). Opening them is a crime.",
+          "short": "Behind two locked doors (Medium, then Very Hard)",
+          "of": "door",
+          "where": "Behind two locked doors (Medium, then Very Hard)",
+          "opens": "Opening them is a crime.",
+          "level": "Very Hard",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 87.9,
+          "y": 77.5,
+          "z": -993.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Only there from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 32.6,
+          "y": 75.8,
+          "z": -1019.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 8.1,
+          "y": 35.6,
+          "z": -994.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Shoksu's Key",
+              "address": "shoksus-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind two doors. One is only locked from midnight to 6:00. The other one is always locked (Medium). Opening it is a crime. Shoksu's Key opens it too.",
+          "short": "Behind two doors",
+          "of": "door",
+          "where": "Behind two doors",
+          "opens": "One is only locked from midnight to 6:00. The other one is always locked (Medium). Opening it is a crime. Shoksu's Key opens it too.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Confiscation Lockbox",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 114.7,
+          "y": 42.4,
+          "z": -1110.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard).",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Medium). Opening it is a crime.",
+          "short": "Behind a locked door (Medium)",
+          "of": "door",
+          "where": "Behind a locked door (Medium)",
+          "opens": "You need a lockpick (Medium). Opening it is a crime.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 31.7,
+          "z": -1120.6
+        },
+        {
+          "map": "world",
+          "x": 65.2,
+          "y": 31.7,
+          "z": -1119.7
+        },
+        {
+          "map": "world",
+          "x": 64.2,
+          "y": 31.7,
+          "z": -1119.9
+        },
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 32.4,
+          "z": -1120.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        },
+        {
+          "kind": "away",
+          "text": "Look up, about 11 to 12 m above the paths there.",
+          "short": "about 11 to 12 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 11,
+          "to": 12
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 12.7,
+          "y": 40.1,
+          "z": -1037.1
+        },
+        {
+          "map": "world",
+          "x": 12.9,
+          "y": 40.1,
+          "z": -1038.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 58.7,
+          "y": 44.5,
+          "z": -982.1
+        },
+        {
+          "map": "world",
+          "x": 65.4,
+          "y": 44.5,
+          "z": -979
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 14.5,
+          "y": 35.6,
+          "z": -992.9
+        },
+        {
+          "map": "world",
+          "x": 13.8,
+          "y": 35.6,
+          "z": -993.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Shoksu's Key",
+              "address": "shoksus-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind two doors. One is only locked from midnight to 6:00. The other one is always locked (Medium). Opening it is a crime. Shoksu's Key opens it too.",
+          "short": "Behind two doors",
+          "of": "door",
+          "where": "Behind two doors",
+          "opens": "One is only locked from midnight to 6:00. The other one is always locked (Medium). Opening it is a crime. Shoksu's Key opens it too.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 24.3,
+          "y": 42.3,
+          "z": -1012.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind two locked doors (Medium, then Very Hard). Opening them is a crime.",
+          "short": "Behind two locked doors (Medium, then Very Hard)",
+          "of": "door",
+          "where": "Behind two locked doors (Medium, then Very Hard)",
+          "opens": "Opening them is a crime.",
+          "level": "Very Hard",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Magically Reinforced Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 71.4,
+          "y": 35.1,
+          "z": -1047.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Alteration Magic 70.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Alteration Magic 70.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [
+            {
+              "name": "Observer's Key",
+              "address": "observers-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard). Opening it is a crime. The Observer's Key opens it too.",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need the Observer's Key or a lockpick (Hard). Opening it is a crime.",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Public Storage Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 30.9,
+          "y": 40.1,
+          "z": -1026.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Trade Goods",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 23.4,
+          "y": 40.1,
+          "z": -1034.1
+        },
+        {
+          "map": "world",
+          "x": 23.4,
+          "y": 40.9,
+          "z": -1034.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard).",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "display",
+          "text": "Shop stock, so taking it is stealing.",
+          "short": "Shop goods, theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Trade Goods",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 23,
+          "y": 40.1,
+          "z": -1038.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Easy).",
+          "short": "Locked (Easy)",
+          "of": "itself",
+          "where": "Locked (Easy)",
+          "opens": "You need a lockpick (Easy).",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "display",
+          "text": "Shop stock, so taking it is stealing.",
+          "short": "Shop goods, theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Trade Goods",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 23.9,
+          "y": 40.1,
+          "z": -1038.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "display",
+          "text": "Shop stock, so taking it is stealing.",
+          "short": "Shop goods, theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "Southwest of Akaga",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -35.4,
+          "y": 22.9,
+          "z": -1182.8
+        },
+        {
+          "map": "world",
+          "x": -39.1,
+          "y": 22.7,
+          "z": -1182.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "West of Akaga",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -38.7,
+          "y": 66.5,
+          "z": -1014.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Southwest of Akaga",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -40.7,
+          "y": 20,
+          "z": -1181.7
+        },
+        {
+          "map": "world",
+          "x": -35.4,
+          "y": 19.9,
+          "z": -1180.9
+        },
+        {
+          "map": "world",
+          "x": -41,
+          "y": 20,
+          "z": -1180.4
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

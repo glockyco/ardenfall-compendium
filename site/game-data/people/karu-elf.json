@@ -1,0 +1,952 @@
+{
+  "kind": "person",
+  "address": "karu-elf",
+  "name": "Karu Elf",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -477.5,
+          "y": 45.4,
+          "z": -97.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -288.6,
+          "y": 36.4,
+          "z": -643.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Karu Elf",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Hakiya Wazumo Plantation",
+      "address": "hakiya-wazumo-plantation"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 2 Karu Elves",
+    "others": [
+      "You meet them in the Hakiya Wazumo Plantation and in the Pagitulo Aquafields.",
+      "One lives with the Ogobi Farmer."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Robes",
+        "address": "robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Karu Elf",
+          "kind": "kill",
+          "text": "A Karu Elf wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shoes",
+        "address": "shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Karu Elf",
+          "kind": "kill",
+          "text": "A Karu Elf wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Karu Elf",
+          "kind": "kill",
+          "text": "A Karu Elf wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Cuirass",
+        "address": "suromi-fisher-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Karu Elf",
+          "kind": "kill",
+          "text": "A Karu Elf wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Karu Elf",
+          "kind": "kill",
+          "text": "A Karu Elf wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Karu Elf",
+          "kind": "kill",
+          "text": "A Karu Elf wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Basket",
+        "address": "basket"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Karu Elf",
+          "kind": "kill",
+          "text": "A Karu Elf wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": "Woman in the Hakiya Wazumo Plantation",
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "A new face! I hope you're more interesting than these stupid slaves.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Isn't it obvious? I'm the plantation master's daughter. Or do you see any other young, well-dressed, beautiful women around? Who did you think I was, some stupid worker?",
+                      "isAct": false
+                    },
+                    {
+                      "text": "She rolls her eyes.",
+                      "isAct": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You seem eager for entertainment. Not much to do here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Not much at all! Father brings me books when he comes back from the city, but they only last me a day or two. I'm too quick at reading... say, did you know there are people who can't read? I tried to get a slave to read my favorite book, but he just looked at it with his big dumb eyes!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I liked the workers we had before better. They at least had some things to talk about. But they took wages and the slaves don't, so they're cheaper. At least we can beat them. It's so funny when they flinch, I just have to glare at them and they think they're in trouble!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Recently, we've had more merchants from the Sazziad Empire coming here. I like them. They tell interesting stories, and usually dress nice. It's so rare to meet people with good fashion sense here. I wish I could go to Norakoji more often, but father doesn't let me.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "You could help out with the work. Certainly less boring than doing nothing.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Work?",
+                              "isAct": false
+                            },
+                            {
+                              "text": "She scoffs.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Like a servant? Don't be ridiculous! I know how to work the machines better than those imbecilic slaves, of course, but my soft hands are far too precious to be wasted on labor.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "You had different workers before?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "She nods.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Educated craftsmen. Not well-read, but at least they could read, unlike the empty-headed buffoons we have now. Father always reminded me to be respectful to them, even though they were far below us.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The good thing about these slaves is that we can treat them with the disdain they deserve. Worthless lot! There's not a single intelligent word out of their mouths, and when we got them they didn't even know how to work our machines. It took a lot of beatings before father managed to drill it into them.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Sometimes I wish I could beat some eloquence into their heads, but it feels like they only get dumber the more I hit them.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "You get a lot of Sazziad merchants down here?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "cases",
+                      "cases": [
+                        {
+                          "when": null,
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Some. I think they found out we sell the best quality Wazumo silk here and want to bring it back home to make beautiful garments from. Have you seen what Sazziad women wear? It's so elegant! I love their flowing fabrics and their thin sandals and all the jewelry they wear!",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Father says he'll buy me lots of Sazziad jewelry when his next deal comes through. I'm so excited! That's gonna make me the best-dressed woman in all of Gan! They'll envy me even in Norakoji!",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "when": "If you're a Nayyar Elf (Sand Elf)",
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Some. Are you a merchant too? Talk to father if you want to buy our silk. And please give him some trinkets from your homeland! Almost nobody out here has Sazziad things, it makes us so special when the merchants gift us some!",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Everyone always complains about the Sazziad invading our lands and tainting our culture, but I think you Nayyar are pretty nice. Those other people are just jealous they can't afford your exotic imports. Commoners are always jealous of everything. It's not our fault we're better than them!",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Why doesn't your father let you go to Norakoji?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He says it's dangerous there, especially with all the immigrants outside the city walls. Lots of criminals around. Gangs that abduct young women like me to sell them into slavery. I've never seen anything like that when I went to Norakoji.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I think father is just worried because no other women are as beautiful as me, so they're always jealous and disrespectful. Last time I went to Norakoji, some ugly commoner called me a sellout and spat on my feet. My feet!",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I paid someone to hunt her down and beat her up, but he couldn't find her. Of course, I threw that shoe away immediately and bought a new one. Disgusting commoner spit. Who do they think they are, treating their betters like that?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "It's refreshing to meet someone who appreciates our culture. Everyone else in these lands seems to despise it.",
+                      "needs": [
+                        "Needs a Nayyar Elf (Sand Elf) character."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The poor dislike what they can't afford. We can afford Sazziad imports, so we like them!",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Her eyes glance down, staring at her feet; her cheeks flush red.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "I know what it's like. When I accompany my father on his business trips and we ride through a village. The envious glances we get from the commoners, as if they were eager to strip us of everything we have.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "That's why we must be so harsh in their treatment. They're like wild animals. Avoid their dens if you care about your things. Meet only with rich Karu like us. Even the ones who dislike your kind will show you good manners, because us higher-born know how to behave.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Why are you so rough on the slaves?",
+              "needs": []
+            }
+          ],
+          "after": "You seem eager for entertainment. Not much to do here?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Because they're stupid! And boring! And some of them mutter weird chants while they work, doubtlessly some sinister bone charmer stuff. Those are creepy. I only beat them with a stick, don't dare touch them with my hands.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "There's one slave who likes to tend to the Wazumo. He's really stupid, but I don't hate him. I caught him eating slop once, like some disgusting animal. Gave him a push and he fell face first into the slop pile. I had to laugh when he looked at me with that dirty face, and then he laughed too! That was funny, so I like him now.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "But there's one woman I don't like at all. She's always complains about how bad she has it here. What does she expect? She's a lowly slave, she should be happy we give her food and shelter! Out in the wild she'd be eaten by beasts or killed by bandits.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "She doesn't even deserve the little we give her. Father makes her tend the Wazumo because she's too stupid to operate the machines. One time, she almost broke a loom. Luckily, she only broke her fingers. Those aren't worth as much.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I beat her a lot, but that barely helps. She works a little harder right after a beating, but then it's back to being useless. Speaking of... could you go and beat her up for me? I'm too lazy to go out now.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "She shows you a grin.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Make sure you tell her it's from me!",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "I'm not going to beat a slave for you.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "She rolls her eyes, annoyed.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Pffsh! You're no fun.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Anything to make the useless wretch work a little harder.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I'm glad you see it that way, too. I'll put in a good word with father if you manage to make her work harder!",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Sounds fun! I'll give her a good beating for you, just you watch.",
+                      "needs": [
+                        "Needs the Brute trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Oh, I'll be sure to watch! Maybe I can learn some new techniques from you!",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "In my experience, servants are better motivated by gentle encouragement than brute force.",
+                      "needs": [
+                        "Needs the Aristocrat trait."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Then where you're from, servants are of better stock than ours.",
+                              "isAct": false
+                            },
+                            {
+                              "text": "She rolls her eyes.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "You don't get it. Just forget I said anything.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": null,
+  "home": null,
+  "closed": []
+}

@@ -1,0 +1,1382 @@
+{
+  "kind": "spell",
+  "address": "ice-spike",
+  "name": "Ice Spike",
+  "addition": null,
+  "icon": {
+    "sha256": "2d243ba23e4900b1001432e88bafbcdaee900384fc00fb60a0c4dd4335df87ea",
+    "tint": "#72cfffff"
+  },
+  "skill": "Elemental Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Ragged Stave of Icicle",
+        "address": "ragged-stave-of-icicle"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 7.1 Frost Damage on Hit. Slows down and applies 5 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 1
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  3.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 10,
+      "cooldown": 0.7,
+      "minimumSkill": 1,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern",
+          "region": null,
+          "entrances": [
+            {
+              "place": "Near the start of the game",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -372.5,
+                "y": 36.5,
+                "z": -1098.2
+              }
+            },
+            {
+              "place": "Bisawa",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -284.2,
+                "y": 31.2,
+                "z": -1086.7
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2614.7,
+            "y": 34.2,
+            "z": -727.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it in the Katsowa Coastal Cavern.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 7.1 Frost Damage on Hit. Slows down and applies 5.7 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  4
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 12,
+      "cooldown": 0.7,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Southeast of the Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -425.4,
+            "y": 77.9,
+            "z": -1018.5
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw southeast of the Shattered Sanctum drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Southeast of the Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Ice Spike",
+        "address": "slate-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 9.4 Frost Damage on Hit. Slows down and applies 7.2 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  6.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Hiamo",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -217.6,
+            "y": 35.3,
+            "z": -1122.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 4
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5177,
+            "to": 0.5177
+          },
+          "any": 0.5177
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Hiamo sells it for 62 Diyuul in Bisawa, with a 52% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5177,
+            "to": 0.5177
+          },
+          "any": 0.5177
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Ice Spike",
+        "address": "scroll-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 11 Frost Damage on Hit. Slows down and applies 9.3 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  8
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  6.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern",
+          "region": null,
+          "entrances": [
+            {
+              "place": "Near the start of the game",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -372.5,
+                "y": 36.5,
+                "z": -1098.2
+              }
+            },
+            {
+              "place": "Bisawa",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -284.2,
+                "y": 31.2,
+                "z": -1086.7
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2578.1,
+            "y": 37.5,
+            "z": -884.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 5,
+          "to": 5
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it in the Katsowa Coastal Cavern.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 11 Frost Damage on Hit. Slows down and applies 9.3 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  8
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  6.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 14,
+      "cooldown": 0.7,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins",
+          "region": "Arawasi Crags",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 18.4,
+            "y": 62.7,
+            "z": -586.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Asagyashu Arohari Ruins drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Ice Spike",
+        "address": "slate-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 14 Frost Damage on Hit. Slows down and applies 12 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  8
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "shop",
+        "from": "Merchant",
+        "page": null,
+        "place": {
+          "name": "Traveling Caravan",
+          "address": "traveling-caravan-west-of-pagitulo-aquafields",
+          "region": "Arawasi Crags",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -376.5,
+            "y": 38.4,
+            "z": -626.5
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 2,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0625,
+            "to": 0.0625
+          },
+          "any": 0.0625
+        },
+        "price": 125,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "A merchant sells it for 125 Diyuul at the Traveling Caravan, with a 6% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Traveling Caravan",
+          "address": "traveling-caravan-west-of-pagitulo-aquafields"
+        },
+        "price": 125,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0625,
+            "to": 0.0625
+          },
+          "any": 0.0625
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Ice Spike",
+        "address": "scroll-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 14 Frost Damage on Hit. Slows down and applies 13 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -524,
+            "y": 39.9,
+            "z": -908.4
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0221,
+            "to": 0.0221
+          },
+          "any": 0.0221
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 2% chance to find it in a chest in the Shattered Sanctum.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0221,
+            "to": 0.0221
+          },
+          "any": 0.0221
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 14 Frost Damage on Hit. Slows down and applies 13 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 28,
+      "cooldown": 0.7,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Outlaw Hideout",
+          "address": "outlaw-hideout",
+          "region": null,
+          "entrances": [
+            {
+              "place": "Northeast of Shuko-Yan",
+              "address": "shuko-yan",
+              "spot": {
+                "map": "world",
+                "x": -195.7,
+                "y": 41.1,
+                "z": -165.6
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": -2340.1,
+            "y": 11.8,
+            "z": 3157.2
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Outlaw Hideout drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Outlaw Hideout",
+          "address": "outlaw-hideout"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Ice Spike",
+        "address": "slate-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 21 Frost Damage on Hit. Slows down and applies 17 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 40
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  12
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 4,
+      "minimumSkill": 40,
+      "source": {
+        "kind": "shop",
+        "from": "Trader Shono",
+        "page": {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        "place": {
+          "name": "Ishgana",
+          "address": "ishgana",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -246,
+            "y": 47.9,
+            "z": -473.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 2,
+          "to": 4
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1211,
+            "to": 0.1211
+          },
+          "any": 0.1211
+        },
+        "price": 249,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Trader Shono sells it for 249 Diyuul in Ishgana, with a 12% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "price": 249,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1211,
+            "to": 0.1211
+          },
+          "any": 0.1211
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Supreme Ice Spike",
+        "address": "slate-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 28 Frost Damage on Hit. Slows down and applies 26 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 75
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  14
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  13
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 200,
+      "cooldown": 4,
+      "minimumSkill": 75,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "West of Lost Vein",
+          "address": "lost-vein",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -80.3,
+            "y": 51,
+            "z": 103
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.05,
+            "to": 0.05
+          },
+          "any": 0.05
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 5% chance to find it in a chest west of Lost Vein.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "West of Lost Vein",
+          "address": "lost-vein"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.05,
+            "to": 0.05
+          },
+          "any": 0.05
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts short-range ice spikes across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Deals 24 Frost Damage on Hit. Slows down and applies 20 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  17
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  14
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 46,
+      "cooldown": 0.7,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -171.2,
+            "y": 46.3,
+            "z": -48.9
+          },
+          {
+            "map": "world",
+            "x": -149.8,
+            "y": 73.1,
+            "z": -40.7
+          }
+        ],
+        "count": 2,
+        "amount": {
+          "from": 1,
+          "to": 3
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1279,
+            "to": 0.1279
+          },
+          "any": 0.2394
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "appears",
+            "text": "Only there from 20:00 to 4:00.",
+            "short": "20:00 to 4:00",
+            "hours": "20:00 to 4:00",
+            "share": null
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is up to a 29% chance to find it in the 3 chests in the Haneyura Temple of the Flower. Two of them are only there from 20:00 to 4:00, and one is locked (Hard).",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.06556,
+            "to": 0.1279
+          },
+          "any": 0.2893
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

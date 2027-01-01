@@ -49,7 +49,6 @@ export function publishSpells({
         slot: isDouble ? slot : null,
         effects: lines.map(({ text, grows }) => ({ text, grows })),
         manaCost: facts.manaCost ?? 0,
-        manaNeeded: facts.manaNeeded,
         cooldown: facts.cooldown,
         minimumSkill: (facts.skill?.minimum ?? 0) > 0 ? (facts.skill?.minimum ?? null) : null,
         source,

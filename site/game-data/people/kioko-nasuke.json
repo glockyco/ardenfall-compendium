@@ -1,0 +1,719 @@
+{
+  "kind": "person",
+  "address": "kioko-nasuke",
+  "name": "Kioko Nasuke",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -3.1,
+          "y": 46.5,
+          "z": -905
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Kioko Nasuke",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Nasuke Homestead",
+      "address": "nasuke-homestead"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Kioko Nasuke at the Nasuke Homestead",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [
+    {
+      "item": {
+        "name": "Akagian Fabric",
+        "address": "akagian-fabric"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "The Caravan's New Clothes"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"The Caravan's New Clothes\".",
+          "short": "Quest: The Caravan's New Clothes",
+          "moment": null,
+          "during": "The Caravan's New Clothes"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Akagian Fabric",
+        "address": "akagian-fabric"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Yugen's Contract",
+              "address": "yugens-contract"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "You hand over Yugen's Contract.",
+          "short": "Hand over Yugen's Contract",
+          "kind": "needs",
+          "ask": {
+            "form": "gives",
+            "words": "Yugen's Contract",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light",
+            "The Caravan's New Clothes"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Available once you have talked to Kioko Nasuke about the cloth in the quest \"The Caravan's New Clothes\" or the quest \"Dying Light\" is over.",
+          "short": "Quest: Dying Light, The Caravan's New Clothes",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Kioko Nasuke about the cloth in the quest \"The Caravan's New Clothes\" or the quest \"Dying Light\" is over",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Signed Contract",
+        "address": "signed-contract"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Yugen's Contract",
+              "address": "yugens-contract"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "You hand over Yugen's Contract.",
+          "short": "Hand over Yugen's Contract",
+          "kind": "needs",
+          "ask": {
+            "form": "gives",
+            "words": "Yugen's Contract",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light",
+            "The Caravan's New Clothes"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Available once you have talked to Kioko Nasuke about the cloth in the quest \"The Caravan's New Clothes\" or the quest \"Dying Light\" is over.",
+          "short": "Quest: Dying Light, The Caravan's New Clothes",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Kioko Nasuke about the cloth in the quest \"The Caravan's New Clothes\" or the quest \"Dying Light\" is over",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "takes": [
+    {
+      "item": {
+        "name": "Yugen's Contract",
+        "address": "yugens-contract"
+      },
+      "count": 1,
+      "quest": "The Caravan's New Clothes"
+    }
+  ],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Yushisa Silk Robes",
+        "address": "yushisa-silk-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kioko Nasuke",
+          "kind": "kill",
+          "text": "Kioko Nasuke wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yushisa Silk Shoes",
+        "address": "yushisa-silk-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kioko Nasuke",
+          "kind": "kill",
+          "text": "Kioko Nasuke wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Basket",
+        "address": "basket"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kioko Nasuke",
+          "kind": "kill",
+          "text": "Kioko Nasuke wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "The Caravan's New Clothes",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I see the tides have carried in a new vagabond. What washes you ashore the cliffs of Akaga, stranger?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Akaga is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah, [your name]. What can I do for you?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Speak or be on your way.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Tell me more about Buwanag.",
+              "needs": []
+            }
+          ],
+          "after": "What is this place?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I don't know much about him. He's a Bone Charmer, that much is certain. His name gives it away. Doesn't like the town very much - I can relate.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "But he doesn't want to return to his home either, so I let him stay on the property. I give him a few coins for keeping the paddies. I've really come to appreciate his help. Our work would be much harder without him.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What is this place?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It's our humble homestead. My husband and I tend to the fields every day to keep ourselves fed and have enough surplus to trade away for coin.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Buwanag helps us with the fieldwork. He's quite good at it, I must say. I'm glad we decided to let him stay.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with her is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A simple homestead. We grow our own food and make our own tools.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "We have no Diyuul, so if you're some sort of thief, you'll have better luck down at the port.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What is it you do?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I make high-quality clothing for the laborers of Akaga - breathable and light. I weave it myself, right here at the homestead.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with her is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I'm a weaver of fabric.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I don't think you need to know anything more. Now please, take your leave. I don't feel comfortable with your kind around.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Nasuke Homestead",
+          "address": "nasuke-homestead"
+        },
+        "spot": {
+          "map": "world",
+          "x": 5.4,
+          "y": 52,
+          "z": -913.8
+        },
+        "ground": {
+          "x": 5.4,
+          "z": -913.8,
+          "radius": null,
+          "corners": [
+            {
+              "x": -0.9,
+              "z": -920.9
+            },
+            {
+              "x": 11.7,
+              "z": -920.9
+            },
+            {
+              "x": 11.7,
+              "z": -906.8
+            },
+            {
+              "x": -0.9,
+              "z": -906.8
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Nasuke Homestead",
+          "address": "nasuke-homestead"
+        },
+        "spot": {
+          "map": "world",
+          "x": -3.1,
+          "y": 46.5,
+          "z": -905
+        },
+        "ground": {
+          "x": -3.1,
+          "z": -905,
+          "radius": 12,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 5.4,
+      "z": -913.8,
+      "radius": null,
+      "corners": [
+        {
+          "x": -0.9,
+          "z": -920.9
+        },
+        {
+          "x": 11.7,
+          "z": -920.9
+        },
+        {
+          "x": 11.7,
+          "z": -906.8
+        },
+        {
+          "x": -0.9,
+          "z": -906.8
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Shojiro Nasuke",
+        "called": "Shojiro Nasuke"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

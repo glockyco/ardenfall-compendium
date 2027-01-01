@@ -1,0 +1,690 @@
+{
+  "kind": "place",
+  "address": "small-cavern-in-arawasi-crags",
+  "name": "Small Cavern",
+  "addition": "in the Arawasi Crags",
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Small Cavern is north of Akaga in the Arawasi Crags.",
+  "whereabouts": "North of Akaga, in the Arawasi Crags",
+  "about": [],
+  "region": {
+    "kind": "place",
+    "name": "Arawasi Crags",
+    "address": "arawasi-crags"
+  },
+  "centre": {
+    "map": "world",
+    "x": 46.4,
+    "y": 40,
+    "z": -715.7
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Karu Ruin Cave",
+        "address": "karu-ruin-cave"
+      },
+      "where": "South of the Small Cavern",
+      "here": {
+        "map": "world",
+        "x": 66.7,
+        "y": 50.5,
+        "z": -790.8
+      },
+      "there": {
+        "map": "interior",
+        "x": -2714,
+        "y": 68.4,
+        "z": -295.8
+      },
+      "out": {
+        "door": "Karu Ruin Cave",
+        "conditions": []
+      },
+      "in": {
+        "door": "Arawasi Crags",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Sazziad Guard",
+      "where": "Northwest of the Small Cavern",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -6.3,
+          "y": 38,
+          "z": -661
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Sazziad Worker",
+      "where": "Northwest of the Small Cavern",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -6.5,
+          "y": 36.9,
+          "z": -659.8
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Worker",
+        "address": "sazziad-worker"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Red Ogobi",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 47.1,
+          "y": 39,
+          "z": -719.3
+        },
+        {
+          "map": "world",
+          "x": 46.2,
+          "y": 38.9,
+          "z": -707.2
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Duno",
+      "where": "West of the Small Cavern",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -3.7,
+          "y": 37.6,
+          "z": -698.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1,
+          "to": 0.1
+        },
+        "any": 0.1
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Duno",
+        "address": "duno"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "West of the Small Cavern",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -3.7,
+          "y": 37.6,
+          "z": -698.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 5, without an effect"
+      ]
+    },
+    {
+      "name": "Red Ogobi",
+      "where": "Southwest of the Small Cavern",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -39.6,
+          "y": 39.3,
+          "z": -788.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 3, 98 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Potent Shell Amulet of Adrenaline",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 200,
+      "kind": "body",
+      "from": "Elf Skeleton",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 55.7,
+          "y": 38.7,
+          "z": -702.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Small Cavern",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -44.5,
+          "y": 32.8,
+          "z": -775.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look down, about 5 m below the paths there.",
+          "short": "about 5 m below the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "below",
+          "from": 5,
+          "to": 5
+        },
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Small Cavern",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -43.4,
+          "y": 38.4,
+          "z": -755.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen",
+        "address": "pearl-lichen"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Small Cavern",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 13.2,
+          "y": 62.7,
+          "z": -751
+        },
+        {
+          "map": "world",
+          "x": 1.5,
+          "y": 62.3,
+          "z": -750.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sargitsu Jelly",
+        "address": "sargitsu-jelly"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Small Cavern",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -23.8,
+          "y": 37.3,
+          "z": -792.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 6 days.",
+          "short": "Back after 6 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Small Cavern",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -42,
+          "y": 38.3,
+          "z": -755.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of the Small Cavern",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -35.3,
+          "y": 33.2,
+          "z": -669
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Small Cavern",
+      "count": 1,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -11.8,
+          "y": 37.8,
+          "z": -784.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Elf Skeleton",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 55.7,
+          "y": 38.7,
+          "z": -702.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southwest of the Small Cavern",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -1.3,
+          "y": 51.3,
+          "z": -791.3
+        },
+        {
+          "map": "world",
+          "x": 7.3,
+          "y": 64.7,
+          "z": -737.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 12 to 25 m above the paths there.",
+          "short": "about 12 to 25 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 12,
+          "to": 25
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": "Near the Karu Ruin Cave",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 43.2,
+          "y": 49.5,
+          "z": -795.4
+        },
+        {
+          "map": "world",
+          "x": 43.9,
+          "y": 49.7,
+          "z": -795.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

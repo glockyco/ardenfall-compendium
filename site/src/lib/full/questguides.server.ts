@@ -1,4 +1,3 @@
-import { icons } from "#lib/guide/icons.ts";
 import { achievements } from "./achievementlinks.server.ts";
 import type {
   CastLink,
@@ -174,8 +173,7 @@ function partsOf(
       texts: part.texts.map((text) => ({ mark: text.mark, pieces: piecesOf(text) })),
       ...(picture ? { picture: { ...picture, alt: part.alt ?? "" } } : {}),
       spots,
-      // The documents of the Demo are older and don't have it.
-      gets: part.gets ?? [],
+      gets: part.gets,
       parts: areLettered
         ? parts.map((one, index) => ({ ...one, label: `${step}${"abcdefgh".charAt(index)}` }))
         : parts,
@@ -205,9 +203,7 @@ function endingsOf(
     rows: endings.map(({ id, name, facts }) => ({
       id,
       name,
-      icon:
-        achievements.find(({ about }) => about.includes(`/quests/${address}#${id}`))?.icon ??
-        icons[id],
+      icon: achievements.find(({ about }) => about.includes(`/quests/${address}#${id}`))?.icon,
       cells: columns.map((column) => {
         const fact = facts.find(({ label }) => (label ?? "") === column);
         return fact === undefined ? null : piecesOf(fact.value);

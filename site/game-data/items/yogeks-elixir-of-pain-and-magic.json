@@ -1,0 +1,140 @@
+{
+  "kind": "item",
+  "address": "yogeks-elixir-of-pain-and-magic",
+  "name": "Yogek's Elixir of Pain and Magic",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Potion",
+  "icon": {
+    "sha256": "32fafe23cd5e759131ea1ea4a238910c983d8fe9058fa9525afccd6ad0426f05",
+    "tint": "#ff8890ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Yogek's Elixir of Pain and Magic",
+      "label": null,
+      "icon": {
+        "sha256": "32fafe23cd5e759131ea1ea4a238910c983d8fe9058fa9525afccd6ad0426f05",
+        "tint": "#ff8890ff"
+      },
+      "facts": {
+        "description": "Side effects may result in death and misery.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 250,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Reduces Maximum Health by 100% for 45 seconds. Enhances the Intellect attribute by 6 for 45 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    70
+                  ],
+                  "among": null,
+                  "isInverse": true,
+                  "least": null,
+                  "most": 100,
+                  "round": null
+                },
+                null,
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "intelligence",
+            "points": {
+              "by": [
+                0,
+                10
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 45
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Reduce Health",
+            "level": 70,
+            "seconds": 45
+          },
+          {
+            "effect": "Enhance Intelligence",
+            "level": 10,
+            "seconds": 45
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

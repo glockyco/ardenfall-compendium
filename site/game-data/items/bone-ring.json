@@ -1,0 +1,2013 @@
+{
+  "kind": "item",
+  "address": "bone-ring",
+  "name": "Bone Ring",
+  "addition": null,
+  "alsoCalled": [
+    "Bone Ring of Arcane Resistance",
+    "Bone Ring of Calling",
+    "Bone Ring of the Bound",
+    "Bone Ring of the Gravefed",
+    "Bone Ring of Dread",
+    "Bone Ring of Rot",
+    "Bone Ring of the Shroud",
+    "Bone Ring of Soaring Arcane Resistance",
+    "Bone Ring of the Leech",
+    "Bone Ring of the Tavern",
+    "Bone Ring of the Bloodpact"
+  ],
+  "type": "Ring",
+  "icon": {
+    "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "You can find it south of the Yanaki Graveyard.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "South of the Yanaki Graveyard",
+      "address": "yanaki-graveyard"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Bone Ring",
+      "label": "Plain",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "South of the Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -562.1,
+              "y": 53.1,
+              "z": -394.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of Arcane Resistance",
+      "label": "Bone Ring of Arcane Resistance",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": "Simple carvings of an ogobi and dunokuno adorn the on the inside band.",
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": "Magic Protection",
+            "text": "+5 Magic Damage Protection.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Magic Protection"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "reward",
+          "from": "Horn in one's side",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Possible reward, depending on your choices.",
+              "short": "Possible reward",
+              "kind": "reward",
+              "when": "choice"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1429,
+              "to": 0.1429
+            },
+            "any": 0.1429
+          },
+          "price": 312,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "later",
+              "text": "Moves here once you have talked to him near the start of the game.",
+              "short": "After you talk to him near the start of the game",
+              "moment": {
+                "relation": "after",
+                "clause": "you have talked to him near the start of the game",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1814,
+              "to": 0.1814
+            },
+            "any": 0.1814
+          },
+          "price": 312,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of Calling",
+      "label": "Bone Ring of Calling",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 250,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": "Enhance Conjuration",
+            "text": "Enhances the Conjuring Magic skill by 5.",
+            "grows": null
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "conjuring_magic",
+            "points": {
+              "by": [
+                5
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Enhance Conjuration"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1429,
+              "to": 0.1429
+            },
+            "any": 0.1429
+          },
+          "price": 780,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "later",
+              "text": "Moves here once you have talked to him near the start of the game.",
+              "short": "After you talk to him near the start of the game",
+              "moment": {
+                "relation": "after",
+                "clause": "you have talked to him near the start of the game",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1814,
+              "to": 0.1814
+            },
+            "any": 0.1814
+          },
+          "price": 780,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of the Bound",
+      "label": "Bone Ring of the Bound",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 250,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "When Hit",
+            "from": "Sacrificial Feed Summon",
+            "text": "Adds 2 seconds of lifetime to your summoned companions.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Sacrificial Feed Summon"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1429,
+              "to": 0.1429
+            },
+            "any": 0.1429
+          },
+          "price": 780,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "later",
+              "text": "Moves here once you have talked to him near the start of the game.",
+              "short": "After you talk to him near the start of the game",
+              "moment": {
+                "relation": "after",
+                "clause": "you have talked to him near the start of the game",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1814,
+              "to": 0.1814
+            },
+            "any": 0.1814
+          },
+          "price": 780,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of the Gravefed",
+      "label": "Bone Ring of the Gravefed",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 250,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "When Hit",
+            "from": "Sacrificial Feed Dead",
+            "text": "Adds 2 seconds of lifetime to your necromanced companions.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Sacrificial Feed Dead"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1429,
+              "to": 0.1429
+            },
+            "any": 0.1429
+          },
+          "price": 780,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "later",
+              "text": "Moves here once you have talked to him near the start of the game.",
+              "short": "After you talk to him near the start of the game",
+              "moment": {
+                "relation": "after",
+                "clause": "you have talked to him near the start of the game",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1814,
+              "to": 0.1814
+            },
+            "any": 0.1814
+          },
+          "price": 780,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of Dread",
+      "label": "Bone Ring of Dread",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 450,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "When Hit",
+            "from": "Dread",
+            "text": "15% chance to terrify the attacker.",
+            "grows": null
+          },
+          {
+            "when": "When Hit",
+            "from": "Dread",
+            "text": "Makes the target run away for 3 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Dread"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Merchant",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.7,
+              "y": 40.8,
+              "z": -587.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08333,
+              "to": 0.08333
+            },
+            "any": 0.08333
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05478,
+              "to": 0.05478
+            },
+            "any": 0.05478
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of Rot",
+      "label": "Bone Ring of Rot",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 450,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "When Hit, wounds the attacker",
+            "from": "Rot",
+            "text": "Applies 8 Bleed Damage over 4 seconds. Increases Bleed Damage by 25% on the target over 4 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Rot"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Merchant",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.7,
+              "y": 40.8,
+              "z": -587.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08333,
+              "to": 0.08333
+            },
+            "any": 0.08333
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05478,
+              "to": 0.05478
+            },
+            "any": 0.05478
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of the Shroud",
+      "label": "Bone Ring of the Shroud",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 450,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Kill",
+            "from": "Vanishing",
+            "text": "Makes you completely undetectable for 3 seconds. Effect will dissipate upon interacting with the physical plane.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Vanishing"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Merchant",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.7,
+              "y": 40.8,
+              "z": -587.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08333,
+              "to": 0.08333
+            },
+            "any": 0.08333
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05478,
+              "to": 0.05478
+            },
+            "any": 0.05478
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of Soaring Arcane Resistance",
+      "label": "Bone Ring of Soaring Arcane Resistance",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": "Engraved with delicate carvings of an Arohari, its wings elegantly folded around its body.",
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 200,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": "Magic Protection",
+            "text": "+8 Magic Damage Protection.",
+            "grows": null
+          },
+          {
+            "when": null,
+            "from": "Jump",
+            "text": "Increases Jump Speed by 10.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Magic Protection",
+          "Jump"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Itsaru Burrow",
+            "address": "itsaru-burrow",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Northwest of the Nasuke Homestead",
+                "address": "nasuke-homestead",
+                "spot": {
+                  "map": "world",
+                  "x": -88.3,
+                  "y": 45,
+                  "z": -861.3
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2747.5,
+              "y": 71.9,
+              "z": 3951.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Merchant",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.7,
+              "y": 40.8,
+              "z": -587.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08333,
+              "to": 0.08333
+            },
+            "any": 0.08333
+          },
+          "price": 624,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05478,
+              "to": 0.05478
+            },
+            "any": 0.05478
+          },
+          "price": 624,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of the Leech",
+      "label": "Bone Ring of the Leech",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 450,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "When Hit, drains the attacker's blood",
+            "from": "Leech",
+            "text": "Transfers 8 Health from the target to you over 3 seconds.",
+            "grows": null
+          },
+          {
+            "when": null,
+            "from": "Frailty",
+            "text": "Reduces Maximum Health by 10%.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Leech",
+          "Frailty"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Merchant",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.7,
+              "y": 40.8,
+              "z": -587.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08333,
+              "to": 0.08333
+            },
+            "any": 0.08333
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05478,
+              "to": 0.05478
+            },
+            "any": 0.05478
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of the Tavern",
+      "label": "Bone Ring of the Tavern",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 450,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": "Drunken",
+            "text": "Reduces Intellect and increases Charisma by 2.",
+            "grows": null
+          },
+          {
+            "when": null,
+            "from": "Strength",
+            "text": "Enhances the Strength attribute by 1.",
+            "grows": null
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "charisma",
+            "points": {
+              "by": [
+                2
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          },
+          {
+            "stat": "strength",
+            "points": {
+              "by": [
+                1
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Drunken",
+          "Strength"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Merchant",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.7,
+              "y": 40.8,
+              "z": -587.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08333,
+              "to": 0.08333
+            },
+            "any": 0.08333
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05478,
+              "to": 0.05478
+            },
+            "any": 0.05478
+          },
+          "price": 1403,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    },
+    {
+      "name": "Bone Ring of the Bloodpact",
+      "label": "Bone Ring of the Bloodpact",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 900,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "Below 50% Health",
+            "from": "Berserk",
+            "text": "Increases Attack Speed by 20%.",
+            "grows": null
+          },
+          {
+            "when": "Below 30% Health",
+            "from": "Last Stand",
+            "text": "Increases Damage by 30%.",
+            "grows": null
+          },
+          {
+            "when": null,
+            "from": "Frailty",
+            "text": "Reduces Maximum Health by 20%.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Berserk",
+          "Last Stand",
+          "Frailty"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Merchant",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.7,
+              "y": 40.8,
+              "z": -587.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08333,
+              "to": 0.08333
+            },
+            "any": 0.08333
+          },
+          "price": 2807,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05478,
+              "to": 0.05478
+            },
+            "any": 0.05478
+          },
+          "price": 2807,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -256,8 +256,8 @@ function hardestHit(
     if (attribute === undefined)
       throw new Error("The export doesn't say what the damage of a weapon follows.");
     const whole = kind === "bow" ? damage + Math.max(...arrows) : damage * (heavyAttackMultiplier ?? 1); // prettier-ignore
-    const { times, plus } = shareOf(curve, { attribute, skill: "", minimum }, { attribute: attributeAt(rows, facts, attribute, level), skill }); // prettier-ignore
-    return [(whole * times + plus) * facts.damageMultiplier];
+    const share = shareOf(curve, { attribute, skill: "", minimum }, { attribute: attributeAt(rows, facts, attribute, level), skill }); // prettier-ignore
+    return [whole * share * facts.damageMultiplier];
   });
   return hits.length === 0 ? null : Math.max(...hits);
 }
@@ -333,7 +333,6 @@ function attackRows(
     const row: AttackRow = {
       kind,
       damage: hurts ? rounded(damage) : null,
-      headDamage: null,
       damageType: damageType === "Normal" ? null : shownText(damageType),
       isMagic: damageForm === "magic",
       hits: strikes === null ? null : { from: strikes, to: strikes },
@@ -389,7 +388,6 @@ function wakingRow(
     {
       kind: "Waking",
       damage: hurts ? rounded(damage) : null,
-      headDamage: null,
       damageType: null,
       isMagic: blow.damageForm === "magic",
       hits: hurts ? { from: 1, to: 1 } : null,

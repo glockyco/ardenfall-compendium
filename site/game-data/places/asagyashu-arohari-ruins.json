@@ -1,0 +1,3173 @@
+{
+  "kind": "place",
+  "address": "asagyashu-arohari-ruins",
+  "name": "Asagyashu Arohari Ruins",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Asagyashu Arohari Ruins are southeast of Ishgana in the Arawasi Crags.",
+  "whereabouts": "Southeast of Ishgana, in the Arawasi Crags",
+  "about": [
+    {
+      "mark": null,
+      "text": "Pilgrims used to come to this temple to honor the Arohari, the largest birds of Gan.",
+      "links": [
+        {
+          "text": "Arohari",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Arohari",
+            "address": "arohari"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "The temple fell into disrepair after Lord Jigya Arakasha stopped paying for it, and in the end only the monks were left, whose letters and chronicle you can still read here.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "To get up the hill, look for a gully on its northeast side.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The tower is locked, and its key, which you need for \"Dying Light\", is upstairs in the building to the east.",
+      "links": [
+        {
+          "text": "Dying Light",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Dying Light",
+            "address": "dying-light"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Arawasi Crags",
+    "address": "arawasi-crags"
+  },
+  "centre": {
+    "map": "world",
+    "x": 6.2,
+    "y": 137.3,
+    "z": -559
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 48.1,
+          "y": 62.3,
+          "z": -541.8
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Karu Ruin Key",
+              "address": "karu-ruin-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy). The Karu Ruin Key opens it too.",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need the Karu Ruin Key or a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Sealed Tower Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -17.4,
+          "y": 67.1,
+          "z": -568.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Sanai Arohari Tower Key",
+              "address": "sanai-arohari-tower-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need the Sanai Arohari Tower Key. From the inside, it opens without a key.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need the Sanai Arohari Tower Key. From the inside, it opens without a key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": 38.3,
+          "y": 58.4,
+          "z": -576.2
+        },
+        {
+          "map": "world",
+          "x": 50.4,
+          "y": 58.3,
+          "z": -551.1
+        },
+        {
+          "map": "world",
+          "x": 36.3,
+          "y": 58.3,
+          "z": -548.1
+        },
+        {
+          "map": "world",
+          "x": 50.4,
+          "y": 58.3,
+          "z": -557.1
+        },
+        {
+          "map": "world",
+          "x": 33.1,
+          "y": 62.6,
+          "z": -532.5
+        },
+        {
+          "map": "world",
+          "x": 33.8,
+          "y": 62.5,
+          "z": -543.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Door",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -90.5,
+          "y": 35.7,
+          "z": -494
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Outlaw",
+      "where": null,
+      "count": 9,
+      "spots": [
+        {
+          "map": "world",
+          "x": -2,
+          "y": 57.2,
+          "z": -529.5
+        },
+        {
+          "map": "world",
+          "x": 15.4,
+          "y": 62.7,
+          "z": -583.9
+        },
+        {
+          "map": "world",
+          "x": 45.2,
+          "y": 58.3,
+          "z": -534
+        },
+        {
+          "map": "world",
+          "x": 24,
+          "y": 58.3,
+          "z": -540
+        },
+        {
+          "map": "world",
+          "x": 13,
+          "y": 58,
+          "z": -556.6
+        },
+        {
+          "map": "world",
+          "x": -17.4,
+          "y": 66.9,
+          "z": -565.8
+        },
+        {
+          "map": "world",
+          "x": 23.7,
+          "y": 58,
+          "z": -556.4
+        },
+        {
+          "map": "world",
+          "x": 18.4,
+          "y": 62.7,
+          "z": -586.6
+        },
+        {
+          "map": "world",
+          "x": 38.7,
+          "y": 58.1,
+          "z": -561.7
+        }
+      ],
+      "conditions": [],
+      "most": 9,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 7, 125 health, up to 7 damage",
+        "Level 7, 140 health, up to 13 damage",
+        "Level 7, 140 health, up to 8 damage",
+        "Level 7, 140 health, up to 9 damage",
+        "Level 7, 156 health, up to 9 damage"
+      ]
+    },
+    {
+      "name": "Bone Charmer",
+      "where": "North of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 39.5,
+          "y": 62.7,
+          "z": -404.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer",
+        "address": "bone-charmer"
+      },
+      "forms": [
+        "Level 9, 187 health, up to 10 damage"
+      ]
+    },
+    {
+      "name": "Bone Charmer Bondservant",
+      "where": "North of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 42.4,
+          "y": 61.3,
+          "z": -400.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer Bondservant",
+        "address": "bone-charmer-bondservant"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Outlaw",
+      "where": "West of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -47.7,
+          "y": 38.2,
+          "z": -558.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 6,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6296,
+          "to": 0.9259
+        },
+        "any": 0.9726
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Pilgrim",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Pilgrim",
+        "address": "pilgrim"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Pilgrim",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Pilgrim",
+        "address": "pilgrim"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 5, up to 12 damage",
+        "Level 5, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 5, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 5, up to 12 damage",
+        "Level 5, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 5, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Nobleman",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Sazziad Nobleman",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Stranger",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Tsubaki Otsoboro)",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Tsubaki Otsoboro)",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "War Hand",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "page": {
+        "kind": "person",
+        "name": "War Hand",
+        "address": "war-hand"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "War Hand",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "page": {
+        "kind": "person",
+        "name": "War Hand",
+        "address": "war-hand"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Niko",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 49.1,
+          "y": 57.5,
+          "z": -586.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Niko",
+        "address": "niko"
+      },
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 85 health",
+        "Level 5, attacks with strikes, 45 health"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "North of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 36.5,
+          "y": 44.8,
+          "z": -410.8
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 9, 120 health"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "North of the Asagyashu Arohari Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -19.5,
+          "y": 42,
+          "z": -465.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 5, Strengthened",
+        "Level 5, without an effect"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "North of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -19.5,
+          "y": 42,
+          "z": -465.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 5, Burning"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 94.8,
+          "y": 44.9,
+          "z": -481.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 5, without an effect, 96 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 94.8,
+          "y": 44.9,
+          "z": -481.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 5, Poisonous, 96 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Southwest of the Asagyashu Arohari Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -46.1,
+          "y": 33.3,
+          "z": -642.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 5, 58 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "North of the Asagyashu Arohari Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 45.6,
+          "y": 44.8,
+          "z": -416.2
+        },
+        {
+          "map": "world",
+          "x": 41.1,
+          "y": 44.8,
+          "z": -416.2
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 9, 110 health"
+      ]
+    },
+    {
+      "name": "Scorched Arohari",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 77.9,
+          "y": 61.5,
+          "z": -439.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look down, about 10 m below the paths there.",
+          "short": "about 10 m below the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "below",
+          "from": 10,
+          "to": 10
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Scorched Arohari",
+        "address": "scorched-arohari"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [
+    {
+      "merchant": "Merchant",
+      "page": null,
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "sells": [
+        "Weapons",
+        "Arrows",
+        "Drinks",
+        "Throwing weapons",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "merchant": "Merchant",
+      "page": null,
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "sells": [
+        "Weapons",
+        "Arrows",
+        "Drinks",
+        "Throwing weapons",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "merchant": "Sazziad Nobleman",
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "merchant": "Sazziad Nobleman",
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "Arohari Chronicle",
+        "address": "arohari-chronicle"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -11.1,
+          "y": 91.1,
+          "z": -581.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Sanai Arohari Tower Key",
+              "address": "sanai-arohari-tower-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You need the Sanai Arohari Tower Key.",
+          "short": "Behind a locked door",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You need the Sanai Arohari Tower Key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Cuirass",
+        "address": "reinforced-cuirass"
+      },
+      "version": "Heavy Armor 10",
+      "type": "Heavy Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 23.7,
+          "y": 58,
+          "z": -556.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Greaves",
+        "address": "reinforced-greaves"
+      },
+      "version": "Heavy Armor 10",
+      "type": "Heavy Armor",
+      "value": 40,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 23.7,
+          "y": 58,
+          "z": -556.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Hood",
+        "address": "reinforced-hood"
+      },
+      "version": "Heavy Armor 10",
+      "type": "Heavy Armor",
+      "value": 25,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 23.7,
+          "y": 58,
+          "z": -556.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rallying Winged Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 165,
+      "kind": "lying",
+      "from": null,
+      "where": "North of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 37.4,
+          "y": 63.2,
+          "z": -403.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": "West of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -41.2,
+          "y": 61.8,
+          "z": -543.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Karu Ruin Key",
+        "address": "karu-ruin-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 50.1,
+          "y": 58.4,
+          "z": -545.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sanai Arohari Tower Key",
+        "address": "sanai-arohari-tower-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 32,
+          "y": 63,
+          "z": -549.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "An Unsent Letter",
+        "address": "an-unsent-letter"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 43.1,
+          "y": 58.7,
+          "z": -562.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lament to the Spirits",
+        "address": "lament-to-the-spirits"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -24.6,
+          "y": 56.5,
+          "z": -539.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Response Letter From Norakoji",
+        "address": "response-letter-from-norakoji"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 4.4,
+          "y": 60.2,
+          "z": -590.5
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Raw Moon Crystal",
+        "address": "raw-moon-crystal"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.6,
+          "y": 92.7,
+          "z": -577.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Sanai Arohari Tower Key",
+              "address": "sanai-arohari-tower-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You need the Sanai Arohari Tower Key.",
+          "short": "Behind a locked door",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You need the Sanai Arohari Tower Key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fleetstring Kumiho Shortbow",
+        "address": "kumiho-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": "West of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02998,
+          "to": 0.02998
+        },
+        "any": 0.02998
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -47.7,
+          "y": 38.2,
+          "z": -558.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hunter's Kumiho Shortbow",
+        "address": "kumiho-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": "West of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02998,
+          "to": 0.02998
+        },
+        "any": 0.02998
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -47.7,
+          "y": 38.2,
+          "z": -558.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Kumiho Shortbow",
+        "address": "kumiho-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 120,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -17.4,
+          "y": 66.9,
+          "z": -565.8
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -7.2,
+          "y": 56.3,
+          "z": -525.1
+        },
+        {
+          "map": "world",
+          "x": 34.5,
+          "y": 58,
+          "z": -524.5
+        },
+        {
+          "map": "world",
+          "x": 59,
+          "y": 35.4,
+          "z": -587.6
+        },
+        {
+          "map": "world",
+          "x": 31.9,
+          "y": 58,
+          "z": -563.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -12.5,
+          "y": 66.9,
+          "z": -565.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Asagyashu Arohari Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -28,
+          "y": 40.3,
+          "z": -613.7
+        },
+        {
+          "map": "world",
+          "x": -67.4,
+          "y": 34.2,
+          "z": -594.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 54.6,
+          "y": 44.6,
+          "z": -475.4
+        },
+        {
+          "map": "world",
+          "x": 53.5,
+          "y": 44.6,
+          "z": -475.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -41.8,
+          "y": 38.1,
+          "z": -469.1
+        },
+        {
+          "map": "world",
+          "x": -39.9,
+          "y": 38.1,
+          "z": -467.2
+        },
+        {
+          "map": "world",
+          "x": -27.1,
+          "y": 37.9,
+          "z": -497.8
+        },
+        {
+          "map": "world",
+          "x": -70.4,
+          "y": 39.8,
+          "z": -472.6
+        },
+        {
+          "map": "world",
+          "x": -40.6,
+          "y": 38.1,
+          "z": -471.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Asagyashu Arohari Ruins",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -10.5,
+          "y": 36.7,
+          "z": -489.8
+        },
+        {
+          "map": "world",
+          "x": -8.3,
+          "y": 36.8,
+          "z": -489.2
+        },
+        {
+          "map": "world",
+          "x": 35,
+          "y": 41.9,
+          "z": -460.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -57.4,
+          "y": 32.3,
+          "z": -645.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 95,
+          "y": 46.8,
+          "z": -463.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -64,
+          "y": 32.5,
+          "z": -630.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -81.9,
+          "y": 36.1,
+          "z": -506
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 30.1,
+          "y": 58.2,
+          "z": -533.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 47.6,
+          "y": 58.1,
+          "z": -549.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -16.3,
+          "y": 90,
+          "z": -586.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Sanai Arohari Tower Key",
+              "address": "sanai-arohari-tower-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You need the Sanai Arohari Tower Key.",
+          "short": "Behind a locked door",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You need the Sanai Arohari Tower Key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 24,
+          "y": 62.6,
+          "z": -539.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": 19.8,
+          "y": 58.2,
+          "z": -581.9
+        },
+        {
+          "map": "world",
+          "x": 41.9,
+          "y": 62.4,
+          "z": -529.1
+        },
+        {
+          "map": "world",
+          "x": 28.4,
+          "y": 58.2,
+          "z": -547.8
+        },
+        {
+          "map": "world",
+          "x": 35.7,
+          "y": 58.1,
+          "z": -561.3
+        },
+        {
+          "map": "world",
+          "x": 35.7,
+          "y": 58.1,
+          "z": -560.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -21.7,
+          "y": 67.1,
+          "z": -581.3
+        },
+        {
+          "map": "world",
+          "x": -9,
+          "y": 67.1,
+          "z": -577
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Sanai Arohari Tower Key",
+              "address": "sanai-arohari-tower-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You need the Sanai Arohari Tower Key.",
+          "short": "Behind a locked door",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You need the Sanai Arohari Tower Key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": 13.8,
+          "y": 61.6,
+          "z": -587.5
+        },
+        {
+          "map": "world",
+          "x": 14.5,
+          "y": 61.7,
+          "z": -575.2
+        },
+        {
+          "map": "world",
+          "x": 17.4,
+          "y": 61.8,
+          "z": -588.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "West of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -41,
+          "y": 39.5,
+          "z": -556.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "West of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -42.9,
+          "y": 38.9,
+          "z": -565.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "West of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -42.4,
+          "y": 39.8,
+          "z": -555.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Northwest of the Asagyashu Arohari Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -39.1,
+          "y": 37.7,
+          "z": -471.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

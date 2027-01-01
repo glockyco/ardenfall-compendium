@@ -1,4 +1,4 @@
-import type { Side } from "./pins.ts";
+export type Side = "left" | "right" | "above" | "below";
 
 export interface Box {
   left: number;

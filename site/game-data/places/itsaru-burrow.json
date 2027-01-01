@@ -1,0 +1,411 @@
+{
+  "kind": "place",
+  "address": "itsaru-burrow",
+  "name": "Itsaru Burrow",
+  "addition": null,
+  "type": "Interior",
+  "isDungeon": true,
+  "opening": "The entrance is northwest of the Nasuke Homestead.",
+  "whereabouts": "Entrance northwest of the Nasuke Homestead",
+  "about": [
+    {
+      "mark": null,
+      "text": "Itsaru are birds that dig their nests into the ground, and in \"The Perch and the Pendant\", Teika asks you to get back a necklace that one of them has carried off.",
+      "links": [
+        {
+          "text": "Itsaru",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Itsaru",
+            "address": "itsaru"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "The Perch and the Pendant",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "The Perch and the Pendant",
+            "address": "the-perch-and-the-pendant"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Teika",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Teika",
+            "address": "teika"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "To find the entrance, look for a low mound with blue mushrooms in the coral forest.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Between the eggs in their nests you find Diyuul, lockpicks and rings that the birds have collected.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Yakuvaru",
+    "address": "yakuvaru"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from northwest of the Nasuke Homestead.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": 2707.7,
+        "y": 77.5,
+        "z": 3994.2
+      },
+      "there": {
+        "map": "world",
+        "x": -88.3,
+        "y": 45,
+        "z": -861.3
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Itsaru Burrow",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Elder Itsaru",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2726.3,
+          "y": 71.3,
+          "z": 3951.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Elder Itsaru",
+        "address": "elder-itsaru"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Gouging Itsaru",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2741.5,
+          "y": 70.5,
+          "z": 3955.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Gouging Itsaru",
+        "address": "gouging-itsaru"
+      },
+      "forms": [
+        "Level 3, 78 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2741.7,
+          "y": 70.8,
+          "z": 3963.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 3, without an effect, 60 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Potent Shell Amulet",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2708.1,
+          "y": 77,
+          "z": 4019
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Teika's Shell Necklace",
+        "address": "teikas-shell-necklace"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 150,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2748.6,
+          "y": 70.3,
+          "z": 3951.2
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 3,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2723.3,
+          "y": 71.8,
+          "z": 3935.2
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Silent Tide Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 75,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2707.5,
+          "y": 77,
+          "z": 4025.5
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    }
+  ],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2741.8,
+          "y": 70.5,
+          "z": 3977.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Magically Reinforced Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2705.2,
+          "y": 78.6,
+          "z": 4015.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Alteration Magic 45.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Alteration Magic 45.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

@@ -57,14 +57,13 @@
               const text = said(own.map((each) => textAt(each, (one) => shareFor(one))).join(" "));
               return text ? [{ when: attack || null, text }] : [];
             })),
-        ...(mana.needs ? [{ when: null, text: `${mana.needs}.` }] : []),
       ],
       numbers: [
         ...(measures?.[all.indexOf(strength)] ?? []).map(({ label, value }) => ({
           label: label.replace(/^\S+ damage over time$/, "Over time"),
           value,
         })),
-        { label: "Mana", value: `${mana.spent}` },
+        { label: "Mana", value: `${mana}` },
         ...(hasCooldown ? [{ label: "Cooldown", value: cooldown ?? "None" }] : []),
         ...(hasSkill
           ? [
@@ -106,7 +105,7 @@
               const fact = attackFact(only, attack, shareFor);
               return fact ? [{ label: attack.attack, ...fact }] : [];
             })),
-      { label: "Mana", value: `${mana.spent}`, note: mana.needs },
+      { label: "Mana", value: `${mana}` },
       ...(cooldown ? [{ label: "Cooldown", value: cooldown }] : []),
       skill
         ? {
@@ -195,7 +194,6 @@
         <Pieces {pieces} />
       </p>
     {/each}
-    {#if data.reach}<p><Pieces pieces={data.reach} /></p>{/if}
     {#if data.notes.length > 0}<p class="note">{data.notes.join(" ")}</p>{/if}
   </Opening>
 </Banner>
