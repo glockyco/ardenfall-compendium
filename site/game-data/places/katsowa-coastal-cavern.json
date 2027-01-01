@@ -1546,5 +1546,43 @@
       ]
     }
   ],
+  "sparks": [
+    {
+      "name": "Healing sparks",
+      "text": "Step into them to restore about 50 health.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2588,
+          "y": 35.6,
+          "z": -958
+        },
+        {
+          "map": "interior",
+          "x": 2601.9,
+          "y": 33.9,
+          "z": -782
+        },
+        {
+          "map": "interior",
+          "x": 2606.3,
+          "y": 35.6,
+          "z": -884.1
+        }
+      ]
+    },
+    {
+      "name": "Speed sparks",
+      "text": "Step into them to move faster for 12 seconds.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2612.6,
+          "y": 32,
+          "z": -875.5
+        }
+      ]
+    }
+  ],
   "nothing": null
 }

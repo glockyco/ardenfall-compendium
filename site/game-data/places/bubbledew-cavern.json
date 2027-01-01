@@ -1261,5 +1261,55 @@
       ]
     }
   ],
+  "sparks": [
+    {
+      "name": "Jump sparks",
+      "text": "Step into them to jump much higher for 10 seconds.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3143,
+          "y": 39.8,
+          "z": 3827
+        },
+        {
+          "map": "interior",
+          "x": -3144.8,
+          "y": 40,
+          "z": 3814.3
+        },
+        {
+          "map": "interior",
+          "x": -3147.9,
+          "y": 51.3,
+          "z": 3806.6
+        },
+        {
+          "map": "interior",
+          "x": -3154.1,
+          "y": 54.8,
+          "z": 3802.9
+        },
+        {
+          "map": "interior",
+          "x": -3155.6,
+          "y": 45,
+          "z": 3809.8
+        },
+        {
+          "map": "interior",
+          "x": -3161.2,
+          "y": 19.1,
+          "z": 3793.9
+        },
+        {
+          "map": "interior",
+          "x": -3164.9,
+          "y": 33.2,
+          "z": 3816.7
+        }
+      ]
+    }
+  ],
   "nothing": null
 }

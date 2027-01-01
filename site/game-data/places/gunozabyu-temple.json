@@ -85,6 +85,26 @@
           "version": null
         }
       ]
+    },
+    {
+      "mark": null,
+      "text": "At his statue you can donate 5 Diyuul every 12 hours, and each donation raises your reputation with Akaga by 5.",
+      "links": [
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": {
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "version": null
+        }
+      ]
     }
   ],
   "region": {
@@ -438,5 +458,6 @@
     }
   ],
   "vines": [],
+  "sparks": [],
   "nothing": null
 }

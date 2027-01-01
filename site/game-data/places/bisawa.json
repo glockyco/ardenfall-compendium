@@ -113,7 +113,7 @@
     },
     {
       "mark": null,
-      "text": "Four islands float in the sky around Bisawa. Unblock the vent at the northeast edge of the village, and a bubble carries you up to the first one.",
+      "text": "Open the vent at the northeast edge of the village, and a bubble carries you up to the floating island northeast of Bisawa.",
       "links": []
     }
   ],
@@ -3689,5 +3689,6 @@
       ]
     }
   ],
+  "sparks": [],
   "nothing": null
 }
