@@ -187,6 +187,7 @@
     }
   ],
   "opening": "The Tame Yanaki Baby lives in Ishgana, in Shuko-Yan and in the Yanaki Graveyard.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 10 damage or a spell of 6 damage. It blocks a smaller share of stronger hits.",

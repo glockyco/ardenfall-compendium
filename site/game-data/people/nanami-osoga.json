@@ -286,6 +286,52 @@
       ],
       "others": [
         {
+          "when": "If your reputation with Akaga is Honored, when you talk to her in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "She bows to greet you.",
+                  "isAct": true
+                },
+                {
+                  "text": "Welcome, [your name], to the temple shrine of Gunozabyu. May it bring you peace.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Disliked or worse, when you talk to her in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Why do you try to taint this sacred place, outsider?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you talk to her in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I have always loved walking the temple grounds. There is a peace here unlike any other. It reminds me of my childhood by the water, before the world became so burdened with rank, coin, and expectation.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
           "when": "When you come back",
           "lines": [
             {

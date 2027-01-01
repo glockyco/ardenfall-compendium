@@ -28,6 +28,10 @@ Lives with a herd of yanaki in the Plains of Gan, asked about the spirits there 
 
 > Greatest of all is Kuwanag, the first yanaki, who lived in times long ago when all things were greater than they are now. His flesh fed our ancestors, and from his seed grew the herds that still feed us now. <!-- talk 30df6fbc #9 -->
 
+## From the developers
+
+> The Arakasha brand of Reinoku [the faith of the Karu Elves] is unique in that they have begun implementing a hierarchy of spirits (with theirs at the top, naturally). <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1470877401062969397 | Spellcast Studios | Discord | 10 February 2026 -->
+
 ## More questions
 
 - do-the-spirits-hear-you

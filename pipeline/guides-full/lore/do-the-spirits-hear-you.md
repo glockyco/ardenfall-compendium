@@ -40,6 +40,10 @@ Smith in [Akaga](/places/akaga), about the broken [Beacon](/places/sazziad-light
 
 > Every day we bring offerings to Gunozabyu [the spirit of Akaga], asking that the Beacon remain this way. A full moon has passed, and despite great efforts from the Beacon keeper and the traitor that owns the general store, it has been so. <!-- talk f5dca230.7629965 #111 --> <!-- during: quests/dying-light -->
 
+## From the developers
+
+> Unlike our real world of course, spirits do seem to indeed exist, but naturally whether they should be worshipped and how is up to debate. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1470877401062969397 | Spellcast Studios | Discord | 10 February 2026 -->
+
 ## Is Gunozabyu keeping the Beacon dark?
 
 <!-- after: Dying Light -->

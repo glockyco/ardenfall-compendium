@@ -1661,6 +1661,7 @@
     }
   ],
   "opening": "The Alpha Laiken lives south and north of Lucentmere, southwest of the Nasuke Homestead and in 17 other places.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 9 to 19 damage or a spell of 5 to 22 damage, depending on its level. It blocks a smaller share of stronger hits.",

@@ -43,6 +43,10 @@ Old man, one of the masters of the tradition <!-- talk 46b774f9 #23: he is one o
 
 > This old one is not here by choice. Heavy are the chains that bind the people of this one to this land. But if this is the price of keeping the way of the ancestors, it is worth every year. <!-- talk db77ffd3 #26 -->
 
+## From the developers
+
+> There is a form of slavery, although it's sort of complex. [...] Anyone caught in the act of carving or selling bone charms are sent to prison or most commonly forced labor. [...] While necromancy and bone charms is illegal across all of Aruden [Ardenfall], the other clans are less keen on capturing these people, especially since their economies rely less on workers. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1513616983243886712 | Spellcast Studios | Discord | 8 June 2026 -->
+
 ## More questions
 
 - why-are-bone-charms-forbidden

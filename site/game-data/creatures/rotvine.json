@@ -120,6 +120,7 @@
     }
   ],
   "opening": "The Rotvine lives north of the Sharabyu Ruins and in the Sharabyu Ruins.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 20 damage or a spell of 12 damage. It blocks a smaller share of stronger hits.",

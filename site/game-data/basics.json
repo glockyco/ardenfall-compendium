@@ -313,6 +313,27 @@
     "emptyPause": 4
   },
   "overburdened": 50,
+  "dirty": 10,
+  "journal": [
+    {
+      "kills": 10,
+      "names": [
+        "Arohari",
+        "Nikos",
+        "Red Ogobi",
+        "Wazumo"
+      ]
+    },
+    {
+      "kills": 15,
+      "names": [
+        "Dunokuno",
+        "Javaks",
+        "Laiken",
+        "Tanayu"
+      ]
+    }
+  ],
   "heavyAttacks": {
     "dash": {
       "dagger": 2,

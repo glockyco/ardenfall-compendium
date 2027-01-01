@@ -161,16 +161,14 @@ export const spokenIn = (quote: string): string[] =>
     )
     .filter((part) => part !== "");
 
-/** The page `/lore`: a post at its head, the questions in groups, and the books that belong together. */
+/** What `/lore` lists: the questions in groups, and the books that belong together. */
 export interface LoreListText {
   readonly description: string;
-  readonly post: LorePostText;
   readonly groups: { readonly title: string; readonly questions: LoreSentence[] }[];
   readonly books: { readonly line: number; readonly addresses: readonly string[]; readonly text: string }[]; // prettier-ignore
 }
 export function parseLoreList(file: string, text: string): LoreListText {
   let description = "";
-  let post: LorePostText | null = null;
   const groups: LoreListText["groups"] = [];
   const books: LoreListText["books"] = [];
   for (const [index, raw] of text.split("\n").entries()) {
@@ -178,8 +176,6 @@ export function parseLoreList(file: string, text: string): LoreListText {
     const [, comment = ""] = /<!-- (.+?) -->/.exec(raw) ?? [];
     const said = raw.replace(COMMENT, "").trimEnd();
     if (comment.startsWith("description: ")) description = comment.slice("description: ".length);
-    else if (said.startsWith("> "))
-      post = postOf(file, line, said.slice(2), comment.replace(/^post: /, "")); // prettier-ignore
     else if (/^ {2}- \S+$/.test(said) && groups.length > 0)
       groups.at(-1)!.questions.push({ line, text: said.trim().slice(2) });
     else if (said.startsWith("- ")) {
@@ -189,7 +185,6 @@ export function parseLoreList(file: string, text: string): LoreListText {
     } else if (said !== "" && !said.startsWith("#"))
       throw new GuideError(file, line, "this line belongs to nothing");
   }
-  if (description === "" || post === null)
-    throw new GuideError(file, 1, "the page of the lore needs a description and a post");
-  return { description, post, groups, books };
+  if (description === "") throw new GuideError(file, 1, "the page of the lore needs a description");
+  return { description, groups, books };
 }

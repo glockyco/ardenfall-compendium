@@ -374,7 +374,7 @@ export function searchIndex(): SearchIndex {
     // Whoever looks for a place or a faction wants its page.
     if (pageNamed(name) === undefined && !closedPlaces.some((place) => place.name === name))
       entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
-  entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
+  entries.push([lorePath, "Lore", at(kinds, "The world and its history"), -1, "", [], "story history background canon"]); // prettier-ignore
   for (const question of questions.values()) {
     const { address, title, intro, exchanges, search } = question;
     const said = exchanges.flat().flatMap(({ person, book, quote, note }) => [(person ?? book)!.name, quote, note?.text ?? ""]); // prettier-ignore

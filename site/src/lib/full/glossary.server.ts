@@ -3,7 +3,6 @@ import type { WordDocument } from "../../../../pipeline/src/publish/document.ts"
 import { castUrl, faceOf } from "./cast.server.ts";
 import { factions, people, placeDocuments, words } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import type { MenuArt } from "../menu.ts";
 import { linked, type Named, type Piece } from "./links.ts";
 import type { LoreLink } from "./lore.ts";
 import { loreOf } from "./lore.server.ts";
@@ -48,6 +47,8 @@ export interface Greeting {
   figure?: Photo;
   /** Where a player meets them. */
   scene?: Photo;
+  /** Them, where they are. */
+  view?: Photo;
 }
 
 /** The page of a place or a faction with this name. A place comes before the people who live there. */
@@ -134,6 +135,7 @@ function greetingOf(): Greeting | undefined {
     const by = sayer(quote);
     if (known.length < 2 || !isWhole || !by?.address) continue;
     const scenes = (people.get(by.address)?.places ?? []).flatMap(({ place }) => photosOf("place", place.address).scene ?? []); // prettier-ignore
+    const view = photosOf("person", by.address).scene;
     return {
       words: pieces.map(({ text, href }) => ({
         text,
@@ -142,6 +144,7 @@ function greetingOf(): Greeting | undefined {
       })),
       by: { name: by.name, href: by.href },
       ...(by.face ? { figure: by.face } : {}),
+      ...(view ? { view } : {}),
       ...(scenes[0] ? { scene: scenes[0] } : {}),
     };
   }
@@ -149,19 +152,6 @@ function greetingOf(): Greeting | undefined {
 }
 
 export const greeting = greetingOf();
-/** What stands for each group: a view of one of its places, or someone who says a word of it and stands for no other. */
-function artsOf(groups: readonly (readonly WordView[])[]): (MenuArt | undefined)[] {
-  const seen = new Set<string>();
-  return groups.map((own) => {
-    const scene = own.find((word) => word.scene)?.scene;
-    if (scene) return { scene };
-    const faces = own.flatMap(({ quotes }) => quotes.flatMap(({ face }) => face ?? []));
-    const cutout = faces.find(({ src }) => !seen.has(src)) ?? faces[0];
-    if (!cutout) return undefined;
-    seen.add(cutout.src);
-    return { cutout, sun: "person", isStanding: true };
-  });
-}
 /** The words that a question of the lore is about, for the page that lists the questions. */
 export const loreWords = () =>
   words
@@ -174,11 +164,6 @@ export function glossary() {
     title: own[0]!.group?.title ?? "Words",
     words: own.map(viewOf),
   }));
-  const arts = artsOf(groups.map((group) => group.words));
-  return {
-    /** Whether another page of the site leads here. */
-    greeting,
-    groups: groups.map((group, at) => ({ ...group, ...(arts[at] ? { art: arts[at] } : {}) })),
-  };
+  return { greeting, groups };
 }
 export type Glossary = ReturnType<typeof glossary>;

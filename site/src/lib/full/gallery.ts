@@ -63,7 +63,7 @@ export interface Hung<T> {
  * Hangs pictures in lines of different heights. The first one has a line of its own, and a picture of someone rather
  * takes a narrow frame than a view does.
  */
-export function hang<T extends { kind: string }>(pictures: readonly T[]): Hung<T>[] {
+export function hang<T extends { kind: string }>(pictures: readonly T[], isLed = true): Hung<T>[] {
   const isNarrow = ({ kind }: T) => kind === "people" || kind === "creatures";
   const left = [...pictures];
   const hung: Omit<Hung<T>, "isWhole">[] = [];
@@ -75,7 +75,7 @@ export function hang<T extends { kind: string }>(pictures: readonly T[]): Hung<T
     const line = frames.map(({ span, at }, rank) => ({ one: sorted[rank]!, span, shape, at }));
     for (const { at: _, ...each } of line.toSorted((a, b) => a.at - b.at)) hung.push(each);
   };
-  add(single);
+  if (isLed) add(single);
   for (let turn = 0; left.length > 0; turn++) {
     const next = lines[turn % lines.length]!;
     // Nothing stays over that would stand alone in the last line.

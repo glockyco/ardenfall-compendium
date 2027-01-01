@@ -176,38 +176,6 @@
             "journal": [],
             "steps": [],
             "rewards": []
-          },
-          {
-            "ways": [
-              {
-                "kind": "do",
-                "before": [],
-                "label": "Help Black Moth escape",
-                "then": [],
-                "place": null,
-                "conditions": [],
-                "pages": []
-              }
-            ],
-            "ends": true,
-            "fails": true,
-            "note": null,
-            "counted": null,
-            "answer": null,
-            "outcome": [
-              {
-                "text": "The quest fails.",
-                "quest": null,
-                "pages": [],
-                "about": null
-              }
-            ],
-            "changes": [],
-            "journal": [
-              "I decided they were all ridiculous and I wanted no more part in their charades. It is over."
-            ],
-            "steps": [],
-            "rewards": []
           }
         ]
       },

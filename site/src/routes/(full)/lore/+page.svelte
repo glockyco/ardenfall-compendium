@@ -1,7 +1,7 @@
 <script lang="ts">
-  import LoreList from "#lib/full/LoreList.svelte";
+  import LoreOverview from "#lib/full/LoreOverview.svelte";
 
   const { data } = $props();
 </script>
 
-<LoreList {data} />
+<LoreOverview {data} />

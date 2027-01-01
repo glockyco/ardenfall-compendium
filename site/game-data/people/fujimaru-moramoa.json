@@ -299,8 +299,60 @@
   "talks": [
     {
       "who": null,
-      "first": [],
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Konawai, traveler! I keep The Viridian Flame Inn. Come by if you find yourself in need of a bed.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "others": [
+        {
+          "when": "If your reputation with Akaga is Loved or better, when you talk to him in the Viridian Flame",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Konawai, traveler!",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Welcome to The Viridian Flame Inn. Can we interest you in a bed?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you talk to him in the Viridian Flame",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Welcome to The Viridian Flame Inn. Are you looking for a room?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
         {
           "when": "When you come back",
           "lines": [
@@ -460,6 +512,91 @@
                     {
                       "text": "Now I receive guests every day, many staying for longer than just a night. For all the issues the port has brought, it has been nothing but a boon for my little inn.",
                       "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'm looking for a drink.",
+              "needs": [
+                "Only when you talk to him in the Viridian Flame."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "You've arrived at the right place! We carry many high-quality kojis from Gan. Take a look.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'd like a room please.",
+              "needs": [
+                "Only when you talk to him in the Viridian Flame."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A bed costs 50 Diyuul.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "I cannot afford this.",
+                      "needs": [
+                        "Only if you have less than 50 Diyuul."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Sorry, but our rooms aren't free. If you can't afford a bed, you have to seek shelter elsewhere.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

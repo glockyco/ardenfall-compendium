@@ -24,15 +24,15 @@
 - **Food, drink and shelter** <!-- id: daily-life -->
   - **Ganura** The beast's droppings also ensure our Ganura is of the highest quality. <!-- page people/ogobi-farmer: Ogobi Farmer --> <!-- talk e82a9739 #9: The beast's droppings also ensure our Ganura is of the highest quality. -->
   - **Arani** Here, take an Arani, on me. <!-- page people/ein-yoshihaida: Ein Yoshihaida --> <!-- talk 17f452ad #32: Here, take an Arani, on me. -->
-  - **Den**
-  - **Anza**
+  - **Den** What are you doing at my Den? <!-- page people/hutsa: Hutsa --> <!-- talk 295e69c3 #18: What are you doing at my Den? -->
+  - **Anza** Anza viaru, stranger, and again, welcome! <!-- page people/nanami-osoga: Nanami Osoga --> <!-- talk ff39ee29 #5: Anza viaru, stranger, and again, welcome! -->
 - **Peoples and powers**
   - **Karu** I am Karu, part of my people. Together, we all form a great body, and each of us is an organ that fulfills a purpose. <!-- page people/shrinemaiden-norie: Shrinemaiden Norie --> <!-- talk 54bb1c9b #8: I am Karu, part of my people. Together, we all form a great body, and each of us is an organ that fulfills a purpose. -->
   - **Sazziad Empire** It's a testament to the glory of the Sazziad Empire that it arose from the drought of Saeaqan. <!-- page people/eman-qul-rasharut: Eman qul Rasharut --> <!-- talk e301cb67 #14: It's a testament to the glory of the Sazziad Empire that it arose from the drought of Saeaqan. -->
   - **Otsoboro** <!-- word Otsoboro: The lords of Ardenfall. Powerful clans that own the land of the province. --> The Otsoboros are lords of the land, old clans of wealth and power. <!-- page people/kiyasodan-osoga: Kiyasodan Osoga --> <!-- talk e6a84089 #30: The Otsoboros are lords of the land, old clans of wealth and power. -->
   - **Shoksu** A Shoksu is the leader of a village, assigned by the lord of the land. <!-- page people/kiyasodan-osoga: Kiyasodan Osoga --> <!-- talk e6a84089 #22: A Shoksu is the leader of a village, assigned by the lord of the land. -->
   - **Sako** I'm of the Sako clan, from the village of Garkai. <!-- page people/enakashu-sako: Enakashu Sako --> <!-- talk f875a78f #12: I'm of the Sako clan, from the village of Garkai. -->
-  - **Akagian**
+  - **Akagian** She produces a unique type of cotton on her homestead that I've taken to calling Akagian Cotton. <!-- page people/yugen-the-silk: Yugen the Silk --> <!-- talk 28577 #11: She produces a unique type of cotton on her homestead that I've taken to calling Akagian Cotton. -->
   - **House of Wisdom** The natural philosophers at the House of Wisdom agree that insects have no conscious thought, as they lack brains. <!-- page people/worm-warden-hakiya: Worm Warden Hakiya --> <!-- talk d19edbb5 #20: The natural philosophers at the House of Wisdom agree that insects have no conscious thought, as they lack brains. -->
   - **Tsukasa** <!-- word Tsukasa: An ancient Karu empire that ruled Ardenfall centuries ago. --> It was forged by the ancient Tsukasa, but not all that is forged is a mere tool. <!-- page people/handler-hara: Handler Hara --> <!-- talk 425f6de6 #7: It was forged by the ancient Tsukasa, but not all that is forged is a mere tool. -->
 - **Places**

@@ -7,10 +7,12 @@
     pictures: readonly (CardItem & { picture: Photo })[];
     /** What the address of each picture ends with, so that its arrows stay within a choice. */
     query?: string;
+    /** Whether the first one has a line of its own. */
+    isLed?: boolean;
   }
   /** Pictures in lines of different heights, as they hang in a gallery. On a phone they stand in pairs. */
-  const { pictures, query = "" }: Props = $props();
-  const hung = $derived(hang(pictures));
+  const { pictures, query = "", isLed = true }: Props = $props();
+  const hung = $derived(hang(pictures, isLed));
 </script>
 
 <ul>

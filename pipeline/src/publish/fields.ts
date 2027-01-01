@@ -1083,8 +1083,40 @@ const loreAnswers: FieldsOf<LoreAnswersDocument> = {
   post: lorePost,
 };
 export const LORE_FIELDS: FieldsOf<LoreDocument> = {
+  overview: fields({
+    picture: code,
+    intro: list(loreText),
+    post: lorePost,
+    powers: fields({
+      title: written,
+      text: loreText,
+      post: lorePost,
+      all: list(
+        fields({
+          name: written,
+          href: code,
+          rules: list(code),
+          text: loreText,
+          post: lorePost,
+        } as const),
+      ),
+    } as const),
+    history: fields({
+      title: written,
+      post: lorePost,
+      lines: list(
+        fields({
+          title: written,
+          events: list(fields({ name: written, when: written, picture: code, text: loreText } as const)), // prettier-ignore
+        } as const),
+      ),
+    } as const),
+    subjects: fields({
+      title: written,
+      all: list(fields({ name: written, href: code, line: written } as const)),
+    } as const),
+  } as const),
   description: written,
-  post: lorePost,
   groups: list(fields({ title: written, questions: list(code) } as const)),
   books: list(fields({ text: written, books: list(itemLink("concerns")) } as const)),
   questions: list({

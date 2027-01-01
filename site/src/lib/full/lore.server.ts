@@ -27,16 +27,16 @@ const questionAt = (address: string): LoreQuestionDocument => {
   return question;
 };
 
-const KINDS = { places: "place", people: "person", factions: "faction" } as Record<string, "place" | "person" | "faction">; // prettier-ignore
-/** The scene of a place, a person or a faction, or a view of its own such as `places/westford/fog`. */
-export function pictureFor({ picture }: LoreQuestionDocument): Photo {
+const KINDS = { places: "place", people: "person", factions: "faction", creatures: "creature" } as Record<string, "place" | "person" | "faction" | "creature">; // prettier-ignore
+/** The scene of a place, a person, a faction or a creature, or a view of its own such as `places/westford/fog`. */
+export function pictureFor({ picture }: Pick<LoreQuestionDocument, "picture">): Photo {
   const [kind, address = "", own] = picture.split("/");
   const scene = own ? namedPhoto(picture) : photosOf(KINDS[kind!]!, address).scene; // prettier-ignore
   if (!scene) throw new Error(`there is no picture ${picture}`);
   return scene;
 }
 
-function piecesOf({ text, links }: LoreText): Piece[] {
+export function piecesOf({ text, links }: LoreText): Piece[] {
   const pieces: Piece[] = [];
   let rest = text;
   for (const link of links) {
@@ -81,7 +81,7 @@ const answersOf = ({ exchanges, post }: LoreAnswersDocument): LoreAnswersView =>
 });
 
 /** A question alone, because its picture and its title already fill a card. */
-function cardOf(address: string): CardItem {
+export function cardOf(address: string): CardItem {
   const question = questionAt(address);
   return { name: question.title, href: loreUrl(address), picture: pictureFor(question), kind: "places" }; // prettier-ignore
 }
@@ -110,19 +110,6 @@ export function loreAt(address: string): LoreView {
       quest: { name: one.quest, href: questUrl(one.quest)! },
     })),
     next: next.map(cardOf),
-  };
-}
-
-export function loreList() {
-  const { description, post, groups, books } = lore;
-  return {
-    description,
-    post,
-    groups: groups.map(({ title, questions: own }) => ({ id: slug(title), title, cards: own.map(cardOf) })), // prettier-ignore
-    books: books.map(({ text, books: own }) => ({
-      text,
-      books: own.map(({ name, address }) => ({ name, href: `/items/${address}`, look: pictureOf(address!) })), // prettier-ignore
-    })),
   };
 }
 

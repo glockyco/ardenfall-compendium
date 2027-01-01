@@ -676,6 +676,12 @@
                         {
                           "asks": [
                             {
+                              "text": "I cannot afford this.",
+                              "needs": [
+                                "Only if you have less than 10 Diyuul."
+                              ]
+                            },
+                            {
                               "text": "I have changed my mind.",
                               "needs": []
                             }

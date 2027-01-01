@@ -4969,14 +4969,43 @@
           "after": null,
           "beats": [
             {
-              "kind": "says",
-              "lines": [
+              "kind": "cases",
+              "cases": [
                 {
-                  "speaker": null,
-                  "parts": [
+                  "when": null,
+                  "beats": [
                     {
-                      "text": "And I'm here to sell. Take a look.",
-                      "isAct": false
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "And I'm here to sell. Take a look.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you wear or hold any scroll, slate, stave, boots, gloves, helmet or armor",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "And I'm here to sell. I've got fine spells you may be interested in!",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

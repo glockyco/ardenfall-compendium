@@ -476,6 +476,20 @@
       ],
       "others": [
         {
+          "when": "When you talk to him at the drum in Bisawa and between 18:00 and midnight",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The Karu seems to be in a trance-like state as he beats the drum.",
+                  "isAct": true
+                }
+              ]
+            }
+          ]
+        },
+        {
           "when": "If you're a Dwarf",
           "lines": [
             {
@@ -776,6 +790,12 @@
                 },
                 {
                   "asks": [
+                    {
+                      "text": "I cannot afford this.",
+                      "needs": [
+                        "Only if you have less than 10 Diyuul."
+                      ]
+                    },
                     {
                       "text": "I have changed my mind.",
                       "needs": []

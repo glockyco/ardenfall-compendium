@@ -1834,6 +1834,21 @@
     }
   ],
   "opening": "The Red Ogobi lives in the Katsowa Coastal Cavern, northwest and west of the Nasuke Homestead and in 10 other places.",
+  "notes": {
+    "texts": [
+      "The Red Ogobi is a creature that is known to hide under rocks, crystals, or logs, helping them protect against Physical damage. A sack ion their stomach is used to collect water and bubbledew, allowing them to launch bubbles to keep predators at bay.",
+      "A healthy Red Ogobi has a layer of bubbledew across its body, helping it retain water. This results in it being entirely immune to Fire damage.",
+      "During Thunderstorms, Red Ogobi will often collect under awnings, piling on one another to avoid the storms. They are particularly sensitive to Shock damage due their skin being layered in bubbledew."
+    ],
+    "kills": 10,
+    "others": [
+      {
+        "kind": "creature",
+        "name": "Ogobi",
+        "address": "ogobi"
+      }
+    ]
+  },
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 1 to 15 damage or a spell of 6 to 11 damage, depending on its level. It blocks a smaller share of stronger hits.",

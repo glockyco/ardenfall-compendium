@@ -705,6 +705,33 @@
               ]
             }
           ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'd like to learn more about marksmanship.",
+              "needs": [
+                "Only when you talk to him in Ishgana."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Certainly.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "quests": []

@@ -747,7 +747,7 @@
       ],
       "others": [
         {
-          "when": "When you come back",
+          "when": "If your reputation with Sazziad Empire is Accepted or better",
           "lines": [
             {
               "speaker": null,

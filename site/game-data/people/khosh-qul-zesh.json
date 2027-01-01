@@ -458,6 +458,66 @@
         {
           "asks": [
             {
+              "text": "Do you call this structure home?",
+              "needs": [
+                "Only when you talk to him at the Beacon or in the keeper's house."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The Beacon? No - I live in a small shack nearby, on the lighthouse grounds.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "While Khosh qul Zesh is in the keeper's house",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Aye. It may be cold and creak in the wind like a ship's strained planks, but there's no better view in all of Akaga.",
+                              "isAct": false
+                            },
+                            {
+                              "text": "His lips curl up in a brief smile.",
+                              "isAct": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
               "text": "What's that strange looking plant next to the Beacon?",
               "needs": []
             }

@@ -114,6 +114,7 @@
     }
   ],
   "opening": "The Itsaru lives at the Nasuke Homestead.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 4 damage. It blocks a smaller share of stronger hits.",

@@ -293,6 +293,7 @@
     }
   ],
   "opening": "The Snapper lives at the Nasuke Homestead, in the Bone Charmer Cave, in Ishgana and in the Waterlogged Cavern.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 3 to 4 damage or a spell of 3 to 5 damage, depending on its level. It blocks a smaller share of stronger hits.",

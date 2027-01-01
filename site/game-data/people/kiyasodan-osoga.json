@@ -396,7 +396,7 @@
         {
           "asks": [
             {
-              "text": "So who are you anyway?",
+              "text": "I don't even know who you are.",
               "needs": []
             }
           ],
@@ -459,7 +459,7 @@
               "needs": []
             }
           ],
-          "after": "So who are you anyway?",
+          "after": "I don't even know who you are.",
           "beats": [
             {
               "kind": "cases",
@@ -568,7 +568,7 @@
               "needs": []
             }
           ],
-          "after": "So who are you anyway?",
+          "after": "I don't even know who you are.",
           "beats": [
             {
               "kind": "says",
@@ -682,6 +682,33 @@
                               "isAct": false
                             }
                           ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Very well. Take the road north out of Akaga. You'll find the house just beyond the village, on the eastern side of the road. Here is your key.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "effects",
+                      "effects": [
+                        {
+                          "text": "You get Akaga House Key",
+                          "item": {
+                            "name": "Akaga House Key",
+                            "address": "akaga-house-key"
+                          },
+                          "quest": null
+                        },
+                        {
+                          "text": "You pay 8,000 Diyuul",
+                          "item": null,
+                          "quest": null
                         }
                       ]
                     }
@@ -710,42 +737,60 @@
                               "isAct": false
                             }
                           ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Very well. Take the road north out of Akaga. You'll find the house just beyond the village, on the eastern side of the road. Here is your key.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "effects",
+                      "effects": [
+                        {
+                          "text": "You get Akaga House Key",
+                          "item": {
+                            "name": "Akaga House Key",
+                            "address": "akaga-house-key"
+                          },
+                          "quest": null
+                        },
+                        {
+                          "text": "You pay 8,000 Diyuul",
+                          "item": null,
+                          "quest": null
                         }
                       ]
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "kind": "says",
-              "lines": [
-                {
-                  "speaker": null,
-                  "parts": [
-                    {
-                      "text": "Very well. Take the road north out of Akaga. You'll find the house just beyond the village, on the eastern side of the road. Here is your key.",
-                      "isAct": false
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "effects",
-              "effects": [
-                {
-                  "text": "You get Akaga House Key",
-                  "item": {
-                    "name": "Akaga House Key",
-                    "address": "akaga-house-key"
-                  },
-                  "quest": null
                 },
                 {
-                  "text": "You pay 8,000 Diyuul",
-                  "item": null,
-                  "quest": null
+                  "when": "If you have less than 8,000 Diyuul",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The elf's eyebrows rise slightly.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "I can tell by the clink of your money pouch that you lack the funds for such an investment. Why are you wasting my time?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }

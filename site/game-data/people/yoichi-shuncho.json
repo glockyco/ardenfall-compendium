@@ -124,7 +124,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -161,7 +161,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -198,7 +198,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -235,7 +235,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -272,7 +272,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -314,7 +314,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -356,7 +356,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -398,7 +398,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -440,7 +440,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -482,7 +482,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -524,7 +524,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -566,7 +566,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -608,7 +608,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -650,7 +650,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -692,7 +692,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -734,7 +734,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -776,7 +776,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -818,7 +818,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -860,7 +860,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -902,7 +902,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -944,7 +944,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -986,7 +986,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1028,7 +1028,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1070,7 +1070,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1112,7 +1112,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1154,7 +1154,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1196,7 +1196,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1238,7 +1238,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1280,7 +1280,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1322,7 +1322,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1364,7 +1364,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1406,7 +1406,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1448,7 +1448,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1490,7 +1490,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1532,7 +1532,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1574,7 +1574,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1616,7 +1616,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1658,7 +1658,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1700,7 +1700,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1742,7 +1742,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1784,7 +1784,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1826,7 +1826,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1868,7 +1868,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1910,7 +1910,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1952,7 +1952,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -1994,7 +1994,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2036,7 +2036,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2078,7 +2078,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2120,7 +2120,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2162,7 +2162,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2204,7 +2204,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2246,7 +2246,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2288,7 +2288,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2330,7 +2330,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2372,7 +2372,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2414,7 +2414,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2456,7 +2456,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2498,7 +2498,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2540,7 +2540,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2582,7 +2582,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2624,7 +2624,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2666,7 +2666,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2708,7 +2708,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2750,7 +2750,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2792,7 +2792,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2834,7 +2834,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2876,7 +2876,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2918,7 +2918,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -2960,7 +2960,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3002,7 +3002,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3044,7 +3044,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3086,7 +3086,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3128,7 +3128,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3170,7 +3170,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3212,7 +3212,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3254,7 +3254,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3296,7 +3296,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3338,7 +3338,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3380,7 +3380,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3422,7 +3422,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3464,7 +3464,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3506,7 +3506,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3548,7 +3548,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3590,7 +3590,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3632,7 +3632,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3674,7 +3674,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3716,7 +3716,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3758,7 +3758,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3800,7 +3800,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3842,7 +3842,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3884,7 +3884,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3926,7 +3926,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -3968,7 +3968,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -4010,7 +4010,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -4052,7 +4052,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -4853,7 +4853,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -4895,7 +4895,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -4937,7 +4937,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -4979,7 +4979,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5021,7 +5021,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5063,7 +5063,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5105,7 +5105,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5147,7 +5147,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5189,7 +5189,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5231,7 +5231,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5273,7 +5273,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5315,7 +5315,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5357,7 +5357,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5399,7 +5399,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5441,7 +5441,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5483,7 +5483,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],
@@ -5525,7 +5525,7 @@
         },
         {
           "kind": "display",
-          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+          "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard.",
           "short": "Some on display",
           "items": [],
           "factions": [],

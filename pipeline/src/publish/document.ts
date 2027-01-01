@@ -1823,9 +1823,55 @@ export interface LoreQuestionDocument extends LoreAnswersDocument {
   /** The addresses of the questions that follow from it. */
   readonly next: readonly string[];
 }
+/** What the page `/lore` tells before the questions. */
+export interface LoreOverviewDocument {
+  /** Whose scene stands at the head of the page, such as `places/westford`. */
+  readonly picture: string;
+  readonly intro: readonly LoreText[];
+  readonly post: LorePost | null;
+  /** Who rules, each with what the developers add. */
+  readonly powers: {
+    readonly title: string;
+    readonly text: LoreText | null;
+    readonly post: LorePost | null;
+    readonly all: readonly {
+      readonly name: string;
+      /** The page, or null for one without it. */
+      readonly href: string | null;
+      /** The pages of the regions that they rule. */
+      readonly rules: readonly string[];
+      readonly text: LoreText;
+      readonly post: LorePost | null;
+    }[];
+  };
+  /** What happened, in one line of events for each part of the world. No source ties the lines together. */
+  readonly history: {
+    readonly title: string;
+    readonly post: LorePost | null;
+    readonly lines: readonly {
+      readonly title: string;
+      readonly events: readonly {
+        readonly name: string;
+        /** Such as `About ten years ago`. */
+        readonly when: string;
+        readonly picture: string;
+        readonly text: LoreText;
+      }[];
+    }[];
+  };
+  /** The pages that tell more about one subject. */
+  readonly subjects: {
+    readonly title: string;
+    readonly all: readonly {
+      readonly name: string;
+      readonly href: string;
+      readonly line: string;
+    }[];
+  };
+}
 export interface LoreDocument {
+  readonly overview: LoreOverviewDocument;
   readonly description: string;
-  readonly post: LorePost;
   readonly groups: readonly { readonly title: string; readonly questions: readonly string[] }[];
   /** Books that belong together, with what they are about. */
   readonly books: readonly { readonly text: string; readonly books: readonly Link[] }[];

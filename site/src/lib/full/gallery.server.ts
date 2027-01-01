@@ -113,6 +113,13 @@ function factsOf({ shows, region, hour, camera }: GalleryDocument): Fact[] {
   ];
 }
 
+/** One picture as it stands on other pages. */
+export function cardOfGallery(address: string) {
+  const one = pictures.find((each) => each.address === address);
+  if (!one) throw new Error(`the gallery has no picture ${address}`);
+  const { name, href, kind, picture } = cardOf(one);
+  return { name, href, kind, picture };
+}
 const CLOSE = 4;
 export function pictureAt(address: string) {
   const one = pictures.find((each) => each.address === address);

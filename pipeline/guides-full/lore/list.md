@@ -2,8 +2,6 @@
 
 <!-- description: What people in Ardenfall say about the fog off Akaga, the war with the Sazziad Empire, bone charms and the spirits. -->
 
-> History, much like science, is not 'truth', but instead truth through people's eyes. <!-- post: https://ardenfall.com/blog/building-a-history-that-is-consistently-inconsistent | Spellcast Studios | Blog | 19 October 2018 -->
-
 ## Questions
 
 - Akaga and Bisawa

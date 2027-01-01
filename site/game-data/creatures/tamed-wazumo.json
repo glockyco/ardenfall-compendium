@@ -301,6 +301,7 @@
     }
   ],
   "opening": "The Tamed Wazumo lives in the Hakiya Wazumo Plantation, and northwest and west of the Hakiya Wazumo Plantation.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 25 damage or a spell of 15 damage. It blocks a smaller share of stronger hits.",
