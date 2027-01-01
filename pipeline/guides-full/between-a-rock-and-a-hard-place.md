@@ -6,7 +6,7 @@ A giant creature is stuck in the pass and blocks the only road out of Bisawa. <!
 
 ## At a glance
 
-- Quest giver: Iago the Old in Bisawa, 6:00 to 12:00 <!-- person Iago the Old: 6:00 to 12:00 -->
+- Quest giver: Iago the Old in Bisawa, 6:00 to midnight <!-- person Iago the Old: 6:00 to 12:00 --> <!-- person Iago the Old: 18:00 to midnight -->
 - Good to have: Speech 5 or the Capitalist trait, for the coins at the end <!-- page: Speech 5 --> <!-- talk 2309 #118: the Capitalist trait -->
 
 ## Endings
@@ -38,7 +38,7 @@ To see all five endings, bring the mixture, all three plants and a few lockpicks
 
 ## Way
 
-1. **Talk to Iago in Bisawa.** He is in front of his house from 6:00 to 12:00. <!-- person Iago the Old: 6:00 to 12:00 --> <!-- T: played --> Ask him about the creature. <!-- talk 2309 #27: I meant only to pass your village, but a great beast has wedged itself in the pass. --> You don't need Iago or the mixture from step 2 for two of the endings. <!-- T: played --> <!-- picture: quests/between-a-rock-and-a-hard-place/iago -->
+1. **Talk to Iago in Bisawa.** He stands in front of his house from 6:00 to 12:00 and sits at the campfire on the beach from 18:00 to midnight. <!-- person Iago the Old: 6:00 to 12:00 --> <!-- person Iago the Old: 18:00 to midnight --> <!-- T: played --> Ask him about the creature. <!-- talk 2309 #27: I meant only to pass your village, but a great beast has wedged itself in the pass. --> You don't need Iago or the mixture from step 2 for two of the endings. <!-- T: played --> <!-- picture: quests/between-a-rock-and-a-hard-place/iago -->
    - **Break the beam in the food store:** use a lockpick (Very Easy) or the Food Store Key to open the trapdoor next to the creature. <!-- for: A Crushing End --> <!-- near -96, 43, -1065: Underground Preservium, FullyLocked Very Easy, Food Store Key --> Mirk gives you the key if you lie to him (Speech 10). <!-- talk 2024 #18: Speech 10 --> In the room below, lean against the rotten support beam and break it. <!-- G: played in 0.8.3.22 --> <!-- talk 2606 #9: You press your whole weight against the rotten support beam --> <!-- talk 2606 #6: [Break the Beam] --> <!-- picture: quests/between-a-rock-and-a-hard-place/beam -->
      - **Before you talk to Iago** <!-- folded --> If you break the beam before you ask Iago about the creature, you still lose 50 reputation, but nobody attacks you. Zoa and Chasa still help you. <!-- page: Unlike during the quest, Mirk doesn't attack you, Chasa still has a bed for you and Zoa still heals you. -->
    - **Attack the creature:** hit it four times. <!-- for: A Violent End --> <!-- rule #28: graphVariable hitsOnOgobi is 4 --> <!-- G: played in 0.8.3.22 --> <!-- picture: quests/between-a-rock-and-a-hard-place/creature --> <!-- at: creatures/giant-creature -->
@@ -48,7 +48,7 @@ To see all five endings, bring the mixture, all three plants and a few lockpicks
    - **Mysterious Flower:** <!-- gets: mysterious-flower --> it grows in a flooded cave under the pond in the middle of Sinang Hollow. <!-- for: A Mysterious End --> From the pond, swim north under the rock to the far end of the cave. <!-- G: swum in 0.8.3.22 --> <!-- near -209, 33, -967: Mysterious Flower --> <!-- T: the way --> <!-- picture: quests/between-a-rock-and-a-hard-place/flower -->
    - **Vine of Chaos:** <!-- gets: vine-of-chaos --> it grows in the red grass at the north end of Sinang Hollow. A Kimashi guards it. <!-- for: A Chaotic End --> <!-- near -245, 52, -932: Vine of Chaos --> <!-- T: played --> You don't have to fight the Kimashi: grab the vine and run. <!-- G: played in 0.8.3.22 --> <!-- picture: quests/between-a-rock-and-a-hard-place/vine -->
 4. **Add the plant to the mixture at the creature.** The creature is in the pass at the east end of the beach. <!-- near -92, 42, -1074: area, runsStep, runsStep --> <!-- T: played --> Talk to it when you have the plant and the mixture. <!-- G: played in 0.8.3.22 --> <!-- talk 4656 #4: [Mix the Blossom of Serenity with the incomplete mixture] --> <!-- picture: quests/between-a-rock-and-a-hard-place/pass -->
-5. **Ask Iago for coins.** With Speech 5 you get 200 Diyuul. <!-- G: played in 0.8.3.22 --> <!-- page: Speech 5 --> <!-- page: 200 Diyuul --> With the Capitalist trait you get 100, <!-- G: played in 0.8.3.22 --> or 250 if you also have the Aristocrat or the Brute trait. <!-- talk 2309 #118: the Capitalist trait --> <!-- talk 2309 #111: the Aristocrat trait --> <!-- talk 2309 #111: the Brute trait --> <!-- page: 100 Diyuul --> <!-- page: 250 Diyuul --> Iago only pays you once. <!-- talk 2309 #118: not graphVariable gotReward is True --> <!-- for: A Serene End | A Mysterious End --> <!-- picture: people/iago-the-old -->
+5. **Ask Iago for coins.** With Speech 5 you get 200 Diyuul. <!-- G: played in 0.8.3.22 --> <!-- page: Speech 5 --> <!-- page: 200 Diyuul --> With the Capitalist trait you get 100, or 250 if you also have the Aristocrat or the Brute trait. <!-- G: played in 0.8.3.22 --> <!-- talk 2309 #118: the Capitalist trait --> <!-- talk 2309 #111: the Aristocrat trait --> <!-- talk 2309 #111: the Brute trait --> <!-- page: 100 Diyuul --> <!-- page: 250 Diyuul --> Iago only pays you once. <!-- talk 2309 #118: not graphVariable gotReward is True --> <!-- for: A Serene End | A Mysterious End --> <!-- picture: people/iago-the-old -->
 
 ## If something goes wrong
 
