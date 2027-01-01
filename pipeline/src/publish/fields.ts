@@ -47,6 +47,7 @@ import type {
   Spot,
   StandingEffect,
   StandingsDocument,
+  StartDocument,
   WordDocument,
   LoreAnswersDocument,
   LoreDocument,
@@ -934,6 +935,7 @@ export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
   isSecret: value,
   isMissable: value,
 };
+export const START_FIELDS: FieldsOf<StartDocument> = { name: written, guide };
 /** The groups in which the achievements stand. */
 export const GROUPS_FIELDS = {
   groups: list(fields({ id: code, heading: written, texts: list(guideText) } as const)),

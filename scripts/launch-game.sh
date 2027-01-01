@@ -28,7 +28,8 @@ log="$ARDENFALL_GAME_DIR/BepInEx/LogOutput.log"
 rm -f "$log"
 "$(dirname "${BASH_SOURCE[0]}")/start-game.sh" "$ARDENFALL_GAME_DIR" 1154960 "${display[@]}" "$@"
 
-for _ in $(seq 1 240); do
+# On a busy Mac the start took longer than two minutes.
+for _ in $(seq 1 720); do
   sleep 0.5
   if [ "${display[0]}" != -batchmode ]; then
     # The window comes back whenever the game loads a scene at startup.
@@ -45,5 +46,5 @@ for _ in $(seq 1 240); do
     exit 1
   fi
 done
-echo "The game didn't reach its main menu within two minutes. Read $log." >&2
+echo "The game didn't reach its main menu within six minutes. Read $log." >&2
 exit 1

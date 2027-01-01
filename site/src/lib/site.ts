@@ -10,6 +10,8 @@ export const aboutPath = pages[2];
 /** The game with the pictures of places. */
 export const guessPath = "/guess-the-place";
 export const guessName = "Guess the place";
+/** The way through the start of the game. */
+export const firstHourPath = "/first-hour";
 
 export const reportUrl =
   "https://github.com/glockyco/ardenfall-compendium-feedback/issues/new?template=mistake.yml";

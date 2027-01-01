@@ -15,10 +15,12 @@ import { factionUrl } from "./factionlinks.server.ts";
 import { wordsPath } from "./glossary.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { lorePath, loreUrl, questions } from "./lore.server.ts";
+import { startLink } from "./start.server.ts";
 
 /** Every page that search engines may index, for the sitemap. The complete lists behind a page aren't in it. */
 export const indexed: string[] = [
   ...pages,
+  ...(startLink ? [startLink.href] : []),
   "/quests",
   ...[...quests.keys()].map((address) => `/quests/${address}`),
   listPath,
