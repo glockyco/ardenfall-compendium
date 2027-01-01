@@ -2,7 +2,6 @@
   import { onMount, tick } from "svelte";
   import { snapshot } from "$app/navigation";
   import Head from "#lib/components/Head.svelte";
-  import { titled } from "#lib/build.ts";
   import { guessName as NAME, guessPath } from "#lib/site.ts";
   import {
     between,
@@ -285,7 +284,7 @@
 </script>
 
 <Head
-  title={titled(NAME)}
+  title={NAME}
   description="Guess where five pictures of Ardenfall were taken."
   path={guessPath}
 />

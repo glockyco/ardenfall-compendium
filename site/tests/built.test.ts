@@ -193,6 +193,8 @@ test("a link to a page shows a picture in a chat, its own where the page has one
     // Not every chat can read AVIF or WebP, and each of them expects this size.
     const { format, width, height } = await sharp(join(publicSite, preview)).metadata();
     expect({ format, width, height }, address).toEqual({ format: "jpeg", width: 1200, height: 630 }); // prettier-ignore
+    // The card has the name of the site above the title already.
+    if (address !== "/") expect(text, address).not.toMatch(/og:title" content="[^"]* - Ardenfall Compendium"/); // prettier-ignore
     if (text.includes(`"/photos${address}/`)) expect(preview).toBe(`/previews${address}.jpg`);
   }
 });

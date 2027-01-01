@@ -1,13 +1,12 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
   import { picture } from "#lib/pictures.ts";
-  import { siteName } from "#lib/site.ts";
 
   const wide = picture("rain-wide");
   const tall = picture("rain-tall");
 </script>
 
-<Head title="Page not found | {siteName}" description="There is no page at this address." />
+<Head title="Page not found" description="There is no page at this address." />
 
 <div class="lost">
   <div class="window">

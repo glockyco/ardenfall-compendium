@@ -5,12 +5,15 @@
   import preview from "#lib/assets/preview.jpg";
 
   interface Props {
+    /** What the page is called. The tab and search engines also name the site, and a chat app shows it above. */
     title: string;
+    /** The title names the site itself. */
+    isWhole?: boolean;
     description: string;
     /** The address of the page. A page without one stays out of search engines. */
     path?: string;
   }
-  const { title, description, path }: Props = $props();
+  const { title, isWhole = false, description, path }: Props = $props();
   const picture = $derived(
     page.data.preview ?? {
       src: preview,
@@ -20,7 +23,7 @@
 </script>
 
 <svelte:head>
-  <title>{title}</title>
+  <title>{isWhole ? title : `${title} - ${siteName}`}</title>
   <meta name="description" content={description} />
   {#if path}
     <link rel="canonical" href="{origin}{path}" />

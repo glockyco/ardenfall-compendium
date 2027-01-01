@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import CastList from "#lib/full/CastList.svelte";
   import RowList from "#lib/full/RowList.svelte";
 
@@ -8,7 +8,7 @@
 </script>
 
 <Head
-  title={titled("Places")}
+  title="Places"
   description="Settlements, ruins, caves and dungeons in {game}, by region."
   path="/places"
 />

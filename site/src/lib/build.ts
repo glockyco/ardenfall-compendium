@@ -1,5 +1,4 @@
 import type { CharacterDocument } from "../../../pipeline/src/publish/document.ts";
-import { siteName } from "./site.ts";
 
 // vite.config.ts replaces these with what the documents of the build say.
 declare const __INDEXED__: boolean;
@@ -21,5 +20,3 @@ export const character = __CHARACTER__;
 
 /** The game that the pages describe. */
 export const game = "Ardenfall";
-/** The title of a page, such as `Bisawa - Ardenfall Compendium`. */
-export const titled = (name: string) => `${name} - ${siteName}`;
