@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type { ItemDocument } from "../../pipeline/src/publish/document.ts";
 import { reached } from "../src/lib/full/character/steps.ts";
-import { damageOf } from "../src/lib/full/shots.ts";
+import { damageOf, perSecondOf } from "../src/lib/full/shots.ts";
 import { pixelsNear } from "./drawn.ts";
 import { forNewcomer, newcomer } from "./newcomer.ts";
 import { everywhere, mapTest, waysOn } from "./support.ts";
@@ -107,7 +107,8 @@ const versions = readdirSync(folder)
       const damage = damageOf(facts);
       const { scale, weight } = facts;
       if (damage === null || !obtainable) return [];
-      return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer)) }]; // prettier-ignore
+      const own = (number: number) => Number(reached(number, scale, newcomer));
+      return [{ name, address, weight, damage: own(damage), perSecond: own(perSecondOf(facts) ?? 0) }]; // prettier-ignore
     }),
   )
   .toSorted((a, b) => b.damage - a.damage);
@@ -122,7 +123,8 @@ test("a list has the numbers of the item's page, and both follow the reader's ch
 }) => {
   const [best] = weapons;
   const onPage = page.getByRole("definition").first();
-  const inList = page.getByRole("row", { name: best!.name }).getByRole("cell").first();
+  // The damage per second stands before it.
+  const inList = page.getByRole("row", { name: best!.name }).getByRole("cell").nth(1);
   await page.goto("/items/kinds/weapons");
   await expect(inList).toContainText(`${best!.damage}`);
   await page.getByText("Change", { exact: true }).click();
@@ -138,14 +140,15 @@ test("a list has the numbers of the item's page, and both follow the reader's ch
 });
 
 test("a list opens with the strongest things that a player can get", async ({ page }) => {
+  const [fastest] = versions.toSorted((a, b) => b.perSecond - a.perSecond);
   await page.goto("/items/kinds/weapons");
-  await expect(rows(page).first()).toHaveText(weapons[0]!.name);
+  await expect(rows(page).first()).toHaveText(fastest!.name);
   await expect(rows(page)).toHaveCount(weapons.length);
   await page.getByRole("button", { name: "Show 1 more that you can't get" }).click();
-  await expect(rows(page).last()).toHaveText("Dream Glaive");
+  await expect(rows(page)).toHaveCount(weapons.length + 1);
   const row = page.getByRole("row", { name: "Dream Glaive" });
   await expect(row).toContainText("You can't get it.");
-  await expect(page.getByRole("columnheader", { name: "Damage" })).toHaveAttribute(
+  await expect(page.getByRole("columnheader", { name: "Damage per second" })).toHaveAttribute(
     "aria-sort",
     "descending",
   );
@@ -154,8 +157,11 @@ test("a list opens with the strongest things that a player can get", async ({ pa
 test("the keyboard sorts and filters a list, and the address keeps both", async ({ page }) => {
   await page.goto("/items/kinds/weapons");
   // A press by key doesn't wait until the script runs, as a click does.
-  await expect(page.getByRole("button", { name: "Damage" })).toBeEnabled();
-  await page.getByRole("button", { name: "Damage" }).press("Enter");
+  const byDamage = page.getByRole("button", { name: "Damage", exact: true });
+  await expect(byDamage).toBeEnabled();
+  await byDamage.press("Enter");
+  await expect(rows(page).first()).toHaveText(weapons[0]!.name);
+  await byDamage.press("Enter");
   await expect(rows(page).first()).toHaveText(weakest[0]!.name);
   await expect(rows(page).last()).toHaveText(weakest.at(-1)!.name);
   await page.getByRole("combobox", { name: "Kind" }).selectOption("Shortbow");
@@ -191,7 +197,7 @@ test("a phone sorts a list above its rows and says there which number they show"
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/items/kinds/weapons");
-  await expect(page.getByRole("columnheader", { name: "Damage", exact: true })).toBeInViewport();
+  await expect(page.getByRole("columnheader", { name: "Damage per second" })).toBeInViewport();
   await page.getByLabel("Sort by").selectOption("Weight, lowest first");
   const [lightest] = weapons.toSorted((a, b) => a.weight - b.weight);
   await expect(rows(page).first()).toHaveText(lightest!.name);
@@ -200,7 +206,7 @@ test("a phone sorts a list above its rows and says there which number they show"
   // The rows show bare numbers, so far down the list too the head has to say what they are.
   await rows(page).last().scrollIntoViewIfNeeded();
   await expect(page.getByRole("columnheader", { name: "Weight", exact: true })).toBeInViewport();
-  await expect(page.getByRole("columnheader", { name: "Damage", exact: true })).toBeHidden();
+  await expect(page.getByRole("columnheader", { name: "Damage per second" })).toBeHidden();
 });
 
 const search = (page: Page) => page.getByRole("dialog", { name: "Search" });
