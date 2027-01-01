@@ -611,11 +611,13 @@ class Finder {
         return withArticle(name.toLowerCase());
       return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;
     });
-    // `ShopContainer` draws them from the stock, and with a new stock it draws again and closes its lock.
+    // `ShopContainer` draws them from the stock, and with a new stock it draws again and closes its lock. After a theft, `OnGenerate` raises the level of the lock.
     const isLocked = displays.some(({ lock }) => lock !== null && lock.state !== "Unlocked");
     const text =
       `You can steal a few of the goods from ${listed(names, "or")}. ` +
-      `Every new stock changes them${isLocked ? ", and then it is locked again" : ""}.`;
+      (isLocked
+        ? "When the merchant restocks, other goods are on display and the lock is closed again. If you have stolen something, it is then one level harder, up to Very Hard."
+        : "They change when the merchant restocks.");
     return [{ kind: "display", text, short: "Some on display", ...UNNAMED }];
   }
 

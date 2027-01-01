@@ -181,7 +181,9 @@ function movingTables() {
           id: "ways-to-move",
           rows: [
             row("Walk", ["None", "100%"]),
-            row("Run", ["None", `${moving.runSpeed}%`]),
+            row("Run", ["None", `${moving.runSpeed}%`], {
+              line: "Costs Stamina in light or heavy armor with a drawn weapon",
+            }),
             row("Crouch", ["None", `${moving.crouchSpeed}%`]),
             row("Jump", ["None", ""]),
             row("Dodge", [`${moving.dodgeStamina}`, ""]),
