@@ -54,12 +54,23 @@ export function drawRound<T extends Guessable>(
   return round.toSorted((a, b) => Number(b.isEasy) - Number(a.isEasy));
 }
 
-/** The round that an address names, such as `abc.def.ghi.jkl.mno`. Null when one of its pictures is gone. */
-export function sharedRound<T extends Guessable>(
-  text: string | null,
-  all: readonly T[],
-): T[] | null {
-  const known = new Map(all.map((one) => [one.code, one]));
-  const round = [...new Set(text?.split("."))].flatMap((code) => known.get(code) ?? []);
-  return round.length === ROUND ? round : null;
+/** A round that a friend has played, and their points when the address holds them. */
+export interface Invitation<T> {
+  round: T[];
+  points: number | null;
 }
+/** What the address of a friend asks to play. Null without a whole round, such as when one of its pictures is gone. */
+export function invitationIn<T extends Guessable>(
+  query: URLSearchParams,
+  all: readonly T[],
+): Invitation<T> | null {
+  const known = new Map(all.map((one) => [one.code, one]));
+  const codes = new Set(query.get("round")?.split("."));
+  const round = [...codes].flatMap((code) => known.get(code) ?? []);
+  if (round.length !== ROUND) return null;
+  const points = /^\d{1,3}$/.test(query.get("points") ?? "") ? Number(query.get("points")) : null;
+  return { round, points: points !== null && points <= ROUND * FULL ? points : null };
+}
+/** The end of an address that gives a friend the same pictures, such as `?round=abc.def.ghi.jkl.mno&points=248`. */
+export const invitationTo = (round: readonly Guessable[], points: number) =>
+  `?round=${round.map(({ code }) => code).join(".")}&points=${points}`;

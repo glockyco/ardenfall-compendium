@@ -29,6 +29,8 @@
         "weight": 0,
         "damage": 15,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "thrown",
@@ -103,6 +105,8 @@
         "weight": 0,
         "damage": 15,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "thrown",
@@ -207,6 +211,8 @@
         "weight": 0,
         "damage": 15,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "thrown",

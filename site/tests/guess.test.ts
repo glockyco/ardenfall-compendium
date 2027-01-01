@@ -6,7 +6,8 @@ import {
   metres,
   pointsAt,
   ROUND,
-  sharedRound,
+  invitationIn,
+  invitationTo,
 } from "../src/lib/guess.ts";
 
 /** Twelve invented pictures of six places in a row, two of each. Those of the first two places are easy. */
@@ -40,17 +41,17 @@ describe("a round", () => {
   });
 });
 
-test("an address with a round gives everyone the same pictures in the same order", () => {
-  const address = "p7.p0.p10.p3.p5";
-  expect(
-    sharedRound(address, pictures)!
-      .map(({ code }) => code)
-      .join("."),
-  ).toBe(address);
-  // One of its pictures has gone since, or someone wrote it by hand. The page then draws a round of its own.
-  expect(sharedRound("p7.p0.p10.p3.gone", pictures)).toBeNull();
-  expect(sharedRound("p7.p7.p7.p7.p7", pictures)).toBeNull();
-  expect(sharedRound(null, pictures)).toBeNull();
+test("the link of a finished round gives a friend the same pictures in the same order, and the points", () => {
+  const round = drawRound(pictures, []);
+  const read = (text: string) => invitationIn(new URLSearchParams(text), pictures);
+  expect(read(invitationTo(round, 248))).toEqual({ round, points: 248 });
+  // One of its pictures has gone since, or someone changed it by hand. The page then draws a round of its own.
+  expect(read("?round=p7.p0.p10.p3.gone&points=248")).toBeNull();
+  expect(read("?round=p7.p7.p7.p7.p7")).toBeNull();
+  expect(read("")).toBeNull();
+  // Nobody can get these points, so the page names none.
+  for (const points of ["999", "-5", "many", ""])
+    expect(read(`?round=p7.p0.p10.p3.p5&points=${points}`)?.points).toBeNull();
 });
 
 describe("points", () => {

@@ -35,7 +35,7 @@
     },
     {
       "mark": null,
-      "text": "A Fallen Star lies at the lowest point of the cave.",
+      "text": "A Fallen Star lies at the bottom of the last pool, which stays full.",
       "links": [
         {
           "text": "Fallen Star",
@@ -52,6 +52,11 @@
           "version": null
         }
       ]
+    },
+    {
+      "mark": null,
+      "text": "You can also get to that pool without removing the stones if you swim through the flooded tunnels.",
+      "links": []
     }
   ],
   "region": {
