@@ -10,10 +10,12 @@
     names: readonly GroundName[];
     /** The picture whose place the player looks for. */
     picture: Photo;
+    /** What the player has marked already, and the true place once they have guessed. */
+    told: { mark: Point | undefined; truth: Truth | undefined };
     onMark: (spot: Point) => void;
   }
   /** The map on which a player marks where a picture was taken. */
-  const { names, picture, onMark }: Props = $props();
+  const { names, picture, told, onMark }: Props = $props();
   let map = $state.raw<GuessMap>();
   let small = $state<HTMLElement>()!;
   let isTravelling = $state(false);
@@ -22,13 +24,17 @@
     const { mountGuess } = await import("#lib/map/guess.ts");
     const { id, title, tone, drawing } = kinds.find(({ id }) => id === "places")!;
     const colour = getComputedStyle(ground.container).getPropertyValue(tone).trim();
-    return mountGuess({
+    const made = await mountGuess({
       ...ground,
       names,
       look: { id, title, drawing, colour },
       picture: small,
       onMark,
     });
+    // A player who comes back to a round finds the map as they left it.
+    if (told.mark) made.mark(told.mark);
+    if (told.mark && told.truth) void made.travel(told.truth, () => {}, true);
+    return made;
   }
   export const clear = () => map?.clear();
   export const mark = (spot: Point) => map?.mark(spot);
