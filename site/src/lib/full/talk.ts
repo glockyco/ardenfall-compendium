@@ -44,8 +44,6 @@ export interface TalkView {
   /** What a quest changes, each question with its answers. A question of null is a greeting. */
   quests: readonly {
     name: string;
-    /** Whether the labels alone don't say which of several answers a player gets. */
-    isUnclear: boolean;
     answers: readonly { ask: string | null; cases: readonly TalkCaseView[] }[];
   }[];
   /** Whether all of it can stand open. */

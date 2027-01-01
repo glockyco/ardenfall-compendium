@@ -558,6 +558,11 @@ export interface PlaceDocument {
   readonly type: "Region" | "Settlement" | "Place" | "Interior" | null;
   /** An interior where someone fights a player. Others, such as a cellar, are only interiors. */
   readonly isDungeon: boolean;
+  /**
+   * The levels of those who attack a player there on sight, in a region with those at its places. It leaves out who
+   * comes only with a quest or stands on a floating island. `most` holds most of them. Null where nobody attacks.
+   */
+  readonly enemies: { readonly all: Range; readonly most: Range } | null;
   /** The first sentence of the page: where it is, by its region and the nearest town. */
   readonly opening: string | null;
   /** The same as a line below the title, such as `North of Westford, in the Old Fens`. It names no lock and no passage. */
@@ -645,6 +650,8 @@ export interface PlaceRow {
 
 export interface Resident extends PlaceRow {
   readonly page: CastLink | null;
+  /** Whether any of them attacks a player on sight. */
+  readonly attacks: boolean;
   /** `count` is the least number, or the least that come together when they may be away. This is the most. */
   readonly most: number;
   readonly level: Range;
@@ -910,7 +917,8 @@ export interface TalkLater {
   readonly answers: readonly {
     /** The question that gets another answer. Null for a greeting. */
     readonly ask: string | null;
-    readonly when: string | null;
+    /** Such as `If you have freed the goose`. */
+    readonly when: string;
     readonly beats: readonly Beat[];
   }[];
 }
@@ -1541,6 +1549,8 @@ export type NoteFact =
       readonly whose: readonly string[];
       readonly way: "rise" | "fall";
     }
+  /** What goes on, although another way to the same end takes it away. */
+  | { readonly kind: "kept"; readonly services: readonly ServiceFact[] }
   /** They attack a player who talks to them. */
   | { readonly kind: "fight"; readonly who: string }
   /** They don't talk to a player any more. */

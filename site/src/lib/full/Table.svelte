@@ -491,6 +491,9 @@
     .short:not(.turning):has(thead th:nth-child(6)) {
       margin-inline: calc(-1 * var(--space-2));
     }
+    .short:not(.turning):has(thead th:nth-child(6)) .number {
+      font: var(--font-small);
+    }
   }
   /* On a phone the names of the columns stand at the left, and each row becomes a column of numbers. */
   @container turning (max-width: 24rem) {

@@ -131,10 +131,8 @@ function viewOf(
       name: quest,
       answers: byAsk(answers).map(([ask, own]) => ({
         ask,
-        cases: cases(own.map(({ when, beats }, at) => ({ when: at === 0 ? when : when === null ? "Or" : `Or, ${lower(when)}`, beats })), anew()), // prettier-ignore
+        cases: cases(own.map(({ when, beats }, at) => ({ when: at === 0 ? when : `Or, ${lower(when)}`, beats })), anew()), // prettier-ignore
       })),
-      // Several answers for one moment, or for a moment that has no words.
-      isUnclear: byAsk(answers).some(([, own]) => own.length > 1 && (own.some(({ when }) => when === null) || new Set(own.map(({ when }) => when)).size < own.length)), // prettier-ignore
     })),
     isShort: lettersIn([first, topics]) <= SHORT,
   };
