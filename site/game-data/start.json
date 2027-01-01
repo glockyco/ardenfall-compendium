@@ -186,67 +186,68 @@
         "below": "points",
         "isNumbered": false,
         "parts": [],
-        "folds": []
-      },
-      {
-        "id": null,
-        "alt": null,
-        "path": [],
-        "title": {
-          "mark": null,
-          "text": "Swim into the cave with the Shell Katana",
-          "links": [
-            {
-              "text": "Shell Katana",
-              "item": {
-                "name": "Shell Katana",
-                "address": "shell-katana"
+        "folds": [
+          {
+            "id": "secret",
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Spoiler: a secret near this beach",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "About 150 m southwest of the campfire, there is a narrow opening at the bottom of a small trench in the sea, 28 m below the surface.",
+                "links": []
               },
-              "place": null,
-              "cast": null,
-              "spell": null,
-              "quest": null,
-              "achievement": null,
-              "faction": null,
-              "version": null
-            }
-          ]
-        },
-        "isOptional": true,
-        "losesQuest": false,
-        "gets": [],
-        "endings": [],
-        "texts": [
-          {
-            "mark": null,
-            "text": "About 150 m southwest of the campfire, there is a narrow opening at the bottom of a small trench in the sea, 28 m below the surface.",
-            "links": []
-          },
-          {
-            "mark": null,
-            "text": "You need Athletics 10 or the Survivalist trait to get through.",
-            "links": []
-          },
-          {
-            "mark": null,
-            "text": "Inside, the Shell Katana is beside a Pirate's Chest.",
-            "links": []
+              {
+                "mark": null,
+                "text": "You need Athletics 10 or the Survivalist trait to get through.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "Inside, the Shell Katana is beside a Pirate's Chest.",
+                "links": [
+                  {
+                    "text": "Shell Katana",
+                    "item": {
+                      "name": "Shell Katana",
+                      "address": "shell-katana"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -526.8,
+                "y": 1.9,
+                "z": -1209.7
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
           }
-        ],
-        "picture": null,
-        "at": null,
-        "spots": [
-          {
-            "map": "world",
-            "x": -527,
-            "y": 2,
-            "z": -1210
-          }
-        ],
-        "below": "points",
-        "isNumbered": false,
-        "parts": [],
-        "folds": []
+        ]
       },
       {
         "id": null,
@@ -878,91 +879,6 @@
         "path": [],
         "title": {
           "mark": null,
-          "text": "Kill the Treasured Ogobi on the way to the exit",
-          "links": [
-            {
-              "text": "Treasured Ogobi",
-              "item": null,
-              "place": null,
-              "cast": {
-                "kind": "creature",
-                "name": "Treasured Ogobi",
-                "address": "treasured-ogobi"
-              },
-              "spell": null,
-              "quest": null,
-              "achievement": null,
-              "faction": null,
-              "version": null
-            }
-          ]
-        },
-        "isOptional": false,
-        "losesQuest": false,
-        "gets": [],
-        "endings": [],
-        "texts": [
-          {
-            "mark": null,
-            "text": "What looks like a chest there is a creature.",
-            "links": []
-          },
-          {
-            "mark": null,
-            "text": "It drops four Potions of Supreme Speed and four Potions of Standard Levitation.",
-            "links": [
-              {
-                "text": "Potions of Supreme Speed",
-                "item": {
-                  "name": "Potion of Speed",
-                  "address": "potion-of-speed"
-                },
-                "place": null,
-                "cast": null,
-                "spell": null,
-                "quest": null,
-                "achievement": null,
-                "faction": null,
-                "version": "Supreme"
-              },
-              {
-                "text": "Potions of Standard Levitation",
-                "item": {
-                  "name": "Potion of Levitation",
-                  "address": "potion-of-levitation"
-                },
-                "place": null,
-                "cast": null,
-                "spell": null,
-                "quest": null,
-                "achievement": null,
-                "faction": null,
-                "version": "Standard"
-              }
-            ]
-          }
-        ],
-        "picture": null,
-        "at": null,
-        "spots": [
-          {
-            "map": "interior",
-            "x": 2672.2,
-            "y": 34,
-            "z": -892.8
-          }
-        ],
-        "below": "points",
-        "isNumbered": false,
-        "parts": [],
-        "folds": []
-      },
-      {
-        "id": null,
-        "alt": null,
-        "path": [],
-        "title": {
-          "mark": null,
           "text": "Leave through the exit in the east",
           "links": []
         },
@@ -1053,7 +969,93 @@
         "below": "points",
         "isNumbered": false,
         "parts": [],
-        "folds": []
+        "folds": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Spoiler: the chest on the way there",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "It is a creature, the Treasured Ogobi.",
+                "links": [
+                  {
+                    "text": "Treasured Ogobi",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "creature",
+                      "name": "Treasured Ogobi",
+                      "address": "treasured-ogobi"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "It drops four Potions of Supreme Speed and four Potions of Standard Levitation.",
+                "links": [
+                  {
+                    "text": "Potions of Supreme Speed",
+                    "item": {
+                      "name": "Potion of Speed",
+                      "address": "potion-of-speed"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": "Supreme"
+                  },
+                  {
+                    "text": "Potions of Standard Levitation",
+                    "item": {
+                      "name": "Potion of Levitation",
+                      "address": "potion-of-levitation"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": "Standard"
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "interior",
+                "x": 2672.2,
+                "y": 34,
+                "z": -892.8
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ]
       },
       {
         "id": null,

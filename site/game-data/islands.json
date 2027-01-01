@@ -564,26 +564,6 @@
             "mark": null,
             "text": "From 20:00 to 4:00, a bridge leads here from the east side of the floating island southwest of the Nasuke Homestead.",
             "links": []
-          },
-          {
-            "mark": null,
-            "text": "The quest \"Disenchanted\" sends you to the illegal magic shop here.",
-            "links": [
-              {
-                "text": "Disenchanted",
-                "item": null,
-                "place": null,
-                "cast": null,
-                "spell": null,
-                "quest": {
-                  "name": "Disenchanted",
-                  "address": "disenchanted"
-                },
-                "achievement": null,
-                "faction": null,
-                "version": null
-              }
-            ]
           }
         ],
         "picture": "none",

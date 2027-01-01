@@ -25,7 +25,7 @@
     },
     {
       "mark": null,
-      "text": "Javak and Hollow Horns attack you there, and more beasts come once the first ones are dead.",
+      "text": "Javak and Hollow Horns attack you there.",
       "links": [
         {
           "text": "Javak",
@@ -60,6 +60,7 @@
       ]
     }
   ],
+  "spoilers": [],
   "region": {
     "kind": "place",
     "name": "Yakuvaru",

@@ -20,17 +20,22 @@
   "about": [
     {
       "mark": null,
-      "text": "Islands float above this forest. One of them has an illegal shop, where Magic Fence Kai-eja also buys stolen things.",
+      "text": "Islands float above this forest.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Open the vent next to the pond west of the Nasuke Homestead, and a bubble carries you up to one of them.",
       "links": [
         {
-          "text": "Magic Fence Kai-eja",
+          "text": "Nasuke Homestead",
           "item": null,
-          "place": null,
-          "cast": {
-            "kind": "person",
-            "name": "Magic Fence Kai-eja",
-            "address": "magic-fence-kai-eja"
+          "place": {
+            "kind": "place",
+            "name": "Nasuke Homestead",
+            "address": "nasuke-homestead"
           },
+          "cast": null,
           "spell": null,
           "quest": null,
           "achievement": null,
@@ -38,33 +43,9 @@
           "version": null
         }
       ]
-    },
-    {
-      "mark": null,
-      "text": "The bridge to the island appears only at night.",
-      "links": []
-    },
-    {
-      "mark": null,
-      "text": "In \"Disenchanted\", you find out how to get up to it.",
-      "links": [
-        {
-          "text": "Disenchanted",
-          "item": null,
-          "place": null,
-          "cast": null,
-          "spell": null,
-          "quest": {
-            "name": "Disenchanted",
-            "address": "disenchanted"
-          },
-          "achievement": null,
-          "faction": null,
-          "version": null
-        }
-      ]
     }
   ],
+  "spoilers": [],
   "region": null,
   "centre": {
     "map": "world",

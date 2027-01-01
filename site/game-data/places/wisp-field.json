@@ -61,7 +61,7 @@
     },
     {
       "mark": null,
-      "text": "The Acidic Wisp that you can use in \"Cure the Wazumo\" grows here too.",
+      "text": "The Acidic Wisp grows here too.",
       "links": [
         {
           "text": "Acidic Wisp",
@@ -73,20 +73,6 @@
           "cast": null,
           "spell": null,
           "quest": null,
-          "achievement": null,
-          "faction": null,
-          "version": null
-        },
-        {
-          "text": "Cure the Wazumo",
-          "item": null,
-          "place": null,
-          "cast": null,
-          "spell": null,
-          "quest": {
-            "name": "Cure the Wazumo",
-            "address": "cure-the-wazumo"
-          },
           "achievement": null,
           "faction": null,
           "version": null
@@ -130,6 +116,7 @@
       ]
     }
   ],
+  "spoilers": [],
   "region": {
     "kind": "place",
     "name": "Plains of Gan",

@@ -33,16 +33,23 @@
           "version": null
         }
       ]
-    },
+    }
+  ],
+  "spoilers": [
     {
-      "mark": null,
-      "text": "If you have Conjuring Magic 35, ask whether it is dead and whether you can raise it. You can then tell it that it seems very much alive, and it admits the trick.",
-      "links": []
-    },
-    {
-      "mark": null,
-      "text": "The voice belongs to the man inside, and if you kill him, nobody trades at the bones anymore.",
-      "links": []
+      "title": "Spoiler: who is speaking",
+      "texts": [
+        {
+          "mark": null,
+          "text": "If you have Conjuring Magic 35, ask whether it is dead and whether you can raise it. You can then tell it that it seems very much alive, and it admits the trick.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "The voice belongs to the man inside, and if you kill him, nobody trades at the bones anymore.",
+          "links": []
+        }
+      ]
     }
   ],
   "region": {

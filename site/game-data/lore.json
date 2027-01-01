@@ -30,7 +30,7 @@
       }
     ],
     "post": {
-      "quote": "'Ardenfall' is actually not even the name of the country. Its called 'Aruden' by the Karu. Ardenfall is a bastardization/misinterpretation by the Nayyar that people have gotten used to.",
+      "quote": "'Ardenfall' is actually not even the name of the country. Its called 'Aruden' by the Karu. Ardenfall is a bastardization/misinterpretation by the Nayyar [the Sand Elves] that people have gotten used to.",
       "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1477432129427341654",
       "title": "Spellcast Studios",
       "site": "Discord",
@@ -40,7 +40,12 @@
       "title": "Who rules the island",
       "text": {
         "text": "Three big clans of Karu Elves rule the island: the Tsubaki, the Arakasha and the Kitaru. The Empire wants to rule all of it.",
-        "links": []
+        "links": [
+          {
+            "text": "wants to rule all of it",
+            "href": "/lore/who-rules-ardenfall"
+          }
+        ]
       },
       "post": null,
       "all": [
@@ -175,6 +180,10 @@
                 "text": "Raiders attack the village. Gunozabyu, the spirit of a giant Ogobi, fights them until he collapses. His rock falls on the raiders and crushes them, says Shrine Maiden Noriko.  Old stories say that the village lies below his legs.",
                 "links": [
                   {
+                    "text": "Ogobi",
+                    "href": "/creatures/ogobi"
+                  },
+                  {
                     "text": "Shrine Maiden Noriko",
                     "href": "/people/shrine-maiden-noriko"
                   }
@@ -290,7 +299,7 @@
               "when": "Today, under Lord Zeku",
               "picture": "people/shrinemaiden-norie",
               "text": {
-                "text": "Shrinemaiden Norie wants to hang a bell of the clan in every ruin. Lord Zeku drove out the Bone Charmers, who carve magic charms from bones. Those who stayed have to work without pay. Their charms are forbidden.",
+                "text": "Shrinemaiden Norie wants to hang a bell of the clan in every ruin. Lord Zeku drove out the Bone Charmers, who carve magic charms from bones. Those who keep this tradition have to work without pay. Their charms are forbidden.",
                 "links": [
                   {
                     "text": "Shrinemaiden Norie",
@@ -327,6 +336,21 @@
           "name": "Bone Charmers",
           "href": "/lore/bone-charmers",
           "line": "A people who carve charms into bones"
+        },
+        {
+          "name": "Blood Cult",
+          "href": "/lore/blood-cult",
+          "line": "It hunts the people of Ishgana"
+        },
+        {
+          "name": "The Sky",
+          "href": "/lore/the-sky",
+          "line": "One sun, three moons and many stars"
+        },
+        {
+          "name": "Lands Across the Sea",
+          "href": "/lore/lands-across-the-sea",
+          "line": "Where Sand Elves and dwarves come from"
         },
         {
           "name": "Gunozabyu",
@@ -440,7 +464,12 @@
       "title": "Are the bondservants slaves?",
       "intro": {
         "text": "Bone Charmers who don't give up their traditions have to work for seven years, for example on a farm or a plantation.",
-        "links": []
+        "links": [
+          {
+            "text": "Bone Charmers",
+            "href": "/lore/bone-charmers"
+          }
+        ]
       },
       "description": "Bone Charmers who don't give up their traditions have to work for seven years, for example on a farm or a plantation.",
       "search": "slavery slave bondservant bone charmer plantation work hakiya arakasha labor",
@@ -1092,8 +1121,13 @@
             "quote": "Lord Shinwa Arakasha passed to the spirits in the final month of the year. We sent gifts & a congregation to attend his funeral. May his successor be as devoted to the spirits as was he.",
             "answer": null,
             "who": {
-              "text": "Written by monks who received gifts from Shinwa",
-              "links": []
+              "text": "Written by the monks of Asagyashu, who received gifts from Shinwa",
+              "links": [
+                {
+                  "text": "Asagyashu",
+                  "href": "/places/asagyashu-arohari-ruins"
+                }
+              ]
             },
             "note": null
           }
@@ -1151,6 +1185,7 @@
       "focus": null,
       "pages": [
         "/lore/spirits",
+        "/lore/the-sky",
         "/places/gunozabyu-temple",
         "/places/utsu-ara-watchtower",
         "/places/shuko-yan",
@@ -1204,6 +1239,10 @@
             "who": {
               "text": "Serves Gunozabyu, the Great Ogobi, in Akaga, asked what she worships",
               "links": [
+                {
+                  "text": "Gunozabyu",
+                  "href": "/places/gunozabyu-temple"
+                },
                 {
                   "text": "Akaga",
                   "href": "/places/akaga"
@@ -1349,6 +1388,10 @@
           {
             "text": "Ishgana",
             "href": "/places/ishgana"
+          },
+          {
+            "text": "blood cult",
+            "href": "/lore/blood-cult"
           }
         ]
       },
@@ -1357,6 +1400,7 @@
       "picture": "people/chief-renhai",
       "focus": 54,
       "pages": [
+        "/lore/blood-cult",
         "/places/ishgana",
         "/factions/ishgana-wind-wizards",
         "/words#word-blood-cultists"
@@ -1481,6 +1525,7 @@
       "focus": null,
       "pages": [
         "/lore/spirits",
+        "/lore/the-sky",
         "/lore/bone-charmers",
         "/words#word-karu"
       ],
@@ -1594,7 +1639,7 @@
               "address": "bone-charmer"
             },
             "book": null,
-            "quote": "We honor the dead with our rituals. By carving the bones, we imbue them with power. Through our carvings, the dead speak again.",
+            "quote": "Through our ancient rituals, the power of living flesh returns to that which is dead. We preserve an ancient tradition, and through it, we honor the deceased.",
             "answer": null,
             "who": {
               "text": "Carves bones in the Yanaki Graveyard",
@@ -1959,7 +2004,15 @@
                 }
               ]
             },
-            "note": null
+            "note": {
+              "text": "Nobody else names a clan called Shinwa. In other texts, Shinwa is a dead lord of the Arakasha.",
+              "links": [
+                {
+                  "text": "dead lord of the Arakasha",
+                  "href": "/lore/how-did-lord-shinwa-die"
+                }
+              ]
+            }
           }
         ],
         [
@@ -2082,6 +2135,7 @@
       "picture": "places/ishgana",
       "focus": null,
       "pages": [
+        "/lore/blood-cult",
         "/places/ishgana",
         "/factions/ishgana-wind-wizards"
       ],
@@ -2142,8 +2196,13 @@
                 "quote": "The great wizard, Ishgana - *he spits out the name like poison* - he had a different name once. Rakasag. Flesh Eater. He ended more lives than you or I could ever imagine. And he did it under the banner of the Flesh Wraughters. He tried to run from his past, but that did little to mend the villages he had left in his wake.",
                 "answer": null,
                 "who": {
-                  "text": "Kills people from Ishgana for their blood",
-                  "links": []
+                  "text": "Leads a blood cult that kills people from Ishgana",
+                  "links": [
+                    {
+                      "text": "blood cult",
+                      "href": "/lore/blood-cult"
+                    }
+                  ]
                 },
                 "note": null
               },
@@ -2183,11 +2242,15 @@
       "address": "why-are-bone-charms-forbidden",
       "title": "Why are bone charms forbidden?",
       "intro": {
-        "text": "Under the law of the Arakasha, anyone who carves bone charms has to do seven years of hard labor.",
+        "text": "Under the law of the Arakasha, anyone who carves bone charms, as the Bone Charmers do, has to do seven years of hard labor.",
         "links": [
           {
             "text": "Arakasha",
             "href": "/factions/arakasha-otsoboro"
+          },
+          {
+            "text": "Bone Charmers",
+            "href": "/lore/bone-charmers"
           },
           {
             "text": "seven years of hard labor",
@@ -2195,7 +2258,7 @@
           }
         ]
       },
-      "description": "Under the law of the Arakasha, anyone who carves bone charms has to do seven years of hard labor.",
+      "description": "Under the law of the Arakasha, anyone who carves bone charms, as the Bone Charmers do, has to do seven years of hard labor.",
       "search": "bone charmer charms carve carving magic law ban illegal ancestors grave spirit protection act",
       "picture": "people/bone-charmer",
       "focus": 59,
@@ -2455,47 +2518,21 @@
       "head": null,
       "sections": [
         {
-          "title": "The temple",
+          "title": "The stars",
           "blocks": [
             {
               "text": {
-                "text": "Pilgrims used to come to Asagyashu, a temple of the Arohari. Lord Shinwa of the Arakasha gave the monks a small golden statue of the bird. His son Jigya refused to help them. A storm broke the bridge to the temple. A few years later, the last shrine maiden died. The monks wrote Jigya another letter, but they never sent it:",
+                "text": "The monks of Asagyashu had a temple for the Arohari. They also wrote down what they saw in the sky, such as a group of stars that they called the Arohari Flock. One winter, the first star of the Flock went out. Two years later they wrote:",
                 "links": [
                   {
                     "text": "Asagyashu",
                     "href": "/places/asagyashu-arohari-ruins"
                   },
                   {
-                    "text": "Arakasha",
-                    "href": "/factions/arakasha-otsoboro"
+                    "text": "the sky",
+                    "href": "/lore/the-sky"
                   }
                 ]
-              },
-              "said": null,
-              "post": null
-            },
-            {
-              "text": null,
-              "said": {
-                "person": null,
-                "book": {
-                  "name": "An Unsent Letter",
-                  "address": "an-unsent-letter"
-                },
-                "quote": "We make no request, beg no donation. We merely wish to tell: our shrine is without maiden, and the spirits would be grateful if again they could receive the proper ritual",
-                "answer": null
-              },
-              "post": null
-            }
-          ]
-        },
-        {
-          "title": "The stars",
-          "blocks": [
-            {
-              "text": {
-                "text": "The monks wrote down what they saw in the sky. They called one group of stars the Arohari Flock. Its first star went out one winter. Two years later they wrote:",
-                "links": []
               },
               "said": null,
               "post": null
@@ -2520,7 +2557,7 @@
           "blocks": [
             {
               "text": {
-                "text": "An Arohari Amulet has three feathers. The owner got one for each of the three trials of manhood.",
+                "text": "An Arohari Amulet has three feathers. Its owner added one after each of the three trials of manhood.",
                 "links": [
                   {
                     "text": "Arohari Amulet",
@@ -2529,6 +2566,73 @@
                 ]
               },
               "said": null,
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "Arohari Chronicle",
+            "address": "arohari-chronicle"
+          },
+          "line": "What the monks wrote down about gifts, feasts and stars"
+        }
+      ]
+    },
+    {
+      "page": "/places/asagyashu-arohari-ruins",
+      "head": null,
+      "sections": [
+        {
+          "title": "The monks",
+          "blocks": [
+            {
+              "text": {
+                "text": "Lord Shinwa of the Arakasha sent the monks food and wine and a small golden statue of an Arohari. After his death, his son Jigya sent nothing more. A storm broke the bridge to the temple, and fewer pilgrims came every year.",
+                "links": [
+                  {
+                    "text": "Arakasha",
+                    "href": "/factions/arakasha-otsoboro"
+                  },
+                  {
+                    "text": "Arohari",
+                    "href": "/creatures/arohari"
+                  },
+                  {
+                    "text": "his death",
+                    "href": "/lore/how-did-lord-shinwa-die"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The last shrine maiden",
+          "blocks": [
+            {
+              "text": {
+                "text": "Naimiri was the shrine maiden of the temple. She tried to repair the bridge, fell and broke her leg. It didn't heal, so she had her foot cut off and buried under the bells as an offering. Two years later she died. The monks wrote to Jigya about it, but they never sent this letter:",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": null,
+                "book": {
+                  "name": "An Unsent Letter",
+                  "address": "an-unsent-letter"
+                },
+                "quote": "We make no request, beg no donation. We merely wish to tell: our shrine is without maiden, and the spirits would be grateful if again they could receive the proper ritual",
+                "answer": null
+              },
               "post": null
             }
           ]
@@ -2562,6 +2666,156 @@
             "address": "response-letter-from-norakoji"
           },
           "line": "The Arakasha refuse to pay for the temple"
+        }
+      ]
+    },
+    {
+      "page": "/lore/blood-cult",
+      "head": {
+        "title": "Blood Cult",
+        "intro": {
+          "text": "A cult uses blood magic, which is forbidden. It has taken two people from the village of Ishgana.",
+          "links": [
+            {
+              "text": "Ishgana",
+              "href": "/places/ishgana"
+            }
+          ]
+        },
+        "search": "blood magic cult cultists cultist children of the crimson serpent hebichi immortality flesh wraughters dome",
+        "picture": "places/shattered-sanctum",
+        "focus": null,
+        "pages": [
+          "/places/shattered-sanctum",
+          "/places/sharabyu-ruins",
+          "/places/ishgana",
+          "/words#word-blood-cultists"
+        ]
+      },
+      "sections": [
+        {
+          "title": "What people in Ishgana know",
+          "blocks": [
+            {
+              "text": {
+                "text": "Watcher Tetsuya used to be the captain of the guard. He says that the cult hunts his people for their blood, and that nobody knows its name.",
+                "links": [
+                  {
+                    "text": "Watcher Tetsuya",
+                    "href": "/people/watcher-tetsuya"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Watcher Tetsuya",
+                  "address": "watcher-tetsuya"
+                },
+                "book": null,
+                "quote": "They're practitioners of a dark and forbidden art - blood magic. Work so foul a necromancer would avert their gaze.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "What's wrong with the tribe?"
+                }
+              },
+              "post": null
+            },
+            {
+              "text": {
+                "text": "Chief Renhai has read about such people in the Black Book of the village. A clan called the Flesh Wraughters used blood magic long ago and killed whole villages. The blood of a wizard is said to be very strong for this magic, and many people in Ishgana are wizards.",
+                "links": [
+                  {
+                    "text": "Chief Renhai",
+                    "href": "/people/chief-renhai"
+                  },
+                  {
+                    "text": "Flesh Wraughters",
+                    "href": "/lore/who-was-lord-ishgana"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The cult and its leader",
+          "blocks": [
+            {
+              "text": {
+                "text": "The members call themselves the Children of the Crimson Serpent. You can see the red domes over their ruins from far away, at the Shattered Sanctum and at the Sharabyu Ruins. In the quest Where the Wind Blows, you meet their leader Hebichi. He wants to live forever, and he thinks that blood magic can make him immortal.",
+                "links": [
+                  {
+                    "text": "Shattered Sanctum",
+                    "href": "/places/shattered-sanctum"
+                  },
+                  {
+                    "text": "Sharabyu Ruins",
+                    "href": "/places/sharabyu-ruins"
+                  },
+                  {
+                    "text": "Where the Wind Blows",
+                    "href": "/quests/where-the-wind-blows"
+                  },
+                  {
+                    "text": "Hebichi",
+                    "href": "/people/cult-leader-hebichi"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Cult Leader Hebichi",
+                  "address": "cult-leader-hebichi"
+                },
+                "book": null,
+                "quote": "Under a thousand guises, in a thousand tongues, we have toiled in shadow, unwinding the knotted thread of life and severing it strand by strand.",
+                "answer": null
+              },
+              "post": null
+            },
+            {
+              "text": {
+                "text": "Hebichi claims that powerful people in the Empire and in the clans of the island belong to the cult.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": null,
+              "post": {
+                "quote": "Children of the Crimson Serpent, the blood cult who wants to use forbidden blood magic to achieve immortality and conquer everything from the shadows",
+                "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1580659289339592735",
+                "title": "Spellcast Studios",
+                "site": "Discord",
+                "date": "10 December 2026"
+              }
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "Tsukasan Journal",
+            "address": "tsukasan-journal"
+          },
+          "line": "A blood mage writes about the search for endless life"
         }
       ]
     },
@@ -2626,7 +2880,7 @@
               "text": null,
               "said": null,
               "post": {
-                "quote": "Their religion seems to be somewhat of a blend of the Nayyar elf religion and Reinoku [the faith of the Karu Elves], although not much is documented.",
+                "quote": "Their religion seems to be somewhat of a blend of the Nayyar elf [Sand Elf] religion and Reinoku [the faith of the Karu Elves], although not much is documented.",
                 "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1470877401062969397",
                 "title": "Spellcast Studios",
                 "site": "Discord",
@@ -2670,11 +2924,19 @@
           "blocks": [
             {
               "text": {
-                "text": "Towns chase the Bone Charmers away, so they live in the wilderness. A group of them has settled in the Yanaki Graveyard, because there are many bones. The dead yanaki are sacred to the herders nearby, so they want the Bone Charmers to leave. In the quest Restless Spirits, you choose a side.",
+                "text": "Towns chase the Bone Charmers away, so they live in the wilderness. A group of them has settled in the Yanaki Graveyard, because there are many bones. The bones come from yanaki, the animals of the herders at Shuko-Yan. Dead yanaki are sacred to the herders, so they want the Bone Charmers to leave. In the quest Restless Spirits, you choose a side.",
                 "links": [
                   {
                     "text": "Yanaki Graveyard",
                     "href": "/places/yanaki-graveyard"
+                  },
+                  {
+                    "text": "yanaki",
+                    "href": "/creatures/tame-yanaki"
+                  },
+                  {
+                    "text": "Shuko-Yan",
+                    "href": "/places/shuko-yan"
                   },
                   {
                     "text": "Restless Spirits",
@@ -2706,7 +2968,7 @@
           "blocks": [
             {
               "text": {
-                "text": "The Arakasha are the clan that rules the Plains of Gan. Their lord Jigya let the Bone Charmers carve. Zeku, the lord of today, drove them out. Those who stay and keep their tradition have to work for him, many of them on farms. Some tribes far away still fight back.",
+                "text": "The Arakasha are the clan that rules the Plains of Gan. Under Lord Jigya, the Bone Charmers were allowed to carve. Lord Zeku rules the clan today, and he drove them out. Those who stay and keep their tradition have to work for him, many of them on farms. Some of their tribes far away still fight back.",
                 "links": [
                   {
                     "text": "Arakasha",
@@ -2771,7 +3033,12 @@
             {
               "text": {
                 "text": "Raiders once attacked Akaga, and Gunozabyu fought them. The stories don't agree on where they came from. Noriko says that they came from the Mai Ri islands. The plaque on the statue of Gunozabyu says that they came from the north, and it calls them \"men of metal and fire\". The developers write that the raiders brought war machines from the south.",
-                "links": []
+                "links": [
+                  {
+                    "text": "Mai Ri islands",
+                    "href": "/lore/lands-across-the-sea"
+                  }
+                ]
               },
               "said": null,
               "post": null
@@ -2816,6 +3083,10 @@
                   {
                     "text": "Fujimaru Moramoa",
                     "href": "/people/fujimaru-moramoa"
+                  },
+                  {
+                    "text": "the port had done more for him",
+                    "href": "/lore/has-the-port-been-good-for-akaga"
                   }
                 ]
               },
@@ -2851,7 +3122,12 @@
             {
               "text": {
                 "text": "Lord Ishgana came to the valley alone. Later, lost travelers found him and stayed. He married three women. Everyone in the village descends from him and his wives.",
-                "links": []
+                "links": [
+                  {
+                    "text": "Lord Ishgana",
+                    "href": "/lore/who-was-lord-ishgana"
+                  }
+                ]
               },
               "said": null,
               "post": null
@@ -2912,6 +3188,10 @@
                   {
                     "text": "Chief Renhai",
                     "href": "/people/chief-renhai"
+                  },
+                  {
+                    "text": "spill blood",
+                    "href": "/lore/should-the-village-of-ishgana-fight-back"
                   }
                 ]
               },
@@ -2935,6 +3215,181 @@
         }
       ],
       "books": []
+    },
+    {
+      "page": "/lore/lands-across-the-sea",
+      "head": {
+        "title": "Lands Across the Sea",
+        "intro": {
+          "text": "Ships bring people from other lands to Ardenfall. Most of them are Sand Elves, and a few are dwarves. You can't travel to their homes in the game.",
+          "links": []
+        },
+        "search": "saeaqan mai ri mekuatl kabahlan dwarf dwarves obsidian sand elf nayyar foreigner country countries continent overseas pirates raiders",
+        "picture": "gallery/akaga-from-the-docks",
+        "focus": null,
+        "pages": [
+          "/places/golden-flower-docks",
+          "/factions/sazziad-empire",
+          "/places/katsowa-coastal-cavern"
+        ]
+      },
+      "sections": [
+        {
+          "title": "Saeaqan",
+          "blocks": [
+            {
+              "text": {
+                "text": "The Sand Elves, also called Nayyar, come from Saeaqan, a country in the east. The Sazziad Empire has its home there. Some Sand Elves like it in Ardenfall. Jazemae Shuncho came on business and met her husband in Akaga. She has stayed for five years. A courier from Saeaqan only wanted to go home:",
+                "links": [
+                  {
+                    "text": "Sazziad Empire",
+                    "href": "/factions/sazziad-empire"
+                  },
+                  {
+                    "text": "Jazemae Shuncho",
+                    "href": "/people/jazemae-shuncho"
+                  },
+                  {
+                    "text": "Akaga",
+                    "href": "/places/akaga"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": null,
+                "book": {
+                  "name": "Courier's Journal",
+                  "address": "couriers-journal"
+                },
+                "quote": "But gods, it is cold. The wind bites through my cloak like it means to carve my bones hollow. I miss the sun-drenched cliffs of Saeaqan already.",
+                "answer": null
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The Mai Ri islands",
+          "blocks": [
+            {
+              "text": {
+                "text": "These islands lie in the sea south of Akaga, on the way to Saeaqan. Shrine Maiden Noriko says that raiders from there attacked Akaga long ago. People from the islands are also said to smuggle goods. In Katsowa Coastal Cavern, looters wait for a cargo:",
+                "links": [
+                  {
+                    "text": "attacked Akaga",
+                    "href": "/places/gunozabyu-temple"
+                  },
+                  {
+                    "text": "Katsowa Coastal Cavern",
+                    "href": "/places/katsowa-coastal-cavern"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": null,
+                "book": {
+                  "name": "Looter's Journal",
+                  "address": "looters-journal"
+                },
+                "quote": "He swore up and down the info was good... said the Mai Ri raiders ran smuggling runs through here all the time, dropping their hauls into deep waters. But we've been rotting in this damned cave for days, and there's nothing to show for it.",
+                "answer": null
+              },
+              "post": null
+            },
+            {
+              "text": {
+                "text": "The Mai Ri are elves too. The other elves learned from them how to sort magic into schools.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": null,
+              "post": {
+                "quote": "The categorization you see in game has roots in ancient Mai Ri schools of magic, which was eventually passed off to the Nayyar Elves (In demo called Sand Elves) and Karu Elves",
+                "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1364698569679966249",
+                "title": "Spellcast Studios",
+                "site": "Discord",
+                "date": "23 April 2025"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Mekuatl",
+          "blocks": [
+            {
+              "text": {
+                "text": "Obsidian Dwarves come from Mekuatl in the far west. You can play as one. Dwarves are rare in Ardenfall, and Shrine Maiden Noriko sends them away from her shrine:",
+                "links": [
+                  {
+                    "text": "Shrine Maiden Noriko",
+                    "href": "/people/shrine-maiden-noriko"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Shrine Maiden Noriko",
+                  "address": "shrine-maiden-noriko"
+                },
+                "book": null,
+                "quote": "You don't belong here, dwarf. Aruden is elven land. It's bad enough that the Nayyar are imposing their foreign rule on us, but at least they have elven blood in their veins.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "What's your problem with me?"
+                }
+              },
+              "post": null
+            },
+            {
+              "text": null,
+              "said": null,
+              "post": {
+                "quote": "we know of the dwarves of the western isles, with hardened skin of stone, tusked, and cut from mountains.",
+                "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1444875440870129674",
+                "title": "Spellcast Studios",
+                "site": "Discord",
+                "date": "1 December 2025"
+              }
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "Courier's Journal",
+            "address": "couriers-journal"
+          },
+          "line": "A courier from Saeaqan walks through Ardenfall"
+        },
+        {
+          "book": {
+            "name": "A True and Unembelleshed Encounter",
+            "address": "a-true-and-unembelleshed-encounter"
+          },
+          "line": "A monster attacks a ship on its way to Akaga"
+        }
+      ]
     },
     {
       "page": "/factions/sazziad-empire",
@@ -3036,6 +3491,14 @@
                     "href": "/factions/tsubaki-otsoboro"
                   },
                   {
+                    "text": "Mai Ri islands",
+                    "href": "/lore/lands-across-the-sea"
+                  },
+                  {
+                    "text": "last battle",
+                    "href": "/lore/what-was-the-battle-of-akaga-bay-about"
+                  },
+                  {
                     "text": "Akaga",
                     "href": "/places/akaga"
                   }
@@ -3065,11 +3528,127 @@
       ]
     },
     {
+      "page": "/places/shuko-yan",
+      "head": null,
+      "sections": [
+        {
+          "title": "Life with the herd",
+          "blocks": [
+            {
+              "text": {
+                "text": "The herders keep yanaki, which are animals with horns. They drink the milk, and when an animal is old, they eat its meat. The Master of the Herd says that they make their tents from the skin and their tools from the horns and bones. They get everything else from a farm nearby.",
+                "links": [
+                  {
+                    "text": "yanaki",
+                    "href": "/creatures/tame-yanaki"
+                  },
+                  {
+                    "text": "Master of the Herd",
+                    "href": "/people/master-of-the-herd"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Master of the Herd",
+                  "address": "master-of-the-herd"
+                },
+                "book": null,
+                "quote": "With their sinew, all things are tied together, just like our lives are tied to the herd. The city-dwellers would do well to remember this.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "What do you do here?"
+                }
+              },
+              "post": null
+            },
+            {
+              "text": {
+                "text": "During the war with the Sazziad Empire, soldiers stole yanaki from the herd. The herders had to leave this pasture and came back after the war.",
+                "links": [
+                  {
+                    "text": "Sazziad Empire",
+                    "href": "/factions/sazziad-empire"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "Honey and flowers",
+          "blocks": [
+            {
+              "text": {
+                "text": "The herders take honey from wild honeybirds and brew a drink called tsetseneg from it, with flower petals. They share the drink with the birds. A Yan Herder recommends it to you:",
+                "links": [
+                  {
+                    "text": "Yan Herder",
+                    "href": "/people/yan-herder"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Yan Herder",
+                  "address": "yan-herder"
+                },
+                "book": null,
+                "quote": "Even if you drink until you puke your guts out, your breath will smell like flowers.",
+                "answer": {
+                  "talk": 1,
+                  "ask": "What's tsetseneg?"
+                }
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The first yanaki",
+          "blocks": [
+            {
+              "text": {
+                "text": "The herders honor Kuwanag, the first yanaki, and the spirits that live around their lake. Dead yanaki rest in the Yanaki Graveyard, which is sacred to the herders.",
+                "links": [
+                  {
+                    "text": "spirits",
+                    "href": "/lore/spirits"
+                  },
+                  {
+                    "text": "Yanaki Graveyard",
+                    "href": "/places/yanaki-graveyard"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": []
+    },
+    {
       "page": "/lore/spirits",
       "head": {
         "title": "Spirits",
         "intro": {
-          "text": "The Karu Elves believe that spirits live in the wind, in the water and in the ground. They bring the spirits gifts and ask them for help. Their faith is called Reinuku.",
+          "text": "The Karu Elves believe that spirits live in the wind, in the water and in the ground. They bring the spirits gifts and ask them for help. Their faith is called Reinuku, and some write it Reinoku.",
           "links": [
             {
               "text": "Karu Elves",
@@ -3096,11 +3675,19 @@
           "blocks": [
             {
               "text": {
-                "text": "Katsura Shuko-Yan lives with a herd of yanaki in the Plains of Gan. She says that some spirits of the wind warn you of danger. Others lead you the wrong way and laugh about it. Spirits of the water are the friendliest. One lives in the lake near her herd, and people share their drinks with it.",
+                "text": "Katsura Shuko-Yan lives at Shuko-Yan in the Plains of Gan. Her people keep yanaki, which are animals with horns. She says that some spirits of the wind warn you of danger. Others lead you the wrong way and laugh about it. Spirits of the water are the friendliest. One lives in the lake near her herd, and people share their drinks with it.",
                 "links": [
                   {
                     "text": "Katsura Shuko-Yan",
                     "href": "/people/katsura-shuko-yan"
+                  },
+                  {
+                    "text": "Shuko-Yan",
+                    "href": "/places/shuko-yan"
+                  },
+                  {
+                    "text": "yanaki",
+                    "href": "/creatures/tame-yanaki"
                   }
                 ]
               },
@@ -3126,11 +3713,15 @@
             },
             {
               "text": {
-                "text": "In Bisawa, people live from the sea and fear its spirits. They send food out on small boats to keep the sea calm.",
+                "text": "In Bisawa, people live from the sea and fear its spirits. They send food out on small boats and hope that the sea stays calm.",
                 "links": [
                   {
                     "text": "Bisawa",
                     "href": "/places/bisawa"
+                  },
+                  {
+                    "text": "hope that the sea stays calm",
+                    "href": "/lore/do-the-spirits-hear-you"
                   }
                 ]
               },
@@ -3207,7 +3798,7 @@
           "blocks": [
             {
               "text": {
-                "text": "Followers of Reinuku find the number three everywhere. They say that the world is made of fire, water and earth. Three parts of the body are sacred to them: the hands, the eyes and the feet. Kurumo Byosi writes that a meal needs something from an animal, something from the water and something that grows in the ground.",
+                "text": "Followers of Reinuku find the number three everywhere. They say that the world is made of fire, water and earth. Three parts of the body are sacred to them: the hands, the eyes and the feet. The writer Kurumo Byosi says that a meal needs something from an animal, something from the water and something that grows in the ground.",
                 "links": []
               },
               "said": null,
@@ -3261,6 +3852,198 @@
       ]
     },
     {
+      "page": "/lore/the-sky",
+      "head": {
+        "title": "The Sky",
+        "intro": {
+          "text": "Ardenfall has one sun and three moons, and nobody can see the third moon. Some people pray to the sun and the moons.",
+          "links": []
+        },
+        "search": "sun moon moons star stars night taihosho constellation astronomy starmapper dyashomo kudara moon kissed bridge",
+        "picture": "gallery/bridge-of-light-at-night",
+        "focus": null,
+        "pages": [
+          "/places/sari-outlook",
+          "/places/utsu-ara-watchtower",
+          "/places/bubbledew-cavern",
+          "/creatures/wazumo"
+        ]
+      },
+      "sections": [
+        {
+          "title": "The sun and the moons",
+          "blocks": [
+            {
+              "text": {
+                "text": "Shrinemaiden Norie says that the sun is a spirit called Taihosho. The three moons are his consorts. The sun and the moons are also the eyes of Arshakazi, the spirit of the sky and the wind. The third moon is a closed eye, and even Arshakazi doesn't know what this moon hides. People tell the third moon their secrets.",
+                "links": [
+                  {
+                    "text": "Shrinemaiden Norie",
+                    "href": "/people/shrinemaiden-norie"
+                  },
+                  {
+                    "text": "Arshakazi",
+                    "href": "/lore/is-arshakazi-above-all-other-spirits"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Shrinemaiden Norie",
+                  "address": "shrinemaiden-norie"
+                },
+                "book": null,
+                "quote": "She is the refuge of secret lovers, who discovered would suffer shame. She is the refuge of scholars whose knowledge is too dangerous to share.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "Arshakazi? Who or what is that?"
+                }
+              },
+              "post": null
+            },
+            {
+              "text": {
+                "text": "The description of the Moon Kissed Amulet calls only two of the moons sane.",
+                "links": [
+                  {
+                    "text": "Moon Kissed Amulet",
+                    "href": "/items/moon-kissed-amulet"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The stars",
+          "blocks": [
+            {
+              "text": {
+                "text": "Starmapper Sinae draws maps of the stars and sends you to Sari Outlook on a clear night. The monks of Asagyashu saw figures in the stars, such as a maiden, three farmers and the ear of a Kawamoku. When their shrine maiden Naimiri died, they wrote:",
+                "links": [
+                  {
+                    "text": "Starmapper Sinae",
+                    "href": "/people/starmapper-sinae"
+                  },
+                  {
+                    "text": "Sari Outlook",
+                    "href": "/places/sari-outlook"
+                  },
+                  {
+                    "text": "Asagyashu",
+                    "href": "/places/asagyashu-arohari-ruins"
+                  },
+                  {
+                    "text": "Kawamoku",
+                    "href": "/creatures/kawamoku"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": null,
+                "book": {
+                  "name": "Arohari Chronicle",
+                  "address": "arohari-chronicle"
+                },
+                "quote": "The Maiden's right eye flickered on the night of Naimiri's death.",
+                "answer": null
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The giant worm Dyashomo",
+          "blocks": [
+            {
+              "text": {
+                "text": "An old book tells of a giant worm that dug the caves. At full moon, it jumped out of the ground and tried to eat the moons. People played flutes and drums until it fell asleep deep below. The book says that the Wazumo descend from Dyashomo.",
+                "links": [
+                  {
+                    "text": "Wazumo",
+                    "href": "/creatures/wazumo"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The bridge of light",
+          "blocks": [
+            {
+              "text": {
+                "text": "Some things appear only at night, from 20:00 to 4:00. One is a bridge of light between two floating islands, which you need in the quest Disenchanted. A poem in Akaga tells you how to find it.",
+                "links": [
+                  {
+                    "text": "Disenchanted",
+                    "href": "/quests/disenchanted"
+                  },
+                  {
+                    "text": "Akaga",
+                    "href": "/places/akaga"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": null,
+                "book": {
+                  "name": "Where To Look",
+                  "address": "where-to-look"
+                },
+                "quote": "Wait till all moons pierce the mist, Then cross the bridge that shines Moon Kissed",
+                "answer": null
+              },
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "The Worm of the World",
+            "address": "the-worm-of-the-world"
+          },
+          "line": "The story of Dyashomo, and how to feed Wazumo"
+        },
+        {
+          "book": {
+            "name": "Of Depths and Demons",
+            "address": "of-depths-and-demons"
+          },
+          "line": "A short text about a creature that is older than the stars"
+        },
+        {
+          "book": {
+            "name": "Arohari Chronicle",
+            "address": "arohari-chronicle"
+          },
+          "line": "What the monks saw in the sky, year after year"
+        }
+      ]
+    },
+    {
       "page": "/places/tsubaki-hold-of-administrative-enforcement",
       "head": null,
       "sections": [
@@ -3302,11 +4085,15 @@
           "blocks": [
             {
               "text": {
-                "text": "Technician Sukaru studies the machines. Some of them obey spoken orders, and others do their work alone. Sukaru hasn't found out how they were made.",
+                "text": "Technician Sukaru studies the machines, such as the Watchful Eye. Some of them obey spoken orders, and others do their work alone. Sukaru hasn't found out how they were made.",
                 "links": [
                   {
                     "text": "Technician Sukaru",
                     "href": "/people/technician-sukaru"
+                  },
+                  {
+                    "text": "Watchful Eye",
+                    "href": "/lore/is-the-watchful-eye-alive"
                   }
                 ]
               },
@@ -3320,7 +4107,7 @@
           "blocks": [
             {
               "text": {
-                "text": "Sukaru also reads what the Tsukasa wrote. Their riddles are so good that Sukaru stays up all night to solve them. Their letters are less fun.",
+                "text": "Sukaru also reads what the Tsukasa wrote. Their riddles are so good that Sukaru stays up all night to solve them. Their letters begin with long greetings, and Sukaru doesn't like that:",
                 "links": []
               },
               "said": null,
@@ -3346,15 +4133,7 @@
           ]
         }
       ],
-      "books": [
-        {
-          "book": {
-            "name": "Tsukasan Journal",
-            "address": "tsukasan-journal"
-          },
-          "line": "A blood mage wants the blood of somebody who descends from the Tsukasa"
-        }
-      ]
+      "books": []
     },
     {
       "page": "/factions/tsubaki-otsoboro",
@@ -3365,7 +4144,7 @@
           "blocks": [
             {
               "text": {
-                "text": "The Tsubaki say that they descend from the Tsukasa. The Tsukasa built machines. The last people who knew how to use them died centuries ago. The Tsubaki dig up these machines in the crags and try to copy them. One of the machines guards the Hold of the Tsubaki and shoots at troublemakers.",
+                "text": "The Tsubaki say that they descend from the Tsukasa, who ruled the island centuries ago. At the Hold of the Tsubaki, people study the machines of the Tsukasa and try to copy them.",
                 "links": [
                   {
                     "text": "Hold of the Tsubaki",
@@ -3394,11 +4173,15 @@
           "blocks": [
             {
               "text": {
-                "text": "The Tsubaki fought the Empire at sea. A general of the Empire writes that their boats looked like mirages. Their wizards wore masks of coral, and one brigade wore armor of coral.",
+                "text": "The Tsubaki fought the Empire at sea and lost. A general of the Empire writes that the boats of the Tsubaki looked like mirages. The wizards of the Tsubaki wore masks of coral, and one of their brigades wore armor of coral.",
                 "links": [
                   {
                     "text": "Empire",
                     "href": "/factions/sazziad-empire"
+                  },
+                  {
+                    "text": "lost",
+                    "href": "/lore/what-was-the-battle-of-akaga-bay-about"
                   }
                 ]
               },
@@ -3473,7 +4256,7 @@
             "name": "Navarakanlu Land Rights Treaty",
             "address": "navarakanlu-land-rights-treaty"
           },
-          "line": "What belongs to whom in the strip of land"
+          "line": "The treaty about the land that the Empire got"
         }
       ]
     }

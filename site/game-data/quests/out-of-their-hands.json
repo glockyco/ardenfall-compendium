@@ -359,7 +359,7 @@
         "path": [],
         "title": {
           "mark": null,
-          "text": "Take the Relic Sazziad Spy Glass from the thief's body",
+          "text": "Get the Relic Sazziad Spy Glass from the thief",
           "links": [
             {
               "text": "Relic Sazziad Spy Glass",
@@ -386,7 +386,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "The body is in the thief's camp south of the Wisp Field.",
+            "text": "The thief's camp is south of the Wisp Field.",
             "links": [
               {
                 "text": "Wisp Field",
@@ -407,7 +407,7 @@
           },
           {
             "mark": null,
-            "text": "An Arakasha guard watches the camp. The first time he sees you there, he sends you away. If he sees you there again, he attacks.",
+            "text": "An Arakasha guard watches it. The first time he sees you there, he sends you away. If he sees you there again, he attacks.",
             "links": []
           }
         ],
@@ -424,7 +424,43 @@
         "below": "points",
         "isNumbered": false,
         "parts": [],
-        "folds": []
+        "folds": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Spoiler: what happened to the thief",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "He is dead, and the spy glass is on his body.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -342.9,
+                "y": 43.2,
+                "z": -11.8
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ]
       },
       {
         "id": null,
@@ -478,7 +514,7 @@
         "path": [],
         "title": {
           "mark": null,
-          "text": "The spy glass is no longer on the body",
+          "text": "The thief no longer has the spy glass",
           "links": [
             {
               "text": "spy glass",

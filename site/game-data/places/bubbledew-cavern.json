@@ -78,36 +78,43 @@
           "version": null
         }
       ]
-    },
+    }
+  ],
+  "spoilers": [
     {
-      "mark": null,
-      "text": "From 20:00 to 4:00, there is a Moon Kissed Entryway at the east end of the cave.",
-      "links": []
-    },
-    {
-      "mark": null,
-      "text": "It leads to a room with a Moon Kissed Amulet.",
-      "links": [
+      "title": "Spoiler: a secret in this cave",
+      "texts": [
         {
-          "text": "Moon Kissed Amulet",
-          "item": {
-            "name": "Moon Kissed Amulet",
-            "address": "moon-kissed-amulet"
-          },
-          "place": null,
-          "cast": null,
-          "spell": null,
-          "quest": null,
-          "achievement": null,
-          "faction": null,
-          "version": null
+          "mark": null,
+          "text": "From 20:00 to 4:00, there is a Moon Kissed Entryway at the east end of the cave.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "It leads to a room with a Moon Kissed Amulet.",
+          "links": [
+            {
+              "text": "Moon Kissed Amulet",
+              "item": {
+                "name": "Moon Kissed Amulet",
+                "address": "moon-kissed-amulet"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "You can leave the room at any hour.",
+          "links": []
         }
       ]
-    },
-    {
-      "mark": null,
-      "text": "You can leave the room at any hour.",
-      "links": []
     }
   ],
   "region": {
