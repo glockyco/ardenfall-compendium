@@ -1135,6 +1135,14 @@ export const LORE_FIELDS: FieldsOf<LoreDocument> = {
   pages: list(
     fields({
       page: code,
+      head: fields({
+        title: written,
+        intro: loreText,
+        search: code,
+        picture: code,
+        focus: value,
+        pages: list(code),
+      } as const),
       sections: list(
         fields({
           title: written,

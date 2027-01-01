@@ -26,7 +26,7 @@ import {
 } from "./lore-text.ts";
 import { LIST } from "./lists.ts";
 import { parseLoreOverview } from "./lore-overview.ts";
-import { type LoreQuoteText, parseLorePage } from "./lore-pages.ts";
+import { type LorePageText, type LoreQuoteText, parseLorePage } from "./lore-pages.ts";
 import { GuideError } from "./parse.ts";
 import type { GuideSources } from "./sources.ts";
 
@@ -43,7 +43,12 @@ export function checkLore(
   const { [LIST]: list, [OVERVIEW]: overview, ...files } = texts;
   if (list === undefined && Object.keys({ ...files, ...pages }).length === 0)
     return { lore: null, problems: [], byHand: [] };
-  const checker = new LoreChecker(site, sources, new Set(Object.keys(files).map(addressOf)));
+  const checker = new LoreChecker(
+    site,
+    sources,
+    new Set(Object.keys(files).map(addressOf)),
+    new Set(Object.keys(pages).map(addressOf)),
+  );
   const questions = Object.entries(files).flatMap(([file, text]) => checker.question(file, text));
   const stories = Object.entries(pages).flatMap(([file, text]) => checker.page(file, text));
   const lore = checker.list(list, overview, questions, stories);
@@ -63,6 +68,7 @@ class LoreChecker {
     private readonly site: Published,
     private readonly sources: GuideSources,
     private readonly known: ReadonlySet<string>,
+    private readonly stories: ReadonlySet<string>,
   ) {
     this.#people = new Map(site.cast.people.map((one) => [`/people/${one.address}`, one]));
     this.#books = new Map(site.items.documents.map(({ name, address }) => [`/items/${address}`, { name, address }])); // prettier-ignore
@@ -203,7 +209,8 @@ class LoreChecker {
       if (word !== undefined) {
         if (!this.site.words.some(({ name }) => slug(name) === word)) throw new Error(`there is no word ${href}`); // prettier-ignore
       } else if (href.startsWith("/lore/")) {
-        if (!this.known.has(href.slice("/lore/".length))) throw new Error(`there is no question ${href}`); // prettier-ignore
+        const address = href.slice("/lore/".length);
+        if (!this.known.has(address) && !this.stories.has(address)) throw new Error(`there is no question ${href}`); // prettier-ignore
       } else this.sources.at(`page ${href.slice(1)}`, "");
     });
   }
@@ -237,12 +244,17 @@ class LoreChecker {
     const read = this.#try(at, 1, () => parseLorePage(at, text));
     if (read === undefined) return [];
     this.#facts(at, read);
-    this.#page(at, 1, `/${read.page}`);
+    const { title, settings, intro } = read;
+    const page = read.page ?? `lore/${addressOf(file)}`;
+    if (read.page !== null) this.#page(at, 1, `/${page}`);
+    else if (this.known.has(addressOf(file)))
+      this.problems.push(`${at}: a question has the same address`);
     this.byHand.push(...read.byHand.map((one) => `${at}, line ${one.line}: ${one.text}`));
     for (const { line, where } of read.facts) this.#try(at, line, () => this.#canBeRead(where));
     return [
       {
-        page: `/${read.page}`,
+        page: `/${page}`,
+        head: read.page === null ? this.#head(at, { title, settings, intro }) : null,
         sections: read.sections.map(({ title, blocks }) => ({
           title,
           blocks: blocks.flatMap((block) => {
@@ -261,6 +273,25 @@ class LoreChecker {
         }),
       },
     ];
+  }
+
+  #head(
+    at: string,
+    { title, settings, intro }: Pick<LorePageText, "title" | "settings" | "intro">,
+  ): LorePageDocument["head"] {
+    // prettier-ignore
+    const picture = settings.get("picture")!;
+    this.#page(at, 1, `/${picture.split("/").slice(0, 2).join("/")}`);
+    const pages = (settings.get("shown") ?? "").split(", ").filter((page) => page !== "");
+    for (const page of pages) this.#page(at, 1, `/${page}`);
+    return {
+      title,
+      intro: this.#text(at, intro),
+      search: settings.get("search") ?? "",
+      picture,
+      focus: this.#try(at, 1, () => focusOf(settings.get("focus"))) ?? null,
+      pages: pages.map((page) => `/${page}`),
+    };
   }
 
   #quoted(at: string, { line, by, ...words }: LoreQuoteText): LoreSaidDocument | undefined {

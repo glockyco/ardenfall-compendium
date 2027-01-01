@@ -2,7 +2,7 @@
 
 <!-- picture: places/bisawa -->
 <!-- search: pray prayer offering bless blessing sea spirits gods jellyfish boat chasa zoa mirk karu -->
-<!-- shown: places/bisawa, places/shuko-yan, words#word-karu -->
+<!-- shown: lore/spirits, places/bisawa, places/shuko-yan, words#word-karu -->
 
 People in [Bisawa](/places/bisawa) send food out to sea on small boats, as offerings to the spirits. <!-- talk c7726ccb #14: We honor them with offerings borne on small candlelit boats --> <!-- talk e4a64e76 #45: Every scrap she fed the tide, I counted -->
 

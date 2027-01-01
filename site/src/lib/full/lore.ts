@@ -44,8 +44,20 @@ export interface LoreStoryView {
   }[];
   books: { name: string; href: string; look: Look | undefined; line: string }[];
 }
+/** A subject of the lore that has no other page. */
+export interface LoreSubjectView {
+  title: string;
+  address: string;
+  intro: Piece[];
+  picture: Photo;
+  focus: number;
+  story: LoreStoryView;
+  questions: LoreLink[];
+}
 /** A question that someone answers, for the pages of those who speak and of what it is about. */
 export interface LoreLink {
+  /** What the page is about, where it is no question that `faces` answer. */
+  line?: string;
   title: string;
   href: string;
   /** Who answers it, without the person of the page. */

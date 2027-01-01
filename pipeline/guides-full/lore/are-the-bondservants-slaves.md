@@ -3,7 +3,7 @@
 <!-- picture: people/bone-charmer-bondservant -->
 <!-- focus: 52 -->
 <!-- search: slavery slave bondservant bone charmer plantation work hakiya arakasha labor -->
-<!-- shown: places/hakiya-wazumo-plantation, places/kawasi-plantation, factions/arakasha-otsoboro -->
+<!-- shown: lore/bone-charmers, places/hakiya-wazumo-plantation, places/kawasi-plantation, factions/arakasha-otsoboro -->
 
 Bone Charmers who don't give up their traditions have to work for seven years, for example on a farm or a plantation. <!-- talk 46b774f9 #12: has forced my people to choose between abandoning our ways and serving him --> <!-- page items/spirit-protection-act: seven years of hard labor --> <!-- talk d19edbb5 #24: These bone charmer slaves can be purchased -->
 

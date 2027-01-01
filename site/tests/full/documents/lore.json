@@ -213,6 +213,7 @@
   "pages": [
     {
       "page": "/places/quaggy-end",
+      "head": null,
       "sections": [
         {
           "title": "The ferry",
@@ -270,6 +271,36 @@
           "line": "Who crossed the marsh"
         }
       ]
+    },
+    {
+      "page": "/lore/frogs",
+      "head": {
+        "title": "Frogs",
+        "intro": {
+          "text": "Nobody counts the frogs of the marsh. They like it that way.",
+          "links": []
+        },
+        "search": "toad",
+        "picture": "places/quaggy-end/mud",
+        "focus": null,
+        "pages": ["/places/quaggy-end"]
+      },
+      "sections": [
+        {
+          "title": "Their song",
+          "blocks": [
+            {
+              "text": {
+                "text": "They sing at noon.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": []
     }
   ]
 }

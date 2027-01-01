@@ -15,10 +15,12 @@
   - why-are-bone-charms-forbidden
   - are-the-bondservants-slaves
   - do-the-wazumo-suffer
+  - how-did-lord-shinwa-die
 - Ardenfall
   - who-rules-ardenfall
   - is-arshakazi-above-all-other-spirits
   - do-the-spirits-hear-you
+  - what-happens-when-you-die
 
 ## Books
 

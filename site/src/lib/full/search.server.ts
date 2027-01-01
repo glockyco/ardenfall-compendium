@@ -38,7 +38,7 @@ import { contentOf } from "./places.server.ts";
 import { regionOf } from "./regions.server.ts";
 import { atPlace, capitalized, lower, NO_WAY } from "./words.ts";
 import { listingOf } from "./lists.server.ts";
-import { lorePath, loreUrl, pictureFor, questions } from "./lore.server.ts";
+import { lineOf, lorePath, loreUrl, pictureFor, questions, subjects } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { figureOf, viewOf, type Look } from "./photos.ts";
@@ -380,6 +380,8 @@ export function searchIndex(): SearchIndex {
     const said = exchanges.flat().flatMap(({ person, book, quote, note }) => [(person ?? book)!.name, quote, note?.text ?? ""]); // prettier-ignore
     entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], search, toldIn(intro?.text ?? "", ...said)]); // prettier-ignore
   }
+  for (const [address, one] of subjects)
+    entries.push([loreUrl(address), one.title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(one))!), lineOf(one), [], one.search]); // prettier-ignore
   for (const { name } of closedPlaces)
     entries.push([closedPath, name, at(kinds, "Place"), -1, CLOSED, [], "", "", UNOBTAINABLE]);
   const lost = lostOf();

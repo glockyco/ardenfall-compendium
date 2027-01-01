@@ -21,7 +21,7 @@ import { drawn } from "./drawings.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { enchantments } from "./enchantments.server.ts";
 import { islandsPage } from "./islands.server.ts";
-import { pictureFor, questions } from "./lore.server.ts";
+import { pictureFor, questions, subjects } from "./lore.server.ts";
 import { menuParts } from "./menu.server.ts";
 import { backdropOf } from "./people.server.ts";
 import type { Photo } from "./photos.ts";
@@ -115,8 +115,8 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
     return stat && { name: stat.name, art: iconOf(stat.icon) };
   },
   lore(address) {
-    const question = questions.get(address);
-    return question && { name: question.title, art: { scene: pictureFor(question) } };
+    const one = questions.get(address) ?? subjects.get(address);
+    return one && { name: one.title, art: { scene: pictureFor(one) } };
   },
   gallery(address) {
     const one = gallery.find((each) => each.address === address);
