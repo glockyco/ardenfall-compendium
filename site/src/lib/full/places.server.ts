@@ -1,5 +1,6 @@
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { character } from "#lib/build.ts";
+import { START_SPOT } from "../../../../pipeline/src/publish/at-place.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
@@ -944,8 +945,14 @@ const saleOf = ({ brief }: Row) => `Sells ${lower(plainOf(brief))}`;
 function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
   const found = new Map<string, { row: Row; does: string[] }>();
   const serving = new Set<string | undefined>();
+  // The beach on which the game starts belongs to the town behind the cave, but nobody there is one of its people.
+  const isHere = ({ page }: PlaceDocument["people"][number], href: string) => page !== null && castUrl(page) === href; // prettier-ignore
+  const isAtStart = (href: string) => {
+    const own = place.people.filter((one) => isHere(one, href));
+    return own.length > 0 && own.every(({ where }) => where === START_SPOT);
+  };
   const add = (row: Row, does: string) => {
-    if (!row.href) return;
+    if (!row.href || isAtStart(row.href)) return;
     const known = found.get(row.href);
     if (!known) found.set(row.href, { row, does: does ? [does] : [] });
     else if (does && !known.does.includes(does)) known.does.push(does);

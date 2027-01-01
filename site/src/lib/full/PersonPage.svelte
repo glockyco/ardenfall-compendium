@@ -32,6 +32,10 @@
    * before all of the goods.
    */
   const OPEN = 3;
+  /** So many rows of a list that belongs to one person stand open, such as places and what is in their pockets. */
+  const FEW = 6;
+  /** A list that would hide only a few is shown whole. */
+  const pocketLimit = $derived(data.pockets.length - FEW <= 3 ? data.pockets.length : FEW);
   /** Who does the same at every hour needs no list of them. */
   const hasDay = $derived(data.day.length > 1);
   /** Where they are through the day says more than the one spot where they stand in the files of the game. */
@@ -97,7 +101,7 @@
       "others",
       partOf(data.quests.length) +
         partOf(data.gifts.length) +
-        partOf(isStanding ? 0 : Math.min(homes.length, 6)),
+        partOf(isStanding ? 0 : Math.min(homes.length, FEW)),
     ],
     ["prices", sells ? partOf(0, prices.length + 1) : 0],
     [
@@ -322,7 +326,7 @@
   {#if !isStanding && homes.length > 0}
     <Part id="homes" title={titles.homes}>
       {#each data.homeNotes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
-      <Homes {homes} most={6} />
+      <Homes {homes} most={FEW} />
     </Part>
   {/if}
 {/snippet}
@@ -341,7 +345,12 @@
           You don't get a bounty for crimes against {them}.
         {/if}
       </p>
-      {@render wares(data.pockets)}
+      {@render wares(data.pockets.slice(0, pocketLimit))}
+      {#if data.pockets.length > pocketLimit}
+        <More title="{data.pockets.length - pocketLimit} more">
+          {@render wares(data.pockets.slice(pocketLimit))}
+        </More>
+      {/if}
       <YourCharacter stats={pocketStats} />
     </Part>
   {/if}

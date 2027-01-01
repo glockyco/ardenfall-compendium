@@ -63,8 +63,8 @@ import {
   type SearchIndex,
   small,
   UNOBTAINABLE,
-  wordsOf,
 } from "./search.ts";
+import { wordsOf } from "./plainwords.ts";
 import {
   handWords,
   itemWords,

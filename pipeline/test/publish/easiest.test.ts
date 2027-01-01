@@ -136,6 +136,20 @@ describe("the easiest way", () => {
       "Westford",
     ],
     [
+      "a free thing high above the ground before a recipe that a player has to find",
+      {
+        items: [
+          ...cup,
+          item("sheet", { name: "Cup Recipe", teachesRecipe: { kind: "recipe", id: "r" } }),
+        ],
+        recipes: [recipeFor("r", "Cup Stew", "cup")],
+        placedItems: [placed("sheet")],
+        containers: [container("sky", { items: [count(CUP)], position: { ...at(80), y: 60 } })],
+      },
+      "container",
+      "East of Westford",
+    ],
+    [
       "a bought thing before a stolen one",
       { ...sold, placedItems: [placed("cup", { owners: OWNER })] },
       "shop",
