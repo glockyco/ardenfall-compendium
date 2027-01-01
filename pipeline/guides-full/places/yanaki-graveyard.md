@@ -1,0 +1,3 @@
+# Yanaki Graveyard
+
+Huge ribs stick out of the ground where the yanaki of the ancient herds lie. <!-- G: the picture of the place --> <!-- talk 53d2.4575 #1: We pay our respects to the spirits of the ancient herd there. --> The herders of Shuko-Yan pay their respects to them and say that nobody should disturb the graveyard. <!-- talk 53d2.4575 #1: But we never disturb the graveyard itself. --> Three Bone Charmers have moved in all the same, and in "Restless Spirits" you decide whether they can stay. <!-- page places/yanaki-graveyard: Bone Charmer --> <!-- quest of "Restless Spirits": they felt a strange disturbance at the Yanaki Graveyard -->

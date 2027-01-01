@@ -543,6 +543,8 @@ export interface PlaceDocument {
   readonly isDungeon: boolean;
   /** The first sentence of the page: where it is, by its region and the nearest town. */
   readonly opening: string | null;
+  /** The same as a line below the title, such as `North of Westford, in the Old Fens`. It names no lock and no passage. */
+  readonly whereabouts: string | null;
   /** What it is and how to get in or up, as someone wrote it. Empty when nobody has written about it. */
   readonly about: readonly GuideText[];
   readonly region: PlaceLink | null;

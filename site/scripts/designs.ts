@@ -20,7 +20,7 @@ export function mixedDesigns(pages: ReadonlyMap<string, string>): string[] {
         ?.replace(/<!--.*?-->/gs, "") ?? "";
     if (!own) continue;
     // A region sums up its places, so what it says of each takes a row.
-    const page = />Region<\/p>/.test(main) ? "regions" : folder!;
+    const page = /<p[^>]*>\s*(?:<span[^>]*>\s*)?Region\b/.test(main) ? "regions" : folder!;
     for (const part of main.split(/(?=<section class="h2)/).slice(1)) {
       const title = /<h2[^>]*>(.*?)<\/h2>/s
         .exec(part)?.[1]

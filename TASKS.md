@@ -51,10 +51,17 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
   - Haneyura Temple of the Flower: how do you get to the bandit at (-143, 73, -123), who isn't in the tower?
   - Katsowa Coastal Cavern: do the red sparks at (2602, 34, -782) heal, and is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
   - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
+  - Korsa Niru Temple Ruins: does the black ball at (-452, 79, 73) shoot, and who is the stranger of level 13 at (-451, 65, 70)?
+  - Waterlogged Cavern: does the water run off, and can you reach the Fallen Star at (2462, 13, 25) only then?
+  - Chasm: where does the Small Gap at (145, 23, -1026) lead?
+  - Wazumo Ruin: do the holes in the walls take you to the other halls?
+  - Sharabyu Ruins: where is the way down to the captives at (142, 67, -231)?
+  - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
+  - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
+  - Kawasi Plantation: what do Ami and Ore Kawasi grow, and how do you get to the chest on the floating island at (-444, 199, -243)? The place has no text.
 
 ## 6. Answer the questions that readers have
 
-- [ ] Write a few sentences about each place in `pipeline/guides-full/places`. 12 have some. Begin with dungeons and places of quests, and use what our walkthroughs already know.
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
 - [ ] Say in which order a new player gets to the first places, such as on the page for the first hour.
 - [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.

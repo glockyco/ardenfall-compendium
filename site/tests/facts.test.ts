@@ -469,10 +469,20 @@ test("a place leads to its quests and says how many of a container it has", () =
 test("a place says what someone wrote about it, also where a list names its entrances", () => {
   const told = places.filter(({ about }) => about.length > 0);
   expect(told.some(({ ways }) => ways.length > 1)).toBe(true);
+  const words = (path: string) => page(path).replaceAll("|", " ").replace(/ +/g, " ");
+  // The line below the title says where an outdoor place is, so the sentence doesn't repeat its name.
+  for (const { address, whereabouts, opening } of some(
+    "place with a line",
+    told.filter(({ type }) => type !== "Interior"),
+  )) {
+    // prettier-ignore
+    expect(words(`/places/${address}`).replaceAll(" ,", ",")).toContain(whereabouts!);
+    expect(words(`/places/${address}`)).not.toContain(opening!);
+  }
   for (const { address, about } of told) {
     const path = `/places/${address}`;
     for (const { text, links } of about) {
-      expect(page(path).replaceAll("|", " ").replace(/ +/g, " ")).toContain(text);
+      expect(words(path)).toContain(text);
       for (const { cast } of links) if (cast) expect(built.get(path)).toContain(`href="/people/${cast.address}"`); // prettier-ignore
     }
   }
