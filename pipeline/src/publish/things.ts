@@ -6,6 +6,7 @@ import { containerName } from "./conditions.ts";
 import type { Spot } from "./document.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
+import { cutOffAt, isUnproven } from "./vines.ts";
 import { shownText } from "./text.ts";
 
 /**
@@ -34,9 +35,6 @@ const ZONES: Readonly<Record<string, string>> = {
   WaterVolume: "Water, which the map draws.",
   SavePoint: "It only saves the game.",
 };
-
-/** Whether nobody has proven a way, while nothing named closes one. */
-const isUnproven = (reach: Reach) => reach.kind === "unavailable" && reach.cut.by === null;
 
 type Verdict = Pick<Thing, "is" | "why">;
 const SHOWN: Verdict = { is: "shown", why: null };
@@ -128,16 +126,14 @@ export function thingsOf(
     );
   }
 
-  // The calculation doesn't follow these. What stands in the open sea or hangs in a passage has no ground to walk on, so
-  // only something that cuts it off is a reason.
+  const inPlaces = spotsOf(places.documents.flatMap(({ vines }) => vines));
   const judgeSpot = (
     kind: SceneKind,
     row: { id: string; presentAtStart: boolean; position: Position },
   ): Verdict => {
-    const presence = missingIn(evidence.reachOf(evidence.presenceOf(kind, row).need));
-    if (presence !== null) return leftOut(presence);
-    const reach = evidence.at(row.position);
-    return reach.kind === "unavailable" && !isUnproven(reach) ? leftOut(reach.cut.reason) : OPEN;
+    if (inPlaces.has(keyOf(world.ground(row.position)))) return SHOWN;
+    const why = cutOffAt(evidence, kind, row);
+    return why === null ? OPEN : leftOut(why);
   };
   for (const vines of snapshot.vines)
     add("vines", "Vines", vines.position, judgeSpot("vines", vines));

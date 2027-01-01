@@ -17,6 +17,7 @@ import type { TipTool } from "./tips.ts";
 import { type Casts, columnsOf } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
+import { isFloating } from "../../../../pipeline/src/publish/at-place.ts";
 import { and, capitalized } from "./words.ts";
 import { idOf, leftOut, rankOf } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
@@ -361,6 +362,56 @@ export function spellTipOf(spell: SpellDocument) {
       return [{ name, isUsedUp: id === "scrolls", castings }];
     }),
   };
+}
+
+/** The places that a new player comes to first. */
+const FIRST = ["katsowa-coastal-cavern", "bisawa", "sinang-hollow", "bubbledew-cavern"];
+/** Something that casts a spell and lies at one of the first places for whoever comes by. */
+export interface FirstSpell {
+  id: string;
+  name: string;
+  href: string;
+  look: Look | undefined;
+  /** How many of it lie there, such as 5 scrolls. */
+  count: number;
+  mana: number;
+  /** The skill without which nobody can cast it. */
+  needs: { skill: string; points: number } | null;
+  way: readonly Piece[];
+}
+/** What a new character gets there without paying, stealing, picking a lock or killing anyone. */
+export function firstSpells(): FirstSpell[] {
+  const orderOf = (address: string | undefined) => FIRST.indexOf(address ?? "");
+  return obtainable.items
+    .flatMap((item) =>
+      item.versions.flatMap((version) => {
+        const { manaCost, skill } = version.facts;
+        if (manaCost === null || !castsOf(item.address, version.name)) return [];
+        const source = version.sources.find(
+          ({ kind, place, chance, conditions }) =>
+            (kind === "lying" || kind === "container") &&
+            orderOf(place?.address) >= 0 &&
+            // Nobody gets up to a floating island that early.
+            !isFloating(place!.name) &&
+            chance.kind === "certain" &&
+            conditions.every((condition) => condition.kind === "away"),
+        );
+        if (!source) return [];
+        return {
+          order: orderOf(source.place?.address),
+          id: `first-${version.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`,
+          name: version.name,
+          href: itemUrl({ name: version.name, address: item.address }),
+          look: lookOf(item.address),
+          count: source.count * source.amount.from,
+          mana: manaCost,
+          needs: skill?.isRequired ? { skill: skill.name, points: skill.minimum } : null,
+          way: wayBy([source], null, true),
+        };
+      }),
+    )
+    .toSorted((a, b) => a.order - b.order || a.mana - b.mana || a.name.localeCompare(b.name, "en"))
+    .map(({ order: _, ...row }) => row);
 }
 
 /** The spells of each kind of magic by name, with those that nobody can get at the end. */

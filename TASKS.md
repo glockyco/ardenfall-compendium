@@ -68,14 +68,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
-- [ ] Say in Game Mechanics what else each kind of weapon does, such as the dash of a dagger, and how much Stamina a block or a shot costs. The Demo's site says it, as it does for the next eight tasks. `spikes/audit/state-1231/DemoPages.md` lists the texts. Check each number in the full game first.
-- [ ] Say from how far an enemy hears and sees you, by day and by night, and with how much Stealth. Our bars only compare the ways of walking.
-- [ ] Tell of the Sun Kissed chests and doors, which are there by day. We only tell of the Moon Kissed ones.
-- [ ] Say from when to when a night is dark, how far a torch shines and that the Amulet of The Delver lets you see in the dark.
-- [ ] Say how to sell only a part of a stack.
-- [ ] Show the sparks in caves that heal you or make you faster, and the vines that you can cut for XP.
-- [ ] Show on the page of a skill the quests and spells that raise it, such as the wishes of "A Lantern for the Sea".
-- [ ] Name the best first spells on the page of the spells.
+- [ ] Show the glowing sparks in caves, which the game's files say heal you, make you faster or let you jump higher. Nobody has seen one work in 0.8.3.22. Once somebody has, read their strength from the files, because the export lacks it. The pages show the vines already.
 - [ ] Say what the people of Bisawa really do through the day, such as "Kneels in front of his house" instead of "Works".
 - [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
 - [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".

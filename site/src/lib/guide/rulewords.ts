@@ -37,6 +37,8 @@ const words: Readonly<Record<string, string>> = {
   stamina: "stamina tired empty refill",
   weapons:
     "weapon type types crit critical sword knife spear mace hammer dagger katana greatsword greataxe",
+  "heavy-attacks": "dash lunge slam area aoe sweep charged power attack",
+  "daggers-stun": "dagger stun stunned",
   bows: "bow aim arrow arrows ammo archery headshot longbow shortbow range",
   throwing: "throw star knife headshot",
   armor: "armour defense defence threshold reduction protection rating shield",
@@ -55,6 +57,7 @@ const words: Readonly<Record<string, string>> = {
   sneaking: "sneak stealth crouch hide hidden detected detection noticed",
   unnoticed: "backstab assassinate surprise stealth sneak attack multiplier",
   noise: "footsteps sound loud hear hearing muffle",
+  sight: "see seen vision view distance detected light dark torch",
   lockpicking: "lock locked lockpick lockpicks pick door chest key open unlock chance",
   "owned-locks": "key",
   bounty:
@@ -64,6 +67,7 @@ const words: Readonly<Record<string, string>> = {
   "crime-reputation": "faction standing",
   money:
     "money rich earn make trade trading price prices buy sell selling merchant merchants gold coin coins haggle vendor shop",
+  "part-of-stack": "split stack half some amount number quantity slider",
   selling: "sell merchant gold broke no",
   stock: "restock stock inventory refresh goods",
   brewing:

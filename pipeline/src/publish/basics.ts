@@ -1,10 +1,18 @@
-import type { Action, Balance, Item } from "../../../contract/generated/snapshot.ts";
+import type {
+  Action,
+  Balance,
+  Item,
+  Map as MapRow,
+  Snapshot,
+} from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
-import { FULL, skillForFull } from "../rules/scaling.ts";
+import { newCharacter } from "../rules/prices.ts";
+import { FULL, type Learned, shareOf as shareAt, skillForFull } from "../rules/scaling.ts";
 import { FAILED_CHECK } from "../rules/standings.ts";
+import { DARK, DASHES, NIGHT_EYE, ON_STUNNED, SEEN, SHOTS, SLAM, TORCH } from "../rules/unexported.ts"; // prettier-ignore
 import type { Link, RulesDocument } from "./document.ts";
 import type { Published } from "./site.ts";
-import { shownText } from "./text.ts";
+import { shownText, unique } from "./text.ts";
 
 /** Hits and armor as a player meets them: a whole set gives up to about 20 at the start. */
 const RATINGS = [5, 10, 20];
@@ -19,6 +27,8 @@ const KINDS = [
   ["Greatsword", "greatsword", "0921d365b43aac34cb396121ae56c7a7.11400000"],
   ["Greataxe", "greataxe", "c1ce3ed3f09f1b543aef923d28e8cb21.11400000"],
 ] as const;
+/** The item from which the clubs derive. */
+const CLUB = "1ff928684cab44544b7c51a1d7076fc3.11400000";
 /** What the code of the game names itself: `ClockUI.campingSuppliesItem`, and the effects that it puts on a player. */
 const SUPPLIES = "b65a6fa6f53a1474e83f202c0a8cd6dd.11400000";
 const WELL_RESTED = "785d912034ad5a7418f958d6b2d559b8.11400000";
@@ -92,25 +102,65 @@ function minutesOfDay(world: (name: string) => number): number {
   return Math.round((DAY * (1 - night + night / nightSpeed)) / perSecond / 60);
 }
 
+/** Where the map of the game world differs from the one of all interiors. */
+function mapsOf({ maps }: Snapshot): { outside: MapRow; inside: MapRow } {
+  const outside = maps.filter(({ doorName }) => doorName !== null);
+  const inside = maps.filter(({ doorName }) => doorName === null);
+  if (outside.length !== 1 || inside.length !== 1) throw new Error("The pages know one map for the world and one for its interiors."); // prettier-ignore
+  return { outside: outside[0]!, inside: inside[0]! };
+}
+
 /** `CharacterStatsController.GetMoveSoundIntensity` and `NPCSensors.OnAISoundDetect`. */
-function hearing(balance: Balance): RulesDocument["hearing"] {
-  const [base, byStealth, crouch, crouchByStealth, run, threshold] = [
+function hearing(snapshot: Snapshot): RulesDocument["hearing"] {
+  const [base, byStealth, crouch, crouchByStealth, usual, run, radius, threshold] = [
     "MoveBaseMult",
     "MoveStealthMult",
     "MoveCrouchMult",
     "MoveCrouchStealthMult",
     "MoveRunMult",
+    "MoveSprintMult",
+    "MoveRadius",
     "StrengthThreshold",
-  ].map((name) => balanceNumber(balance, `AIBalance.aiSound${name}`)) as [number, number, number, number, number, number]; // prettier-ignore
-  const share = (isCrouched: boolean, stealth: number) => {
-    const quiet = stealth * byStealth * (isCrouched ? 1 + crouchByStealth * stealth : 1);
-    const strength = ((isCrouched ? crouch : run) * base) / Math.max(1, quiet);
+  ].map((name) => balanceNumber(snapshot.balance, `AIBalance.aiSound${name}`)) as [number, number, number, number, number, number, number, number]; // prettier-ignore
+  const { outside, inside } = mapsOf(snapshot);
+  const reach = radius * outside.hearingShare;
+  const heard = (pace: number, stealth: number) => {
+    const quiet = stealth * byStealth * (pace === crouch ? 1 + crouchByStealth * stealth : 1);
+    const strength = (pace * base) / Math.max(1, quiet);
     // A sound gets weaker with the root of the distance and ends at its radius.
-    return Math.min(1, (strength / threshold) ** 2);
+    return reach * Math.min(1, (strength / threshold) ** 2);
   };
-  return [false, true].flatMap((isCrouched) =>
-    STEALTH.map((stealth) => ({ isCrouched, stealth, share: whole(share(isCrouched, stealth)) })),
+  // The sound comes from a metre above the ground, so nobody hears one that carries less far.
+  const shown = (metres: number) => (metres < 1 ? 0 : Math.round(metres));
+  const all = Array.from({ length: FULL.skill }, (_, at) => at + 1);
+  return {
+    steps: STEALTH.map((stealth) => ({
+      stealth,
+      crouched: shown(heard(crouch, stealth)),
+      usual: shown(heard(usual, stealth)),
+      running: shown(heard(run, stealth)),
+    })),
+    silentFrom: given(
+      all.find((stealth) => heard(crouch, stealth) < 1),
+      "with which Stealth nobody hears a player",
+    ),
+    inside: whole(inside.hearingShare / outside.hearingShare),
+    hidden: whole(Math.max(inside.hearingShareUnseen, outside.hearingShareUnseen)),
+  };
+}
+
+/** `NPCSensors.IsInViewAngle`, and the distances of `SEEN`. Most races see the same, and the pages of creatures tell of the others. */
+function sight(snapshot: Snapshot): RulesDocument["sight"] {
+  const kinds = Map.groupBy(
+    snapshot.races.flatMap(({ sight: one }) => one ?? []),
+    (one) => JSON.stringify(one),
   );
+  const [[usual] = []] = [...kinds.values()].toSorted((a, b) => b.length - a.length);
+  const { distance, angle, nearAngle, nearDistance } = given(usual, "how far enemies see");
+  const { sightShare } = mapsOf(snapshot).outside;
+  if (Math.round(distance * sightShare) !== SEEN.ahead) throw new Error("Enemies see another distance than the one for which unexported.ts has its numbers."); // prettier-ignore
+  const { day, night, torch } = SEEN;
+  return { day, night, torch, angle, near: { angle: nearAngle, metres: nearDistance } };
 }
 
 /** What a player does and takes in each difficulty of `OptionsGamePanel`, in percent. */
@@ -162,6 +212,26 @@ export function publishRules({ items }: Published): RulesDocument {
     number(`staminaMelee${what}Cost`),
   ) as [number, number, number];
   const { strength } = rules;
+  const enchantmentsOn = ({ equipment }: Item) => [...(equipment?.enchantments ?? []), ...(equipment?.builtInEnchantments ?? [])]; // prettier-ignore
+  const has = (item: Item, id: string) => enchantmentsOn(item).some(({ enchantment }) => enchantment.ref.id === id); // prettier-ignore
+  const stunned = snapshot.items.flatMap(
+    (item) =>
+    paged(item.id) === null ? [] : enchantmentsOn(item).flatMap(({ enchantment: { ref, levels } }) => (ref.id === ON_STUNNED ? (levels[0] ?? []) : [])), // prettier-ignore
+  );
+  if (stunned.length === 0) throw new Error("No dagger does more damage to someone stunned.");
+  // Like every enchantment whose level follows the skill, this one is weaker for a new character.
+  const beginner: Learned = {
+    attribute: newCharacter(balance).charisma,
+    skill: newCharacter(balance).speech,
+  };
+  const grown = (learned: Learned) => shareAt(strength.curve("enchantment"), { attribute: "", skill: "", minimum: 0 }, learned); // prettier-ignore
+  const blockStamina = (id: string, what: string) =>
+    Math.round(block * given(rows.item.get(id)?.weapon?.blockStaminaMultiplier, `what a block with ${what} costs`)); // prettier-ignore
+  const shareOf = (id: string) => {
+    const [first] = rows.enchantment.get(id)?.tooltip?.values ?? [];
+    return whole(given(first?.value?.base, "the damage around the blow of a greataxe"));
+  };
+  const [dagger, katana] = Object.values(DASHES) as [number, number];
   return {
     headshot: old("headDamageMultiplier"),
     bounties: {
@@ -225,6 +295,7 @@ export function publishRules({ items }: Published): RulesDocument {
       parryStuns: old("parryStunTime"),
       above: number("skullEnemyLvlDifference"),
       chance: whole(number("skullEnemyParryChanceMult")),
+      club: blockStamina(CLUB, "a club"),
     },
     // `CharacterStatsController.DamagePoint`
     stagger: {
@@ -267,7 +338,26 @@ export function publishRules({ items }: Published): RulesDocument {
       emptyPause: number("staminaPauseOnEmptyTime"),
     },
     overburdened: whole(1 - strengthOf(OVERBURDENED, 1)),
-    hearing: hearing(balance),
+    heavyAttacks: {
+      dash: { dagger, katana },
+      slam: { metres: SLAM.metres, share: shareOf(SLAM.enchantment) },
+    },
+    onStunned: {
+      from: Math.round(Math.min(...stunned) * grown(beginner)),
+      to: Math.round(Math.max(...stunned) * grown(FULL)),
+    },
+    shots: SHOTS.map(({ name, id, times }) => {
+      if (!rows.item.has(id)) throw new Error(`The export has no ${name} any more.`);
+      return { name, stamina: Math.round(number("staminaBowCost") * times) };
+    }),
+    hearing: hearing(snapshot),
+    sight: sight(snapshot),
+    night: {
+      from: Math.round(DARK.from * 24),
+      to: Math.round(DARK.to * 24),
+      torch: { item: given(paged(TORCH.item), "where a torch is"), metres: TORCH.metres },
+      eyes: unique(snapshot.items.flatMap((item) => (has(item, NIGHT_EYE) ? (paged(item.id) ?? []) : [])), ({ address }) => `${address}`), // prettier-ignore
+    },
     crime: {
       refusal: number("refuseJailBounty"),
       attackAt: number("guardAttackOnSightBounty"),
