@@ -107,7 +107,6 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 ## 10. Be ready for the next update of the game
 
 - [ ] Notice when Steam has a new version of the game.
-- [ ] Set up Diffodil. A trial with the last update took under a minute. It named each changed value of the items and the places in our code that depend on a changed rule.
 - [ ] Make the page about an update from the list of changed values that Diffodil writes.
 - [ ] Export the game again after the studio's large update, and play what changed.
 - [ ] Read the mini quests and the quests written as code, once the game uses them.

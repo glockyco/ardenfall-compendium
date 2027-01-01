@@ -20,6 +20,17 @@ Each finding points to a broken reader, a wrong rule or a change in the game. Lo
 
 ## Follow a game update
 
+Steam deletes the old version when it installs a new one. Keep each installed version with `bun run game:keep`, and export it, before the next one comes.
+
+`bun run game:compare` compares the two newest copies and names the places in our code, comments and guides that depend on a change. It needs [Diffodil](https://github.com/glockyco/diffodil), by its path in `DIFFODIL` or as `diffodil`. Run it twice:
+
+1. After `game:keep` and before you build the mod against the new version. It compares only the code then. It lists what the built mod uses and the game no longer has, and changes near the methods that our comments name.
+2. After the export. It then compares the data too, and names the guides that quote a changed conversation.
+
+Read every linked change with `diffodil show --linked`, and then the others with `diffodil show --not-linked`. A new class of condition or a new flag stands only there, because none of our files names it yet. Look at the new fields with `diffodil show --new-fields`, because the mod leaves out what it doesn't know. Mark what you have read with `diffodil done <name> --note "<what you did>"`, and commit `diffodil.done.json`.
+
+The command can't see what an export gets wrong by itself, a quotation whose line has another number or a fact that only follows from several rows. The publication, `snapshot:check` and `update.ts` find those, so run all of them.
+
 Run `bun run pipeline/src/update.ts <folder> --previous <last accepted folder> --plays <folder> --decisions <file>` on a new export that passed the check. It computes the classes of both exports and prints a line for each thing that a person has to decide:
 
 - a kind of component, check, step or area that the last export didn't have
