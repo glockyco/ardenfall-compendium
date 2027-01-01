@@ -3,7 +3,17 @@
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import { guessName as NAME, guessPath } from "#lib/site.ts";
-  import { between, drawRound, FULL, metres, pointsAt, ROUND, sharedRound } from "#lib/guess.ts";
+  import {
+    between,
+    drawRound,
+    FULL,
+    metres,
+    pointsAt,
+    ROUND,
+    type Invitation,
+    invitationIn,
+    invitationTo,
+  } from "#lib/guess.ts";
   import type { Point } from "#lib/map/camera.ts";
   import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
@@ -37,6 +47,10 @@
   /** How far the picture has travelled, from 0 to 1. */
   let share = $state(0);
   let isReady = $state(false);
+  /** The round of a friend, until the player draws one of their own. */
+  let invitation = $state.raw<Invitation<Guess> | null>(null);
+  /** What became of the link for a friend. */
+  let link = $state<"copied" | "failed">();
   /** The best score, and the one before this round. */
   let best = $state(0);
   let before = $state(0);
@@ -72,6 +86,7 @@
   };
   onMount(() => {
     best = read(BEST, 0);
+    invitation = invitationIn(new URLSearchParams(location.search), data.guesses);
     isReady = true;
   });
 
@@ -107,10 +122,12 @@
   });
 
   function play() {
-    // The round of the address is the first one, and "Play again" draws a new one.
-    const named = stage === "start" ? new URLSearchParams(location.search).get("round") : null;
-    const shared = sharedRound(named, data.guesses);
-    round = shared ?? drawRound(open, read<string[]>(SEEN, []));
+    if (stage === "end" && invitation) {
+      invitation = null;
+      history.replaceState(history.state, "", location.pathname);
+    }
+    round = invitation?.round ?? drawRound(open, read<string[]>(SEEN, []));
+    link = undefined;
     tries = [];
     ask();
   }
@@ -152,6 +169,16 @@
     keep(BEST, best);
     stage = "end";
     scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  const address = () => `${location.origin}${guessPath}${invitationTo(round, total)}`;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(address());
+      link = "copied";
+    } catch {
+      link = "failed";
+    }
   }
 
   const shown = $derived(
@@ -264,14 +291,29 @@
     />
   {/snippet}
   {#snippet score()}
-    {#if before > 0 && total !== before}
+    {@const isBetter = before > 0 && total !== before}
+    {@const other = invitation?.points ?? null}
+    {#if isBetter || other !== null}
       <Opening>
-        <p>
-          {total < best ? `Your best score is ${best} points.` : "This is your new best score."}
-        </p>
+        {#if other !== null}<p>Your friend got {pointsText(other)} with the same pictures.</p>{/if}
+        {#if isBetter}
+          <p>
+            {total < best ? `Your best score is ${best} points.` : "This is your new best score."}
+          </p>
+        {/if}
       </Opening>
     {/if}
     <div class="begin"><MainButton onclick={play}>Play again</MainButton></div>
+    <div class="send">
+      <button type="button" class="link" onclick={() => void copy()}>
+        Copy a link to this round for a friend
+      </button>
+      <p role="status">
+        {#if link === "copied"}Copied. Your friend gets the same pictures and sees your score at the
+          end.
+        {:else if link === "failed"}Your browser didn't copy the link. Here it is: {address()}{/if}
+      </p>
+    </div>
   {/snippet}
   <Page above={score} map={endMap} label="Where the pictures were taken" isMapKept>
     <Part id="guesses" title="Your guesses"><Cards items={shown} isLarge /></Part>
@@ -283,17 +325,18 @@
   </Scene>
   {#snippet above()}
     <Opening>
+      {#if invitation}<p>A friend has played this round and sent it to you.</p>{/if}
       <p>
         Mark on the map where each of the five pictures was taken. The closer your mark is, the more
         points you get.
       </p>
     </Opening>
-    <div class="begin" class:hidden={!isReady || open.length < ROUND}>
+    <div class="begin" class:hidden={!isReady || (!invitation && open.length < ROUND)}>
       <MainButton onclick={play}>Play</MainButton>
     </div>
   {/snippet}
   <Page {above}>
-    <Part id="regions" title="Pictures from">{@render choice()}</Part>
+    {#if !invitation}<Part id="regions" title="Pictures from">{@render choice()}</Part>{/if}
   </Page>
 {/if}
 
@@ -311,6 +354,11 @@
   }
   .begin:first-child {
     margin-top: 0;
+  }
+  .send {
+    max-width: 34rem;
+    margin-top: var(--space-3);
+    overflow-wrap: anywhere;
   }
   .play {
     container-type: inline-size;
