@@ -127,6 +127,15 @@ export const kinds: readonly Kind[] = [
     tone: "--tone-container",
     drawing: "M4 1.500h8V14.500H4zM9.5 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
   },
+  {
+    // Only on the world map.
+    id: "whirlpools",
+    title: "Whirlpools",
+    one: "Danger",
+    tone: "--tone-flower",
+    drawing:
+      "M8 1.800a6.200 6.200 0 1 1-6.200 6.200H4a4 4 0 1 0 4-4zM8 5.600a2.400 2.400 0 1 1-2.400 2.400H8z",
+  },
 ];
 
 /** Something that a mark holds, such as what a chest gives or who lives in a cave. */

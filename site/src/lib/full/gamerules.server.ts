@@ -454,6 +454,7 @@ function links(said: RuleFacts): Record<string, string> {
     ...[supplies, ...n.brewing.known.map(({ item }) => item), ...n.brewing.carried.map(({ item }) => item), ...n.night.eyes.filter(({ name }) => name === said.eyes.name)].map((item) => linkOf(linkOfItem(item.name, itemOf(item)))), // prettier-ignore
     ...obtainable.spells.filter(({ name }) => ["Mark", "Recall", "Levitation"].includes(name)).map(({ name, address }) => [name, `/spells/${address}`] as const), // prettier-ignore
     ["skill points", "/character"],
+    ["map of the whirlpools", "/map?find=whirlpools/whirlpool"],
     ["traits", "/character#traits"],
     ["reputation", "/factions"],
     ...kindsWith(obtainable.items.map(({ type }) => type))
