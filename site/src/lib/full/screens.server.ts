@@ -25,21 +25,23 @@ export const shownScreens = (topics: readonly TopicText[]): ShownScreen[] =>
     name: title,
     alt,
     phoneHeight: stacked(cuts).height,
-    marks: marks.map(({ name, at, topic: id, note: noteId, begins, sentences = 1 }) => {
-      const topic = topics.find((one) => one.id === id);
-      const note = topic?.notes.find((one) => one.id === noteId);
-      const text = noteId ? note?.text : topic && `${topic.advice} ${topic.lead}`;
-      const all = text?.split(/(?<=[.!?]) (?=\p{Lu})/u) ?? [];
-      const first = all.findIndex((one) => one.startsWith(begins));
-      if (!topic || first < 0)
-        throw new Error(`no sentence of "${noteId ?? id}" begins with "${begins}"`);
-      const pieces = [{ text: all.slice(first, first + sentences).join(" ") }];
-      return {
-        name,
-        at: [(100 * at[0]) / SCREEN.width, (100 * at[1]) / SCREEN.height],
-        onPhone: onPhone(at, cuts),
-        href: ruleUrl(noteId ?? id),
-        pieces: topic.crime ? inRed(pieces, topic.crime) : pieces,
-      };
-    }),
+    marks: marks.map(
+      ({ name, at, atOnPhone = at, topic: id, note: noteId, begins, sentences = 1 }) => {
+        const topic = topics.find((one) => one.id === id);
+        const note = topic?.notes.find((one) => one.id === noteId);
+        const text = noteId ? note?.text : topic && `${topic.advice} ${topic.lead}`;
+        const all = text?.split(/(?<=[.!?]) (?=\p{Lu})/u) ?? [];
+        const first = all.findIndex((one) => one.startsWith(begins));
+        if (!topic || first < 0)
+          throw new Error(`no sentence of "${noteId ?? id}" begins with "${begins}"`);
+        const pieces = [{ text: all.slice(first, first + sentences).join(" ") }];
+        return {
+          name,
+          at: [(100 * at[0]) / SCREEN.width, (100 * at[1]) / SCREEN.height],
+          onPhone: onPhone(atOnPhone, cuts),
+          href: ruleUrl(noteId ?? id),
+          pieces: topic.crime ? inRed(pieces, topic.crime) : pieces,
+        };
+      },
+    ),
   }));

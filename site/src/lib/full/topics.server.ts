@@ -32,10 +32,14 @@ export const saidIn = ({ pieces, bugs }: ShownTopic["notes"][number]): Piece[] =
 /** Marks the words that the game writes in red. */
 export const inRed = (pieces: readonly Piece[], words: string): Piece[] =>
   pieces.flatMap((piece) => {
-    const [before, after] = piece.text.split(words);
-    return after === undefined || piece.href
+    const at = piece.text.indexOf(words);
+    return at < 0 || piece.href
       ? [piece]
-      : [{ text: before! }, { text: words, isCrime: true }, { text: after }];
+      : [
+          { text: piece.text.slice(0, at) },
+          { text: words, isCrime: true },
+          { text: piece.text.slice(at + words.length) },
+        ];
   });
 
 const signOf = (sign: Sign, symbolOf: (id: string) => string): ShownSign =>

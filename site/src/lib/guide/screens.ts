@@ -22,6 +22,8 @@ export interface ScreenText {
   marks: readonly {
     name: string;
     at: At;
+    /** Where it stands on a phone, if the thing is so small there that the mark would cover it. */
+    atOnPhone?: At;
     topic: RuleId;
     /** The note of the topic that explains it. */
     note?: string;
@@ -59,33 +61,42 @@ export const screens: readonly ScreenText[] = [
   {
     id: "world",
     name: "World",
-    alt: 'A door in Akaga with the name "Observer\'s Quarters (Locked)" and "Pick Hard Lock (0% Success)" in red. Below are a green, a red and a blue bar, the quickslots with a torch in the second one, and a flame in a circle beside the small map.',
+    alt: 'A merchant behind her stall by the sea in Bisawa. The name "Potion of Lesser Restore Health" stands below a bottle on the table, with "Steal" in red. Below are a green, a red and a blue bar, the quickslots with a torch in the second one, and a flame in a circle beside the small map.',
     cuts: [
-      { left: 560, top: 300, width: 640, height: 410 },
-      { left: 470, top: 890, width: 980, height: 180 },
-      { left: 1410, top: 900, width: 500, height: 150 },
+      { left: 780, top: 150, width: 680, height: 560 },
+      { left: 446, top: 868, width: 1320, height: 207 },
     ],
     marks: [
-      { name: "Red text", at: [790, 676], topic: "bounty", begins: "An action is a crime" },
+      { name: "Red text", at: [1043, 685], topic: "bounty", begins: "An action is a crime" },
       {
-        name: "Green bar",
+        name: "Stamina",
         at: [518, 952],
+        atOnPhone: [512, 950],
         topic: "fighting",
         note: "stamina",
         begins: "You can't attack with",
       },
-      { name: "Red bar", at: [960, 921], topic: "healing", begins: "Your health doesn't" },
-      { name: "Blue bar", at: [1402, 952], topic: "spells", note: "mana", begins: "Your Mana" },
+      { name: "Health", at: [960, 921], topic: "healing", begins: "Your health doesn't" },
+      {
+        name: "Mana",
+        at: [1402, 952],
+        atOnPhone: [1437, 940],
+        topic: "spells",
+        note: "mana",
+        begins: "Your Mana",
+      },
       {
         name: "Quickslots",
         at: [1337, 1012],
+        atOnPhone: [1360, 1038],
         topic: "resting",
         note: "night",
         begins: "To hold a torch",
       },
       {
-        name: "Symbol of an effect",
+        name: "Status effect",
         at: [1672, 1021],
+        atOnPhone: [1700, 931],
         topic: "effects",
         begins: "Open your inventory",
       },

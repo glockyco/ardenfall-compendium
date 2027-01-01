@@ -505,8 +505,8 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       title: "Crime and bounty",
       short: "Crime",
       advice:
-        'An action is a crime if its text is red, such as "Pick Hard Lock". If someone sees you commit a crime, you get a bounty.',
-      crime: "Pick Hard Lock",
+        'An action is a crime if its text is red, such as "Steal". If someone sees you commit a crime, you get a bounty.',
+      crime: "Steal",
       lead: "Without a witness, you don't get one, and it disappears if everyone who saw the crime dies. Each region has a bounty of its own.",
       notes: [
         {
