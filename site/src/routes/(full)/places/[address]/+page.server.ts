@@ -18,6 +18,7 @@ import {
 import { viewFor } from "#lib/full/placepages.server.ts";
 import { CAVERN, dangerOf, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
 
+import { startAt } from "#lib/full/start.server.ts";
 import { loreOf } from "#lib/full/lore.server.ts";
 
 export const entries = () =>
@@ -72,6 +73,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     closed: closedBeside(address),
     faction: factionNamed(name),
     lore: loreOf(`/places/${address}`),
+    start: startAt(address),
     picture: photosOf("place", address).scene,
     entrance: entranceOf(address),
     ...content,

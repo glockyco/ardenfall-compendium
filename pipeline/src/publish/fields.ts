@@ -47,6 +47,7 @@ import type {
   Spot,
   StandingEffect,
   StandingsDocument,
+  StartDocument,
   WordDocument,
   LoreAnswersDocument,
   LoreDocument,
@@ -937,6 +938,7 @@ export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
   isMissable: value,
   guide,
 };
+export const START_FIELDS: FieldsOf<StartDocument> = { name: written, guide };
 /** What stands around the list of the achievements. */
 export const ROUTE_FIELDS = {
   intro: list(guideText),

@@ -56,7 +56,10 @@ export const partly: readonly string[] = [rulesRoute, "/character", "/words", "/
 /** Where a link has no card, with the reason. Every other link needs one, or `compare.ts` stops the build. */
 const without: readonly [path: RegExp, reason: string][] = [
   [/^\/$/, "Home is no thing"],
-  [/^\/(?:about|demo-guide|map)$/, "It is a page to read or to use, and its name says which"],
+  [
+    /^\/(?:about|demo-guide|first-hour|map)$/,
+    "It is a page to read or to use, and its name says which",
+  ],
   [/^\/(?:items(?:\/kinds\/[^/]+|\/enchantments)?|spells|creatures|people|places|quests|achievements|lore)$/, "It is a list, and its name says of what"], // prettier-ignore
   [/^\/photos\//, "It is a film to play"],
   [/^\/(?:character|factions|words|game-mechanics)$/, "Only its parts are things"],

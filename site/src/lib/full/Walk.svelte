@@ -10,6 +10,7 @@
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
   import type { WayPart } from "./questguides.server.ts";
+  import type { InsideMap } from "./rows.ts";
   import QuestTrack from "./QuestTrack.svelte";
   import SpotMap from "./SpotMap.svelte";
   import { idOfLabel, marksOf } from "./track.ts";
@@ -19,6 +20,7 @@
       steps: readonly WayPart[];
       ground: StillGround | undefined;
       signs: readonly Sign[];
+      insides: readonly InsideMap[];
       problems: readonly { name: string; texts: readonly { pieces: Piece[] }[] }[];
     };
     names: GroundName[];
@@ -43,6 +45,8 @@
     dots={marks.dots}
     ways={marks.ways}
     signs={way.signs}
+    insides={way.insides}
+    isShared={way.insides.length > 0}
     {names}
     ground={way.ground}
   />

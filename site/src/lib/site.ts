@@ -11,6 +11,8 @@ export const rulesRoute = pages[1];
 export const aboutPath = pages[2];
 /** The way through the whole Demo. Pages link to it by `demoPath` in `build.ts`. */
 export const demoRoute = pages[3];
+/** The way through the start of the full game. */
+export const firstHourPath = "/first-hour";
 /** The pages that tell of the Demo alone. */
 export const demoPages: readonly string[] = [demoRoute];
 

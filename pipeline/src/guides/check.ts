@@ -13,6 +13,7 @@ import type {
   QuestStep,
   SaidFact,
   ServiceFact,
+  StartDocument,
   WordDocument,
 } from "../publish/document.ts";
 import { checkAchievements, linksOf } from "./achievements.ts";
@@ -26,6 +27,7 @@ import { Names } from "./names.ts";
 import { factsOf, type Guide, GuideError, parseGuide } from "./parse.ts";
 import { slipsIn } from "./slips.ts";
 import { GuideSources } from "./sources.ts";
+import { checkStart } from "./start.ts";
 import { tellGuide } from "./tell.ts";
 
 export interface CheckedGuides {
@@ -41,6 +43,8 @@ export interface CheckedGuides {
   readonly enchantments: readonly EnchantmentDocument[];
   /** The questions about the world. Null without a text. */
   readonly lore: LoreDocument | null;
+  /** The way through the start of the game. Null without a text. */
+  readonly start: StartDocument | null;
   /** What the export says differently, each with its file and line. */
   readonly problems: readonly string[];
   /** What only a person can look up again after an update. */
@@ -62,6 +66,7 @@ export async function checkGuides(folder: string, site: Published): Promise<Chec
     words: await others("words"),
     enchantments: await others("enchantments"),
     lore: await others("lore"),
+    start: await others("start"),
   });
 }
 
@@ -86,12 +91,14 @@ interface OtherTexts {
   readonly enchantments?: Texts;
   /** Without them, the site has no pages about the lore. */
   readonly lore?: Texts;
+  /** Without it, the site has no page about the first hour. */
+  readonly start?: Texts;
 }
 
 export function checkTexts(
   texts: Texts,
   site: Published,
-  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {}, lore: asked = {} }: OtherTexts = {}, // prettier-ignore
+  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {}, lore: asked = {}, start: begun = {} }: OtherTexts = {}, // prettier-ignore
 ): CheckedGuides {
   const guides = new Map<string, QuestGuide>();
   const problems: string[] = [];
@@ -152,7 +159,9 @@ export function checkTexts(
     people: site.cast.people,
     traits: snapshot.balance.characterCreation.traitChoices.flatMap(({ id }) => rows.trait.get(id)?.name ?? []), // prettier-ignore
   };
-  for (const [file, text] of [texts, awards, groups, sights].flatMap((all) => Object.entries(all)))
+  for (const [file, text] of [texts, awards, groups, sights, begun].flatMap((all) =>
+    Object.entries(all),
+  ))
     problems.push(...slipsIn(file, text, known));
   const told = checkAchievements(awards, site, sources, guides);
   problems.push(...told.problems);
@@ -175,6 +184,10 @@ export function checkTexts(
   const lore = checkLore(asked, site, sources);
   problems.push(...lore.problems);
   byHand.push(...lore.byHand);
+  const first = checkStart(begun, site, sources);
+  for (const name of first.spoken) spoken.add(name);
+  problems.push(...first.problems);
+  byHand.push(...first.byHand);
   return {
     guides,
     achievements: told.document,
@@ -183,6 +196,7 @@ export function checkTexts(
     words: lists.words.documents,
     enchantments: lists.enchantments.documents,
     lore: lore.lore,
+    start: first.start,
     problems,
     byHand,
     spoken,
@@ -253,7 +267,8 @@ export function withGuides(
     words,
     enchantments,
     lore,
-  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "places" | "words" | "enchantments" | "lore">, // prettier-ignore
+    start,
+  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "places" | "words" | "enchantments" | "lore" | "start">, // prettier-ignore
 ): Published {
   const documents = site.quests.documents.map((quest) => {
     const guide = guides.get(quest.address) ?? null;
@@ -265,6 +280,7 @@ export function withGuides(
     words,
     enchantments,
     lore,
+    start,
     factions: { ...site.factions, factions: withSaid(site.factions.factions, factions) },
     places: { ...site.places, documents: withAbout(site.places.documents, places) },
     quests: { ...site.quests, documents },

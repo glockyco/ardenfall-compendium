@@ -95,6 +95,7 @@ async function main(): Promise<number> {
     const single = {
       standings: factions.standings,
       achievements: site.achievements,
+      start: site.start,
       places: places.index,
       ...rules,
     };

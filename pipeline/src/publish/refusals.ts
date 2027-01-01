@@ -37,6 +37,7 @@ import {
   type Shape,
   SPELL_FIELDS,
   STANDINGS_FIELDS,
+  START_FIELDS,
   STATE_FIELDS,
   type Target,
   type TextRule,
@@ -98,6 +99,7 @@ export function refusals(
     const { intro, groups, steps } = published.achievements;
     reader.read({ intro, groups, steps }, ROUTE_FIELDS, "achievements");
   }
+  if (published.start !== null) reader.read(published.start, START_FIELDS, "start");
 
   for (const { kind, documents } of kinds) {
     for (const [address, same] of Map.groupBy(documents, (document) => document.address)) {

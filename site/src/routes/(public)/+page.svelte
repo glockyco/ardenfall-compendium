@@ -33,7 +33,7 @@
   path="/"
 />
 
-<HomeHero />
+<HomeHero start={data.start} />
 <div class="home">
   <div class="parts">
     <div class="quests"><HomeQuests regions={data.regions} givers={data.givers} /></div>

@@ -1428,6 +1428,11 @@ export interface AchievementGroup {
   /** What holds for all of them. */
   readonly texts: readonly GuideText[];
 }
+/** The walkthrough of the start of the game. */
+export interface StartDocument {
+  readonly name: string;
+  readonly guide: QuestGuide;
+}
 export interface AchievementsDocument {
   readonly intro: readonly GuideText[];
   readonly groups: readonly AchievementGroup[];

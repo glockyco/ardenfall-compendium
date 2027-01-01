@@ -2,7 +2,7 @@
 // map. Each row is one meaning, and `search.ts` lets a whole name win against them. What a page itself says needs no
 // word here, because `search.server.ts` takes that from the page.
 
-import { aboutPath, demoRoute, guidePath, rulesRoute } from "#lib/site.ts";
+import { aboutPath, demoRoute, firstHourPath, guidePath, rulesRoute } from "#lib/site.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 
@@ -166,7 +166,9 @@ export const openProblems: ReadonlySet<string> = new Set([
 export const fullWords: Readonly<Record<string, string>> = {
   [`${rulesRoute}#inventory-numbers`]:
     "tooltip inventory damage armor wrong different number numbers less lower",
-  "/quests/between-a-rock-and-a-hard-place": "start beginning beginner first leave road",
+  [firstHourPath]:
+    "start starting beginning beginner beginners first steps new player newbie tutorial guide walkthrough shipwreck",
+  "/quests/between-a-rock-and-a-hard-place": "leave road",
   "/quests/between-a-rock-and-a-hard-place#you-are-stuck-on-the-island-above-bisawa":
     "get down floating flying sky islands",
   "/quests/between-a-rock-and-a-hard-place#yogek-is-dead": "hermit alchemist died",

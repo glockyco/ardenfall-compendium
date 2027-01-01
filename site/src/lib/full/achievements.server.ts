@@ -62,6 +62,7 @@ function wayOf(address: string, guide: QuestGuide) {
     glance: way.glance.map(({ label, pieces }) => ({ label: label ?? "", value: withParts(pieces), isList: true })), // prettier-ignore
     steps,
     signs: signsIn(steps),
+    insides: way.insides,
     problems: way.problems,
   };
 }

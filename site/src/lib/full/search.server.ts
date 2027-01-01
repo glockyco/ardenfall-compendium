@@ -42,6 +42,7 @@ import { regionOf } from "./regions.server.ts";
 import { atPlace, capitalized, lower, NO_WAY } from "./words.ts";
 import { lorePath, loreUrl, pictureFor, questions } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
+import { piecesOf } from "./guidetext.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { beforeId, CAVERN, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
@@ -78,6 +79,7 @@ import {
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
 import { easiest, easiestOf, idOf, rankOf, type Source } from "./sources.ts";
+import { startGuide, startLink } from "./start.server.ts";
 import { isTable } from "./track.ts";
 /** What players type to find a page or a part of one. The Demo has its own rules, and so its own words for them. */
 const pageWords: Record<string, string> = isDemo
@@ -306,6 +308,8 @@ export function searchIndex(): SearchIndex {
       toldIn(about ?? "", ...(quest.guide?.intro.map(({ text }) => text) ?? [])),
     ]);
   }
+  if (startGuide && startLink)
+    entries.push([startLink.href, startLink.name, at(kinds, "Guide"), -1, "From the beach to Bisawa", questParts(startGuide), "", toldIn(inAll(startGuide.guide.intro.map(piecesOf)))]); // prettier-ignore
   for (const { name, line, href, icon, isSecret } of achievements) {
     if (isSecret) continue;
     const look: Look = { src: icon, isMedal: true };

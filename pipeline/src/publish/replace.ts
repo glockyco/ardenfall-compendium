@@ -17,6 +17,7 @@ const OWN: ReadonlySet<string> = new Set([
     "map",
     "places",
     "standings",
+    "start",
     "things",
     "words",
   ].map((name) => `${name}.json`),
