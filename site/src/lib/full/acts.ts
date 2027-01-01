@@ -26,5 +26,14 @@ const acts: readonly Kind[] = (Object.keys(drawings) as Act[]).map((act) => ({
   drawing: drawings[act],
 }));
 
+/** The spot of a picture of the gallery. The large map shows none. */
+const pictures: Kind = {
+  id: "pictures",
+  title: "Pictures",
+  one: "Picture",
+  tone: "--ink",
+  drawing:
+    "M6 2.500h4l1 1.800h2.200A1.300 1.300 0 0 1 14.500 5.600v6.400a1.300 1.300 0 0 1-1.300 1.300H2.800A1.300 1.300 0 0 1 1.500 12V5.600a1.300 1.300 0 0 1 1.300-1.300H5zM8 5.700a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 7.200a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z",
+};
 /** Every mark that a map beside a page can show. What someone does comes last, so it lies below the kinds. */
-export const looks: readonly Kind[] = [...kinds, ...acts];
+export const looks: readonly Kind[] = [...kinds, pictures, ...acts];

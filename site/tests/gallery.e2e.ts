@@ -18,6 +18,13 @@ test("a reader goes through the pictures of a choice and comes back to it", asyn
   await page.goBack();
   await expect(title).toHaveText("Pictures");
   await expect(choice).toBeVisible();
+  // The map keeps the choice, and the list comes back with it.
+  await page.getByRole("button", { name: "Map", exact: true }).click();
+  await expect(page).toHaveURL(/show=people&view=map$/);
+  await page.reload();
+  await expect(choice).toBeVisible();
+  await expect(page.getByRole("button", { name: "Map", exact: true })).toHaveAttribute("aria-pressed", "true"); // prettier-ignore
+  await expect(page.getByRole("link", { name: "Zorbleton in the fog" })).toHaveCount(0);
 });
 
 test("a wallpaper comes in all of its pixels, and upright only where it has enough", async ({
