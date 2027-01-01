@@ -78,7 +78,7 @@
 
 <svelte:window {onkeydown} />
 <Head
-  title={titled(data.title)}
+  title={titled(`${data.title}, a picture`)}
   description="{data.title}, a picture from Ardenfall to look at or to take as a wallpaper."
   path="{galleryPath}/{data.address}"
 />
