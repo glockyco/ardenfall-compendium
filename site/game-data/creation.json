@@ -1642,7 +1642,13 @@
             "to": 22
           },
           "page": null,
-          "places": [],
+          "places": [
+            {
+              "kind": "place",
+              "name": "Asagyashu Arohari Ruins",
+              "address": "asagyashu-arohari-ruins"
+            }
+          ],
           "quest": null,
           "spot": null,
           "also": [
@@ -1656,17 +1662,7 @@
               ]
             }
           ],
-          "instead": [
-            {
-              "text": "Strength 10",
-              "stats": [
-                {
-                  "words": "Strength 10",
-                  "stat": "strength"
-                }
-              ]
-            }
-          ]
+          "instead": []
         },
         {
           "kind": "way",
@@ -1707,12 +1703,7 @@
           "places": [],
           "quest": "Plates Left Bare",
           "spot": null,
-          "also": [
-            {
-              "text": "the Mystic trait",
-              "stats": []
-            }
-          ],
+          "also": [],
           "instead": []
         },
         {
@@ -2981,12 +2972,7 @@
           "places": [],
           "quest": "Plates Left Bare",
           "spot": null,
-          "also": [
-            {
-              "text": "a Nayyar Elf (Sand Elf) character",
-              "stats": []
-            }
-          ],
+          "also": [],
           "instead": []
         },
         {
@@ -3446,7 +3432,13 @@
             "to": 11
           },
           "page": null,
-          "places": [],
+          "places": [
+            {
+              "kind": "place",
+              "name": "Waterlogged Cavern",
+              "address": "waterlogged-cavern"
+            }
+          ],
           "quest": null,
           "spot": null,
           "also": [],
@@ -4846,7 +4838,13 @@
           "reply": null,
           "experience": null,
           "page": null,
-          "places": [],
+          "places": [
+            {
+              "kind": "place",
+              "name": "Asagyashu Arohari Ruins",
+              "address": "asagyashu-arohari-ruins"
+            }
+          ],
           "quest": null,
           "spot": null,
           "also": [
@@ -4855,17 +4853,7 @@
               "stats": []
             }
           ],
-          "instead": [
-            {
-              "text": "Strength 10",
-              "stats": [
-                {
-                  "words": "Strength 10",
-                  "stat": "strength"
-                }
-              ]
-            }
-          ]
+          "instead": []
         }
       ]
     },
@@ -4893,17 +4881,7 @@
           ],
           "quest": null,
           "spot": null,
-          "also": [
-            {
-              "text": "Conjuring Magic 35",
-              "stats": [
-                {
-                  "words": "Conjuring Magic 35",
-                  "stat": "conjuring_magic"
-                }
-              ]
-            }
-          ],
+          "also": [],
           "instead": []
         }
       ]

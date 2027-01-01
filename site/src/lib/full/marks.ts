@@ -128,7 +128,6 @@ export const kinds: readonly Kind[] = [
     drawing: "M4 1.500h8V14.500H4zM9.5 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
   },
   {
-    // Only on the map of an interior.
     id: "sparks",
     title: "Sparks",
     one: "Sparks",

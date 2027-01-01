@@ -17,7 +17,7 @@
   import RowList from "./RowList.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
-  import { atPlace } from "./words.ts";
+  import { atPlace, capitalized, splitPlace } from "./words.ts";
 
   const { data }: { data: NonNullable<PageData["listed"]> } = $props();
   const title = $derived(data.addition ? `${data.name} ${data.addition}` : data.name);
@@ -40,6 +40,7 @@
   ]);
 
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
+  const [before, around] = $derived(splitPlace(data.region?.name ?? ""));
   const everything = $derived(`More ${atPlace(data.name)}`);
   const parts = $derived([
     ...data.lists,
@@ -81,8 +82,11 @@
   {#if data.isSaid}<!-- The sentence below or the line after this says it. -->
   {:else if data.region}
     <span>
-      {data.type && data.type !== "Place" ? `${data.type} in` : "In"}
-      <a href={data.region.href}>{data.region.name}</a>
+      {data.type && data.type !== "Place" ? `${data.type} ${before}` : capitalized(before)}<a
+        href={data.region.href}
+      >
+        {around}
+      </a>
     </span>
   {:else if data.type}<span>{data.type}</span>{/if}
   {#if data.whereabouts.length > 0}<span><Pieces pieces={data.whereabouts} /></span>{/if}

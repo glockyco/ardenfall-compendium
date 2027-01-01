@@ -10,7 +10,7 @@ import { rowUrl } from "./itemlinks.server.ts";
 import { isSettlement, items, placeDocuments, spells } from "./documents.server.ts";
 import { effectsIn, isPlainWhen } from "./effects.ts";
 import { PER_SECOND } from "./facts.ts";
-import { kindOf, type Kind } from "./kinds.ts";
+import { formOf, kindOf, type Kind } from "./kinds.ts";
 import {
   type Asked,
   type Casting,
@@ -158,7 +158,6 @@ const perSecond: ColumnOf = {
 
 const properties = ({ item }: Entry) =>
   unique(item.uses.ingredientOf.flatMap(({ as }) => (as ? [as] : []))).sort();
-const formOf = (type: string) => type.split(" ").at(-1)!;
 const schoolOf = (type: string) => /^\S+ Magic(?= )/.exec(type)?.[0] ?? "";
 /** Such as "Light Weapon, both hands". */
 const worn = ({ item, version }: Entry) =>

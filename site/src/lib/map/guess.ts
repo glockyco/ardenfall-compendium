@@ -163,8 +163,11 @@ export async function mountGuess(options: Options) {
       mark = spot;
       stage.refresh();
     },
-    /** Lets the picture travel from the mark to its true place. `onStep` hears how far it has come, from 0 to 1. */
-    travel(to: Truth, onStep: (share: number) => void): Promise<void> {
+    /**
+     * Lets the picture travel from the mark to its true place. `onStep` hears how far it has come, from 0 to 1. With
+     * `isThereAlready` the map shows the end at once.
+     */
+    travel(to: Truth, onStep: (share: number) => void, isThereAlready = false): Promise<void> {
       const from = mark!;
       truth = to;
       own = nameOf(to.name);
@@ -188,7 +191,7 @@ export async function mountGuess(options: Options) {
           stage.aimAt(around(from, to, CLOSEST)); // prettier-ignore
         else stage.refresh();
       };
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (isThereAlready || matchMedia("(prefers-reduced-motion: reduce)").matches) {
         land();
         return Promise.resolve();
       }

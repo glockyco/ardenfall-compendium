@@ -38,7 +38,7 @@ import {
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import { islandId } from "./placelinks.ts";
+import { islandId, placePath } from "./placelinks.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { servicesIn } from "./services.server.ts";
@@ -349,7 +349,7 @@ function wayRows({ address, name, ways, type }: PlaceDocument): Draft[] {
       const [{ to, oneWay }] = same;
       return {
         ...row("interiors", placeTitle(to), same, {
-          href: placeUrl(to.address),
+          href: placePath(to),
           // The entrances of an interior are spots on the map, and several can lead to one place.
           ...(isInside ? {} : viewIn(to.address)),
           brief: linked(
@@ -1007,8 +1007,10 @@ function briefly(condition: Condition): string {
     if (during !== null) return `Only during "${during}"`;
     if (moment?.relation === "sale") return text.replace(/\.$/, "");
     if (moment?.clause === null) return "Not at the start of the game";
+    // Many of these moments are in the middle of a quest, and a merchant who comes then can be gone at its end.
+    const isOver = moment !== null && /^the quest ".+" is over$/.test(moment.clause!);
     return quests.length > 0
-      ? `Only after ${and(
+      ? `Only ${isOver ? "after" : "once you have started"} ${and(
           quests.map((name) => `"${name}"`),
           "or",
         )}`
@@ -1037,7 +1039,7 @@ export function entrancesOf(place: PlaceDocument): Row[] {
   const hasMap = interiorMaps.has(place.address);
   return wayRows(place).map((each, at) => {
     const own = place.ways
-      .filter(({ to }) => placeUrl(to.address) === each.href && placeTitle(to) === each.name)
+      .filter(({ to }) => placePath(to) === each.href && placeTitle(to) === each.name)
       .map(({ here }) => ({ ...here, inside: place.address }));
     return { ...each, id: `way-${at}`, spots: hasMap ? own : each.spots };
   });

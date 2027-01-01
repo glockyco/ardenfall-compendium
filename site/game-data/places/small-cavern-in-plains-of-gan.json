@@ -8,7 +8,43 @@
   "enemies": null,
   "opening": "The entrance is southwest of Ishgana.",
   "whereabouts": "Entrance southwest of Ishgana",
-  "about": [],
+  "about": [
+    {
+      "mark": null,
+      "text": "A voice speaks to you from a heap of bones outside this cave.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "It sells Scrolls and a Slate of Raise Dead and one piece of bone jewelry.",
+      "links": [
+        {
+          "text": "Slate of Raise Dead",
+          "item": {
+            "name": "Slate of Raise Dead",
+            "address": "slate-of-raise-dead"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "If you have Conjuring Magic 35, ask whether it is dead and whether you can raise it. You can then tell it that it seems very much alive, and it admits the trick.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The voice belongs to the man inside, and if you kill him, nobody trades at the bones anymore.",
+      "links": []
+    }
+  ],
   "region": {
     "kind": "place",
     "name": "Plains of Gan",

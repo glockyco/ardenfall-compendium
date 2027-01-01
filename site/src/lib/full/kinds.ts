@@ -49,6 +49,9 @@ export const kinds: readonly Kind[] = [
 export const kindsWith = (types: readonly string[]) =>
   kinds.filter((kind) => kind.types.some((type) => types.includes(type)));
 
+/** `Slate` of an Alteration Magic Slate. */
+export const formOf = (type: string) => type.split(" ").at(-1)!;
+
 export const listUrl = ({ id }: Pick<Kind, "id">) => `/items/kinds/${id}`;
 
 /** The same list with only one of its types, such as heavy armor. */

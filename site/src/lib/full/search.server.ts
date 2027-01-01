@@ -43,7 +43,16 @@ import { photosOf } from "./photos.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { figureOf, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
-import { HANDS, kindsWith, listUrl, slotUrl, typeUrl } from "./kinds.ts";
+import {
+  formOf,
+  HANDS,
+  kindOf,
+  kinds as itemKinds,
+  kindsWith,
+  listUrl,
+  slotUrl,
+  typeUrl,
+} from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { rulesPage } from "./gamerules.server.ts";
@@ -60,6 +69,8 @@ import {
 import {
   handWords,
   itemWords,
+  shortLists,
+  typeWords,
   lists,
   losable,
   openProblems,
@@ -334,11 +345,26 @@ export function searchIndex(): SearchIndex {
     // The list can show one of these alone, such as heavy armor.
     if (!/^(?:weapons|armor|jewelry)$/.test(kind.id)) continue;
     for (const type of kind.types.filter((one) => [...items.values()].some((item) => item.type === one))) // prettier-ignore
-      entries.push([typeUrl(type), type, at(kinds, "List of items"), -1, kind.title, []]); // prettier-ignore
+      entries.push([typeUrl(type), type, at(kinds, "List of items"), -1, kind.title, [], typeWords[type] ?? ""]); // prettier-ignore
+  }
+  for (const { name, list, query, words } of shortLists) {
+    const kind = itemKinds.find(({ id }) => id === list)!;
+    const [[by, value]] = Object.entries(query) as [[string, string]];
+    const isIn = ({ name: own, type, versions }: ItemDocument) =>
+      kindOf(type) === kind &&
+      (by === "q"
+        ? own.toLowerCase().includes(value)
+        : by === "slot"
+          ? versions.some(({ facts }) => facts.slot === value)
+          : by === "type"
+            ? type === value
+            : formOf(type) === value);
+    if ([...items.values()].some((item) => item.obtainable && isIn(item)))
+      entries.push([`${listUrl(kind)}?${new URLSearchParams(query)}`, name, at(kinds, "List of items"), -1, kind.title, [], words]); // prettier-ignore
   }
   const slots = new Set([...items.values()].flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.slot ?? []))); // prettier-ignore
   for (const [slot, called] of Object.entries(HANDS))
-    if (slots.has(slot)) entries.push([slotUrl(slot), `${called} weapons`, at(kinds, "List of items"), -1, "Weapons", [], `${handWords[slot]} ${itemWords["weapons"]}`]); // prettier-ignore
+    if (slots.has(slot)) entries.push([slotUrl(slot), `${called} weapons`, at(kinds, "List of items"), -1, "Weapons", [], handWords[slot]!, `${itemWords["weapons"]} ${shortLists.flatMap(({ list, words }) => (list === "weapons" ? words : [])).join(" ")}`]); // prettier-ignore
   /** Whoever types the whole name of one that gives an ending away has it already or read of it. */
   const secrets = achievements.filter(({ isSecret }) => isSecret).map(({ name, address }): Other => [name, address, "", "", "", "outcome"]); // prettier-ignore
   /** Every enchantment by its name and by the word in the names of its items, with what it is for. */

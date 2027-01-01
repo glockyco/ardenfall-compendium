@@ -42,30 +42,26 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, how to assign items with a controller, and whether you can still pass the Giant Creature by sea.
 - [ ] Look at Arakasha Stronghold and Utsu-Ara Smithy, and describe what is there.
 - [ ] Answer what the texts about places couldn't say. The spots are x, height and z:
-  - Small Cavern southwest of Ishgana: does the man inside (-2919, 52, 3650), whom the game calls Takechi Hachiro, admit that the voice outside is his? The heap of bones at (-430, 41, -588) talks and sells. The reply that unmasks the voice didn't appear with Conjuring Magic 30. The export has both talks, but nothing that starts their quest, so our page only shows a nameless stranger.
   - Sari Outlook: where in Akaga does the way up to (-19, 52, -1097) begin?
   - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest? They yield to fire.
   - Haneyura Temple of the Flower: how do you get to the bandit at (-143, 73, -123), who isn't in the tower?
   - Katsowa Coastal Cavern: is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
   - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
-  - Korsa Niru Temple Ruins: does the black ball at (-452, 79, 73) shoot? A character near it got the effect Shock, but outlaws are in the tower, too.
-  - Waterlogged Cavern: can you reach the Fallen Star at (2462, 13, 25) only after the water has run off?
-  - Chasm: where does the Small Gap at (145, 23, -1026) lead? A script didn't find it in two tries.
-  - Bloodbound Hearts: do people talk to you differently after you have merged with one? The game says that they will.
+  - Korsa Niru Temple Ruins: see the black ball at (-452, 79, 73) shoot. With the outlaws below it dead, a character lost about 21 health every 3 seconds there and got the effect Shock, but nobody saw where that came from.
+  - Waterlogged Cavern: can you reach the Fallen Star at (2462, 13, 25) only after the water has run off? Before that, a script got as far as (2468, 22, 44).
   - Sharabyu Ruins: where is the way down to the captives at (142, 67, -231)?
   - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
   - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
   - Kawasi Plantation: what do Ami and Ore Kawasi grow, and how do you get to the chest on the floating island at (-444, 199, -243)? The place has no text.
   - Katsowa Coastal Cavern, for the page about the first hour: try a Scroll of Standard Ice Spike on the blue vines at (2581, 41, -886). The stave breaks them.
-  - Pictures for three steps of the first hour, as `photos/quests/first-hour/<name>.png`: `vines` at (-372, 39, -1098) on the beach, `stave` with the camera at (2615, 36, -734) and the look at (2615, 34, -728), and `blue-vines` with the camera at (2580, 40, -878) and the look at (2580, 38, -886). Then name them in `start/first-hour.md`.
   - Katsowa Coastal Cavern: how do you get up to the two Potions of Standard Levitation at (2675, 45, -909)? Jumping over the rocks at (2666, 38, -913) ends at a height of 42.
   - Strange Cavern under the first beach: what is in the Pirate's Chest at (-580, 31, -1154)? The way in is the opening at (-527, 2, -1210), and you come up at (-584, 24, -1159).
 
 ## 6. Answer the questions that readers have
 
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
-- [ ] Find a way up to the six floating islands that `/places/floating-islands` lists without one. The ways to try stand in `spikes/session/plays-plan.md`, such as the 32 winds between (-531, 144, -368) and (-414, 175, -238) near the Kawasi Plantation. Add each to `pipeline/guides-full/islands/floating-islands.md` once it has worked.
-- [ ] Show the sparks in caves that, by the game's files, let you levitate or add Intellect or Strength, once somebody has seen them work. Those for Mana had no visible effect in 0.8.3.22. Add each that works to `SPARKS` in `unexported.ts`.
+- [ ] Find a way up to the floating islands that `/places/floating-islands` lists without one. Near the Kawasi Plantation and the Yanaki Graveyard, 32 winds hang between (-531, 144, -368) and (-414, 175, -238), but two Potions of Standard Levitation from the ground below end 18 m under the lowest. Add each way to `pipeline/guides-full/islands/floating-islands.md` once it has worked.
+- [ ] Step again into the sparks that did nothing in 0.8.3.22: those for Mana, for Intellect in the Waterlogged Cavern at (2462, 13, 24), and for Levitation in the Asagyashu Arohari Ruins. Add those that work to `SPARKS` in `unexported.ts`.
 - [ ] Watch in a game with a window from how far enemies see a player with a torch at night, and say it in "Sight" on `/game-mechanics`. Without a window, a torch made the distance shorter, 8 to 9 m instead of 14 m, because its flame hid the head.
 - [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
 
@@ -73,7 +69,11 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 
 - [ ] Find better pictures for the items that still show a shared symbol. Recipes show what they make. The 16 quest items without a picture, such as the Vine of Chaos, show the sign of a quest, and only the picture of its step shows where it grows.
 - [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
-- [ ] Let VoiceOver in Safari read a page with thirty links that have hover cards.
+- [ ] Listen to hover cards with VoiceOver in Safari, on `/quests/between-the-lines`, which has thirty links in its text, 26 of them with a card. WebKit's accessibility tree shows that a link that gets the focus says only its name at first and has the whole card as its description a moment later, 27 words on average and 46 at most. It marks the description as one to read without being asked. Nobody has heard it yet, so listen for this:
+  - Go from link to link with Tab, and then with VO-Right Arrow. Does VoiceOver read the card each time, or only offer it under "More content" (VO-Command-Slash)? Does it cut itself off or say the name twice, because the card begins with it?
+  - Let it read the whole page with VO-A. Do cards open on the way and interrupt it?
+  - Does the next key stop a card at once, and does Escape close it without leaving the link?
+  - If the cards are too much, leave the name out of the description or give screen readers only its first sentence.
 
 ## 8. Take pictures and films
 

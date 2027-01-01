@@ -19,7 +19,7 @@ import { isSeveralThings, pluralOf } from "./plural.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
 import { atPlace, isFloating } from "./at-place.ts";
-import { theOwn } from "./roles.ts";
+import { isRole, theOwn } from "./roles.ts";
 import { capitalized, listed, uncapitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
@@ -401,7 +401,10 @@ function onBody(
   const { count, from } = source;
   const odds = oddsOf(source.chance);
   const whose = from === null ? null : whoseBody(from);
-  const one = whose === null ? noun(from ?? "body").name : `body of ${called ?? whose}`;
+  const one =
+    whose === null
+      ? noun(from ?? "body").name
+      : `body of ${called ?? (isRole(whose) ? withArticle(whose) : whose)}`;
   const many =
     whose === null ? `${count} ${pluralOf(one)}` : `bodies of ${count} ${pluralOf(whose)}`;
   if (odds !== null) {

@@ -173,15 +173,11 @@ export const decided: readonly Decided[] = [
   },
   {
     things: [["JumpPad"], ["DamageTrigger"]],
-    why: "Winds that throw a player up, each with a zone at the same spot. Nobody has tried one in the full game yet. TASKS.md has them.",
+    why: "Winds that throw a player up, each with a zone at the same spot. The one that somebody tried lifts a player by 4 m and hurts. Whether others lead up to an island is open, and TASKS.md has them.",
   },
   {
     things: [
       ["Enhance Intelligence", 2461.9, 24.1],
-      ["Enhance Intelligence", -452.3, 72],
-      ["Enhance Intelligence", -451.9, 78.2],
-      ["Enhance Intelligence", -451, 72.5],
-      ["Enhance Intelligence", -442.9, 98.2],
       ["Restore Mana", 1629.9, 3668.2],
       ["Restore Mana", 1635.8, 3657.4],
       ["Restore Mana", 2705.2, 4015.4],

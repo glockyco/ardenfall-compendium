@@ -250,7 +250,7 @@
       },
       {
         "id": null,
-        "alt": null,
+        "alt": "A round stone gate is closed by thick vines with glowing red edges",
         "path": [],
         "title": {
           "mark": null,
@@ -303,7 +303,7 @@
             ]
           }
         ],
-        "picture": null,
+        "picture": "quests/first-hour/vines",
         "at": null,
         "spots": [
           {
@@ -320,7 +320,7 @@
       },
       {
         "id": null,
-        "alt": null,
+        "alt": "The stave stands on a grey rock in shallow water, beside a white skull with horns",
         "path": [],
         "title": {
           "mark": null,
@@ -378,7 +378,7 @@
             ]
           }
         ],
-        "picture": null,
+        "picture": "quests/first-hour/stave",
         "at": null,
         "spots": [
           {
@@ -647,7 +647,7 @@
       },
       {
         "id": null,
-        "alt": null,
+        "alt": "Vines with glowing blue edges fill a round passage",
         "path": [],
         "title": {
           "mark": null,
@@ -719,7 +719,7 @@
             ]
           }
         ],
-        "picture": null,
+        "picture": "quests/first-hour/blue-vines",
         "at": null,
         "spots": [
           {
@@ -973,7 +973,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "Beside it is a Rusted Greataxe, which deals more damage than the Rusted Katana and the Rusted Greatsword.",
+            "text": "Beside it is a Rusted Greataxe, which deals more damage per hit than the Rusted Katana and the Rusted Greatsword.",
             "links": [
               {
                 "text": "Rusted Greataxe",

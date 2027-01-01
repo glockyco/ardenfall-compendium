@@ -94,7 +94,13 @@ export const SPARKS: Readonly<Record<string, { readonly name: string; readonly d
   "831e97d9199a1e449bb0e716350edcad.11400000": { name: "Healing sparks", does: "restore about 50 health" }, // prettier-ignore
   "ce52b0594cf64394a8ca65d5b06a7614.11400000": { name: "Jump sparks", does: "jump much higher for 10 seconds" }, // prettier-ignore
   "5bb842e83d3c35444b57304de6b7f05c.11400000": { name: "Speed sparks", does: "move faster for 12 seconds" }, // prettier-ignore
+  "f914292b27b03e1498d8bfe85d2372c4.11400000": { name: "Intellect sparks", does: "get +5 Intellect for 20 seconds" }, // prettier-ignore
 };
+/** Those that did nothing when somebody stepped into them, although others with the same effect work. */
+export const DEAD_SPARKS: readonly string[] = [
+  // In the Waterlogged Cavern.
+  "interior_4.0/DamageTrigger/246187_1341_2413",
+];
 /** What those with another strength do, by the id of their area. */
 export const STRONGER_SPARKS: Readonly<Record<string, string>> = {
   // In the Wazumo Ruin.

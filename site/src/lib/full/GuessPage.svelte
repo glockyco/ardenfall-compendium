@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
+  import { snapshot } from "$app/navigation";
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import { guessName as NAME, guessPath } from "#lib/site.ts";
@@ -21,7 +22,7 @@
   import Title from "./Title.svelte";
 
   const { data }: { data: GuessPageData } = $props();
-  const [SEEN, BEST] = ["where-seen", "where-best"];
+  const [SEEN, BEST, LEFT] = ["where-seen", "where-best", "where-left"];
 
   interface Try {
     guess: Guess;
@@ -31,6 +32,17 @@
   }
   /** `ask` waits for a mark, and `way` shows the picture travelling to its place. */
   let stage = $state<"start" | "ask" | "way" | "answer" | "end">("start");
+  /** A round as the tab remembers it. `asked` is the one that the address of a friend named. */
+  interface Kept {
+    asked: string | null;
+    codes: string[];
+    marks: Point[];
+    mark?: Point;
+    stage: "ask" | "answer" | "end";
+    before: number;
+    left: readonly string[];
+  }
+  let asked: string | null = null;
   let round = $state.raw<Guess[]>([]);
   let tries = $state.raw<Try[]>([]);
   let mark = $state.raw<Point>();
@@ -56,23 +68,67 @@
   let left = $state.raw<readonly string[]>([]);
   const open = $derived(data.guesses.filter(({ region }) => !left.includes(region)));
 
-  const read = <T,>(key: string, none: T): T => {
+  const read = <T,>(key: string, none: T, from = localStorage): T => {
     try {
-      return (JSON.parse(localStorage.getItem(key) ?? "null") as T | null) ?? none;
+      return (JSON.parse(from.getItem(key) ?? "null") as T | null) ?? none;
     } catch {
       return none;
     }
   };
-  const keep = (key: string, value: unknown) => {
+  const keep = (key: string, value: unknown, to = localStorage) => {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      to.setItem(key, JSON.stringify(value));
     } catch {
       // Without a memory, a player only sees pictures again sooner.
     }
   };
+  const tryAt = (guess: Guess, spot: Point): Try => {
+    const away = between(spot, guess);
+    return { guess, mark: spot, away, points: pointsAt(away) };
+  };
+  /** Goes on with the round of this tab, unless the address names another one. */
+  function resume() {
+    asked = new URLSearchParams(location.search).get("round");
+    const kept = read<Kept | null>(LEFT, null, sessionStorage);
+    if (!kept || (asked !== null && asked !== kept.asked)) return;
+    const codes = new Map(data.guesses.map((guess) => [guess.code, guess]));
+    const pictures = kept.codes.flatMap((code) => codes.get(code) ?? []);
+    // A new version of the site can lack one of its pictures.
+    if (pictures.length !== ROUND) return;
+    asked = kept.asked;
+    [round, left, before] = [pictures, kept.left, kept.before];
+    tries = kept.marks.map((spot, at) => tryAt(pictures[at]!, spot));
+    mark = kept.mark;
+    stage = kept.stage;
+    share = 1;
+  }
   onMount(() => {
     best = read(BEST, 0);
+    resume();
     isReady = true;
+  });
+  // SvelteKit scrolls back while the shorter start of the game still stands there.
+  snapshot({
+    id: "guess-scroll",
+    capture: () => scrollY,
+    async restore(top) {
+      await tick();
+      scrollTo({ top, behavior: "instant" });
+    },
+  });
+  $effect(() => {
+    if (!isReady || stage === "start") return;
+    const kept: Kept = {
+      asked,
+      codes: round.map(({ code }) => code),
+      marks: tries.map(({ mark }) => mark),
+      ...(stage === "ask" && mark && { mark }),
+      // The picture doesn't travel again.
+      stage: stage === "way" ? "answer" : stage,
+      before,
+      left,
+    };
+    keep(LEFT, kept, sessionStorage);
   });
 
   /** What a distance brings, while the player still looks for the place. */
@@ -87,6 +143,7 @@
   /** The picture that the page shows. */
   const now = $derived(round[Math.min(round.length, tries.length + (stage === "ask" ? 1 : 0)) - 1]);
   const isTold = $derived(stage === "answer");
+  const told = $derived({ mark: latest?.mark ?? mark, truth: isTold ? latest?.guess : undefined });
   const total = $derived(tries.reduce((sum, { points }) => sum + points, 0));
   const nearest = $derived(
     latest && data.near.toSorted((a, b) => between(a, latest.mark) - between(b, latest.mark))[0],
@@ -108,8 +165,7 @@
 
   function play() {
     // The round of the address is the first one, and "Play again" draws a new one.
-    const named = stage === "start" ? new URLSearchParams(location.search).get("round") : null;
-    const shared = sharedRound(named, data.guesses);
+    const shared = stage === "start" ? sharedRound(asked, data.guesses) : null;
     round = shared ?? drawRound(open, read<string[]>(SEEN, []));
     tries = [];
     ask();
@@ -127,8 +183,7 @@
   async function tell() {
     if (!mark || !now) return;
     const guess = now;
-    const away = between(mark, guess);
-    tries = [...tries, { guess, mark, away, points: pointsAt(away) }];
+    tries = [...tries, tryAt(guess, mark)];
     keep(SEEN, [...read<string[]>(SEEN, []).filter((code) => code !== guess.code), guess.code]);
     stage = "way";
     // A narrow window shows the title, the facts and all of the map instead of the picture, which travels there.
@@ -223,7 +278,13 @@
         </p>
       </div>
       <div class="map">
-        <GuessMap bind:this={map} names={data.names} picture={now.picture} onMark={setMark} />
+        <GuessMap
+          bind:this={map}
+          names={data.names}
+          picture={now.picture}
+          {told}
+          onMark={setMark}
+        />
       </div>
       {#if isTold}
         {@const { opening, met } = data.shown[now.place]!}

@@ -85,12 +85,17 @@
     },
     {
       "mark": null,
-      "text": "The ruins also have a Bloodbound Heart, which you can destroy with Strength 11.",
+      "text": "A Bloodbound Heart floats in the ruins.",
       "links": []
     },
     {
       "mark": null,
-      "text": "If you have Alteration Magic 65 and merge with it, you gain 5 Alteration Magic and 20 health for good and lose 2 Charisma.",
+      "text": "With Alteration Magic 65, you can merge with it. You permanently gain 5 Alteration Magic and 20 health, and lose 2 Charisma.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "With Strength 11, you can destroy it instead.",
       "links": []
     }
   ],

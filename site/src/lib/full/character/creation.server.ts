@@ -15,7 +15,7 @@ import { isInSight, questLook } from "../questlinks.server.ts";
 import { slug } from "../marks.ts";
 import { placePath } from "../placelinks.ts";
 import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
-import { and } from "../words.ts";
+import { and, capitalized, splitPlace } from "../words.ts";
 
 /** Where the points of attributes or of skills come from, in the same words on every page. */
 export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {
@@ -126,11 +126,16 @@ export function rowOf(reward: Reward): RewardRow {
   const isThing = kind === "shortcut" || kind === "object" || kind === "lock";
   // A reply without a reward stands under the name of whoever or whatever hears it, or else of its quest or its place.
   const isReply = kind === "reply" && from !== null;
-  const isNameless = kind === "reply" && from === null;
+  /** XP that something without a name hides, such as a dead body. */
+  const isHidden = kind === "experience" && from === null && quest === null && places.length > 0;
+  const isNameless = (kind === "reply" && from === null) || isHidden;
+  /** Another reply does the same, and no character has too few points for it. */
+  const isForAll = instead.some(({ stats }) => stats.length > 0 && stats.every(({ words }) => Number(/\d+$/.exec(words)?.[0]) <= creation.attributeBase)); // prettier-ignore
   const at = places.flatMap(({ name, address }, index): Piece[] => {
     const before = index === 0 ? "" : index === places.length - 1 ? " and " : ", ";
-    const one = places.length === 1 ? "In " : index === 0 ? "One in " : "one in ";
-    return [{ text: `${before}${one}` }, { text: name, href: `/places/${address}` }];
+    const [at, title] = splitPlace(name);
+    const one = places.length === 1 ? capitalized(at) : `${index === 0 ? "One" : "one"} ${at}`;
+    return [{ text: `${before}${one}` }, { text: title, href: placePath({ name, address }) }];
   });
   const whom: Piece[] = from === null || isThing || isReply ? [] : [{ text: from, ...(who ? { href: who } : {}) }]; // prettier-ignore
   const isKnown = isGiverKnown(reward);
@@ -152,14 +157,18 @@ export function rowOf(reward: Reward): RewardRow {
     ...(also.length > 0
       ? [
           choicesIn(
-            `You also need ${and(also.map(({ text }) => wordNeed(text, "to be ", "to have ")))}`,
+            isHidden
+              ? `${text} more ${byNeeds(also.map((need) => need.text))}`
+              : `You also need ${and(also.map((need) => wordNeed(need.text, "to be ", "to have ")))}`,
             also,
           ),
         ]
       : []),
-    ...(instead.length > 0
-      ? [choicesIn(`Also works ${byNeeds(instead.map(({ text }) => text))}`, instead)]
-      : []),
+    ...(isForAll
+      ? [[{ text: "You can also do this without the trait, with another reply" }]]
+      : instead.length > 0
+        ? [choicesIn(`Also works ${byNeeds(instead.map(({ text }) => text))}`, instead)]
+        : []),
   ];
   return {
     id: `${text} ${from} ${quest} ${reply}`,
