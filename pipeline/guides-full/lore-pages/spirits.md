@@ -2,7 +2,7 @@
 
 <!-- picture: places/lucentmere -->
 <!-- search: spirit god gods religion faith reinuku reinoku kuwanag pray prayer offering shrine threes wind water sea -->
-<!-- shown: places/shuko-yan, places/bisawa, words#word-karu, words#word-reinuku -->
+<!-- shown: places/shuko-yan, places/bisawa, words#word-karu -->
 
 The [Karu Elves](/words#word-karu) believe that spirits live in the wind, in the water and in the ground. They bring the spirits gifts and ask them for help. Their faith is called [Reinuku](/words#word-reinuku). <!-- talk 30df6fbc #15: what life dwells in every rock, every hill, every lake, every stream, every patch of soil --> <!-- talk fbcadca6 #12: All Karu give offerings to the spirits, to ask their help and calm their wrath. --> <!-- word Reinuku: The primary religion of Karu Elves in Ardenfall. -->
 

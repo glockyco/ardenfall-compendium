@@ -2,7 +2,7 @@
 
 <!-- picture: places/wind-beast-remains -->
 <!-- search: death dead die afterlife soul spirit ghost ancestor ancestors burial bury funeral star stars wind tree -->
-<!-- shown: lore/spirits, lore/bone-charmers, words#word-karu, words#word-reinuku -->
+<!-- shown: lore/spirits, lore/bone-charmers, words#word-karu -->
 
 ### [Shrine Maiden Noriko](/people/shrine-maiden-noriko)
 
