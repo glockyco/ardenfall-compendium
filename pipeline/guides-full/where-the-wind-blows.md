@@ -14,7 +14,7 @@ Free two wizards from Ishgana who are held captive by a cult. <!-- quest: bringi
 - **The village uses forbidden magic**
   - Needs: kill 4 or more cultists <!-- talk 8906 #84: questVariable Where the Wind Blows BloodCultistsKilled above 3 -->
 
-Every ending gives 400 Diyuul and 250 XP. <!-- G: making peace and going into hiding in 0.8.3.22 --> <!-- page: 400 Diyuul --> <!-- page: 250 XP --> You also get +30 reputation with the Ishgana Wind Wizards, or +50 if you killed at least one cultist. <!-- page: +50 reputation with Ishgana Wind Wizards --> <!-- rule #131: changeFactionStanding player Ishgana Wind Wizards High 50 --> <!-- page: +30 reputation with Ishgana Wind Wizards --> <!-- page: You get +50 reputation with Ishgana Wind Wizards instead of +30 if you've killed at least one Crimson Serpent. -->
+Every ending gives 400 Diyuul and 250 XP. <!-- G: all three endings in 0.8.3.22 --> <!-- page: 400 Diyuul --> <!-- page: 250 XP --> You also get +30 reputation with the Ishgana Wind Wizards, or +50 if you killed at least one cultist. <!-- page: +50 reputation with Ishgana Wind Wizards --> <!-- rule #131: changeFactionStanding player Ishgana Wind Wizards High 50 --> <!-- page: +30 reputation with Ishgana Wind Wizards --> <!-- page: You get +50 reputation with Ishgana Wind Wizards instead of +30 if you've killed at least one Crimson Serpent. -->
 
 ## Way
 
@@ -36,7 +36,7 @@ Every ending gives 400 Diyuul and 250 XP. <!-- G: making peace and going into hi
      2. "He didn't fight, he didn't kill. He ran away." <!-- talk 8906 #139: He didn't fight, he didn't kill. He ran away. -->
      3. "You must ensure laws do not change frivolously." <!-- talk 8906 #87: You must ensure laws do not change frivolously. -->
      4. "Fade from this world, to ensure no one can ever hurt your people." <!-- talk 8906 #70: Fade from this world, to ensure no one can ever hurt your people. -->
-   - **Use forbidden magic** <!-- for: The village uses forbidden magic -->
+   - **Use forbidden magic** <!-- G: played in 0.8.3.22 --> <!-- for: The village uses forbidden magic -->
      1. "You'll need to make sure no one can ever find you again." <!-- talk 8906 #144: you'll need to make sure no one can ever find you again. -->
      2. "It was a necessary sacrifice, begotten by good, not ill desires." <!-- talk 8906 #129: It was a necessary sacrifice, begotten by good, not ill desires. -->
      3. "Sacrifices must be made, or your wizards will be picked off, one by one." <!-- talk 8906 #53: Sacrifices must be made, or your wizards will be picked off, one by one. -->
