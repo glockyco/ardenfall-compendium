@@ -2207,6 +2207,11 @@
             "mark": null,
             "text": "Talk to it when you have the plant and the mixture.",
             "links": []
+          },
+          {
+            "mark": null,
+            "text": "You mix them right there and don't need an Alchemy Bench.",
+            "links": []
           }
         ],
         "picture": "quests/between-a-rock-and-a-hard-place/pass",

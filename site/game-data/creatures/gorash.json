@@ -65,6 +65,7 @@
     }
   ],
   "opening": "The Gorash is west of Ishgana.",
+  "notes": null,
   "isPlaced": true,
   "boss": false,
   "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits.",

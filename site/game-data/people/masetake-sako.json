@@ -445,6 +445,120 @@
         {
           "asks": [
             {
+              "text": "What's The Viridian Flame?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "It's the local inn. Large building to your right at the top of the hill. You can't miss it.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I've already been to The Viridian Flame. Anywhere else you can direct me?",
+              "needs": [
+                "Only if you've been in the Viridian Flame."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "For a vemani? I can't imagine you'd find much to your liking.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Perhaps a boat ride to someplace else?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Akaga is Accepted or better",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You could stop by the general store, or pray at the shrine if you venerate the spirits.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You may enjoy the company of the Beacon keeper - he's a Sazzi, like yourself.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
               "text": "How long have you lived in Akaga?",
               "needs": []
             }
@@ -529,6 +643,40 @@
               ]
             }
           ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You mentioned Garkai, what's that?",
+              "needs": []
+            }
+          ],
+          "after": "How long have you lived in Akaga?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The largest city of the Wetlands to the west. Tough place, and the people are even less welcoming than here.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Only the most hardened foreigners make it in the Wetlands. I'd stick to the Plains of Gan, if I were you.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "quests": [
@@ -593,6 +741,31 @@
                       "parts": [
                         {
                           "text": "The Viridian Flame's up the hill, vemani - go bother them.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": "I've already been to The Viridian Flame. Anywhere else you can direct me?",
+              "when": "After you complete the quest, if you're a Nayyar Elf (Sand Elf)",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "There's the Beacon keeper, if he lived through the blast - he's a Sazzi, like yourself.",
                           "isAct": false
                         }
                       ]

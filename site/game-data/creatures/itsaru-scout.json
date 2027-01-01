@@ -2419,6 +2419,7 @@
     }
   ],
   "opening": "The Itsaru Scout lives east and northeast of Lucentmere, in the Itsaru Burrow and in 12 other places.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 4 to 14 damage or a spell of 6 to 14 damage, depending on its level. It blocks a smaller share of stronger hits.",

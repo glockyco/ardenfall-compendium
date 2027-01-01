@@ -213,7 +213,22 @@
           ]
         }
       ],
-      "others": [],
+      "others": [
+        {
+          "when": "When it rains",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I just love the fresh smell of rain.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "topics": [
         {
           "asks": [

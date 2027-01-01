@@ -79,7 +79,7 @@
     {
       "text": {
         "mark": null,
-        "text": "Officer Ajashi says that they fought the Empire to the end, and that they only keep to the Treaty of Akaga because an Arakasha always keeps his word.",
+        "text": "Officer Ajashi says that the land in the Arawasi Crags where the Empire digs was theirs until the war.",
         "links": [
           {
             "text": "Officer Ajashi",
@@ -97,12 +97,12 @@
             "version": null
           },
           {
-            "text": "Akaga",
+            "text": "Arawasi Crags",
             "item": null,
             "place": {
               "kind": "place",
-              "name": "Akaga",
-              "address": "akaga"
+              "name": "Arawasi Crags",
+              "address": "arawasi-crags"
             },
             "cast": null,
             "spell": null,

@@ -715,6 +715,12 @@
             {
               "text": "What's leadership like around here?",
               "needs": []
+            },
+            {
+              "text": "What's your opinion of the Shoksu?",
+              "needs": [
+                "Only if you've talked to Kiyasodan Osoga."
+              ]
             }
           ],
           "after": null,

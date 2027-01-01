@@ -528,6 +528,41 @@
                   ]
                 }
               ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "I cannot afford this.",
+                      "needs": [
+                        "Only if you have less than 50 Diyuul."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "She tuts.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "If you change your mind, I'm always here.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

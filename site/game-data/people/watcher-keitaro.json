@@ -521,7 +521,7 @@
           ]
         },
         {
-          "when": "When it's cloudy and your reputation with Ishgana Wind Wizards is Accepted or better",
+          "when": "If your reputation with Ishgana Wind Wizards is Accepted or better, when it's cloudy",
           "lines": [
             {
               "speaker": null,

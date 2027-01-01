@@ -696,6 +696,15 @@
     }
   ],
   "opening": "The Niko lives in the Bubbledew Cavern, in the Asagyashu Arohari Ruins and in 4 other places.",
+  "notes": {
+    "texts": [
+      "The Niko are strange beasts that prowl around in damp caves and dark forests. They have weak eyesight, but have incredible hearing. If their head is severed, they are able to continue to live, move, and bite for several days.",
+      "The Niko uses small chirps to detect movement. This makes it adept at avoiding slow moving objects, such as Heavy Weapons.",
+      "The calls of a Niko can cause disorientation to its prey, using realmic energies as a source. This gives them a particular weakness to Planar Damage."
+    ],
+    "kills": 10,
+    "others": []
+  },
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 4 to 18 damage or a spell of 3 to 20 damage, depending on its level. It blocks a smaller share of stronger hits.",

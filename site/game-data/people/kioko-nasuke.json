@@ -441,7 +441,7 @@
               "needs": []
             }
           ],
-          "after": "What is this place?",
+          "after": null,
           "beats": [
             {
               "kind": "says",

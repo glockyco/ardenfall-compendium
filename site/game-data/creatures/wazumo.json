@@ -1041,6 +1041,21 @@
     }
   ],
   "opening": "The Wazumo lives in the Wazumo Ruin, southeast of Butcher's Camp and in 4 other places.",
+  "notes": {
+    "texts": [
+      "The Wazumo are large worm beasts that burrow deep underground. They have an endless appetite and will consume anything they can find. They produce a sticky silk, which they use to create their eggs and wrap the paralyzed bodies of their prey in. Once cocooned, the body is slowly broken down while the prey is still alive.",
+      "As a Wazumo develops, it grows layer upon layer of hardened chitin. As they grow, they become slower and heavier, while their hunger expands rapidly. There are stories of Wazumo larger than mountains, devouring the very land itself. This chitin makes them resistant to any Physical damage.",
+      "The Wazumo's armor does little to deflect mana-based energies. In fact, such attacks seem to bounce within its armor, resulting in a weakness to Magic damage."
+    ],
+    "kills": 10,
+    "others": [
+      {
+        "kind": "creature",
+        "name": "Armored Wazumo",
+        "address": "armored-wazumo"
+      }
+    ]
+  },
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits.",

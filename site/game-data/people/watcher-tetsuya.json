@@ -636,8 +636,14 @@
         {
           "asks": [
             {
-              "text": "You spoke of grave matters. What did you mean?",
+              "text": "Grave Matters? What do you mean?",
               "needs": []
+            },
+            {
+              "text": "You spoke of grave matters. What did you mean?",
+              "needs": [
+                "Only when you come back."
+              ]
             }
           ],
           "after": null,
@@ -1188,7 +1194,7 @@
               "needs": []
             }
           ],
-          "after": "You spoke of grave matters. What did you mean?",
+          "after": "Grave Matters? What do you mean?",
           "beats": [
             {
               "kind": "says",

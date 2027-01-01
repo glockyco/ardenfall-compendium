@@ -883,6 +883,7 @@
     }
   ],
   "opening": "The Tame Yanaki lives in Akaga, at the Nasuke Homestead and in 16 other places.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a hit of 10 damage. It blocks a smaller share of stronger hits.",

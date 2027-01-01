@@ -409,6 +409,41 @@
             {
               "asks": [
                 {
+                  "text": "The Ori is the large tree in the center of the village, I take it?",
+                  "needs": [
+                    "Only if you've been at the Ori Tree in Ishgana."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Perceptive.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The Ori Tree... it is meant to shine with a divine, living radiance - an echo of our village's spirit, and of Lord Ishgana, the man who first tended its roots.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
                   "text": "And who are you?",
                   "needs": []
                 }
@@ -423,6 +458,40 @@
                         {
                           "text": "I'm Tama, shrinemaiden of Ishgana - keeper of the traditions of the Ori Tree.",
                           "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "You talk as though my coming means something. What do you think I've done?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "cases",
+                  "cases": [
+                    {
+                      "when": "When you talk to her at the Ori Tree in Ishgana",
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "The elf looks mournfully at the dying tree in the center of the village.",
+                                  "isAct": true
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     }
@@ -732,6 +801,12 @@
                 },
                 {
                   "asks": [
+                    {
+                      "text": "I cannot afford this.",
+                      "needs": [
+                        "Only if you have less than 20 Diyuul."
+                      ]
+                    },
                     {
                       "text": "I've changed my mind.",
                       "needs": []

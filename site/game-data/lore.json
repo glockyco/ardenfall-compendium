@@ -1,12 +1,346 @@
 {
-  "description": "What people in Ardenfall say about the fog off Akaga, the war with the Sazziad Empire, bone charms and the spirits.",
-  "post": {
-    "quote": "History, much like science, is not 'truth', but instead truth through people's eyes.",
-    "href": "https://ardenfall.com/blog/building-a-history-that-is-consistently-inconsistent",
-    "title": "Spellcast Studios",
-    "site": "Blog",
-    "date": "19 October 2018"
+  "overview": {
+    "picture": "places/akaga",
+    "intro": [
+      {
+        "text": "Ardenfall is an island of elves. The Karu Elves, whose home it is, call it Aruden, and the Sazziad Empire came across the sea from the desert of Saeaqan to take it.",
+        "links": [
+          {
+            "text": "Karu Elves",
+            "href": "/words#word-karu"
+          },
+          {
+            "text": "Sazziad Empire",
+            "href": "/factions/sazziad-empire"
+          }
+        ]
+      },
+      {
+        "text": "The Empire won the war. For about ten years it has had a port here, and it brought soldiers and laws. The clans of the Karu disagree about whether to trade with it or to drive it out.",
+        "links": []
+      }
+    ],
+    "post": {
+      "quote": "'Ardenfall' is actually not even the name of the country. Its called 'Aruden' by the Karu. Ardenfall is a bastardization/misinterpretation by the Nayyar that people have gotten used to.",
+      "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1477432129427341654",
+      "title": "Spellcast Studios",
+      "site": "Discord",
+      "date": "28 February 2026"
+    },
+    "powers": {
+      "title": "Who rules the island",
+      "text": {
+        "text": "Clans of Karu Elves rule the island, each in its own part. Tsubaki Blademaster Kenza counts four of them, with Shinwa in the north, and the developers count three. Nobody says who rules the regions that have no symbol on the map.",
+        "links": [
+          {
+            "text": "Tsubaki Blademaster Kenza",
+            "href": "/people/tsubaki-blademaster-kenza"
+          }
+        ]
+      },
+      "post": {
+        "quote": "There are three major clans of Ardenfall in the current day: Tsubaki, Arakasha, and Kitaru",
+        "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1491863718131404985",
+        "title": "Spellcast Studios",
+        "site": "Discord",
+        "date": "9 April 2026"
+      },
+      "all": [
+        {
+          "name": "Tsubaki",
+          "href": "/factions/tsubaki-otsoboro",
+          "rules": [
+            "/places/suromi-southern-coast",
+            "/places/arawasi-crags"
+          ],
+          "text": {
+            "text": "They rule the Suromi Southern Coast and the Arawasi Crags. They lost the war, gave land to the Empire and now earn money with it. Officer Ajashi of the Arakasha says that the crags used to be theirs.",
+            "links": [
+              {
+                "text": "Suromi Southern Coast",
+                "href": "/places/suromi-southern-coast"
+              },
+              {
+                "text": "Arawasi Crags",
+                "href": "/places/arawasi-crags"
+              },
+              {
+                "text": "Officer Ajashi",
+                "href": "/people/officer-ajashi"
+              }
+            ]
+          },
+          "post": {
+            "quote": "They're pretty content because of the money they're making, but many of the poorer working class citizens on Tsubaki land are very upset about all the change.",
+            "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1580659289339592735",
+            "title": "Spellcast Studios",
+            "site": "Discord",
+            "date": "10 December 2026"
+          }
+        },
+        {
+          "name": "Arakasha",
+          "href": "/factions/arakasha-otsoboro",
+          "rules": [
+            "/places/plains-of-gan"
+          ],
+          "text": {
+            "text": "They rule the Plains of Gan. They pay taxes to the Empire and hate it, because they see themselves as the rightful lords of the whole island.",
+            "links": [
+              {
+                "text": "Plains of Gan",
+                "href": "/places/plains-of-gan"
+              }
+            ]
+          },
+          "post": {
+            "quote": "Arakasha views them [the Empire] as a powerful enemy to be tolerated while they set up their plays to conquer the Wetlands and the Coast.",
+            "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1477434124661686456",
+            "title": "Spellcast Studios",
+            "site": "Discord",
+            "date": "28 February 2026"
+          }
+        },
+        {
+          "name": "Sazziad Empire",
+          "href": "/factions/sazziad-empire",
+          "rules": [
+            "/places/arawasi-crags"
+          ],
+          "text": {
+            "text": "It won the war and built the port of Akaga. In a part of the crags, its own law applies.",
+            "links": [
+              {
+                "text": "Akaga",
+                "href": "/places/akaga"
+              }
+            ]
+          },
+          "post": {
+            "quote": "The Sazziad Empire, originating in a country called Saeaqan is currently in the process of trying to take over Ardenfall. [...] letting people keep their traditions and whatnot as long as they submit to Sazziad law and tax.",
+            "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1477430779213775021",
+            "title": "Spellcast Studios",
+            "site": "Discord",
+            "date": "28 February 2026"
+          }
+        },
+        {
+          "name": "Kitaru",
+          "href": null,
+          "rules": [],
+          "text": {
+            "text": "They rule the Garako Wetlands in the west, which the Empire hasn't conquered. You can't go there yet.",
+            "links": []
+          },
+          "post": {
+            "quote": "They have a looser hierarchy, a warrior culture, and are also the youngest clan, growing power rapidly due to the demand for defences against the empire.",
+            "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1491864536435920906",
+            "title": "Spellcast Studios",
+            "site": "Discord",
+            "date": "9 April 2026"
+          }
+        }
+      ]
+    },
+    "history": {
+      "title": "What happened",
+      "post": {
+        "quote": "There is no history, including the creation of the universe, that you will be able to say happened for sure. You may be pretty convinced a certain thing happened, but all lore comes from either books or from people's mouths",
+        "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1475959268573446325",
+        "title": "Spellcast Studios",
+        "site": "Discord",
+        "date": "24 February 2026"
+      },
+      "lines": [
+        {
+          "title": "On the coast",
+          "events": [
+            {
+              "name": "The Tsukasa rule the island",
+              "when": "Centuries ago",
+              "picture": "places/tsubaki-hold-of-administrative-enforcement/eye",
+              "text": {
+                "text": "They build machines that people still dig up, such as the Watchful Eye, and some say that it is alive. The Tsubaki call the Tsukasa their ancestors.",
+                "links": [
+                  {
+                    "text": "some say that it is alive",
+                    "href": "/lore/is-the-watchful-eye-alive"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Gunozabyu saves Akaga",
+              "when": "More than 200 years ago",
+              "picture": "places/gunozabyu-temple",
+              "text": {
+                "text": "Raiders from the Mai Ri islands attack the village. The spirit of a giant Ogobi fights them until he collapses, says Shrine Maiden Noriko. The village is said to lie below his legs to this day.",
+                "links": [
+                  {
+                    "text": "Shrine Maiden Noriko",
+                    "href": "/people/shrine-maiden-noriko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "The Battle of Akaga Bay",
+              "when": "In the war",
+              "picture": "places/akaga/fog",
+              "text": {
+                "text": "The Empire beats the Tsubaki in the bay, and they sign a treaty. A green fog hangs over the sea, and nobody agrees on where it comes from.",
+                "links": [
+                  {
+                    "text": "beats the Tsubaki in the bay",
+                    "href": "/lore/what-was-the-battle-of-akaga-bay-about"
+                  },
+                  {
+                    "text": "nobody agrees on where it comes from",
+                    "href": "/lore/where-does-the-fog-come-from"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "The Empire builds a port",
+              "when": "About ten years ago",
+              "picture": "places/golden-flower-docks",
+              "text": {
+                "text": "Ships bring merchants and strangers to the fishing village. A lighthouse follows, the Beacon. Not everyone in Akaga is glad about it.",
+                "links": [
+                  {
+                    "text": "Beacon",
+                    "href": "/places/sazziad-lighthouse"
+                  },
+                  {
+                    "text": "Not everyone in Akaga is glad about it",
+                    "href": "/lore/has-the-port-been-good-for-akaga"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "The Beacon goes dark",
+              "when": "About a month ago",
+              "picture": "places/sazziad-lighthouse",
+              "text": {
+                "text": "A storm breaks its light. No ship has docked for weeks when yours sinks off the coast.",
+                "links": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "In the Plains of Gan",
+          "events": [
+            {
+              "name": "Lord Ishgana plants the Ori Tree",
+              "when": "Centuries ago",
+              "picture": "places/ishgana",
+              "text": {
+                "text": "A stranger comes to a valley with nothing but a sapling and swears that he will never take a life. His people still live around the tree in Ishgana. His life before that is written in the Black Book, which only the family of the chief may read.",
+                "links": [
+                  {
+                    "text": "Ishgana",
+                    "href": "/places/ishgana"
+                  },
+                  {
+                    "text": "His life before that",
+                    "href": "/lore/who-was-lord-ishgana"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "A temple on every hill",
+              "when": "Under Lord Shinwa Arakasha",
+              "picture": "places/haneyura-temple-of-the-flower",
+              "text": {
+                "text": "Pilgrims crowd the roads, and the clan builds temples with money from the banks of the Tsubaki. Ten years later the crowds get smaller, and many temples are never finished.",
+                "links": []
+              }
+            },
+            {
+              "name": "The temples stand empty",
+              "when": "Under Lord Jigya Arakasha",
+              "picture": "places/asagyashu-arohari-ruins",
+              "text": {
+                "text": "Jigya becomes lord at seventeen and stops paying for most temples. One book says that he choked his father in his sleep. The monks of Asagyashu only write that Lord Shinwa \"passed to the spirits\".",
+                "links": [
+                  {
+                    "text": "One book",
+                    "href": "/items/the-age-of-mystical-indulgence"
+                  },
+                  {
+                    "text": "monks of Asagyashu",
+                    "href": "/items/arohari-chronicle"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "The clan takes the temples back",
+              "when": "Today, under Lord Zeku",
+              "picture": "people/shrinemaiden-norie",
+              "text": {
+                "text": "Shrinemaiden Norie wants a bell of the clan in every ruin. The Bone Charmers have been driven out or work without pay, and their charms are forbidden.",
+                "links": [
+                  {
+                    "text": "Shrinemaiden Norie",
+                    "href": "/people/shrinemaiden-norie"
+                  },
+                  {
+                    "text": "work without pay",
+                    "href": "/lore/are-the-bondservants-slaves"
+                  },
+                  {
+                    "text": "their charms are forbidden",
+                    "href": "/lore/why-are-bone-charms-forbidden"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subjects": {
+      "title": "Lore by subject",
+      "all": [
+        {
+          "name": "Gunozabyu",
+          "href": "/places/gunozabyu-temple",
+          "line": "The spirit that guards Akaga"
+        },
+        {
+          "name": "Ishgana",
+          "href": "/places/ishgana",
+          "line": "A village that follows its founder"
+        },
+        {
+          "name": "Asagyashu",
+          "href": "/places/asagyashu-arohari-ruins",
+          "line": "The temple whose monks stayed alone"
+        },
+        {
+          "name": "Arohari",
+          "href": "/creatures/arohari",
+          "line": "The largest birds of Gan"
+        },
+        {
+          "name": "Wazumo",
+          "href": "/creatures/wazumo",
+          "line": "Worms that eat anything and spin silk"
+        },
+        {
+          "name": "Tanayu",
+          "href": "/creatures/tanayu",
+          "line": "They catch lightning with their whiskers"
+        }
+      ]
+    }
   },
+  "description": "What people in Ardenfall say about the fog off Akaga, the war with the Sazziad Empire, bone charms and the spirits.",
   "groups": [
     {
       "title": "Akaga and Bisawa",
@@ -200,7 +534,13 @@
           }
         ]
       ],
-      "post": null,
+      "post": {
+        "quote": "There is a form of slavery, although it's sort of complex. [...] Anyone caught in the act of carving or selling bone charms are sent to prison or most commonly forced labor. [...] While necromancy and bone charms is illegal across all of Aruden [Ardenfall], the other clans are less keen on capturing these people, especially since their economies rely less on workers.",
+        "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1513616983243886712",
+        "title": "Spellcast Studios",
+        "site": "Discord",
+        "date": "8 June 2026"
+      },
       "spoilers": [],
       "next": [
         "why-are-bone-charms-forbidden",
@@ -324,7 +664,13 @@
           }
         ]
       ],
-      "post": null,
+      "post": {
+        "quote": "Unlike our real world of course, spirits do seem to indeed exist, but naturally whether they should be worshipped and how is up to debate.",
+        "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1470877401062969397",
+        "title": "Spellcast Studios",
+        "site": "Discord",
+        "date": "10 February 2026"
+      },
       "spoilers": [
         {
           "title": "Is Gunozabyu keeping the Beacon dark?",
@@ -770,7 +1116,13 @@
           }
         ]
       ],
-      "post": null,
+      "post": {
+        "quote": "The Arakasha brand of Reinoku [the faith of the Karu Elves] is unique in that they have begun implementing a hierarchy of spirits (with theirs at the top, naturally).",
+        "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1470877401062969397",
+        "title": "Spellcast Studios",
+        "site": "Discord",
+        "date": "10 February 2026"
+      },
       "spoilers": [],
       "next": [
         "do-the-spirits-hear-you",
@@ -1074,7 +1426,7 @@
             },
             "book": null,
             "who": {
-              "text": "Guard of the Arakasha, speaking about the war against the Empire",
+              "text": "Guard of the Arakasha, speaking about land where the Empire digs today",
               "links": [
                 {
                   "text": "Arakasha",
@@ -1082,7 +1434,7 @@
                 }
               ]
             },
-            "quote": "House Arakasha prides itself in resisting the Sazziad invasion with every breath our soldiers could spare. Unlike the Tsubaki, for whom the promise of profit is enough to commit treason against their own kind, we stood strong to the end.",
+            "quote": "That land used to be ours; many a shrine maiden's bare foot trod across its sacred soil, blessing it with her touch. It was granted to those damn Tsubaki traitors after the war. They have no respect for what's holy.",
             "note": null,
             "answer": null
           }
@@ -1344,12 +1696,12 @@
           {
             "person": {
               "kind": "person",
-              "name": "Officer Ajashi",
-              "address": "officer-ajashi"
+              "name": "Tai Abaza",
+              "address": "tai-abaza"
             },
             "book": null,
             "who": {
-              "text": "Guard of the Arakasha",
+              "text": "Lives in the lands of the Arakasha and is married to a Sand Elf",
               "links": [
                 {
                   "text": "Arakasha",
@@ -1357,7 +1709,7 @@
                 }
               ]
             },
-            "quote": "When Lord Arakasha signed the Treaty of Akaga, he did so knowing that despite our defeat, we triumphed in spirit. The Sazziad Empire has no true claim to these lands. We uphold the law they imposed on us because an Arakasha always keeps his word.",
+            "quote": "The Arakasha and the Empire are both relentless in their own pursuits. Arakasha currently holds the land, but the Empire wants it dearly, as they want all of Aruden [Ardenfall]. Arakasha believes they are the rightful lords of this entire land [...]",
             "note": null,
             "answer": null
           },
@@ -1429,7 +1781,13 @@
           }
         ]
       ],
-      "post": null,
+      "post": {
+        "quote": "Kitaru believes that Ardenfall should return to the way it was, with each house ruling its respective land, and the Empire leaving Aruden forever.",
+        "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1580659289339592735",
+        "title": "Spellcast Studios",
+        "site": "Discord",
+        "date": "10 December 2026"
+      },
       "spoilers": [],
       "next": [
         "what-was-the-battle-of-akaga-bay-about",
@@ -1650,7 +2008,13 @@
           }
         ]
       ],
-      "post": null,
+      "post": {
+        "quote": "The Tsubaki for example are more interested in simply taxing bone charms at an extraordinary rate, often turning a blind eye towards the crafters themselves. But of course they are not afraid to use the threat of forced labor to ensure they get the taxes they desire.",
+        "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1513616983243886712",
+        "title": "Spellcast Studios",
+        "site": "Discord",
+        "date": "8 June 2026"
+      },
       "spoilers": [
         {
           "title": "Why does Officer Ajashi give you a bone charm?",

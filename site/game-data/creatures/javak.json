@@ -1977,6 +1977,16 @@
     }
   ],
   "opening": "The Javak lives in the Katsowa Coastal Cavern, west of the Nasuke Homestead and in 20 other places.",
+  "notes": {
+    "texts": [
+      "The Javak is a small rodent who often appear in packs. They are particularly reviled, and breed incredibly rapidly.",
+      "The Javak is a scavenger, happy to dig through corpses and trash. They can practically eat anything, and are immune to Poison damage.",
+      "Javaks have been the cause of several plagues that have spread across Aruden, particularly during the age of the Tsukasa Empire. The reduction in populations has reduced the spread of any diseases, but the creature is still despised for its past crimes against elf-kind.",
+      "The Javak's flap is used to ward off competition, but also acts as a conductor, making it weakened to Shock damage."
+    ],
+    "kills": 15,
+    "others": []
+  },
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 3 to 9 damage or a spell of 4 to 8 damage, depending on its level. It blocks a smaller share of stronger hits.",

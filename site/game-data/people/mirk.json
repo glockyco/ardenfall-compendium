@@ -524,7 +524,7 @@
               "needs": []
             }
           ],
-          "after": "What can you tell me about this strange fog?",
+          "after": null,
           "beats": [
             {
               "kind": "says",

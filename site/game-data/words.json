@@ -137,12 +137,12 @@
     },
     "quotes": [
       {
-        "text": "Viasha! The Ori's burning bright again - and so is my flyer! Ha!",
+        "text": "Be careful where you tread, viasha.",
         "people": [
           {
             "kind": "person",
-            "name": "Flyer Mochihiro",
-            "address": "flyer-mochihiro"
+            "name": "Shrine Maiden Noriko",
+            "address": "shrine-maiden-noriko"
           }
         ],
         "books": []
@@ -403,7 +403,19 @@
       "id": "daily-life",
       "title": "Food, drink and shelter"
     },
-    "quotes": []
+    "quotes": [
+      {
+        "text": "What are you doing at my Den?",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Hutsa",
+            "address": "hutsa"
+          }
+        ],
+        "books": []
+      }
+    ]
   },
   {
     "name": "Anza",
@@ -416,7 +428,19 @@
       "id": "daily-life",
       "title": "Food, drink and shelter"
     },
-    "quotes": []
+    "quotes": [
+      {
+        "text": "Anza viaru, stranger, and again, welcome!",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Nanami Osoga",
+            "address": "nanami-osoga"
+          }
+        ],
+        "books": []
+      }
+    ]
   },
   {
     "name": "Karu",
@@ -560,7 +584,19 @@
       "id": "peoples-and-powers",
       "title": "Peoples and powers"
     },
-    "quotes": []
+    "quotes": [
+      {
+        "text": "She produces a unique type of cotton on her homestead that I've taken to calling Akagian Cotton.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          }
+        ],
+        "books": []
+      }
+    ]
   },
   {
     "name": "House of Wisdom",

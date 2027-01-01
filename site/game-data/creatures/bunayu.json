@@ -548,6 +548,7 @@
     }
   ],
   "opening": "The Bunayu lives in the Falanas-Maro Settlement, northeast and west of the Merchant Camp and in 4 other places.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 14 to 18 damage or a spell of 15 to 21 damage, depending on its level. It blocks a smaller share of stronger hits.",

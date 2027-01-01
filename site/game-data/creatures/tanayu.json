@@ -843,6 +843,15 @@
     }
   ],
   "opening": "The Tanayu lives west of Ishgana, in the Falanas-Maro Settlement and in 7 other places.",
+  "notes": {
+    "texts": [
+      "The Tayanyu are beasts with whiskers that spark with lightning. Their whiskers and tails can store energy gathered from thunderstorms. They use this lightning both to capture prey and to deter enemies. They are often seen standing on hills or even climbing trees to capture lightning. If you hear one of these creatures call, there is most likely a thunderstorm coming.",
+      "Sometimes Tanayu will accidentally kill their own pups with their lightning. However, more often than not, shocked pups will develop resilience against such pains as they grow, making them immune to Shock Damage.",
+      "When a Tanayu gets hit with Water Damage or Frost Damage, this causes their electrified whiskers to short circuit, causing them great pain."
+    ],
+    "kills": 15,
+    "others": []
+  },
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 14 to 18 damage or a spell of 14 to 20 damage, depending on its level. It blocks a smaller share of stronger hits.",

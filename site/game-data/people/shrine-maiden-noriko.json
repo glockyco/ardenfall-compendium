@@ -198,7 +198,22 @@
   "talks": [
     {
       "who": null,
-      "first": [],
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Greetings, traveler. I am maiden to the shrine of Gunozabyu, the Great Ogobi. You are welcome to pray and give offerings there.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "others": [
         {
           "when": "If your reputation with Akaga is Disliked",
@@ -229,13 +244,41 @@
           ]
         },
         {
+          "when": "If you're a Dwarf, when you talk to her in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "This is a Karu shrine, foreigner. Your kind has even less reason to be here than the dust-skinned invaders from the east. At least their horns grow in the right place. Go back beyond the sea from whence you came.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If you're a Nayyar Elf (Sand Elf), when you talk to her in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "This is the shrine of Gunozabyu, Nayyar. He is the protector of our people and bears no good will towards your kind. If you seek blessings, look elsewhere. If you're here to make amends, be welcome.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
           "when": "If you're a Nayyar Elf (Sand Elf)",
           "lines": [
             {
               "speaker": null,
               "parts": [
                 {
-                  "text": "Show humility or direct your footsteps elsewhere, Nayyar.",
+                  "text": "I am maiden to the shrine of Gunozabyu, Nayyar. He is the protector of our people and bears no good will towards your kind. If you seek blessings, look elsewhere. If you mean to make amends, his shrine will receive you.",
                   "isAct": false
                 }
               ]
@@ -249,7 +292,77 @@
               "speaker": null,
               "parts": [
                 {
+                  "text": "You walk on Karu soil, foreigner. Your kind has even less reason to be here than the dust-skinned invaders from the east. At least their horns grow in the right place. Go back beyond the sea from whence you came.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you talk to her in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Greetings, traveler. Welcome to our sacred shrine, where we pray and give offerings to Gunozabyu, the Great Ogobi.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If you're a Nayyar Elf (Sand Elf), when you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Show humility or direct your footsteps elsewhere, Nayyar.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If you're a Dwarf, when you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
                   "text": "Why do you return? This is no place for you.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you talk to her in the Gunozabyu Temple, when you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hello again. Here to pay tribute to the Great Ogobi?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hello again. The Great Ogobi's shrine stands open, should you wish to pay tribute.",
                   "isAct": false
                 }
               ]

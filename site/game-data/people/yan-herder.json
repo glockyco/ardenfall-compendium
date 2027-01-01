@@ -707,7 +707,22 @@
           ]
         }
       ],
-      "others": [],
+      "others": [
+        {
+          "when": "While you have the effect Drunk",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I catch the scent of alcohol on your breath. You would enjoy a good cup of tsetseneg!",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "topics": [
         {
           "asks": [
