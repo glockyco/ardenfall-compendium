@@ -1,13 +1,13 @@
 import { basename, dirname } from "node:path";
 
-/** The processes of one installed game. */
+/** The processes that we started of one installed game. */
 export interface GameProcesses {
   running(): Promise<number[]>;
   kill(pid: number, signal: "SIGTERM" | "SIGKILL"): void;
 }
 
 /**
- * The processes that were started from the folder of the game. HotRepl's port doesn't lead to them, because Wine's
+ * The processes of the game that we started from its folder. HotRepl's port doesn't lead to them, because Wine's
  * server holds the port, and Steam and every other game of the bottle live in that process.
  */
 export function processesOf(pluginsDir: string): GameProcesses {
@@ -28,12 +28,16 @@ export function processesOf(pluginsDir: string): GameProcesses {
   };
 }
 
+/** Each of our starts has one of these, as `scripts/launch-game.sh` gives them. A game without them is the player's. */
+const OUR_ARGUMENTS = /\/Ardenfall\.exe.* -(batchmode|ardenfall-photos|ardenfall-compendium)( |$)/;
+
 /** The Demo has a program of the same name in a folder of its own. */
 export function parseProcesses(list: string, folder: string): number[] {
   return list.split("\n").flatMap((line) => {
     const [, pid, command] = /^\s*(\d+)\s+(.*)$/.exec(line) ?? [];
     const path = command?.replaceAll("\\", "/");
-    return path?.includes(`/${folder}/Ardenfall.exe`) ? [Number(pid)] : [];
+    const isOurs = path?.includes(`/${folder}/Ardenfall.exe`) && OUR_ARGUMENTS.test(path);
+    return isOurs ? [Number(pid)] : [];
   });
 }
 
