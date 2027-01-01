@@ -2,7 +2,7 @@ import type { Position } from "../../../contract/generated/snapshot.ts";
 import type { Evidence } from "../reach/evidence.ts";
 import type { SceneKind } from "../reach/keys.ts";
 import type { Reach } from "../reach/reach.ts";
-import { SPARKS, STRONGER_SPARKS } from "../rules/unexported.ts";
+import { DEAD_SPARKS, SPARKS, STRONGER_SPARKS } from "../rules/unexported.ts";
 import type { PlaceSparks, PlaceVines } from "./document.ts";
 import type { SourceContext } from "./sources.ts";
 
@@ -35,7 +35,13 @@ interface Seen<Row> {
 export function sparksIn({ loaded }: SourceContext, evidence: Evidence): Seen<PlaceSparks>[] {
   return loaded.snapshot.entryAreas.flatMap((area) => {
     const spark = area.effects.flatMap(({ subjects }) => subjects.flatMap(({ id }) => SPARKS[id] ?? []))[0]; // prettier-ignore
-    if (area.graph !== null || !spark || cutOffAt(evidence, "entryArea", area) !== null) return [];
+    if (
+      area.graph !== null ||
+      !spark ||
+      DEAD_SPARKS.includes(area.id) ||
+      cutOffAt(evidence, "entryArea", area) !== null
+    )
+      return [];
     const does = STRONGER_SPARKS[area.id] ?? spark.does;
     return [
       { position: area.position, row: { name: spark.name, text: `Step into them to ${does}.` } },
