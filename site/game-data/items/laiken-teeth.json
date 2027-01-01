@@ -11474,10 +11474,10 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
-              "short": "Behind a locked door (Easy)",
+              "text": "Behind the locked door (Easy) of Delver Nisa and Iago the Old's home. Opening it is a crime. Iago's Key opens it too.",
+              "short": "Behind the locked door (Easy) of Delver Nisa and Iago the Old's home",
               "of": "door",
-              "where": "Behind a locked door (Easy)",
+              "where": "Behind the locked door (Easy) of Delver Nisa and Iago the Old's home",
               "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "level": "Easy",
               "isByHours": false,
@@ -11511,15 +11511,9 @@
               "x": -194.6,
               "y": 34.3,
               "z": -1071.7
-            },
-            {
-              "map": "world",
-              "x": -144.9,
-              "y": 36.2,
-              "z": -1063.5
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -11530,7 +11524,7 @@
               "from": 0.04762,
               "to": 0.04762
             },
-            "any": 0.09297
+            "any": 0.04762
           },
           "price": null,
           "conditions": [
@@ -11540,10 +11534,10 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door (Very Easy). Opening it is a crime.",
-              "short": "Behind a locked door (Very Easy)",
+              "text": "Behind the locked door (Very Easy) of Mirk's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Mirk's home",
               "of": "door",
-              "where": "Behind a locked door (Very Easy)",
+              "where": "Behind the locked door (Very Easy) of Mirk's home",
               "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
               "level": "Very Easy",
               "isByHours": false,
@@ -11600,10 +11594,70 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door (Very Easy). Opening it is a crime.",
-              "short": "Behind a locked door (Very Easy)",
+              "text": "Behind the locked door (Very Easy) of Mirk's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Mirk's home",
               "of": "door",
-              "where": "Behind a locked door (Very Easy)",
+              "where": "Behind the locked door (Very Easy) of Mirk's home",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -144.9,
+              "y": 36.2,
+              "z": -1063.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.04762,
+              "to": 0.04762
+            },
+            "any": 0.04762
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Chasa's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Chasa's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Chasa's home",
               "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
               "level": "Very Easy",
               "isByHours": false,

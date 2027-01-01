@@ -3410,6 +3410,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [
     {
       "to": {
@@ -3630,6 +3631,7 @@
       }
     ]
   },
+  "days": [],
   "home": null,
   "closed": []
 }

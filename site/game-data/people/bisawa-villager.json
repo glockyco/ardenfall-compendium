@@ -97,6 +97,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -359,6 +360,206 @@
   "voice": null,
   "talks": [],
   "day": null,
+  "days": [
+    {
+      "who": "Man in Bisawa",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "spot": {
+              "map": "world",
+              "x": -199.3,
+              "y": 36.6,
+              "z": -1114.3
+            },
+            "ground": {
+              "x": -199.3,
+              "z": -1114.3,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -200.4,
+                  "z": -1121
+                },
+                {
+                  "x": -193.6,
+                  "z": -1117.8
+                },
+                {
+                  "x": -198.3,
+                  "z": -1107.7
+                },
+                {
+                  "x": -205.1,
+                  "z": -1110.9
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 18,
+            "act": "work",
+            "doing": "Works in the field",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "spot": {
+              "map": "world",
+              "x": -159,
+              "y": 32.8,
+              "z": -1100.9
+            },
+            "ground": {
+              "x": -159,
+              "z": -1100.9,
+              "radius": 12,
+              "corners": []
+            },
+            "round": []
+          },
+          {
+            "from": 18,
+            "to": 24,
+            "act": "rest",
+            "doing": "Eats or warms up at a fire",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "spot": {
+              "map": "world",
+              "x": -182.2,
+              "y": 33.2,
+              "z": -1107.4
+            },
+            "ground": {
+              "x": -182.2,
+              "z": -1107.4,
+              "radius": 7,
+              "corners": []
+            },
+            "round": []
+          }
+        ]
+      }
+    },
+    {
+      "who": "Woman in Bisawa",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "spot": {
+              "map": "world",
+              "x": -236.7,
+              "y": 36.5,
+              "z": -1133
+            },
+            "ground": {
+              "x": -236.7,
+              "z": -1133,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -240.9,
+                  "z": -1127.8
+                },
+                {
+                  "x": -243.1,
+                  "z": -1135
+                },
+                {
+                  "x": -232.5,
+                  "z": -1138.3
+                },
+                {
+                  "x": -230.3,
+                  "z": -1131.1
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 18,
+            "act": "fish",
+            "doing": "Fishes",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "spot": {
+              "map": "world",
+              "x": -197.8,
+              "y": 32.5,
+              "z": -1140.4
+            },
+            "ground": {
+              "x": -197.8,
+              "z": -1140.4,
+              "radius": 10,
+              "corners": []
+            },
+            "round": []
+          },
+          {
+            "from": 18,
+            "to": 24,
+            "act": "fire",
+            "doing": "Eats or warms up at the campfire on the beach",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "spot": {
+              "map": "world",
+              "x": -182.3,
+              "y": 30.4,
+              "z": -1108.5
+            },
+            "ground": {
+              "x": -182.3,
+              "z": -1108.5,
+              "radius": 8,
+              "corners": []
+            },
+            "round": []
+          }
+        ]
+      }
+    }
+  ],
   "home": null,
   "closed": []
 }

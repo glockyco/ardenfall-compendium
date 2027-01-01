@@ -171,6 +171,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -586,6 +587,7 @@
       }
     ]
   },
+  "days": [],
   "home": {
     "ground": {
       "x": -245.7,

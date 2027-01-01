@@ -297,10 +297,10 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door (Easy). Opening it is a crime. Hiamo's Key opens it too.",
-              "short": "Behind a locked door (Easy)",
+              "text": "Behind the locked door (Easy) of Hiamo's home. Opening it is a crime. Hiamo's Key opens it too.",
+              "short": "Behind the locked door (Easy) of Hiamo's home",
               "of": "door",
-              "where": "Behind a locked door (Easy)",
+              "where": "Behind the locked door (Easy) of Hiamo's home",
               "opens": "You need Hiamo's Key or a lockpick (Easy). Opening it is a crime.",
               "level": "Easy",
               "isByHours": false,
@@ -334,7 +334,56 @@
               "x": -201.2,
               "y": 35.1,
               "z": -1071.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Mirk's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Mirk's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Mirk's home",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
             },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
             {
               "map": "world",
               "x": -148.5,
@@ -342,7 +391,62 @@
               "z": -1057.3
             }
           ],
-          "count": 2,
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Chasa's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Chasa's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Chasa's home",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -8.6,
+              "y": 33.8,
+              "z": -1076.9
+            }
+          ],
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -392,30 +496,12 @@
           "spots": [
             {
               "map": "world",
-              "x": -8.6,
-              "y": 33.8,
-              "z": -1076.9
-            },
-            {
-              "map": "world",
               "x": 16.3,
               "y": 34.2,
               "z": -1051.8
-            },
-            {
-              "map": "world",
-              "x": 25.1,
-              "y": 33.8,
-              "z": -1067.7
-            },
-            {
-              "map": "world",
-              "x": 50.7,
-              "y": 36.6,
-              "z": -1046.4
             }
           ],
-          "count": 4,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -431,10 +517,65 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door (Very Easy). Opening it is a crime.",
-              "short": "Behind a locked door (Very Easy)",
+              "text": "Behind the locked door (Very Easy) of Artisan Ayarva and Metalsmith Sagyo's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Artisan Ayarva and Metalsmith Sagyo's home",
               "of": "door",
-              "where": "Behind a locked door (Very Easy)",
+              "where": "Behind the locked door (Very Easy) of Artisan Ayarva and Metalsmith Sagyo's home",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 25.1,
+              "y": 33.8,
+              "z": -1067.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Fishmonger Yungi's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Fishmonger Yungi's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Fishmonger Yungi's home",
               "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
               "level": "Very Easy",
               "isByHours": false,
@@ -500,6 +641,61 @@
               "level": "Medium",
               "isByHours": true,
               "isCrime": false
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 50.7,
+              "y": 36.6,
+              "z": -1046.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Fishmonger Payana's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Fishmonger Payana's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Fishmonger Payana's home",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",
@@ -10831,10 +11027,10 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
-              "short": "Behind a locked door (Easy)",
+              "text": "Behind the locked door (Easy) of Delver Nisa and Iago the Old's home. Opening it is a crime. Iago's Key opens it too.",
+              "short": "Behind the locked door (Easy) of Delver Nisa and Iago the Old's home",
               "of": "door",
-              "where": "Behind a locked door (Easy)",
+              "where": "Behind the locked door (Easy) of Delver Nisa and Iago the Old's home",
               "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "level": "Easy",
               "isByHours": false,
@@ -10868,15 +11064,9 @@
               "x": -194.6,
               "y": 34.3,
               "z": -1071.7
-            },
-            {
-              "map": "world",
-              "x": -144.9,
-              "y": 36.2,
-              "z": -1063.5
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -10887,7 +11077,7 @@
               "from": 0.04348,
               "to": 0.04348
             },
-            "any": 0.08507
+            "any": 0.04348
           },
           "price": null,
           "conditions": [
@@ -10897,10 +11087,10 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door (Very Easy). Opening it is a crime.",
-              "short": "Behind a locked door (Very Easy)",
+              "text": "Behind the locked door (Very Easy) of Mirk's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Mirk's home",
               "of": "door",
-              "where": "Behind a locked door (Very Easy)",
+              "where": "Behind the locked door (Very Easy) of Mirk's home",
               "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
               "level": "Very Easy",
               "isByHours": false,
@@ -10957,10 +11147,70 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door (Very Easy). Opening it is a crime.",
-              "short": "Behind a locked door (Very Easy)",
+              "text": "Behind the locked door (Very Easy) of Mirk's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Mirk's home",
               "of": "door",
-              "where": "Behind a locked door (Very Easy)",
+              "where": "Behind the locked door (Very Easy) of Mirk's home",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -144.9,
+              "y": 36.2,
+              "z": -1063.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.04348,
+              "to": 0.04348
+            },
+            "any": 0.04348
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Chasa's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Chasa's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Chasa's home",
               "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
               "level": "Very Easy",
               "isByHours": false,

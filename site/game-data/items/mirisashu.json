@@ -296,27 +296,9 @@
               "x": -9.2,
               "y": 33.7,
               "z": -1076.8
-            },
-            {
-              "map": "world",
-              "x": 16.9,
-              "y": 34.2,
-              "z": -1051.8
-            },
-            {
-              "map": "world",
-              "x": 24.8,
-              "y": 33.8,
-              "z": -1067.4
-            },
-            {
-              "map": "world",
-              "x": 50.6,
-              "y": 36.5,
-              "z": -1045.8
             }
           ],
-          "count": 4,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -336,6 +318,116 @@
               "short": "Behind a locked door (Very Easy)",
               "of": "door",
               "where": "Behind a locked door (Very Easy)",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 16.9,
+              "y": 34.2,
+              "z": -1051.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Artisan Ayarva and Metalsmith Sagyo's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Artisan Ayarva and Metalsmith Sagyo's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Artisan Ayarva and Metalsmith Sagyo's home",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 24.8,
+              "y": 33.8,
+              "z": -1067.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Fishmonger Yungi's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Fishmonger Yungi's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Fishmonger Yungi's home",
               "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
               "level": "Very Easy",
               "isByHours": false,
@@ -564,6 +656,61 @@
               "level": "Medium",
               "isByHours": true,
               "isCrime": false
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 50.6,
+              "y": 36.5,
+              "z": -1045.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind the locked door (Very Easy) of Fishmonger Payana's home. Opening it is a crime.",
+              "short": "Behind the locked door (Very Easy) of Fishmonger Payana's home",
+              "of": "door",
+              "where": "Behind the locked door (Very Easy) of Fishmonger Payana's home",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",

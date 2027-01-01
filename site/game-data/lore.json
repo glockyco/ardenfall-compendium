@@ -3,7 +3,7 @@
     "picture": "places/akaga",
     "intro": [
       {
-        "text": "Ardenfall is an island of elves. The Karu Elves, whose home it is, call it Aruden, and the Sazziad Empire came across the sea from the desert of Saeaqan to take it.",
+        "text": "Ardenfall is an island of elves. It is the home of the Karu Elves, and they call it Aruden. The Sazziad Empire came across the sea to conquer it.",
         "links": [
           {
             "text": "Karu Elves",
@@ -16,8 +16,13 @@
         ]
       },
       {
-        "text": "The Empire won the war. For about ten years it has had a port here, and it brought soldiers and laws. The clans of the Karu disagree about whether to trade with it or to drive it out.",
-        "links": []
+        "text": "The Empire won a war against the Tsubaki clan. About ten years ago, it built a port in the fishing village of Akaga. Your ship sinks near this port, and your game begins there.",
+        "links": [
+          {
+            "text": "Akaga",
+            "href": "/places/akaga"
+          }
+        ]
       }
     ],
     "post": {
@@ -30,21 +35,10 @@
     "powers": {
       "title": "Who rules the island",
       "text": {
-        "text": "Clans of Karu Elves rule the island, each in its own part. Tsubaki Blademaster Kenza counts four of them, with Shinwa in the north, and the developers count three. Nobody says who rules the regions that have no symbol on the map.",
-        "links": [
-          {
-            "text": "Tsubaki Blademaster Kenza",
-            "href": "/people/tsubaki-blademaster-kenza"
-          }
-        ]
+        "text": "Three big clans of Karu Elves rule the island: the Tsubaki, the Arakasha and the Kitaru. The Empire wants to rule all of it.",
+        "links": []
       },
-      "post": {
-        "quote": "There are three major clans of Ardenfall in the current day: Tsubaki, Arakasha, and Kitaru",
-        "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1491863718131404985",
-        "title": "Spellcast Studios",
-        "site": "Discord",
-        "date": "9 April 2026"
-      },
+      "post": null,
       "all": [
         {
           "name": "Tsubaki",
@@ -54,7 +48,7 @@
             "/places/arawasi-crags"
           ],
           "text": {
-            "text": "They rule the Suromi Southern Coast and the Arawasi Crags. They lost the war, gave land to the Empire and now earn money with it. Officer Ajashi of the Arakasha says that the crags used to be theirs.",
+            "text": "They rule the Suromi Southern Coast and the Arawasi Crags. They lost the war against the Empire and had to give it land. Officer Ajashi of the Arakasha says that the crags used to belong to his clan.",
             "links": [
               {
                 "text": "Suromi Southern Coast",
@@ -85,7 +79,7 @@
             "/places/plains-of-gan"
           ],
           "text": {
-            "text": "They rule the Plains of Gan. They pay taxes to the Empire and hate it, because they see themselves as the rightful lords of the whole island.",
+            "text": "They rule the Plains of Gan. They have to pay taxes to the Empire. They believe that the whole island belongs to them.",
             "links": [
               {
                 "text": "Plains of Gan",
@@ -108,7 +102,7 @@
             "/places/arawasi-crags"
           ],
           "text": {
-            "text": "It won the war and built the port of Akaga. In a part of the crags, its own law applies.",
+            "text": "It built the port of Akaga. The Tsubaki also had to give it a strip of land in the crags, and the law of the Empire applies there.",
             "links": [
               {
                 "text": "Akaga",
@@ -129,7 +123,7 @@
           "href": null,
           "rules": [],
           "text": {
-            "text": "They rule the Garako Wetlands in the west, which the Empire hasn't conquered. You can't go there yet.",
+            "text": "They rule the Garako Wetlands in the west. The Empire hasn't conquered the Wetlands. You can't go there yet.",
             "links": []
           },
           "post": {
@@ -160,7 +154,7 @@
               "when": "Centuries ago",
               "picture": "places/tsubaki-hold-of-administrative-enforcement/eye",
               "text": {
-                "text": "They build machines that people still dig up, such as the Watchful Eye, and some say that it is alive. The Tsubaki call the Tsukasa their ancestors.",
+                "text": "The Tsukasa are an old empire of Karu Elves. The Tsubaki call them their ancestors. People still dig up their machines. One is the Watchful Eye, and some say that it is alive.",
                 "links": [
                   {
                     "text": "some say that it is alive",
@@ -174,7 +168,7 @@
               "when": "More than 200 years ago",
               "picture": "places/gunozabyu-temple",
               "text": {
-                "text": "Raiders from the Mai Ri islands attack the village. The spirit of a giant Ogobi fights them until he collapses, says Shrine Maiden Noriko. The village is said to lie below his legs to this day.",
+                "text": "Raiders attack the village. Gunozabyu, the spirit of a giant Ogobi, fights them until he collapses. His rock falls on the raiders and crushes them, says Shrine Maiden Noriko.  Old stories say that the village lies below his legs.",
                 "links": [
                   {
                     "text": "Shrine Maiden Noriko",
@@ -188,10 +182,10 @@
               "when": "In the war",
               "picture": "places/akaga/fog",
               "text": {
-                "text": "The Empire beats the Tsubaki in the bay, and they sign a treaty. A green fog hangs over the sea, and nobody agrees on where it comes from.",
+                "text": "The Empire beats the Tsubaki in the bay of Akaga. The Tsubaki sign a treaty. Today a green fog hangs over the sea, and nobody agrees on where it comes from.",
                 "links": [
                   {
-                    "text": "beats the Tsubaki in the bay",
+                    "text": "beats the Tsubaki",
                     "href": "/lore/what-was-the-battle-of-akaga-bay-about"
                   },
                   {
@@ -206,26 +200,31 @@
               "when": "About ten years ago",
               "picture": "places/golden-flower-docks",
               "text": {
-                "text": "Ships bring merchants and strangers to the fishing village. A lighthouse follows, the Beacon. Not everyone in Akaga is glad about it.",
+                "text": "Ships bring merchants and strangers to the fishing village. Later the Empire builds a lighthouse, the Beacon. Not everyone in Akaga likes the port.",
                 "links": [
                   {
                     "text": "Beacon",
                     "href": "/places/sazziad-lighthouse"
                   },
                   {
-                    "text": "Not everyone in Akaga is glad about it",
+                    "text": "Not everyone in Akaga likes the port",
                     "href": "/lore/has-the-port-been-good-for-akaga"
                   }
                 ]
               }
             },
             {
-              "name": "The Beacon goes dark",
+              "name": "The Beacon breaks",
               "when": "About a month ago",
               "picture": "places/sazziad-lighthouse",
               "text": {
-                "text": "A storm breaks its light. No ship has docked for weeks when yours sinks off the coast.",
-                "links": []
+                "text": "A storm breaks the Beacon, and its light goes out. No ship comes to Akaga for weeks. Then your ship sinks off the coast.",
+                "links": [
+                  {
+                    "text": "Beacon",
+                    "href": "/places/sazziad-lighthouse"
+                  }
+                ]
               }
             }
           ]
@@ -238,34 +237,34 @@
               "when": "Centuries ago",
               "picture": "places/ishgana",
               "text": {
-                "text": "A stranger comes to a valley with nothing but a sapling and swears that he will never take a life. His people still live around the tree in Ishgana. His life before that is written in the Black Book, which only the family of the chief may read.",
+                "text": "He comes to the valley alone and brings a sapling. He swears that he will never take a life. His descendants still live around the tree in Ishgana. His laws are written in the Black Book, and so is what he did before. Only the family of the chief may read it.",
                 "links": [
                   {
                     "text": "Ishgana",
                     "href": "/places/ishgana"
                   },
                   {
-                    "text": "His life before that",
+                    "text": "what he did before",
                     "href": "/lore/who-was-lord-ishgana"
                   }
                 ]
               }
             },
             {
-              "name": "A temple on every hill",
+              "name": "The Arakasha build temples",
               "when": "Under Lord Shinwa Arakasha",
               "picture": "places/haneyura-temple-of-the-flower",
               "text": {
-                "text": "Pilgrims crowd the roads, and the clan builds temples with money from the banks of the Tsubaki. Ten years later the crowds get smaller, and many temples are never finished.",
+                "text": "Pilgrims crowd the roads. The clan builds many temples, and the banks of the Tsubaki lend money for them. After ten years, fewer pilgrims come. Some temples are never finished.",
                 "links": []
               }
             },
             {
-              "name": "The temples stand empty",
+              "name": "The Arakasha leave their temples",
               "when": "Under Lord Jigya Arakasha",
               "picture": "places/asagyashu-arohari-ruins",
               "text": {
-                "text": "Jigya becomes lord at seventeen and stops paying for most temples. One book says that he choked his father in his sleep. The monks of Asagyashu only write that Lord Shinwa \"passed to the spirits\".",
+                "text": "Jigya, the son of Shinwa, becomes lord at seventeen. He stops paying for most temples. One book says that he choked Shinwa to death while Shinwa was asleep. The monks of Asagyashu write only that Shinwa \"passed to the spirits\".",
                 "links": [
                   {
                     "text": "One book",
@@ -279,22 +278,22 @@
               }
             },
             {
-              "name": "The clan takes the temples back",
+              "name": "The Arakasha take the temples back",
               "when": "Today, under Lord Zeku",
               "picture": "people/shrinemaiden-norie",
               "text": {
-                "text": "Shrinemaiden Norie wants a bell of the clan in every ruin. The Bone Charmers have been driven out or work without pay, and their charms are forbidden.",
+                "text": "Shrinemaiden Norie wants to hang a bell of the clan in every ruin. Lord Zeku drove out the Bone Charmers, who carve magic charms from bones. Those who stayed have to work without pay. Their charms are forbidden.",
                 "links": [
                   {
                     "text": "Shrinemaiden Norie",
                     "href": "/people/shrinemaiden-norie"
                   },
                   {
-                    "text": "work without pay",
+                    "text": "have to work without pay",
                     "href": "/lore/are-the-bondservants-slaves"
                   },
                   {
-                    "text": "their charms are forbidden",
+                    "text": "Their charms are forbidden",
                     "href": "/lore/why-are-bone-charms-forbidden"
                   }
                 ]
@@ -310,17 +309,17 @@
         {
           "name": "Gunozabyu",
           "href": "/places/gunozabyu-temple",
-          "line": "The spirit that guards Akaga"
+          "line": "The spirit of a giant Ogobi"
         },
         {
           "name": "Ishgana",
           "href": "/places/ishgana",
-          "line": "A village that follows its founder"
+          "line": "The village of Lord Ishgana"
         },
         {
           "name": "Asagyashu",
           "href": "/places/asagyashu-arohari-ruins",
-          "line": "The temple whose monks stayed alone"
+          "line": "A ruined temple for the Arohari birds"
         },
         {
           "name": "Arohari",
@@ -335,7 +334,7 @@
         {
           "name": "Tanayu",
           "href": "/creatures/tanayu",
-          "line": "They catch lightning with their whiskers"
+          "line": "Animals that catch lightning with their whiskers"
         }
       ]
     }
@@ -437,16 +436,16 @@
               "address": "bone-charmer-bondservant"
             },
             "book": null,
+            "quote": "When you say it like that, it sounds shameful... but it is not far from the truth. I am in my fourth year here, out of seven. This is how we pay for sticking to our way.",
+            "answer": {
+              "talk": 1,
+              "ask": "Can I ask you about something personal?"
+            },
             "who": {
               "text": "Young man on a farm, asked whether he is a slave",
               "links": []
             },
-            "quote": "When you say it like that, it sounds shameful... but it is not far from the truth. I am in my fourth year here, out of seven. This is how we pay for sticking to our way.",
-            "note": null,
-            "answer": {
-              "talk": 1,
-              "ask": "Can I ask you about something personal?"
-            }
+            "note": null
           },
           {
             "person": {
@@ -455,6 +454,11 @@
               "address": "worm-warden-hakiya"
             },
             "book": null,
+            "quote": "These bone charmer slaves can be purchased for a handful of coin and all I need to provide them with is shelter and enough food to keep them from collapsing. [...] Besides, by teaching them to do honest work, we lift these savages from barbarism.",
+            "answer": {
+              "talk": 0,
+              "ask": "You produce silk? How is it made?"
+            },
             "who": {
               "text": "Owner of the Hakiya Wazumo Plantation",
               "links": [
@@ -464,14 +468,9 @@
                 }
               ]
             },
-            "quote": "These bone charmer slaves can be purchased for a handful of coin and all I need to provide them with is shelter and enough food to keep them from collapsing. [...] Besides, by teaching them to do honest work, we lift these savages from barbarism.",
             "note": {
               "text": "He used to employ skilled workers, until he could no longer pay what they asked for.",
               "links": []
-            },
-            "answer": {
-              "talk": 0,
-              "ask": "You produce silk? How is it made?"
             }
           }
         ],
@@ -483,16 +482,16 @@
               "address": "bondservant-piya"
             },
             "book": null,
+            "quote": "But where would I go? *She looks around nervously.* Please, leave me alone. If someone hears us, I'll get my legs broken for even thinking about running away!",
+            "answer": {
+              "talk": 0,
+              "ask": "Your master beats you?"
+            },
             "who": {
               "text": "Feeds the Wazumo on Hakiya's plantation, asked whether she has thought of running away",
               "links": []
             },
-            "quote": "But where would I go? *She looks around nervously.* Please, leave me alone. If someone hears us, I'll get my legs broken for even thinking about running away!",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "Your master beats you?"
-            }
+            "note": null
           },
           {
             "person": {
@@ -501,16 +500,16 @@
               "address": "bone-charmer-bondservant"
             },
             "book": null,
+            "quote": "And what would I do on my own? Used to hang with a bunch of charmers. They'd tell me what to do, too. Taught me how to carve bones. But I like this job better. I get food and shelter and all I need to do is watch Wazumo.",
+            "answer": {
+              "talk": 2,
+              "ask": "What are you doing here?"
+            },
             "who": {
               "text": "Does the same work beside her",
               "links": []
             },
-            "quote": "And what would I do on my own? Used to hang with a bunch of charmers. They'd tell me what to do, too. Taught me how to carve bones. But I like this job better. I get food and shelter and all I need to do is watch Wazumo.",
-            "note": null,
-            "answer": {
-              "talk": 2,
-              "ask": "What are you doing here?"
-            }
+            "note": null
           }
         ],
         [
@@ -521,16 +520,16 @@
               "address": "bone-charmer-bondservant"
             },
             "book": null,
+            "quote": "This old one is not here by choice. Heavy are the chains that bind the people of this one to this land. But if this is the price of keeping the way of the ancestors, it is worth every year.",
+            "answer": {
+              "talk": 3,
+              "ask": "I wanted to ask more about you."
+            },
             "who": {
               "text": "Old man, one of the masters of the tradition",
               "links": []
             },
-            "quote": "This old one is not here by choice. Heavy are the chains that bind the people of this one to this land. But if this is the price of keeping the way of the ancestors, it is worth every year.",
-            "note": null,
-            "answer": {
-              "talk": 3,
-              "ask": "I wanted to ask more about you."
-            }
+            "note": null
           }
         ]
       ],
@@ -578,13 +577,13 @@
               "address": "chasa"
             },
             "book": null,
+            "quote": "I seek a cave jellyfish to give to the sea-spirits. Their flavor is sweet, almost like a berry's, and the spirits love it very much. Whenever I send one out, the sea becomes calm, the sound of its waves a soothing song.",
+            "answer": null,
             "who": {
               "text": "Waits for her husband, who didn't come back from the sea",
               "links": []
             },
-            "quote": "I seek a cave jellyfish to give to the sea-spirits. Their flavor is sweet, almost like a berry's, and the spirits love it very much. Whenever I send one out, the sea becomes calm, the sound of its waves a soothing song.",
-            "note": null,
-            "answer": null
+            "note": null
           },
           {
             "person": {
@@ -593,13 +592,13 @@
               "address": "mirk"
             },
             "book": null,
+            "quote": "She'll tell you the spirits took her husband. Spirits don't drag a man under - something in the deep did. Feeding it won't bring him back.",
+            "answer": null,
             "who": {
               "text": "Fisherman who guards the food of the village",
               "links": []
             },
-            "quote": "She'll tell you the spirits took her husband. Spirits don't drag a man under - something in the deep did. Feeding it won't bring him back.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ],
         [
@@ -610,13 +609,13 @@
               "address": "zoa"
             },
             "book": null,
+            "quote": "The sea teems with spirits - from the painted colors of the reef, to the blackened deep. Always peering, always whispering. They see what men hide, and they choose who prospers, and who drowns.",
+            "answer": null,
             "who": {
               "text": "Healer in Bisawa",
               "links": []
             },
-            "quote": "The sea teems with spirits - from the painted colors of the reef, to the blackened deep. Always peering, always whispering. They see what men hide, and they choose who prospers, and who drowns.",
-            "note": null,
-            "answer": null
+            "note": null
           },
           {
             "person": {
@@ -625,16 +624,16 @@
               "address": "katsura-shuko-yan"
             },
             "book": null,
+            "quote": "Our spirits do not know you, so how could you know them? [...] Only the earth that drank the blood of your ancestors can answer to your worship. Ours cannot.",
+            "answer": {
+              "talk": 0,
+              "ask": "Can you tell me anything about this place?"
+            },
             "who": {
               "text": "Lives with a herd of yanaki in the Plains of Gan, speaking to someone who isn't a Karu",
               "links": []
             },
-            "quote": "Our spirits do not know you, so how could you know them? [...] Only the earth that drank the blood of your ancestors can answer to your worship. Ours cannot.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "Can you tell me anything about this place?"
-            }
+            "note": null
           }
         ],
         [
@@ -645,6 +644,8 @@
               "address": "metalsmith-sagyo"
             },
             "book": null,
+            "quote": "Every day we bring offerings to Gunozabyu [the spirit of Akaga], asking that the Beacon remain this way. A full moon has passed, and despite great efforts from the Beacon keeper and the traitor that owns the general store, it has been so.",
+            "answer": null,
             "who": {
               "text": "Smith in Akaga, about the broken Beacon of the Empire",
               "links": [
@@ -658,9 +659,7 @@
                 }
               ]
             },
-            "quote": "Every day we bring offerings to Gunozabyu [the spirit of Akaga], asking that the Beacon remain this way. A full moon has passed, and despite great efforts from the Beacon keeper and the traitor that owns the general store, it has been so.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ]
       ],
@@ -684,13 +683,13 @@
                   "address": "metalsmith-sagyo"
                 },
                 "book": null,
+                "quote": "Beneath the noise of the hard rain and thunder, I smashed the Lens to pieces with a steel bar.",
+                "answer": null,
                 "who": {
                   "text": "Smith in Akaga, after you agree to help him",
                   "links": []
                 },
-                "quote": "Beneath the noise of the hard rain and thunder, I smashed the Lens to pieces with a steel bar.",
-                "note": null,
-                "answer": null
+                "note": null
               },
               {
                 "person": {
@@ -699,13 +698,13 @@
                   "address": "enakashu-sako"
                 },
                 "book": null,
+                "quote": "Moon after moon, I have knelt within the temple and begged for the Beacon's end. Now, at long last, the spirits have heard me.",
+                "answer": null,
                 "who": {
                   "text": "Gathers shells in Akaga, after you blow up the Beacon",
                   "links": []
                 },
-                "quote": "Moon after moon, I have knelt within the temple and begged for the Beacon's end. Now, at long last, the spirits have heard me.",
-                "note": null,
-                "answer": null
+                "note": null
               }
             ]
           ],
@@ -723,6 +722,8 @@
                   "address": "treefeller-narihari"
                 },
                 "book": null,
+                "quote": "The spirits are the ones guiding my hand. When I honor them, they smooth what I could not. They mend the little mistakes.",
+                "answer": null,
                 "who": {
                   "text": "Carves figurines in Ishgana",
                   "links": [
@@ -732,9 +733,7 @@
                     }
                   ]
                 },
-                "quote": "The spirits are the ones guiding my hand. When I honor them, they smooth what I could not. They mend the little mistakes.",
-                "note": null,
-                "answer": null
+                "note": null
               },
               {
                 "person": {
@@ -743,13 +742,13 @@
                   "address": "alchemist-kazuki"
                 },
                 "book": null,
+                "quote": "He kept discarding his failures, so I began correcting them. Unfortunately, he now believes the spirits are responsible. I have allowed him to continue thinking so. His confidence has improved considerably.",
+                "answer": null,
                 "who": {
                   "text": "When you meet him in Narihari's tent at night",
                   "links": []
                 },
-                "quote": "He kept discarding his failures, so I began correcting them. Unfortunately, he now believes the spirits are responsible. I have allowed him to continue thinking so. His confidence has improved considerably.",
-                "note": null,
-                "answer": null
+                "note": null
               }
             ]
           ],
@@ -790,6 +789,11 @@
               "address": "worm-warden-hakiya"
             },
             "book": null,
+            "quote": "They're insects. Why feel pity for lowly beasts that lack our depth of feeling? [...] They hiss when the acid touches them, yes, but that's only the sound of chitin getting warped as it burns, not a scream of pain like some claim.",
+            "answer": {
+              "talk": 0,
+              "ask": "You produce silk? How is it made?"
+            },
             "who": {
               "text": "Owner of the Hakiya Wazumo Plantation",
               "links": [
@@ -799,14 +803,9 @@
                 }
               ]
             },
-            "quote": "They're insects. Why feel pity for lowly beasts that lack our depth of feeling? [...] They hiss when the acid touches them, yes, but that's only the sound of chitin getting warped as it burns, not a scream of pain like some claim.",
             "note": {
               "text": "One of his Wazumo is ill. He says that it doesn't eat, sits in its corner and moans.",
               "links": []
-            },
-            "answer": {
-              "talk": 0,
-              "ask": "You produce silk? How is it made?"
             }
           },
           {
@@ -816,13 +815,13 @@
               "address": "keeper-of-wazishi"
             },
             "book": null,
+            "quote": "Those savages trap the poor worms in pits, pour acid on their eyes to blind them, and force endless cycles of silk. They are tortured souls.",
+            "answer": null,
             "who": {
               "text": "Worships the Wazumo and lives in a camp near the plantation",
               "links": []
             },
-            "quote": "Those savages trap the poor worms in pits, pour acid on their eyes to blind them, and force endless cycles of silk. They are tortured souls.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ],
         [
@@ -833,16 +832,16 @@
               "address": "bone-charmer-bondservant"
             },
             "book": null,
+            "quote": "I like the way they chirp when they eat. Master says it's the sound of air pockets escaping from between their scales, but it makes me think of birds.",
+            "answer": {
+              "talk": 2,
+              "ask": "What are you doing here?"
+            },
             "who": {
               "text": "Feeds the Wazumo of the plantation",
               "links": []
             },
-            "quote": "I like the way they chirp when they eat. Master says it's the sound of air pockets escaping from between their scales, but it makes me think of birds.",
-            "note": null,
-            "answer": {
-              "talk": 2,
-              "ask": "What are you doing here?"
-            }
+            "note": null
           }
         ]
       ],
@@ -893,16 +892,16 @@
               "address": "port-guard-zeregh"
             },
             "book": null,
+            "quote": "You don't want to know what it was like here before we arrived - a collection of hovels smelling of stale fish. [...] these people desperately needed the civilizing touch of our Imperial hand.",
+            "answer": {
+              "talk": 0,
+              "ask": "Why is the port so important?"
+            },
             "who": {
               "text": "Guards the port for the Empire",
               "links": []
             },
-            "quote": "You don't want to know what it was like here before we arrived - a collection of hovels smelling of stale fish. [...] these people desperately needed the civilizing touch of our Imperial hand.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "Why is the port so important?"
-            }
+            "note": null
           },
           {
             "person": {
@@ -911,16 +910,16 @@
               "address": "kiyonori-takeo"
             },
             "book": null,
+            "quote": "We were a small and quiet town, a peaceful place where people caught fish and prayed to the spirits. Now it's filled with the sounds of the Empire. Clanging armor, loud-mouthed sailors and merchants, the groan of ships docking at our harbor.",
+            "answer": {
+              "talk": 0,
+              "ask": "What can you tell me about Akaga?"
+            },
             "who": {
               "text": "Fishes in the bay",
               "links": []
             },
-            "quote": "We were a small and quiet town, a peaceful place where people caught fish and prayed to the spirits. Now it's filled with the sounds of the Empire. Clanging armor, loud-mouthed sailors and merchants, the groan of ships docking at our harbor.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What can you tell me about Akaga?"
-            }
+            "note": null
           }
         ],
         [
@@ -931,13 +930,13 @@
               "address": "khosh-qul-zesh"
             },
             "book": null,
+            "quote": "They miss when Akaga was nothing - life made more sense to them then. They hate the Beacon and the progress it's brought. They're just feelin' sorry for themselves, the whole lot of 'em. Things change - sometimes we need to change with them.",
+            "answer": null,
             "who": {
               "text": "Keeper of the Beacon",
               "links": []
             },
-            "quote": "They miss when Akaga was nothing - life made more sense to them then. They hate the Beacon and the progress it's brought. They're just feelin' sorry for themselves, the whole lot of 'em. Things change - sometimes we need to change with them.",
-            "note": null,
-            "answer": null
+            "note": null
           },
           {
             "person": {
@@ -946,13 +945,13 @@
               "address": "metalsmith-sagyo"
             },
             "book": null,
+            "quote": "Akaga's always been a fishing village - long before the Empire showed up. Then they built their damned port and that cursed Beacon. Ships swarming in day and night, scaring off every last fish in the bay. Now the fishermen row farther out every season - straight into deeper, more dangerous waters.",
+            "answer": null,
             "who": {
               "text": "Smith in Akaga",
               "links": []
             },
-            "quote": "Akaga's always been a fishing village - long before the Empire showed up. Then they built their damned port and that cursed Beacon. Ships swarming in day and night, scaring off every last fish in the bay. Now the fishermen row farther out every season - straight into deeper, more dangerous waters.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ],
         [
@@ -963,13 +962,13 @@
               "address": "fujimaru-moramoa"
             },
             "book": null,
+            "quote": "Sagyo looks at the port and counts what Akaga has lost. I look at it and count the beds I fill. Neither of us is lying.",
+            "answer": null,
             "who": {
               "text": "Innkeeper in Akaga",
               "links": []
             },
-            "quote": "Sagyo looks at the port and counts what Akaga has lost. I look at it and count the beds I fill. Neither of us is lying.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ]
       ],
@@ -987,13 +986,13 @@
                   "address": "fujimaru-moramoa"
                 },
                 "book": null,
+                "quote": "Since the Beacon fell, every number in this book has turned against me. Fewer ships, fewer sailors, fewer rooms filled.",
+                "answer": null,
                 "who": {
                   "text": "Innkeeper in Akaga",
                   "links": []
                 },
-                "quote": "Since the Beacon fell, every number in this book has turned against me. Fewer ships, fewer sailors, fewer rooms filled.",
-                "note": null,
-                "answer": null
+                "note": null
               },
               {
                 "person": {
@@ -1002,13 +1001,13 @@
                   "address": "artisan-ayarva"
                 },
                 "book": null,
+                "quote": "Since that Beacon's fall, the true residents of Akaga breathe easier once more.",
+                "answer": null,
                 "who": {
                   "text": "Sells jewelry in Akaga",
                   "links": []
                 },
-                "quote": "Since that Beacon's fall, the true residents of Akaga breathe easier once more.",
-                "note": null,
-                "answer": null
+                "note": null
               }
             ]
           ],
@@ -1047,6 +1046,11 @@
               "address": "shrinemaiden-norie"
             },
             "book": null,
+            "quote": "Every temple in Aruden [Ardenfall] worships Arshakazi, whether they know it or not. [...] Those at the coast... what is the name of their town? Akaga? They worship the Great Ogobi, a spirit of the land who gave protection in times of calamity. Did he not act in Arshakazi's will?",
+            "answer": {
+              "talk": 0,
+              "ask": "Arshakazi? Who or what is that?"
+            },
             "who": {
               "text": "Serves Arshakazi in the Utsu-Ara Watchtower",
               "links": [
@@ -1056,7 +1060,6 @@
                 }
               ]
             },
-            "quote": "Every temple in Aruden [Ardenfall] worships Arshakazi, whether they know it or not. [...] Those at the coast... what is the name of their town? Akaga? They worship the Great Ogobi, a spirit of the land who gave protection in times of calamity. Did he not act in Arshakazi's will?",
             "note": {
               "text": "She is taking over the Haneyura Temple, because her lord wants every temple in his lands to worship Arshakazi.",
               "links": [
@@ -1065,10 +1068,6 @@
                   "href": "/places/haneyura-temple-of-the-flower"
                 }
               ]
-            },
-            "answer": {
-              "talk": 0,
-              "ask": "Arshakazi? Who or what is that?"
             }
           },
           {
@@ -1078,6 +1077,11 @@
               "address": "shrine-maiden-noriko"
             },
             "book": null,
+            "quote": "The Great Ogobi Gunozabyu, who protected our people in the hour of greatest need. His spirit watches over Akaga, and unlike the devices of the invaders, his vigilance never breaks.",
+            "answer": {
+              "talk": 0,
+              "ask": "What do you worship at your shrine?"
+            },
             "who": {
               "text": "Serves Gunozabyu, the Great Ogobi, in Akaga, asked what she worships",
               "links": [
@@ -1087,12 +1091,7 @@
                 }
               ]
             },
-            "quote": "The Great Ogobi Gunozabyu, who protected our people in the hour of greatest need. His spirit watches over Akaga, and unlike the devices of the invaders, his vigilance never breaks.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What do you worship at your shrine?"
-            }
+            "note": null
           }
         ],
         [
@@ -1103,16 +1102,16 @@
               "address": "katsura-shuko-yan"
             },
             "book": null,
+            "quote": "Greatest of all is Kuwanag, the first yanaki, who lived in times long ago when all things were greater than they are now. His flesh fed our ancestors, and from his seed grew the herds that still feed us now.",
+            "answer": {
+              "talk": 0,
+              "ask": "Can you tell me anything about this place?"
+            },
             "who": {
               "text": "Lives with a herd of yanaki in the Plains of Gan, asked about the spirits there",
               "links": []
             },
-            "quote": "Greatest of all is Kuwanag, the first yanaki, who lived in times long ago when all things were greater than they are now. His flesh fed our ancestors, and from his seed grew the herds that still feed us now.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "Can you tell me anything about this place?"
-            }
+            "note": null
           }
         ]
       ],
@@ -1163,16 +1162,16 @@
               "address": "handler-hara"
             },
             "book": null,
+            "quote": "I have no trouble getting it to do what I want, because I know how to connect to its spirit. My colleague who sits watch at night calls it a frustrating machine because it keeps misinterpreting his orders. What kind of machine does that?",
+            "answer": {
+              "talk": 0,
+              "ask": "What is that giant orb on the roof?"
+            },
             "who": {
               "text": "Commands the Eye by day",
               "links": []
             },
-            "quote": "I have no trouble getting it to do what I want, because I know how to connect to its spirit. My colleague who sits watch at night calls it a frustrating machine because it keeps misinterpreting his orders. What kind of machine does that?",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What is that giant orb on the roof?"
-            }
+            "note": null
           },
           {
             "person": {
@@ -1181,16 +1180,16 @@
               "address": "handler-nuru"
             },
             "book": null,
+            "quote": "I have a hard time making it do what I want. My colleague who keeps watch during the day claims you have to get in tune with it, address it like a sentient being rather than a simple machine. I don't know what to think of that.",
+            "answer": {
+              "talk": 0,
+              "ask": "What is that giant orb on the roof?"
+            },
             "who": {
               "text": "Commands the Eye at night",
               "links": []
             },
-            "quote": "I have a hard time making it do what I want. My colleague who keeps watch during the day claims you have to get in tune with it, address it like a sentient being rather than a simple machine. I don't know what to think of that.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What is that giant orb on the roof?"
-            }
+            "note": null
           }
         ],
         [
@@ -1201,16 +1200,16 @@
               "address": "technician-sukaru"
             },
             "book": null,
+            "quote": "You see, it has some form of spirit in it - many Tsukasa artifacts do - and it doesn't just blindly follow your commands. It seems to have... I don't know... opinions? Feelings? By the spirits, isn't that exciting?!",
+            "answer": {
+              "talk": 0,
+              "ask": "What can you tell me of Tsukasa machinery?"
+            },
             "who": {
               "text": "Former engineer who studies the machines of the Tsukasa",
               "links": []
             },
-            "quote": "You see, it has some form of spirit in it - many Tsukasa artifacts do - and it doesn't just blindly follow your commands. It seems to have... I don't know... opinions? Feelings? By the spirits, isn't that exciting?!",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What can you tell me of Tsukasa machinery?"
-            }
+            "note": null
           }
         ]
       ],
@@ -1252,16 +1251,16 @@
               "address": "watcher-tetsuya"
             },
             "book": null,
+            "quote": "Hah, my people will not take up arms - the Chief forbids it. Says violence will only bring more suffering. Maybe she's right... but tell that to the ones already taken. We sit idle while the cult grows bolder, and she calls it mercy. I call it surrender.",
+            "answer": {
+              "talk": 0,
+              "ask": "What's wrong with the tribe?"
+            },
             "who": {
               "text": "Former captain of the guard",
               "links": []
             },
-            "quote": "Hah, my people will not take up arms - the Chief forbids it. Says violence will only bring more suffering. Maybe she's right... but tell that to the ones already taken. We sit idle while the cult grows bolder, and she calls it mercy. I call it surrender.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What's wrong with the tribe?"
-            }
+            "note": null
           },
           {
             "person": {
@@ -1270,13 +1269,13 @@
               "address": "chief-renhai"
             },
             "book": null,
+            "quote": "No blood is to be spilled unless life itself demands it, and no power is to be used for vanity, conquest, or hunger. The laws are strict, yes. But without them, Ishgana would be only a memory.",
+            "answer": null,
             "who": {
               "text": "Leads the village",
               "links": []
             },
-            "quote": "No blood is to be spilled unless life itself demands it, and no power is to be used for vanity, conquest, or hunger. The laws are strict, yes. But without them, Ishgana would be only a memory.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ],
         [
@@ -1287,16 +1286,16 @@
               "address": "flyer-mochihiro"
             },
             "book": null,
+            "quote": "Something threatens Ishgana, and she reads her little black book. Sure, she loves this place. But that peace of hers is going to bury us. [...] Now our Wind Wizards keep vanishing. Most blame the forest. Me? I think they got sick of living scared.",
+            "answer": {
+              "talk": 0,
+              "ask": "What problems has Ishgana been experiencing?"
+            },
             "who": {
               "text": "Flyer in Ishgana, after you gain the village's trust",
               "links": []
             },
-            "quote": "Something threatens Ishgana, and she reads her little black book. Sure, she loves this place. But that peace of hers is going to bury us. [...] Now our Wind Wizards keep vanishing. Most blame the forest. Me? I think they got sick of living scared.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What problems has Ishgana been experiencing?"
-            }
+            "note": null
           }
         ],
         [
@@ -1307,16 +1306,16 @@
               "address": "alchemist-kazuki"
             },
             "book": null,
+            "quote": "People have a tendency to worry overly much. One day there is a cult, another day there are vile beasts, yet another it's the weather, or a famine, or disease. It is in the nature of commoners to panic, but not in mine.",
+            "answer": {
+              "talk": 0,
+              "ask": "Aren't you worried about the Blood Cultists?"
+            },
             "who": {
               "text": "Asked whether he is worried about the cult",
               "links": []
             },
-            "quote": "People have a tendency to worry overly much. One day there is a cult, another day there are vile beasts, yet another it's the weather, or a famine, or disease. It is in the nature of commoners to panic, but not in mine.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "Aren't you worried about the Blood Cultists?"
-            }
+            "note": null
           }
         ]
       ],
@@ -1334,13 +1333,13 @@
                   "address": "chief-renhai"
                 },
                 "book": null,
+                "quote": "For too long, we mistook restraint for safety. We hid our strength, softened our hands, and hoped the world would honor our silence. It did not. [...] Our laws remain, but they will no longer be an open gate for those who come to harm us.",
+                "answer": null,
                 "who": {
                   "text": "Leads the village, in one of the endings of the quest",
                   "links": []
                 },
-                "quote": "For too long, we mistook restraint for safety. We hid our strength, softened our hands, and hoped the world would honor our silence. It did not. [...] Our laws remain, but they will no longer be an open gate for those who come to harm us.",
-                "note": null,
-                "answer": null
+                "note": null
               }
             ]
           ],
@@ -1390,13 +1389,13 @@
               "name": "The Wall of Islands",
               "address": "the-wall-of-islands"
             },
+            "quote": "[...] we had been given the order to depart for the island of Aruden [Ardenfall], which would become part of our beloved empire. [...] Our Petal-Seer gave each of us a precious sip of water from the sacred wells of the capital as a reminder of what we were fighting for. For the Throne of Sapphire and Emerald, for the Mother, and for the Emperor.",
+            "answer": null,
             "who": {
               "text": "Memoirs of a general of the Empire, about the start of the war",
               "links": []
             },
-            "quote": "[...] we had been given the order to depart for the island of Aruden [Ardenfall], which would become part of our beloved empire. [...] Our Petal-Seer gave each of us a precious sip of water from the sacred wells of the capital as a reminder of what we were fighting for. For the Throne of Sapphire and Emerald, for the Mother, and for the Emperor.",
-            "note": null,
-            "answer": null
+            "note": null
           },
           {
             "person": {
@@ -1405,16 +1404,16 @@
               "address": "kiyonori-takeo"
             },
             "book": null,
+            "quote": "It was about whatever wars are always about, outsider. Lords wanting more than they had, and common folk paying for it. [...] We hid in Ogobi Rock while ships burned outside. When the rubble was moved, it was not the Tsubaki standing there in green. It was the Sazziad, in their pretentious gold.",
+            "answer": {
+              "talk": 0,
+              "ask": "How is Osoga responsible for the port?"
+            },
             "who": {
               "text": "Lost his only child in the battle",
               "links": []
             },
-            "quote": "It was about whatever wars are always about, outsider. Lords wanting more than they had, and common folk paying for it. [...] We hid in Ogobi Rock while ships burned outside. When the rubble was moved, it was not the Tsubaki standing there in green. It was the Sazziad, in their pretentious gold.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "How is Osoga responsible for the port?"
-            }
+            "note": null
           }
         ],
         [
@@ -1425,6 +1424,8 @@
               "address": "officer-ajashi"
             },
             "book": null,
+            "quote": "That land used to be ours; many a shrine maiden's bare foot trod across its sacred soil, blessing it with her touch. It was granted to those damn Tsubaki traitors after the war. They have no respect for what's holy.",
+            "answer": null,
             "who": {
               "text": "Guard of the Arakasha, speaking about land where the Empire digs today",
               "links": [
@@ -1434,9 +1435,7 @@
                 }
               ]
             },
-            "quote": "That land used to be ours; many a shrine maiden's bare foot trod across its sacred soil, blessing it with her touch. It was granted to those damn Tsubaki traitors after the war. They have no respect for what's holy.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ]
       ],
@@ -1477,6 +1476,11 @@
               "address": "hiamo"
             },
             "book": null,
+            "quote": "Folks all say different. The fog's been here since I was small.",
+            "answer": {
+              "talk": 0,
+              "ask": "What can you tell me about this strange fog?"
+            },
             "who": {
               "text": "Merchant in Bisawa",
               "links": [
@@ -1486,14 +1490,9 @@
                 }
               ]
             },
-            "quote": "Folks all say different. The fog's been here since I was small.",
             "note": {
               "text": "She is an adult, so the fog is probably older than the Empire's port in Akaga, which was built only about ten years ago.",
               "links": []
-            },
-            "answer": {
-              "talk": 0,
-              "ask": "What can you tell me about this strange fog?"
             }
           }
         ],
@@ -1505,16 +1504,16 @@
               "address": "zoa"
             },
             "book": null,
+            "quote": "Mirk blames the Nayyar [the Sand Elves]. But what mortal hand could draw so great a veil across the sea? [...] Their ships came to us empty and sailed home laden with our fish. [...] Did they think the spirits would suffer such greed forever? The fog is their answer.",
+            "answer": {
+              "talk": 0,
+              "ask": "What can you tell me about the fog?"
+            },
             "who": {
               "text": "Healer in Bisawa",
               "links": []
             },
-            "quote": "Mirk blames the Nayyar [the Sand Elves]. But what mortal hand could draw so great a veil across the sea? [...] Their ships came to us empty and sailed home laden with our fish. [...] Did they think the spirits would suffer such greed forever? The fog is their answer.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What can you tell me about the fog?"
-            }
+            "note": null
           },
           {
             "person": {
@@ -1523,16 +1522,16 @@
               "address": "mirk"
             },
             "book": null,
+            "quote": "Zoa names the fog a spirit's curse. I say it's the Nayyar - their blustering sails scared the fish, and the fog followed close behind. It sits, year after year, and drags the deep up into our waters.",
+            "answer": {
+              "talk": 0,
+              "ask": "What can you tell me about this strange fog?"
+            },
             "who": {
               "text": "Fisherman in Bisawa",
               "links": []
             },
-            "quote": "Zoa names the fog a spirit's curse. I say it's the Nayyar - their blustering sails scared the fish, and the fog followed close behind. It sits, year after year, and drags the deep up into our waters.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What can you tell me about this strange fog?"
-            }
+            "note": null
           }
         ],
         [
@@ -1543,6 +1542,8 @@
               "address": "metalsmith-sagyo"
             },
             "book": null,
+            "quote": "The fog is all your fault! You and your kind curse the land and seas with your wars and abominable machines!",
+            "answer": null,
             "who": {
               "text": "Smith in Akaga, arguing with a guard of the Empire",
               "links": [
@@ -1552,9 +1553,7 @@
                 }
               ]
             },
-            "quote": "The fog is all your fault! You and your kind curse the land and seas with your wars and abominable machines!",
-            "note": null,
-            "answer": null
+            "note": null
           },
           {
             "person": {
@@ -1563,6 +1562,8 @@
               "address": "port-guard-zeregh"
             },
             "book": null,
+            "quote": "Oh, how backwards you simple folk have it! It is the Beacon, our great technology, that has repelled the fog from the bay.",
+            "answer": null,
             "who": {
               "text": "Guards the port and its lighthouse, the Beacon, for the Sazziad Empire",
               "links": [
@@ -1576,9 +1577,7 @@
                 }
               ]
             },
-            "quote": "Oh, how backwards you simple folk have it! It is the Beacon, our great technology, that has repelled the fog from the bay.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ],
         [
@@ -1588,6 +1587,8 @@
               "name": "Battle of Akaga Bay",
               "address": "battle-of-akaga-bay"
             },
+            "quote": "As smaller Tsubaki vessels crashed into ours, we managed to capture a mage who quickly confirmed our suspicions: their flagship contained a device that used some sort of magic to create the mist. [...] I kept pushing and flipping levers at random until the machine sputtered and groaned in protest. [...] The mist parted away, revealing a battlefield turned calamity. [...] All seemed peaceful, until one fateful morning I walked out from my home and looked beyond... from the sea, I saw the mist return. But it was different this time, slow and delicate.",
+            "answer": null,
             "who": {
               "text": "Memoirs of a general of the Empire, who fought the Tsubaki there",
               "links": [
@@ -1597,9 +1598,7 @@
                 }
               ]
             },
-            "quote": "As smaller Tsubaki vessels crashed into ours, we managed to capture a mage who quickly confirmed our suspicions: their flagship contained a device that used some sort of magic to create the mist. [...] I kept pushing and flipping levers at random until the machine sputtered and groaned in protest. [...] The mist parted away, revealing a battlefield turned calamity. [...] All seemed peaceful, until one fateful morning I walked out from my home and looked beyond... from the sea, I saw the mist return. But it was different this time, slow and delicate.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ]
       ],
@@ -1623,16 +1622,16 @@
                   "address": "sazziad-merchant"
                 },
                 "book": null,
+                "quote": "We were stuck on the sea for far too long, imagine my joy when that Beacon of beauty and grace shone through the fog!",
+                "answer": null,
                 "who": {
                   "text": "Comes to Akaga by ship after the repair",
                   "links": []
                 },
-                "quote": "We were stuck on the sea for far too long, imagine my joy when that Beacon of beauty and grace shone through the fog!",
                 "note": {
                   "text": "The fog next to the pier disappears after the repair, and the rest stays on the sea.",
                   "links": []
-                },
-                "answer": null
+                }
               }
             ]
           ],
@@ -1671,6 +1670,11 @@
               "address": "tsubaki-blademaster-kenza"
             },
             "book": null,
+            "quote": "Aruden [Ardenfall] is divided into four regions, each ruled by an Otsoboro [a clan of lords]. You have Tsubaki in the south, Arakasha and Shinwa in the north, and Kitaru in the west.",
+            "answer": {
+              "talk": 0,
+              "ask": "I want to know more about House Tsubaki."
+            },
             "who": {
               "text": "Guards Akaga for the Tsubaki",
               "links": [
@@ -1684,12 +1688,7 @@
                 }
               ]
             },
-            "quote": "Aruden [Ardenfall] is divided into four regions, each ruled by an Otsoboro [a clan of lords]. You have Tsubaki in the south, Arakasha and Shinwa in the north, and Kitaru in the west.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "I want to know more about House Tsubaki."
-            }
+            "note": null
           }
         ],
         [
@@ -1700,6 +1699,8 @@
               "address": "tai-abaza"
             },
             "book": null,
+            "quote": "The Arakasha and the Empire are both relentless in their own pursuits. Arakasha currently holds the land, but the Empire wants it dearly, as they want all of Aruden [Ardenfall]. Arakasha believes they are the rightful lords of this entire land [...]",
+            "answer": null,
             "who": {
               "text": "Lives in the lands of the Arakasha and is married to a Sand Elf",
               "links": [
@@ -1709,9 +1710,7 @@
                 }
               ]
             },
-            "quote": "The Arakasha and the Empire are both relentless in their own pursuits. Arakasha currently holds the land, but the Empire wants it dearly, as they want all of Aruden [Ardenfall]. Arakasha believes they are the rightful lords of this entire land [...]",
-            "note": null,
-            "answer": null
+            "note": null
           },
           {
             "person": {
@@ -1720,16 +1719,16 @@
               "address": "bone-charmer-bondservant"
             },
             "book": null,
+            "quote": "*He snickers.* Of course, the great and glorious Lord Arakasha. He is the governor of these lands by decree of the Empire. He answers only to them, as far as I know.",
+            "answer": {
+              "talk": 1,
+              "ask": "Can I ask you about something personal?"
+            },
             "who": {
               "text": "Forced to work on a farm in the lands of the Arakasha",
               "links": []
             },
-            "quote": "*He snickers.* Of course, the great and glorious Lord Arakasha. He is the governor of these lands by decree of the Empire. He answers only to them, as far as I know.",
-            "note": null,
-            "answer": {
-              "talk": 1,
-              "ask": "Can I ask you about something personal?"
-            }
+            "note": null
           }
         ],
         [
@@ -1740,6 +1739,8 @@
               "address": "eman-qul-rasharut"
             },
             "book": null,
+            "quote": "Ardenfall has not yet fully bent the knee to Imperial rule, though much of the province yields in part - granting compliance in exchange for promised defenses and privileges.",
+            "answer": null,
             "who": {
               "text": "Agent of the Sazziad Empire",
               "links": [
@@ -1749,7 +1750,6 @@
                 }
               ]
             },
-            "quote": "Ardenfall has not yet fully bent the knee to Imperial rule, though much of the province yields in part - granting compliance in exchange for promised defenses and privileges.",
             "note": {
               "text": "In a treaty, the Tsubaki gave the Empire a strip of their land for excavations. Anyone who breaks the treaty, even one of the Tsubaki, is judged by the Empire's law.",
               "links": [
@@ -1758,8 +1758,7 @@
                   "href": "/items/navarakanlu-land-rights-treaty"
                 }
               ]
-            },
-            "answer": null
+            }
           },
           {
             "person": {
@@ -1768,16 +1767,16 @@
               "address": "shrine-maiden-noriko"
             },
             "book": null,
+            "quote": "Your people invaded our lands and now lord over us as if we were your subjects. Aruden belongs to the Karu, and our spirits want you gone.",
+            "answer": {
+              "talk": 0,
+              "ask": "What's your problem with me?"
+            },
             "who": {
               "text": "Keeps the shrine in Akaga, speaking to a Sand Elf",
               "links": []
             },
-            "quote": "Your people invaded our lands and now lord over us as if we were your subjects. Aruden belongs to the Karu, and our spirits want you gone.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What's your problem with me?"
-            }
+            "note": null
           }
         ]
       ],
@@ -1824,16 +1823,16 @@
               "address": "watcher-keitaro"
             },
             "book": null,
+            "quote": "He came to this valley long ago, alone, bearing naught but a sapling. He planted it here and swore upon it that his hands would never take a life. [...] Of his life before this valley, I know not. Such things are written only in the Black Book, and that is for the eyes of the Chief's line alone.",
+            "answer": {
+              "talk": 0,
+              "ask": "Tell me more about Ishgana, the man."
+            },
             "who": {
               "text": "Young guard of the village",
               "links": []
             },
-            "quote": "He came to this valley long ago, alone, bearing naught but a sapling. He planted it here and swore upon it that his hands would never take a life. [...] Of his life before this valley, I know not. Such things are written only in the Black Book, and that is for the eyes of the Chief's line alone.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "Tell me more about Ishgana, the man."
-            }
+            "note": null
           },
           {
             "person": {
@@ -1842,16 +1841,16 @@
               "address": "chief-renhai"
             },
             "book": null,
+            "quote": "A book. Nothing more that concerns you.",
+            "answer": {
+              "talk": 0,
+              "ask": "What is the black book you grip so tightly?"
+            },
             "who": {
               "text": "Leads the village, asked about the black book in her hands",
               "links": []
             },
-            "quote": "A book. Nothing more that concerns you.",
-            "note": null,
-            "answer": {
-              "talk": 0,
-              "ask": "What is the black book you grip so tightly?"
-            }
+            "note": null
           }
         ]
       ],
@@ -1869,13 +1868,13 @@
                   "address": "cult-leader-hebichi"
                 },
                 "book": null,
+                "quote": "The great wizard, Ishgana - *he spits out the name like poison* - he had a different name once. Rakasag. Flesh Eater. He ended more lives than you or I could ever imagine. And he did it under the banner of the Flesh Wraughters. He tried to run from his past, but that did little to mend the villages he had left in his wake.",
+                "answer": null,
                 "who": {
                   "text": "Kills people from Ishgana for their blood",
                   "links": []
                 },
-                "quote": "The great wizard, Ishgana - *he spits out the name like poison* - he had a different name once. Rakasag. Flesh Eater. He ended more lives than you or I could ever imagine. And he did it under the banner of the Flesh Wraughters. He tried to run from his past, but that did little to mend the villages he had left in his wake.",
-                "note": null,
-                "answer": null
+                "note": null
               },
               {
                 "person": {
@@ -1884,13 +1883,13 @@
                   "address": "chief-renhai"
                 },
                 "book": null,
+                "quote": "Within it are the teachings of Lord Ishgana, the old accounts of our people, and the laws that have kept this village from becoming what it fled. I hold it tightly because I was taught to. I hold it tighter now because I am no longer certain it can answer all that stands before us.",
+                "answer": null,
                 "who": {
                   "text": "Asked about the book again after you free the wizards",
                   "links": []
                 },
-                "quote": "Within it are the teachings of Lord Ishgana, the old accounts of our people, and the laws that have kept this village from becoming what it fled. I hold it tightly because I was taught to. I hold it tighter now because I am no longer certain it can answer all that stands before us.",
-                "note": null,
-                "answer": null
+                "note": null
               }
             ]
           ],
@@ -1942,13 +1941,13 @@
               "name": "Report on the Bone Charmers",
               "address": "report-on-the-bone-charmers"
             },
+            "quote": "Every enchanted trinket I tried did what its seller promised, even if the effect was weak. [...] Shrine maidens from several temples brought forth complaints against the practice, claiming it violates the sanctity of our remains. Yet all elf-bone charms I was offered had been carved from their own ancestors, in accordance with Bone Charmer tradition.",
+            "answer": null,
             "who": {
               "text": "Written for Lord Jigya of the Arakasha",
               "links": []
             },
-            "quote": "Every enchanted trinket I tried did what its seller promised, even if the effect was weak. [...] Shrine maidens from several temples brought forth complaints against the practice, claiming it violates the sanctity of our remains. Yet all elf-bone charms I was offered had been carved from their own ancestors, in accordance with Bone Charmer tradition.",
-            "note": null,
-            "answer": null
+            "note": null
           },
           {
             "person": null,
@@ -1956,13 +1955,13 @@
               "name": "Commentary on the Bone Charmers Report",
               "address": "commentary-on-the-bone-charmers-report"
             },
+            "quote": "We equipped a dozen guards in Norakoji with these charms [of yanaki bone], yet not one provided the protection it promised. [...] The use of elf-bone for charms is entirely blasphemous, even if they were to only use the bones of their own ancestors. [...] We received several credible reports of Bone Charmers raiding ancient tombs and using the bones of long-dead elves to carve into their abhorrent charms.",
+            "answer": null,
             "who": {
               "text": "Written after Lord Jigya's time",
               "links": []
             },
-            "quote": "We equipped a dozen guards in Norakoji with these charms [of yanaki bone], yet not one provided the protection it promised. [...] The use of elf-bone for charms is entirely blasphemous, even if they were to only use the bones of their own ancestors. [...] We received several credible reports of Bone Charmers raiding ancient tombs and using the bones of long-dead elves to carve into their abhorrent charms.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ],
         [
@@ -1973,6 +1972,8 @@
               "address": "bone-charmer"
             },
             "book": null,
+            "quote": "The sand-skins [the Sand Elves] that rule our people now have declared our practice illegal, a defilement of remains. We do not defile. We honor the dead with our rituals. By carving the bones, we imbue them with power. Through our carvings, the dead speak again.",
+            "answer": null,
             "who": {
               "text": "Carves in the Yanaki Graveyard",
               "links": [
@@ -1982,9 +1983,7 @@
                 }
               ]
             },
-            "quote": "The sand-skins [the Sand Elves] that rule our people now have declared our practice illegal, a defilement of remains. We do not defile. We honor the dead with our rituals. By carving the bones, we imbue them with power. Through our carvings, the dead speak again.",
-            "note": null,
-            "answer": null
+            "note": null
           },
           {
             "person": {
@@ -1993,6 +1992,8 @@
               "address": "tsubaki-clerk-aratsa"
             },
             "book": null,
+            "quote": "Technically, yes. But that law was passed by House Arakasha, and is not part of Tsubaki law. While the Empire decided to adopt it for all of Aruden [Ardenfall], we are only concerned with enforcing Tsubaki regulations here.",
+            "answer": null,
             "who": {
               "text": "Tax collector of the Tsubaki, asked whether bone charms are illegal",
               "links": [
@@ -2002,9 +2003,7 @@
                 }
               ]
             },
-            "quote": "Technically, yes. But that law was passed by House Arakasha, and is not part of Tsubaki law. While the Empire decided to adopt it for all of Aruden [Ardenfall], we are only concerned with enforcing Tsubaki regulations here.",
-            "note": null,
-            "answer": null
+            "note": null
           }
         ]
       ],
@@ -2028,13 +2027,13 @@
                   "address": "officer-ajashi"
                 },
                 "book": null,
+                "quote": "Might be a little too obvious, but it should direct their suspicion towards those useless bone charmers... vagrants and criminals, all of them. Makes sense that they'd steal an important-looking document and try to sell it. Dropped one of their charms while they were at it. Simple misdirection.",
+                "answer": null,
                 "who": {
                   "text": "Wants you to steal a document for the Arakasha",
                   "links": []
                 },
-                "quote": "Might be a little too obvious, but it should direct their suspicion towards those useless bone charmers... vagrants and criminals, all of them. Makes sense that they'd steal an important-looking document and try to sell it. Dropped one of their charms while they were at it. Simple misdirection.",
-                "note": null,
-                "answer": null
+                "note": null
               }
             ]
           ],
@@ -2045,6 +2044,702 @@
         "are-the-bondservants-slaves",
         "who-rules-ardenfall",
         "do-the-spirits-hear-you"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page": "/factions/arakasha-otsoboro",
+      "sections": [
+        {
+          "title": "The lords",
+          "blocks": [
+            {
+              "text": {
+                "text": "Lord Yushiro and his son Shinwa built many temples in the plains. The banks of the Tsubaki lent money for them. Ten years later, fewer pilgrims came, and many nobles were in debt.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": {
+                "text": "Shinwa's son Jigya became lord at seventeen. One book says that he choked Shinwa to death while Shinwa was asleep. He stopped paying for most temples. Lord Zeku rules today, and he repairs them.",
+                "links": [
+                  {
+                    "text": "One book",
+                    "href": "/items/the-age-of-mystical-indulgence"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Shrinemaiden Norie",
+                  "address": "shrinemaiden-norie"
+                },
+                "book": null,
+                "quote": "Lord Shinwa called every crowd a blessing and raised shrines on every hill. [...] When the pilgrims left, only stone and debt remained.",
+                "answer": null
+              },
+              "post": null
+            },
+            {
+              "text": null,
+              "said": null,
+              "post": {
+                "quote": "The Arakasha Clan has been in power for a very long time - they are in fact the longest living clan of this scale in Ardenfall",
+                "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1490595384450355211",
+                "title": "Spellcast Studios",
+                "site": "Discord",
+                "date": "6 April 2026"
+              }
+            }
+          ]
+        },
+        {
+          "title": "The spirits",
+          "blocks": [
+            {
+              "text": {
+                "text": "The clan teaches that there are three kinds of spirits. At the top is Arshakazi, the sky and the wind. Below him are the spirits of the land, such as those of mountains and rivers. At the bottom are the dead ancestors.",
+                "links": [
+                  {
+                    "text": "Arshakazi",
+                    "href": "/lore/is-arshakazi-above-all-other-spirits"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The watchtower",
+          "blocks": [
+            {
+              "text": {
+                "text": "The Utsu-Ara Watchtower was supposed to become a temple. Shinwa began to build it. The fire at the top is called the Torch of Shinwa, and the Powder Master changes its color with powders. He tells only the Arakasha what the colors mean.",
+                "links": [
+                  {
+                    "text": "Utsu-Ara Watchtower",
+                    "href": "/places/utsu-ara-watchtower"
+                  },
+                  {
+                    "text": "Powder Master",
+                    "href": "/people/powder-master"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": {
+                "text": "Redashi of Iron Wings keeps butterflies there. They fly over the land and bring back news.",
+                "links": [
+                  {
+                    "text": "Redashi of Iron Wings",
+                    "href": "/people/redashi-of-iron-wings"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "The Age of Mystical Indulgence",
+            "address": "the-age-of-mystical-indulgence"
+          },
+          "line": "Why so many temples in the plains are ruins"
+        },
+        {
+          "book": {
+            "name": "Response Letter From Norakoji",
+            "address": "response-letter-from-norakoji"
+          },
+          "line": "The clan refuses to pay for a temple"
+        }
+      ]
+    },
+    {
+      "page": "/creatures/arohari",
+      "sections": [
+        {
+          "title": "The temple",
+          "blocks": [
+            {
+              "text": {
+                "text": "Pilgrims used to come to Asagyashu, a temple of the Arohari. Lord Shinwa of the Arakasha gave the monks a small golden statue of the bird. His son Jigya refused to help them. A storm broke the bridge to the temple. A few years later, the last shrine maiden died. The monks wrote Jigya another letter, but they never sent it:",
+                "links": [
+                  {
+                    "text": "Asagyashu",
+                    "href": "/places/asagyashu-arohari-ruins"
+                  },
+                  {
+                    "text": "Arakasha",
+                    "href": "/factions/arakasha-otsoboro"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": null,
+                "book": {
+                  "name": "An Unsent Letter",
+                  "address": "an-unsent-letter"
+                },
+                "quote": "We make no request, beg no donation. We merely wish to tell: our shrine is without maiden, and the spirits would be grateful if again they could receive the proper ritual",
+                "answer": null
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The stars",
+          "blocks": [
+            {
+              "text": {
+                "text": "The monks wrote down what they saw in the sky. They called one group of stars the Arohari Flock. Its first star went out one winter. Two years later they wrote:",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": null,
+                "book": {
+                  "name": "Arohari Chronicle",
+                  "address": "arohari-chronicle"
+                },
+                "quote": "An eye of darkness has formed at the head of the Arohari Flock. It devours all light and bends the sight of those who glimpse it.",
+                "answer": null
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The amulet",
+          "blocks": [
+            {
+              "text": {
+                "text": "An Arohari Amulet has three feathers. The owner got one for each of the three trials of manhood.",
+                "links": [
+                  {
+                    "text": "Arohari Amulet",
+                    "href": "/items/arohari-amulet"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "Arohari Chronicle",
+            "address": "arohari-chronicle"
+          },
+          "line": "What the monks wrote down about gifts, feasts and stars"
+        },
+        {
+          "book": {
+            "name": "Lament to the Spirits",
+            "address": "lament-to-the-spirits"
+          },
+          "line": "A song of the monks about their ruined temple"
+        },
+        {
+          "book": {
+            "name": "An Unsent Letter",
+            "address": "an-unsent-letter"
+          },
+          "line": "The monks ask for a new shrine maiden"
+        },
+        {
+          "book": {
+            "name": "Response Letter From Norakoji",
+            "address": "response-letter-from-norakoji"
+          },
+          "line": "The Arakasha refuse to pay for the temple"
+        }
+      ]
+    },
+    {
+      "page": "/places/gunozabyu-temple",
+      "sections": [
+        {
+          "title": "The Great Ogobi",
+          "blocks": [
+            {
+              "text": {
+                "text": "Gunozabyu looks like an Ogobi, but he is much bigger. Near Akaga you walk under arches of stone. People say that these are his legs.",
+                "links": [
+                  {
+                    "text": "Ogobi",
+                    "href": "/creatures/ogobi"
+                  },
+                  {
+                    "text": "Akaga",
+                    "href": "/places/akaga"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": {
+                "text": "In the evening, Shrine Maiden Noriko puts out food for him. In the morning she gives it back to the earth.",
+                "links": [
+                  {
+                    "text": "Shrine Maiden Noriko",
+                    "href": "/people/shrine-maiden-noriko"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "Who attacked the village",
+          "blocks": [
+            {
+              "text": {
+                "text": "Raiders once attacked Akaga, and Gunozabyu fought them. The stories don't agree on where they came from. Noriko says that they came from the Mai Ri islands. The plaque on the statue of Gunozabyu says that they came from the north, and it calls them \"men of metal and fire\". The developers write that the raiders brought war machines from the south.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Shrine Maiden Noriko",
+                  "address": "shrine-maiden-noriko"
+                },
+                "book": null,
+                "quote": "They assailed Gunozabyu's body with their weapons, cracking stone and slashing limbs until he collapsed from exhaustion.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "What do you worship at your shrine?"
+                }
+              },
+              "post": null
+            },
+            {
+              "text": null,
+              "said": null,
+              "post": {
+                "quote": "For a generation, the people of Akaga lived within its rock, filling the caverns with song and stories.",
+                "href": "https://store.steampowered.com/news/app/1154960/view/675130991105279326",
+                "title": "The World of Ardenfall #1: Akaga",
+                "site": "Steam",
+                "date": "4 September 2026"
+              }
+            }
+          ]
+        },
+        {
+          "title": "The quarrel in Akaga",
+          "blocks": [
+            {
+              "text": {
+                "text": "The roof of the innkeeper Fujimaru Moramoa was leaking, and he paid for the repair with money from the Empire. In a quarrel on the street, he said that the port had done more for him than Gunozabyu. Noriko heard it. He regrets it now:",
+                "links": [
+                  {
+                    "text": "Fujimaru Moramoa",
+                    "href": "/people/fujimaru-moramoa"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Fujimaru Moramoa",
+                  "address": "fujimaru-moramoa"
+                },
+                "book": null,
+                "quote": "I meant no insult to the Great Ogobi. But it was Sazziad coin that mended my roof, and I said as much - before a soldier, with the shrine maiden listening. That was foolish of me.",
+                "answer": null
+              },
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": []
+    },
+    {
+      "page": "/places/ishgana",
+      "sections": [
+        {
+          "title": "The founder",
+          "blocks": [
+            {
+              "text": {
+                "text": "Lord Ishgana came to the valley alone. Later, lost travelers found him and stayed. He married three women. Everyone in the village descends from him and his wives.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Watcher Keitaro",
+                  "address": "watcher-keitaro"
+                },
+                "book": null,
+                "quote": "When at last he grew ancient, his spirit joined the Everwind. His body was burned upon a branch of the Ori, and the wind carried his ashes across the Ingihoto.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "Tell me more about Ishgana, the man."
+                }
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The Ori Tree",
+          "blocks": [
+            {
+              "text": {
+                "text": "Lord Ishgana planted the tree. It lit up the village for centuries, but now its light is fading. People say that the tree also chooses a trade for everyone.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Clayformer Eri",
+                  "address": "clayformer-eri"
+                },
+                "book": null,
+                "quote": "The Ori Tree chose this duty for me, as it chooses for every soul in Ishgana.",
+                "answer": null
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The law",
+          "blocks": [
+            {
+              "text": {
+                "text": "Chief Renhai leads the village and keeps the Black Book with the laws of Lord Ishgana. Nobody may spill blood unless a life depends on it. Nobody may use their power to show off or to conquer.",
+                "links": [
+                  {
+                    "text": "Chief Renhai",
+                    "href": "/people/chief-renhai"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The wind",
+          "blocks": [
+            {
+              "text": {
+                "text": "The Wind Wizards watch how the wind moves, and they take care of the tree. When a breeze passes, people in the village often stop to enjoy it.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": []
+    },
+    {
+      "page": "/factions/sazziad-empire",
+      "sections": [
+        {
+          "title": "The Motherflower",
+          "blocks": [
+            {
+              "text": {
+                "text": "Saeaqan, the home of the Empire, is mostly desert. Its water comes from giant flowers. The biggest one is called the Motherflower, and five others are called her Daughters.",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": {
+                "text": "A book of the Empire says that the Motherflower whispered to a woman. She became the first High Priestess and chose an emperor. The developers say that nobody knows if the flower speaks:",
+                "links": []
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": null,
+              "post": {
+                "quote": "the High Priestess communes with the Motherflower, it is not known whether she speaks or whatever else happens during those events",
+                "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1364723057800904836",
+                "title": "Spellcast Studios",
+                "site": "Discord",
+                "date": "23 April 2025"
+              }
+            }
+          ]
+        },
+        {
+          "title": "The desert",
+          "blocks": [
+            {
+              "text": {
+                "text": "Eman qul Rasharut says that it brings bad luck to touch dry earth with bare skin. Port Guard Zeregh once saw two women in Akaga stand barefoot in fish guts and calls that barbaric.",
+                "links": [
+                  {
+                    "text": "Eman qul Rasharut",
+                    "href": "/people/eman-qul-rasharut"
+                  },
+                  {
+                    "text": "Port Guard Zeregh",
+                    "href": "/people/port-guard-zeregh"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": {
+                "text": "Khosh qul Zesh tells you about the Water Thorn, a plant from the desert. It cleans the water that it pulls out of the ground and stores it in its trunk.",
+                "links": [
+                  {
+                    "text": "Khosh qul Zesh",
+                    "href": "/people/khosh-qul-zesh"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Eman qul Rasharut",
+                  "address": "eman-qul-rasharut"
+                },
+                "book": null,
+                "quote": "It's a testament to the glory of the Sazziad Empire that it arose from the drought of Saeaqan. A people who can conquer such, can conquer all.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "What can you tell me about Saeaqan?"
+                }
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "The war for the island",
+          "blocks": [
+            {
+              "text": {
+                "text": "The Empire and the Tsubaki first fought at sea, near the Mai Ri islands. Small boats of the Tsubaki attacked the ships of the Empire there. The last battle was in the bay of Akaga.",
+                "links": [
+                  {
+                    "text": "Tsubaki",
+                    "href": "/factions/tsubaki-otsoboro"
+                  },
+                  {
+                    "text": "Akaga",
+                    "href": "/places/akaga"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "The Gift Of The Motherflower",
+            "address": "the-gift-of-the-motherflower"
+          },
+          "line": "The Empire's story of how it began"
+        },
+        {
+          "book": {
+            "name": "The Wall of Islands",
+            "address": "the-wall-of-islands"
+          },
+          "line": "A general writes about his first battles"
+        }
+      ]
+    },
+    {
+      "page": "/factions/tsubaki-otsoboro",
+      "sections": [
+        {
+          "title": "The Tsukasa",
+          "blocks": [
+            {
+              "text": {
+                "text": "The Tsubaki say that they descend from the Tsukasa. The Tsukasa built machines. The last people who knew how to use them died centuries ago. The Tsubaki dig up these machines in the crags and try to copy them. One of the machines guards the Hold of the Tsubaki and shoots at troublemakers.",
+                "links": [
+                  {
+                    "text": "Hold of the Tsubaki",
+                    "href": "/places/tsubaki-hold-of-administrative-enforcement"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": null,
+              "post": {
+                "quote": "The Tsubaki Clan is much more royal blood oriented, with a focus on the ancient Tsukasa bloodline. This has interesting consequences, with individuals being placed into positions not for their skill, but by how much Tsukasa blood they have.",
+                "href": "https://discord.com/channels/486819327941804033/1347276089260638390/1470874773952266243",
+                "title": "Spellcast Studios",
+                "site": "Discord",
+                "date": "10 February 2026"
+              }
+            }
+          ]
+        },
+        {
+          "title": "The war",
+          "blocks": [
+            {
+              "text": {
+                "text": "The Tsubaki fought the Empire at sea. A general of the Empire writes that their boats looked like mirages. Their wizards wore masks of coral, and one brigade wore armor of coral.",
+                "links": [
+                  {
+                    "text": "Empire",
+                    "href": "/factions/sazziad-empire"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Kiyonori Takeo",
+                  "address": "kiyonori-takeo"
+                },
+                "book": null,
+                "quote": "They sent our families to fight on the waters in their stead, and almost none came back.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "How is Osoga responsible for the port?"
+                }
+              },
+              "post": null
+            }
+          ]
+        },
+        {
+          "title": "After the war",
+          "blocks": [
+            {
+              "text": {
+                "text": "The Tsubaki had to give the Empire a strip of land in the crags, near the ruins of Asagyashu. The Empire may dig there and keep what it finds. The fields, the roads and the water still belong to the Tsubaki.",
+                "links": [
+                  {
+                    "text": "Asagyashu",
+                    "href": "/places/asagyashu-arohari-ruins"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": {
+                "text": "The Empire built a port in Akaga. The ships brought money, and the money brought thieves. The clan sent Kiyasodan Osoga to keep order.",
+                "links": [
+                  {
+                    "text": "Akaga",
+                    "href": "/places/akaga"
+                  },
+                  {
+                    "text": "Kiyasodan Osoga",
+                    "href": "/people/kiyasodan-osoga"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "The Wall of Islands",
+            "address": "the-wall-of-islands"
+          },
+          "line": "A general of the Empire writes about his first battles"
+        },
+        {
+          "book": {
+            "name": "Navarakanlu Land Rights Treaty",
+            "address": "navarakanlu-land-rights-treaty"
+          },
+          "line": "What belongs to whom in the strip of land"
+        }
       ]
     }
   ]

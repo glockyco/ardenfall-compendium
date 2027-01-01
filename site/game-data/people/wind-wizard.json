@@ -96,6 +96,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -400,6 +401,156 @@
   "voice": null,
   "talks": [],
   "day": null,
+  "days": [
+    {
+      "who": "Old man in Ishgana",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "spot": {
+              "map": "world",
+              "x": -226.2,
+              "y": 48.1,
+              "z": -446.1
+            },
+            "ground": {
+              "x": -226.2,
+              "z": -446.1,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -232.5,
+                  "z": -450.9
+                },
+                {
+                  "x": -221.5,
+                  "z": -452.4
+                },
+                {
+                  "x": -219.9,
+                  "z": -441.3
+                },
+                {
+                  "x": -230.9,
+                  "z": -439.8
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks around",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "spot": {
+              "map": "world",
+              "x": -222.3,
+              "y": 44.9,
+              "z": -451.9
+            },
+            "ground": {
+              "x": -222.3,
+              "z": -451.9,
+              "radius": 12,
+              "corners": []
+            },
+            "round": []
+          }
+        ]
+      }
+    },
+    {
+      "who": "Old woman in Ishgana",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "spot": {
+              "map": "world",
+              "x": -226.2,
+              "y": 48.1,
+              "z": -446.1
+            },
+            "ground": {
+              "x": -226.2,
+              "z": -446.1,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -232.5,
+                  "z": -450.9
+                },
+                {
+                  "x": -221.5,
+                  "z": -452.4
+                },
+                {
+                  "x": -219.9,
+                  "z": -441.3
+                },
+                {
+                  "x": -230.9,
+                  "z": -439.8
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks around",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "spot": {
+              "map": "world",
+              "x": -208.1,
+              "y": 44.8,
+              "z": -425.6
+            },
+            "ground": {
+              "x": -208.1,
+              "z": -425.6,
+              "radius": 15,
+              "corners": []
+            },
+            "round": []
+          }
+        ]
+      }
+    }
+  ],
   "home": null,
   "closed": []
 }

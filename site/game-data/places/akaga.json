@@ -375,33 +375,132 @@
       ]
     },
     {
-      "name": "Fish Hut",
+      "name": "Ein Yoshihaida's home",
       "where": null,
-      "count": 4,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 1.9,
+          "y": 34.1,
+          "z": -1058
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Fishmonger Payana's home",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 55.5,
+          "y": 36,
+          "z": -1049.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Fishmonger Yungi's home",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 19.5,
+          "y": 33.3,
+          "z": -1069.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Home of Artisan Ayarva and Metalsmith Sagyo",
+      "where": null,
+      "count": 1,
       "spots": [
         {
           "map": "world",
           "x": 20.8,
           "y": 33.6,
           "z": -1055.4
-        },
-        {
-          "map": "world",
-          "x": 19.5,
-          "y": 33.3,
-          "z": -1069.2
-        },
-        {
-          "map": "world",
-          "x": 1.9,
-          "y": 34.1,
-          "z": -1058
-        },
-        {
-          "map": "world",
-          "x": 55.5,
-          "y": 36,
-          "z": -1049.5
         }
       ],
       "conditions": [
@@ -721,6 +820,20 @@
       ]
     },
     {
+      "name": "Aia Moramoa's home",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 60.4,
+          "y": 47.5,
+          "z": -998
+        }
+      ],
+      "conditions": []
+    },
+    {
       "name": "Beacon",
       "where": null,
       "count": 1,
@@ -737,19 +850,13 @@
     {
       "name": "Door",
       "where": null,
-      "count": 2,
+      "count": 1,
       "spots": [
         {
           "map": "world",
           "x": 0.7,
           "y": 30.8,
           "z": -1111.9
-        },
-        {
-          "map": "world",
-          "x": 60.4,
-          "y": 47.5,
-          "z": -998
         }
       ],
       "conditions": []

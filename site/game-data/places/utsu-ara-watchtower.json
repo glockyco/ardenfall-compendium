@@ -140,14 +140,22 @@
     {
       "name": "Door",
       "where": null,
-      "count": 2,
+      "count": 1,
       "spots": [
         {
           "map": "world",
           "x": -327.9,
           "y": 44.8,
           "z": -173.1
-        },
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Home of Monk Koi and Shrinemaiden Norie",
+      "where": null,
+      "count": 1,
+      "spots": [
         {
           "map": "world",
           "x": -337.8,

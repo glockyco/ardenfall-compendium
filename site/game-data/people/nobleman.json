@@ -102,6 +102,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -196,6 +197,645 @@
   "voice": null,
   "talks": [],
   "day": null,
+  "days": [
+    {
+      "who": "Woman in Akaga",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 19.1,
+              "y": 46.6,
+              "z": -1016.2
+            },
+            "ground": {
+              "x": 19.1,
+              "z": -1016.2,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 13.7,
+                  "z": -1007.1
+                },
+                {
+                  "x": 11.5,
+                  "z": -1023.5
+                },
+                {
+                  "x": 24.5,
+                  "z": -1025.2
+                },
+                {
+                  "x": 26.6,
+                  "z": -1008.8
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 12,
+            "act": "walk",
+            "doing": "Walks a fixed route",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Golden Flower Docks",
+              "address": "golden-flower-docks"
+            },
+            "spot": {
+              "map": "world",
+              "x": 58.4,
+              "y": 33.1,
+              "z": -1071.2
+            },
+            "ground": null,
+            "round": [
+              {
+                "map": "world",
+                "x": 58.4,
+                "y": 33.1,
+                "z": -1071.2
+              },
+              {
+                "map": "world",
+                "x": 44.3,
+                "y": 35.3,
+                "z": -1057.5
+              },
+              {
+                "map": "world",
+                "x": 57.5,
+                "y": 44.9,
+                "z": -974.8
+              },
+              {
+                "map": "world",
+                "x": 34,
+                "y": 40.8,
+                "z": -1015.8
+              },
+              {
+                "map": "world",
+                "x": 37.4,
+                "y": 38.1,
+                "z": -1036.4
+              },
+              {
+                "map": "world",
+                "x": 37,
+                "y": 41.8,
+                "z": -1002.2
+              },
+              {
+                "map": "world",
+                "x": 75.2,
+                "y": 44.7,
+                "z": -959.4
+              }
+            ]
+          },
+          {
+            "from": 12,
+            "to": 18,
+            "act": "rest",
+            "doing": "Eats, sits on the ground or leans against a wall and smokes",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 64.8,
+              "y": 44.5,
+              "z": -998.2
+            },
+            "ground": {
+              "x": 64.8,
+              "z": -998.2,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 58.4,
+                  "z": -1005.2
+                },
+                {
+                  "x": 73.6,
+                  "z": -1001.6
+                },
+                {
+                  "x": 71.2,
+                  "z": -991.2
+                },
+                {
+                  "x": 56,
+                  "z": -994.8
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 18,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks a fixed route",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Golden Flower Docks",
+              "address": "golden-flower-docks"
+            },
+            "spot": {
+              "map": "world",
+              "x": 58.4,
+              "y": 33.1,
+              "z": -1071.2
+            },
+            "ground": null,
+            "round": [
+              {
+                "map": "world",
+                "x": 58.4,
+                "y": 33.1,
+                "z": -1071.2
+              },
+              {
+                "map": "world",
+                "x": 44.3,
+                "y": 35.3,
+                "z": -1057.5
+              },
+              {
+                "map": "world",
+                "x": 57.5,
+                "y": 44.9,
+                "z": -974.8
+              },
+              {
+                "map": "world",
+                "x": 34,
+                "y": 40.8,
+                "z": -1015.8
+              },
+              {
+                "map": "world",
+                "x": 37.4,
+                "y": 38.1,
+                "z": -1036.4
+              },
+              {
+                "map": "world",
+                "x": 37,
+                "y": 41.8,
+                "z": -1002.2
+              },
+              {
+                "map": "world",
+                "x": 75.2,
+                "y": 44.7,
+                "z": -959.4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "who": "Man in Akaga",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 19.1,
+              "y": 46.6,
+              "z": -1016.2
+            },
+            "ground": {
+              "x": 19.1,
+              "z": -1016.2,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 13.7,
+                  "z": -1007.1
+                },
+                {
+                  "x": 11.5,
+                  "z": -1023.5
+                },
+                {
+                  "x": 24.5,
+                  "z": -1025.2
+                },
+                {
+                  "x": 26.6,
+                  "z": -1008.8
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 12,
+            "act": "rest",
+            "doing": "Eats, sits on the ground or leans against a wall and smokes",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 64.8,
+              "y": 44.5,
+              "z": -998.2
+            },
+            "ground": {
+              "x": 64.8,
+              "z": -998.2,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 58.4,
+                  "z": -1005.2
+                },
+                {
+                  "x": 73.6,
+                  "z": -1001.6
+                },
+                {
+                  "x": 71.2,
+                  "z": -991.2
+                },
+                {
+                  "x": 56,
+                  "z": -994.8
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 12,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks a fixed route",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Golden Flower Docks",
+              "address": "golden-flower-docks"
+            },
+            "spot": {
+              "map": "world",
+              "x": 58.4,
+              "y": 33.1,
+              "z": -1071.2
+            },
+            "ground": null,
+            "round": [
+              {
+                "map": "world",
+                "x": 58.4,
+                "y": 33.1,
+                "z": -1071.2
+              },
+              {
+                "map": "world",
+                "x": 44.3,
+                "y": 35.3,
+                "z": -1057.5
+              },
+              {
+                "map": "world",
+                "x": 57.5,
+                "y": 44.9,
+                "z": -974.8
+              },
+              {
+                "map": "world",
+                "x": 34,
+                "y": 40.8,
+                "z": -1015.8
+              },
+              {
+                "map": "world",
+                "x": 37.4,
+                "y": 38.1,
+                "z": -1036.4
+              },
+              {
+                "map": "world",
+                "x": 37,
+                "y": 41.8,
+                "z": -1002.2
+              },
+              {
+                "map": "world",
+                "x": 75.2,
+                "y": 44.7,
+                "z": -959.4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "who": "Old woman in Akaga",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 23.1,
+              "y": 56.5,
+              "z": -961.8
+            },
+            "ground": {
+              "x": 23.1,
+              "z": -961.8,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 26.1,
+                  "z": -951.7
+                },
+                {
+                  "x": 12.6,
+                  "z": -961.2
+                },
+                {
+                  "x": 20.1,
+                  "z": -971.9
+                },
+                {
+                  "x": 33.6,
+                  "z": -962.4
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 12,
+            "act": "rest",
+            "doing": "Eats, sits on the ground or leans against a wall and smokes",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 64.8,
+              "y": 44.5,
+              "z": -998.2
+            },
+            "ground": {
+              "x": 64.8,
+              "z": -998.2,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 58.4,
+                  "z": -1005.2
+                },
+                {
+                  "x": 73.6,
+                  "z": -1001.6
+                },
+                {
+                  "x": 71.2,
+                  "z": -991.2
+                },
+                {
+                  "x": 56,
+                  "z": -994.8
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 12,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks a fixed route",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Golden Flower Docks",
+              "address": "golden-flower-docks"
+            },
+            "spot": {
+              "map": "world",
+              "x": 58.4,
+              "y": 33.1,
+              "z": -1071.2
+            },
+            "ground": null,
+            "round": [
+              {
+                "map": "world",
+                "x": 58.4,
+                "y": 33.1,
+                "z": -1071.2
+              },
+              {
+                "map": "world",
+                "x": 44.3,
+                "y": 35.3,
+                "z": -1057.5
+              },
+              {
+                "map": "world",
+                "x": 57.5,
+                "y": 44.9,
+                "z": -974.8
+              },
+              {
+                "map": "world",
+                "x": 34,
+                "y": 40.8,
+                "z": -1015.8
+              },
+              {
+                "map": "world",
+                "x": 37.4,
+                "y": 38.1,
+                "z": -1036.4
+              },
+              {
+                "map": "world",
+                "x": 37,
+                "y": 41.8,
+                "z": -1002.2
+              },
+              {
+                "map": "world",
+                "x": 75.2,
+                "y": 44.7,
+                "z": -959.4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "who": "Another old woman in Akaga",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 23.1,
+              "y": 56.5,
+              "z": -961.8
+            },
+            "ground": {
+              "x": 23.1,
+              "z": -961.8,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 26.1,
+                  "z": -951.7
+                },
+                {
+                  "x": 12.6,
+                  "z": -961.2
+                },
+                {
+                  "x": 20.1,
+                  "z": -971.9
+                },
+                {
+                  "x": 33.6,
+                  "z": -962.4
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks a fixed route",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Golden Flower Docks",
+              "address": "golden-flower-docks"
+            },
+            "spot": {
+              "map": "world",
+              "x": 58.4,
+              "y": 33.1,
+              "z": -1071.2
+            },
+            "ground": null,
+            "round": [
+              {
+                "map": "world",
+                "x": 58.4,
+                "y": 33.1,
+                "z": -1071.2
+              },
+              {
+                "map": "world",
+                "x": 44.3,
+                "y": 35.3,
+                "z": -1057.5
+              },
+              {
+                "map": "world",
+                "x": 57.5,
+                "y": 44.9,
+                "z": -974.8
+              },
+              {
+                "map": "world",
+                "x": 34,
+                "y": 40.8,
+                "z": -1015.8
+              },
+              {
+                "map": "world",
+                "x": 37.4,
+                "y": 38.1,
+                "z": -1036.4
+              },
+              {
+                "map": "world",
+                "x": 37,
+                "y": 41.8,
+                "z": -1002.2
+              },
+              {
+                "map": "world",
+                "x": 75.2,
+                "y": 44.7,
+                "z": -959.4
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
   "home": null,
   "closed": []
 }

@@ -90,6 +90,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [
     {
@@ -926,6 +927,7 @@
       }
     ]
   },
+  "days": [],
   "home": {
     "ground": {
       "x": 82.1,
