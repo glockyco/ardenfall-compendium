@@ -1,5 +1,5 @@
 import { character } from "#lib/build.ts";
-import { pages } from "#lib/site.ts";
+import { guessPath, pages } from "#lib/site.ts";
 import { listPath } from "./achievementlinks.server.ts";
 import {
   creatures,
@@ -29,6 +29,7 @@ export const indexed: string[] = [
   ...[...items.keys()].map((address) => `/items/${address}`),
   "/places",
   ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
+  guessPath,
   "/people",
   ...[...people.keys()].map((address) => `/people/${address}`),
   "/creatures",

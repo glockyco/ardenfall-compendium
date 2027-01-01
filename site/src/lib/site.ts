@@ -7,6 +7,9 @@ export const pages = ["/", "/game-mechanics", "/about"] as const;
  */
 export const rulesRoute = pages[1];
 export const aboutPath = pages[2];
+/** The game with the pictures of places. */
+export const guessPath = "/guess-the-place";
+export const guessName = "Guess the place";
 
 export const reportUrl =
   "https://github.com/glockyco/ardenfall-compendium-feedback/issues/new?template=mistake.yml";

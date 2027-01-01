@@ -397,6 +397,13 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
+  /* Of five, the first one takes the line that would leave the last one alone. */
+  @container (min-width: 40.4rem) and (max-width: 60.74rem) {
+    .large > .scene:first-child:nth-last-child(5) {
+      grid-column: 1 / -1;
+      aspect-ratio: 3.03;
+    }
+  }
   @media (min-width: 40.01rem) {
     .large > .scene:only-child {
       width: calc((100% - 0.375rem) / 2);

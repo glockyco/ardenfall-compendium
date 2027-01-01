@@ -8,6 +8,7 @@ import type {
   CreatureDocument,
   EnchantmentDocument,
   Group,
+  GuessDocument,
   FactionDocument,
   LoreDocument,
   ItemDocument,
@@ -85,6 +86,8 @@ const enchantmentGroups =
   documentIn<readonly (EnchantmentDocument & { group: Group })[]>("enchantments");
 /** The questions about the world. */
 const lore = documentIn<LoreDocument>("lore");
+/** The pictures of the guessing game. */
+const guesses = documentIn<readonly GuessDocument[]>("guesses");
 /** The places that the game names and that nobody gets to. */
 const closedPlaces = documentIn<readonly ClosedPlaceDocument[]>("closed");
 /** The game's own map, cut to the playable area. */
@@ -134,6 +137,7 @@ export {
   creatures,
   enchantmentGroups,
   factions,
+  guesses,
   interiorMaps,
   items,
   lore,

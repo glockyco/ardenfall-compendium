@@ -1,4 +1,4 @@
-import { rulesRoute } from "../site.ts";
+import { guessName, guessPath, rulesRoute } from "../site.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
 import { listPath, shownMedals } from "./achievementlinks.server.ts";
@@ -44,6 +44,7 @@ export function menuParts(): MenuParts {
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
     { name: "Lore", href: lorePath, art: painted("lore") },
     ...(greeting ? [{ name: "Language", href: wordsPath, art: wordsArt(greeting) }] : []),
+    { name: guessName, href: guessPath, art: painted("guesses") },
   ];
   const character: MenuEntry[] = [
     {
