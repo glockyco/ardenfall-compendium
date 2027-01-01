@@ -6,7 +6,7 @@ import type {
   PlaceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
-import { placeDocuments, questUrl, obtainable } from "./documents.server.ts";
+import { basics, placeDocuments, questUrl, obtainable } from "./documents.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceGroup, WayRow } from "./itemsources.ts";
 import { linked, type Piece } from "./links.ts";
@@ -16,6 +16,7 @@ import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import { isSteady, levelsOf } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
+import { rulesRoute } from "#lib/site.ts";
 import { and, atPlace } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -251,6 +252,18 @@ function questRows({
 
 const isLockpick = ({ address }: ItemDocument) => address === "lockpick";
 
+/** What a torch does, which its effects don't say. */
+const lightOf = ({ address }: ItemDocument): Piece[][] =>
+  address === basics.night.torch.item.address
+    ? [
+        [
+          { text: `It lights the area within ${basics.night.torch.metres} m of you and never burns out, but you can't hold a weapon at the same time. See also ` }, // prettier-ignore
+          { text: "Light at night", href: `${rulesRoute}#night` },
+          { text: "." },
+        ],
+      ]
+    : [];
+
 export function usesOf(item: ItemDocument): ItemUses {
   const quests = questRows(item);
   const locks = isLockpick(item) ? lockRows() : [];
@@ -264,7 +277,7 @@ export function usesOf(item: ItemDocument): ItemUses {
   return {
     rows,
     rest: locks.length > MOST ? [{ id: "locks", title: "Locks", notes: [], rows: locks.slice(MOST) }] : [], // prettier-ignore
-    texts: item.uses.quests.filter((use) => !isGuided(item.address, use)).flatMap(({ quest, text, people }) => (quest === null ? [linked(text, peopleNamed(people))] : [])), // prettier-ignore
+    texts: [...lightOf(item), ...item.uses.quests.filter((use) => !isGuided(item.address, use)).flatMap(({ quest, text, people }) => (quest === null ? [linked(text, peopleNamed(people))] : []))], // prettier-ignore
     isFirst: isAsked || /^(?:Recipe|Key|Quest item)$/.test(item.type),
   };
 }

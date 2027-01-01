@@ -113,7 +113,7 @@ function questsAt(place: PlaceDocument): Other[] {
 }
 
 /** The steps of a quest with their folds, what can go wrong and the endings, each with the address that opens it. */
-function questParts(quest: Quest): Other[] {
+function questParts(quest: Quest, url = questUrl(quest.name)): Other[] {
   const guide = guideOf(quest, undefined);
   const { name } = quest;
   // The number stays on the line of its word.
@@ -142,13 +142,13 @@ function questParts(quest: Quest): Other[] {
       parts.push([`Outcome of "${above}"`, id, place, "", told, "outcome"]);
     // What a player can choose gives away what comes, too.
     else if (isChoice) parts.push([part.name, id, place, "", told, "problem"]);
-    else parts.push([part.name, id, place, "", told]);
+    else parts.push([part.name, id, place, pageWords[`${url}#${id}`] ?? "", told]);
     return "";
   };
   for (const [at, step] of guide.steps.entries())
     walk(step, step.id ?? `step-${at + 1}`, placeOf(at));
   for (const { id, name: title, texts } of guide.problems) {
-    const address = `${questUrl(name)}#${id}`;
+    const address = `${url}#${id}`;
     parts.push([title, id ?? "problems", name, pageWords[address] ?? "", toldIn(saidIn(texts)), openProblems.has(address) ? undefined : "problem"]); // prettier-ignore
   }
   for (const { id, name: title } of guide.endings.rows)
@@ -287,7 +287,7 @@ export function searchIndex(): SearchIndex {
     ]);
   }
   if (startGuide && startLink)
-    entries.push([startLink.href, startLink.name, at(kinds, "Guide"), -1, "From the beach to Bisawa", questParts(startGuide), "", toldIn(inAll(startGuide.guide.intro.map(piecesOf)))]); // prettier-ignore
+    entries.push([startLink.href, startLink.name, at(kinds, "Guide"), -1, "From the beach to Bisawa", questParts(startGuide, startLink.href), "", toldIn(inAll(startGuide.guide.intro.map(piecesOf)))]); // prettier-ignore
   for (const { name, line, href, icon, isSecret } of achievements) {
     if (isSecret) continue;
     const look: Look = { src: icon, isMedal: true };

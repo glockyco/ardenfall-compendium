@@ -6,7 +6,6 @@ import type {
   PersonDocument,
   PlaceLink,
   Source,
-  Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { chanceEachDay } from "../../../../pipeline/src/publish/daily.ts";
 import { people } from "./documents.server.ts";
@@ -20,7 +19,7 @@ import {
   range,
   valueOf,
 } from "./sources.ts";
-import { and, atPlace, capitalized, lower } from "./words.ts";
+import { atPlace, capitalized, lower } from "./words.ts";
 
 const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
   gender === "Male" ? "He" : gender === "Female" ? "She" : null;
@@ -121,25 +120,4 @@ export function getHere(source: Source, isEntrance = false): string[] {
   // The mark itself says that one thing lies or grows there.
   const isPlain = (kind === "lying" || kind === "plant") && isSure && many === undefined;
   return [...(isPlain ? [] : [how]), ...needs(conditions, page)];
-}
-
-/** Everyone who sleeps at home, with the spot of their bed and the place of it. */
-const homes = [...people.values()].flatMap(({ name, day }) =>
-  (day?.parts ?? []).flatMap(({ act, isAtHome, spot, place }) =>
-    act === "sleep" && isAtHome && spot ? [{ name, spot, address: place?.address }] : [],
-  ),
-);
-/** The game puts the bed of someone about two metres behind their door. */
-const BEHIND = 5;
-/** Whose home a door leads to. */
-export function homeBehind(door: Spot, address: string): string | null {
-  const names = homes
-    .filter(
-      ({ spot, address: own }) =>
-        spot.map === door.map && (spot.map === "world" || own === address),
-    ) // prettier-ignore
-    .filter(({ spot }) => Math.hypot(spot.x - door.x, spot.z - door.z) < BEHIND)
-    .map(({ name }) => name);
-  if (names.length === 0) return null;
-  return names.length === 1 ? `${names[0]!}'s home` : `Home of ${and(names)}`;
 }

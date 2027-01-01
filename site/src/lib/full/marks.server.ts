@@ -42,7 +42,8 @@ import {
 } from "./marks.ts";
 import { foundHere } from "./found.ts";
 import { isDrawn, onDrawing, onWorld } from "./insides.server.ts";
-import { beforeMove, getHere, homeBehind, needs } from "./panel.server.ts";
+import { beforeMove, getHere, needs } from "./panel.server.ts";
+import { doorName } from "./homes.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
@@ -445,7 +446,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       if (lines.length === 0) continue;
       add({
         kind: "doors",
-        name: homeBehind(spot, place.address) ?? name,
+        name: doorName(name, spot),
         where: at(where),
         lines,
         at: [spot],
