@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Gunozabyu Temple is in the southeast of Akaga.",
   "whereabouts": "In the southeast of Akaga",
   "about": [
@@ -169,6 +170,7 @@
         "name": "Pilgrim Shihan",
         "address": "pilgrim-shihan"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -199,6 +201,7 @@
         "name": "Shrine Maiden Noriko",
         "address": "shrine-maiden-noriko"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -434,5 +437,6 @@
       ]
     }
   ],
+  "vines": [],
   "nothing": null
 }

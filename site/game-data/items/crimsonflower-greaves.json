@@ -283,7 +283,8 @@
               "skill": "heavy_armor",
               "minimum": 30
             },
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],

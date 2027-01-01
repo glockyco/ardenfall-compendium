@@ -474,7 +474,7 @@
           "answers": [
             {
               "ask": null,
-              "when": "After you complete the quest",
+              "when": "After you complete the quest or if the Beacon has exploded",
               "beats": [
                 {
                   "kind": "says",
@@ -507,7 +507,7 @@
             },
             {
               "ask": null,
-              "when": "After you complete the quest",
+              "when": "After you complete the quest or if the Beacon has exploded, when you come back",
               "beats": [
                 {
                   "kind": "says",
@@ -531,7 +531,7 @@
             },
             {
               "ask": "Will the Beacon's destruction truly affect your business so strongly?",
-              "when": "After you complete the quest",
+              "when": "After you complete the quest or if the Beacon has exploded",
               "beats": [
                 {
                   "kind": "says",

@@ -544,7 +544,7 @@
         "from": 6,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Works in the field or grinds ingredients",
         "isAtHome": false,
         "place": {
           "kind": "place",

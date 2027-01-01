@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 5,
+      "to": 9
+    },
+    "most": {
+      "from": 5,
+      "to": 7
+    }
+  },
   "opening": "The Asagyashu Arohari Ruins are southeast of Ishgana in the Arawasi Crags.",
   "whereabouts": "Southeast of Ishgana, in the Arawasi Crags",
   "about": [
@@ -280,6 +290,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 7, 125 health, up to 7 damage",
         "Level 7, 140 health, up to 13 damage",
@@ -314,6 +325,7 @@
         "name": "Bone Charmer",
         "address": "bone-charmer"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 187 health, up to 10 damage"
       ]
@@ -344,6 +356,7 @@
         "name": "Bone Charmer Bondservant",
         "address": "bone-charmer-bondservant"
       },
+      "attacks": false,
       "forms": [
         "Level 9"
       ]
@@ -389,6 +402,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 5"
       ]
@@ -436,6 +450,7 @@
         "name": "Pilgrim",
         "address": "pilgrim"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -483,6 +498,7 @@
         "name": "Pilgrim",
         "address": "pilgrim"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -530,6 +546,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 5, up to 12 damage",
         "Level 5, up to 16 damage"
@@ -595,6 +612,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 5, up to 16 damage"
       ]
@@ -642,6 +660,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 5, up to 12 damage",
         "Level 5, up to 16 damage"
@@ -707,6 +726,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 5, up to 16 damage"
       ]
@@ -771,6 +791,7 @@
         "name": "Sazziad Nobleman",
         "address": "sazziad-nobleman"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -835,6 +856,7 @@
         "name": "Sazziad Nobleman",
         "address": "sazziad-nobleman"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -878,6 +900,7 @@
         "any": 0.1667
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -919,6 +942,7 @@
         "any": 0.1667
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -960,6 +984,7 @@
         "any": 0.1667
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -1001,6 +1026,7 @@
         "any": 0.1667
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -1046,6 +1072,7 @@
         "name": "War Hand",
         "address": "war-hand"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -1093,6 +1120,7 @@
         "name": "War Hand",
         "address": "war-hand"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -1135,6 +1163,7 @@
         "name": "Niko",
         "address": "niko"
       },
+      "attacks": true,
       "forms": [
         "Level 5, attacks with shots, strikes and leaps, 85 health",
         "Level 5, attacks with strikes, 45 health"
@@ -1166,6 +1195,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 120 health"
       ]
@@ -1206,6 +1236,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 5, Strengthened",
         "Level 5, without an effect"
@@ -1252,6 +1283,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 5, Burning"
       ]
@@ -1292,6 +1324,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 5, without an effect, 96 health"
       ]
@@ -1341,6 +1374,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 5, Poisonous, 96 health"
       ]
@@ -1381,6 +1415,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 58 health"
       ]
@@ -1417,6 +1452,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 110 health"
       ]
@@ -1460,6 +1496,7 @@
         "name": "Scorched Arohari",
         "address": "scorched-arohari"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -1507,6 +1544,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -1554,6 +1592,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -3169,5 +3208,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

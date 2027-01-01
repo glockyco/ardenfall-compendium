@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Region",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 3,
+      "to": 5
+    },
+    "most": {
+      "from": 3,
+      "to": 5
+    }
+  },
   "opening": "Yakuvaru is north of Akaga.",
   "whereabouts": "Region north of Akaga",
   "about": [
@@ -90,5 +100,6 @@
   "finds": [],
   "plants": [],
   "containers": [],
+  "vines": [],
   "nothing": null
 }

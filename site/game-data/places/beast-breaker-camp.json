@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 5
+    },
+    "most": {
+      "from": 1,
+      "to": 5
+    }
+  },
   "opening": "The Beast Breaker Camp is north of Akaga in the Arawasi Crags.",
   "whereabouts": "North of Akaga, in the Arawasi Crags",
   "about": [
@@ -215,6 +225,7 @@
         "name": "Beast Breaker",
         "address": "beast-breaker"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -253,6 +264,7 @@
         "name": "Tamed Laiken",
         "address": "tamed-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 5"
       ]
@@ -283,6 +295,7 @@
         "name": "Windswept Ogobi",
         "address": "windswept-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 132 health"
       ]
@@ -461,5 +474,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

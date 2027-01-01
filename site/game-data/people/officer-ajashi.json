@@ -596,7 +596,7 @@
           "answers": [
             {
               "ask": "You mentioned a pitiful Sazziad tower. What do you mean by that?",
-              "when": null,
+              "when": "If the Beacon has exploded",
               "beats": [
                 {
                   "kind": "says",
@@ -616,7 +616,7 @@
             },
             {
               "ask": "You mentioned a pitiful Sazziad tower. What do you mean by that?",
-              "when": null,
+              "when": "If you have repaired the Beacon",
               "beats": [
                 {
                   "kind": "says",

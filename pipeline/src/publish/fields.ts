@@ -305,6 +305,7 @@ const placeRow = {
 const resident = fields({
   ...placeRow,
   page: castLink("holds"),
+  attacks: value,
   most: value,
   level: range,
   chance,
@@ -455,6 +456,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   addition: ours,
   type: term,
   isDungeon: value,
+  enemies: fields({ all: range, most: range } as const),
   opening: ours,
   whereabouts: ours,
   about: list(guideText),
@@ -797,6 +799,7 @@ const questNote: ShapeOf<QuestNote> = fields({
     kinds: {
       service: serviceFact,
       prices: { kind: code, whose: list(ours), way: code },
+      kept: { kind: code, services: list(fields(serviceFact)) },
       fight: { kind: code, who: ours },
       silence: { kind: code, who: ours },
       death: { kind: code, whose: list(ours) },

@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 3,
+      "to": 6
+    },
+    "most": {
+      "from": 3,
+      "to": 6
+    }
+  },
   "opening": "Lucentmere is northwest of Bisawa in the Wahasi Forest.",
   "whereabouts": "Northwest of Bisawa, in the Wahasi Forest",
   "about": [
@@ -139,6 +149,7 @@
         "name": "House of Wisdom Member",
         "address": "house-of-wisdom-member"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -190,6 +201,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 3, attacks with strikes and leaps"
       ]
@@ -239,6 +251,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 6, 100 health"
       ]
@@ -284,6 +297,7 @@
         "name": "Duno",
         "address": "duno"
       },
+      "attacks": true,
       "forms": [
         "Level 6"
       ]
@@ -324,6 +338,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 6, without an effect"
       ]
@@ -364,6 +379,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 6, Strengthened",
         "Level 6, without an effect"
@@ -410,6 +426,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 6, Burning"
       ]
@@ -450,6 +467,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 6, 55 health"
       ]
@@ -490,6 +508,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 6, without an effect"
       ]
@@ -539,6 +558,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 6, Poisonous"
       ]
@@ -579,6 +599,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 3, Poisonous, 96 health"
       ]
@@ -609,6 +630,7 @@
         "name": "Kimashi",
         "address": "kimashi"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 125 health"
       ]
@@ -649,6 +671,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 85 health"
       ]
@@ -689,6 +712,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 6, 85 health"
       ]
@@ -729,6 +753,7 @@
         "name": "Windswept Ogobi",
         "address": "windswept-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -769,6 +794,7 @@
         "name": "Windswept Ogobi",
         "address": "windswept-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1756,5 +1782,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

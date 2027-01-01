@@ -854,7 +854,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],
@@ -1902,7 +1903,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],
@@ -2434,7 +2436,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],
@@ -2966,7 +2969,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],
@@ -4406,7 +4410,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],

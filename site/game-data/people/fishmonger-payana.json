@@ -652,7 +652,7 @@
         "from": 18,
         "to": 24,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Eats or leans against a wall",
         "isAtHome": false,
         "place": {
           "kind": "place",

@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 6,
+      "to": 6
+    },
+    "most": {
+      "from": 6,
+      "to": 6
+    }
+  },
   "opening": "The Meiji Teahouse is southwest of Ishgana in the Wahasi Forest.",
   "whereabouts": "Southwest of Ishgana, in the Wahasi Forest",
   "about": [
@@ -93,6 +103,7 @@
         "name": "Teabrewer Meiji",
         "address": "teabrewer-meiji"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -137,6 +148,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 6, 46 health"
       ]
@@ -382,5 +394,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

@@ -10,6 +10,7 @@ import type {
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
+import { WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
 import { benches } from "./benches.server.ts";
 import { castUrl, isTaken, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
@@ -26,6 +27,7 @@ import {
   questUrl,
   obtainable,
 } from "./documents.server.ts";
+import { withLevels } from "./danger.ts";
 import { kindOf } from "./kinds.ts";
 import {
   kinds,
@@ -49,6 +51,7 @@ import type { WayPart } from "./questguides.server.ts";
 import { idOfLabel, isOpenable } from "./track.ts";
 import type { RowSpot } from "./rows.ts";
 import { servicesIn } from "./services.server.ts";
+import { ruleUrl } from "./statlinks.ts";
 import {
   markOf,
   crimeOf,
@@ -249,13 +252,9 @@ function insideHolds({ quests, shops, creatures, finds }: PlaceDocument): Held[]
       })),
   ];
 }
-/** What an interior is and how dangerous, in the words of the list of places: `Dungeon, level 1 to 3`. */
-function dangerOf(place: PlaceDocument): string {
-  const all = place.creatures.flatMap(({ level }) => [level.from, level.to]);
-  const type = typeOf(place) ?? kinds.find(({ id }) => id === "interiors")!.one;
-  if (all.length === 0) return type;
-  return `${type}, level ${range({ from: Math.min(...all), to: Math.max(...all) })}`;
-}
+/** What an interior is and how strong its enemies are, as its card says it. */
+const interiorType = (place: PlaceDocument): string =>
+  withLevels(typeOf(place) ?? kinds.find(({ id }) => id === "interiors")!.one, place);
 
 /** The key that opens the only way into an interior. */
 const keyInto = (address: string): string | null => {
@@ -276,6 +275,10 @@ export function markRows(): MarkRow[] {
         id: address,
         name,
         where: region ?? "",
+        type: withLevels(
+          kinds.find(({ id }) => id === "places")!.one,
+          placeDocuments.get(address)!,
+        ),
         lines: [],
         href: `/places/${address}`,
         ...viewOver(address),
@@ -288,7 +291,7 @@ export function markRows(): MarkRow[] {
       id: address,
       name,
       where: and([...new Set(entrances.map(({ place }) => place))].map((place, at) => (at === 0 ? place : spotName(place)))), // prettier-ignore
-      type: dangerOf(placeDocuments.get(address)!),
+      type: interiorType(placeDocuments.get(address)!),
       lines: [keyInto(address)].flatMap((line) => (line === null ? [] : [`${line}.`])),
       href: `/places/${address}`,
       ...viewOver(address),
@@ -296,6 +299,16 @@ export function markRows(): MarkRow[] {
       ...leadInto(address),
       spots: outdoors(entrances.map(({ spot }) => spot)),
     });
+  add({
+    kind: "whirlpools",
+    name: "Whirlpool",
+    where: "In the sea",
+    lines: [
+      `Appears when you come within ${WHIRLPOOLS.within} m of it. Each hit takes ${WHIRLPOOLS.damage} health and throws you back.`,
+    ],
+    href: ruleUrl("whirlpools"),
+    spots: [...WHIRLPOOLS.at],
+  });
   for (const place of placeDocuments.values())
     rows.push(...rowsOf(place, (spots) => ({ spots: outdoors(spots) })));
   return rows;

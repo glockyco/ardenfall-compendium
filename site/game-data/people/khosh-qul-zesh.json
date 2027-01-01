@@ -550,7 +550,7 @@
         "from": 6,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Hammers, examines things or leans against a wall and smokes",
         "isAtHome": false,
         "place": {
           "kind": "place",

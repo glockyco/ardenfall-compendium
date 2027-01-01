@@ -160,7 +160,8 @@
     "parrySeconds": 0.3,
     "parryStuns": 1.5,
     "above": 3,
-    "chance": 25
+    "chance": 25,
+    "club": 3
   },
   "stagger": {
     "health": 30,
@@ -285,38 +286,98 @@
     "emptyPause": 4
   },
   "overburdened": 50,
-  "hearing": [
+  "heavyAttacks": {
+    "dash": {
+      "dagger": 2,
+      "katana": 4
+    },
+    "slam": {
+      "metres": 2,
+      "share": 50
+    }
+  },
+  "onStunned": {
+    "from": 2,
+    "to": 8
+  },
+  "shots": [
     {
-      "isCrouched": false,
-      "stealth": 3,
-      "share": 100
+      "name": "shortbow",
+      "stamina": 40
     },
     {
-      "isCrouched": false,
-      "stealth": 10,
-      "share": 100
-    },
-    {
-      "isCrouched": false,
-      "stealth": 25,
-      "share": 64
-    },
-    {
-      "isCrouched": true,
-      "stealth": 3,
-      "share": 25
-    },
-    {
-      "isCrouched": true,
-      "stealth": 10,
-      "share": 9
-    },
-    {
-      "isCrouched": true,
-      "stealth": 25,
-      "share": 1
+      "name": "longbow",
+      "stamina": 50
     }
   ],
+  "hearing": {
+    "steps": [
+      {
+        "stealth": 3,
+        "crouched": 6,
+        "usual": 24,
+        "running": 24
+      },
+      {
+        "stealth": 10,
+        "crouched": 2,
+        "usual": 24,
+        "running": 24
+      },
+      {
+        "stealth": 25,
+        "crouched": 0,
+        "usual": 15,
+        "running": 24
+      }
+    ],
+    "silentFrom": 13,
+    "inside": 75,
+    "hidden": 50
+  },
+  "sight": {
+    "day": 17,
+    "night": 13,
+    "torch": 16,
+    "angle": 60,
+    "near": {
+      "angle": 90,
+      "metres": 4
+    }
+  },
+  "night": {
+    "from": 19,
+    "to": 5,
+    "torch": {
+      "item": {
+        "name": "Torch",
+        "address": "torch"
+      },
+      "metres": 15
+    },
+    "eyes": [
+      {
+        "name": "Bone Amulet of the Tomb",
+        "address": "bone-amulet"
+      },
+      {
+        "name": "Cultist Mask of Night Eye",
+        "address": "cultist-mask"
+      },
+      {
+        "name": "Simple Amulet of Night Eye",
+        "address": "simple-amulet"
+      },
+      {
+        "name": "Suromi Hood of Night Eye",
+        "address": "suromi-hood"
+      },
+      {
+        "name": "Amulet of The Delver",
+        "address": "amulet-of-the-delver"
+      }
+    ]
+  },
   "crime": {
     "refusal": 100,
     "attackAt": 5000,

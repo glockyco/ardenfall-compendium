@@ -41,3 +41,27 @@ export const risesOf = (balance: Balance): { readonly skill: number; readonly ma
   skill: balanceNumber(balance, "RPGBalanceLegacy.levelUpSkillMaxDelta"),
   major: balanceNumber(balance, "RPGBalanceLegacy.levelUpMajorSkillMaxDelta"),
 });
+
+interface Levels {
+  readonly from: number;
+  readonly to: number;
+}
+/** The part of all enemies that has to be within a range before a page says "most enemies" of it. */
+const MOST = 3 / 4;
+
+/** From the weakest to the strongest of some enemies, and the smallest range that holds most of them. */
+export function levelsOf(enemies: readonly { readonly level: number; readonly count: number }[]): {
+  all: Levels;
+  most: Levels;
+} {
+  const levels = [...new Set(enemies.map(({ level }) => level))].sort((a, b) => a - b);
+  const held = ({ from, to }: Levels) =>
+    enemies.reduce((sum, { level, count }) => sum + (from <= level && level <= to ? count : 0), 0);
+  const all = { from: levels[0]!, to: levels.at(-1)! };
+  const enough = held(all) * MOST;
+  const [most = all] = levels
+    .flatMap((from) => levels.filter((to) => to >= from).map((to) => ({ from, to })))
+    .filter((range) => held(range) >= enough)
+    .sort((a, b) => a.to - a.from - (b.to - b.from) || held(b) - held(a));
+  return { all, most };
+}

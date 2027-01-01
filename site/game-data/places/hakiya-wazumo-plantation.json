@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 10,
+      "to": 10
+    },
+    "most": {
+      "from": 10,
+      "to": 10
+    }
+  },
   "opening": "The Hakiya Wazumo Plantation is northwest of Ishgana in the Plains of Gan.",
   "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
   "about": [
@@ -304,6 +314,7 @@
         "name": "Bondservant Piya",
         "address": "bondservant-piya"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -358,6 +369,7 @@
         "name": "Bone Charmer Bondservant",
         "address": "bone-charmer-bondservant"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -388,6 +400,7 @@
         "name": "Karu Elf",
         "address": "karu-elf"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -418,6 +431,7 @@
         "name": "Worm Maiden Hakiya",
         "address": "worm-maiden-hakiya"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -448,6 +462,7 @@
         "name": "Worm Warden Hakiya",
         "address": "worm-warden-hakiya"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -478,6 +493,7 @@
         "name": "Keeper of Wazishi",
         "address": "keeper-of-wazishi"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -525,6 +541,7 @@
         "name": "Pilgrim",
         "address": "pilgrim"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -555,6 +572,7 @@
         "name": "Ryu Yoshiaki",
         "address": "ryu-yoshiaki"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -602,6 +620,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 10, up to 12 damage",
         "Level 10, up to 16 damage"
@@ -667,6 +686,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 10, up to 16 damage"
       ]
@@ -731,6 +751,7 @@
         "name": "Sazziad Nobleman",
         "address": "sazziad-nobleman"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -774,6 +795,7 @@
         "any": 0.3333
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -815,6 +837,7 @@
         "any": 0.1667
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -856,6 +879,7 @@
         "any": 0.1667
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -902,6 +926,7 @@
         "name": "Wazumo Worshipper",
         "address": "wazumo-worshipper"
       },
+      "attacks": false,
       "forms": [
         "Level 1, 100 health",
         "Level 1, 250 health"
@@ -939,6 +964,7 @@
         "name": "Wazumo Worshipper",
         "address": "wazumo-worshipper"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -971,6 +997,7 @@
         "name": "Sick Wazumo",
         "address": "sick-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -1007,6 +1034,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -1073,6 +1101,7 @@
         "name": "Tamed Wazumo",
         "address": "tamed-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 10, 130 health"
       ]
@@ -1120,6 +1149,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -1150,6 +1180,7 @@
         "name": "Tamed Wazumo",
         "address": "tamed-wazumo"
       },
+      "attacks": false,
       "forms": [
         "Level 10, 286 health"
       ]
@@ -1186,6 +1217,7 @@
         "name": "Tamed Wazumo",
         "address": "tamed-wazumo"
       },
+      "attacks": false,
       "forms": [
         "Level 10, 286 health"
       ]
@@ -1583,5 +1615,6 @@
       ]
     }
   ],
+  "vines": [],
   "nothing": null
 }

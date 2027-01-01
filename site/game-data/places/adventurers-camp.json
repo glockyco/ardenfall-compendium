@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "Adventurer's Camp is southwest of Ishgana in the Wahasi Forest.",
   "whereabouts": "Southwest of Ishgana, in the Wahasi Forest",
   "about": [
@@ -129,6 +130,7 @@
         "name": "Bahkini",
         "address": "bahkini"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -175,6 +177,7 @@
         "name": "Cowled Elf",
         "address": "cowled-elf"
       },
+      "attacks": false,
       "forms": [
         "Level 11"
       ]
@@ -205,6 +208,7 @@
         "name": "Marihisha",
         "address": "marihisha"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -235,6 +239,7 @@
         "name": "Utashgu",
         "address": "utashgu"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -271,6 +276,7 @@
         "name": "Bone Charmer",
         "address": "bone-charmer"
       },
+      "attacks": false,
       "forms": [
         "Level 1, 109 health",
         "Level 6, up to 10 damage"
@@ -302,6 +308,7 @@
         "name": "Bone Charmer",
         "address": "bone-charmer"
       },
+      "attacks": false,
       "forms": [
         "Level 6, up to 8 damage"
       ]
@@ -898,5 +905,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

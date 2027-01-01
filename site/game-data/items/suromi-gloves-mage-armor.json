@@ -1550,7 +1550,8 @@
               "skill": "mage_armor",
               "minimum": 10
             },
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],
@@ -2149,7 +2150,8 @@
               "skill": "mage_armor",
               "minimum": 10
             },
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],
