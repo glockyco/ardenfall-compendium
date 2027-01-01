@@ -19,6 +19,7 @@ import { viewOf } from "../photos.ts";
 import { photosOf, questPhoto } from "../photos.server.ts";
 import { quests, questUrlAt } from "../documents.server.ts";
 import { getting, isSteady, levelsOf, type Source } from "../sources.ts";
+import { placePath } from "../placelinks.ts";
 import { and, atPlace, span } from "../words.ts";
 import type { Check } from "./next.ts";
 import { isGiverKnown, rowOf, type RewardRow } from "./creation.server.ts";
@@ -140,7 +141,7 @@ export function checksOf({ id, name }: CharacterStat): CheckRow[] {
           : thing,
       links: step
         ? [{ name: thing, href: step.quest.href }]
-        : reward.places.map(({ name, address }) => ({ name, href: `/places/${address}` })),
+        : reward.places.map((place) => ({ name: place.name, href: placePath(place) })),
       look: step?.look ?? row.look,
       lines: [
         ...(isThing ? behind(reward) : []),

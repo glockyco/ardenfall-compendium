@@ -490,6 +490,11 @@ test("a place says what someone wrote about it, also where a list names its entr
   }
 });
 
+test("someone who comes in the middle of a quest isn't said to come after it", () => {
+  const place = saidIn(built.get("/places/zorbleton")!);
+  expect(place).toContain('Only once you have started "The Missing Teapot"');
+  expect(place).toContain('Only after "The Missing Teapot"');
+});
 test("the name of a floating island leads to how a player gets up, or to that nobody knows it", () => {
   const island = "/places/floating-islands";
   const [named, page] = [built.get("/creatures/snorfblatt")!, built.get(island)!];

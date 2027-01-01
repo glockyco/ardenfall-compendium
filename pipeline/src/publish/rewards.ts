@@ -206,7 +206,11 @@ export function rewardsOf(site: Published): Rewards {
             asking: asking === null ? [] : [asking],
             experience: null,
             page: from === null ? null : (pages.get(from) ?? null),
-            places: isPlace ? placesOf(speakers) : [],
+            // Neither a person nor a quest names what a body or a rock hides, so the place has to say where it is.
+            places:
+              isPlace || (from === null && world.questName(story.quest) === null)
+                ? placesOf(speakers)
+                : [],
             quest: world.questName(story.quest),
             spot: speaker && /^(?:object|lock)$/.test(reward.kind) ? world.spot(speaker.position) : null, // prettier-ignore
             also,
@@ -342,7 +346,10 @@ export function rewardsOf(site: Published): Rewards {
     for (const { text } of labels) ownWords.add(text);
     // What it needs anyway is no other way to it.
     const instead = ownFirst([...reward.instead, ...labels]).filter(({ text }) => !asked.has(text));
-    collected.get(choice)!.set(key, { ...reward, instead });
+    // A reply can ask for the same trait again in its own condition.
+    const own = labelOf(choice).text;
+    const also = reward.also.filter(({ text }) => text !== own);
+    collected.get(choice)!.set(key, { ...reward, also, instead });
   }
 
   /** A gap, a tunnel or a thing that opens. Each reply that does it is a start of its own, so no step has to pass one of them. */

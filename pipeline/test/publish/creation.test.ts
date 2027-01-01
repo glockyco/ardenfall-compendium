@@ -142,6 +142,27 @@ describe("what the points of an attribute or a skill open", () => {
     ]);
   });
 
+  test("the same XP from two things without a name are no two ways to one of them", () => {
+    const hides = (id: string, skill: string, position: ReturnType<typeof at>) =>
+      talk(
+        id,
+        [
+          { replies: [reply("touch", { check: asks(skill, 5) }), reply("leave")] },
+          { actions: [action("giveExperience", { who: PLAYER, amount: 50 })] },
+        ],
+        [edge(1, 2, "touch")],
+        { speakers: [{ objectId: id, objectName: null, position, presentAtStart: true }] },
+      );
+    const openings = openingsOf({
+      dialogues: [hides("rock", "marksman", at()), hides("body", "intelligence", at(0, 0, "hut"))],
+      cells: [cell("field", "outside", null), cell("hut", "inside", "Old Hut")],
+    });
+    expect(openings).toMatchObject([
+      { stat: "intelligence", rewards: [{ places: [{ name: "Old Hut" }], instead: [] }] },
+      { stat: "marksman", rewards: [{ places: [{ name: "Westford" }], instead: [] }] },
+    ]);
+  });
+
   test("a thing that opens for everyone opens nothing", () => {
     const well = talk(
       "well",
