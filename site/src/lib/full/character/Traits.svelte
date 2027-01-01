@@ -14,7 +14,7 @@
     isFull: boolean;
     onPick: (address: string) => void;
   }
-  /** The traits with a reward first, and then those that only open replies. */
+  /** The traits with a reward first, and then those that only open replies. What a trait brings is folded, because a reader first compares the traits. */
   const { traits, isPicked, isFull, onPick }: Props = $props();
   const FEW = 3;
   const paid = $derived(traits.filter(({ isPaid }) => isPaid));
@@ -39,12 +39,12 @@
   {#each paid as trait (trait.address)}
     <li id={trait.address}>
       {@render head(trait, "h3")}
-      <Rewards rewards={trait.rewards.slice(0, FEW)} />
-      {#if trait.rewards.length > FEW}
-        <More count={trait.rewards.length - FEW} title="{trait.rewards.length - FEW} more">
-          <Rewards rewards={trait.rewards.slice(FEW)} />
-        </More>
-      {/if}
+      <More
+        title="{trait.rewards.length} {trait.rewards.length === 1 ? 'reward' : 'rewards'}"
+        looks={trait.rewards.slice(0, FEW).flatMap(({ look }) => look ?? [])}
+      >
+        <Rewards rewards={trait.rewards} />
+      </More>
     </li>
   {/each}
 </ul>
@@ -80,9 +80,6 @@
     align-items: center;
     gap: var(--space-2);
     min-height: 3rem;
-  }
-  .paid .head {
-    margin-bottom: var(--space-3);
   }
   .name {
     flex: 1;

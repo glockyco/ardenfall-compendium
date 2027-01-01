@@ -1,0 +1,2302 @@
+{
+  "kind": "person",
+  "address": "metalsmith-sagyo",
+  "name": "Metalsmith Sagyo",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.5,
+          "y": 33.1,
+          "z": -1059.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Metalsmith Sagyo",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [
+      "Dying Light"
+    ],
+    "tells": [],
+    "first": "Metalsmith Sagyo sells weapons, armor and arrows in Akaga and starts the quest \"Dying Light\"",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Tsaru Root Shortbow",
+        "address": "tsaru-root-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 218,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 2,
+      "amount": {
+        "from": 20,
+        "to": 30
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 6,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greatsword of Gunozabyu's Blessings",
+        "address": "greatsword-of-gunozabyus-blessings"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6723,
+          "to": 0.6723
+        },
+        "any": 0.6723
+      },
+      "price": 265,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dagger of Gunozabyu's Blessings",
+        "address": "dagger-of-gunozabyus-blessings"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 75,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6723,
+          "to": 0.6723
+        },
+        "any": 0.6723
+      },
+      "price": 234,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Katana of Gunozabyu's Blessings",
+        "address": "katana-of-gunozabyus-blessings"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6723,
+          "to": 0.6723
+        },
+        "any": 0.6723
+      },
+      "price": 218,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shortbow of Gunozabyu's Blessings",
+        "address": "shortbow-of-gunozabyus-blessings"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6723,
+          "to": 0.6723
+        },
+        "any": 0.6723
+      },
+      "price": 218,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greataxe of Gunozabyu's Blessings",
+        "address": "greataxe-of-gunozabyus-blessings"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6723,
+          "to": 0.6723
+        },
+        "any": 0.6723
+      },
+      "price": 203,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Chestplate",
+        "address": "yanaki-hide-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Chestplate",
+        "address": "yanaki-plate-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Greaves",
+        "address": "yanaki-hide-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Greaves",
+        "address": "yanaki-plate-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Hood",
+        "address": "yanaki-hide-hood"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Helmet",
+        "address": "yanaki-plate-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Boots",
+        "address": "yanaki-hide-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Gloves",
+        "address": "yanaki-hide-gloves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Boots",
+        "address": "yanaki-plate-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Gloves",
+        "address": "yanaki-plate-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4686,
+          "to": 0.4686
+        },
+        "any": 0.4686
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ember Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 20,
+        "to": 30
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rime Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 20,
+        "to": 30
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spark Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 20,
+        "to": 30
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Venom Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 20,
+        "to": 30
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Concussive Tide Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 265,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Forceful Tide Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 265,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rallying Tide Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 265,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tide Bulwark Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 265,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Barbed Shell Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 75,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 234,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cruel Tide Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 75,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 234,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Oceanfrost Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 75,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 234,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Silent Tide Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 75,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 234,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Decisive Tide Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 218,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Keen Tide Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 218,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tide Katana of the Last Stand",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 218,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Vengeful Tide Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 218,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Berserk Tide Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 203,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bloodthirsty Tide Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 203,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rampaging Tide Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 203,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sundering Shell Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.125
+      },
+      "price": 203,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [
+            "Metalsmith Sagyo"
+          ],
+          "kind": "later",
+          "text": "For sale once the quest \"Dying Light\" is over and you've talked to him again.",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "sale",
+            "clause": "once the quest \"Dying Light\" is over and you've talked to him again",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "priceChanges": [
+    {
+      "text": "Metalsmith Sagyo's prices rise by up to 6% once the quest \"Beneath the Beacon's Glow\" is over.",
+      "quest": "Beneath the Beacon's Glow"
+    },
+    {
+      "text": "Metalsmith Sagyo's prices fall by 20% once the quest \"Dying Light\" is over and you've talked to him again.",
+      "quest": "Dying Light"
+    }
+  ],
+  "buys": {
+    "money": 500,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": false
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Dying Light",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Blade of the Sacred Ogobi",
+        "address": "blade-of-the-sacred-ogobi"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Metalsmith Sagyo",
+          "kind": "kill",
+          "text": "Metalsmith Sagyo carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Metalsmith Sagyo",
+          "kind": "kill",
+          "text": "Metalsmith Sagyo wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shirt",
+        "address": "shirt"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Metalsmith Sagyo",
+          "kind": "kill",
+          "text": "Metalsmith Sagyo wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pants",
+        "address": "pants-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Metalsmith Sagyo",
+          "kind": "kill",
+          "text": "Metalsmith Sagyo wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "Dying Light",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "More newcomers. Just what our valley is in need of.",
+                  "isAct": false
+                },
+                {
+                  "text": "The sarcasm is plain and unhidden.",
+                  "isAct": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Akaga is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Tidings, [your name].",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Disliked",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hm?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Hated or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The smith keeps his eyes on the anvil.",
+                  "isAct": true
+                },
+                {
+                  "text": "I've nothing for you.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Tell me more about Gunozabyu.",
+              "needs": []
+            }
+          ],
+          "after": "Your forge is very interesting.",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Gunozabyu is known as the Great Ogobi - a mighty spirit that watches over our valley. See the arches?",
+                      "isAct": false
+                    },
+                    {
+                      "text": "The elf motions upward to the great pieces of stone vaulting over the settlement.",
+                      "isAct": true
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "They are the legs of Gunozabyu. They shelter Akaga still, as they did in ages past.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Your forge is very interesting.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Noticed that, did you?",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I carved it myself, from valley stone. Not for praise - for Gunozabyu, protector of these lands.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Akaga is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Once, Gunozabyu's blessing lay on this forge. Since the Tsubaki sold us out to the Empire, it's fallen silent.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What do you have for sale?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Not much. The Beacon's poison still hangs in the air, and the forge barely burns anymore.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "No magic left in it. Just steel and shell.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Take a look.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "At last. With the Beacon toppled, I can breathe a little easier.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "If you find yourself needing a blade, my forge is waiting for you. Gunozabyu's power reaches my forge once more, and his blessing will save us all.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quest": "Beneath the Beacon's Glow",
+          "answers": [
+            {
+              "ask": "What do you have for sale?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Weapons and armor, forged from metals and shells - items you may only find in the Suromi.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "What do you have for sale?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Have some sense, neyovan. The Beacon blinds my eyes, and weighs down my heart. The forge of Gunozabyu is destined to fall silent.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I have little interest in aiding anyone in support of that damned thing.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "But my family must be fed. So I'll allow you to purchase what little I have.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 19.4,
+          "y": 36.7,
+          "z": -1053.9
+        },
+        "ground": {
+          "x": 19.4,
+          "z": -1053.9,
+          "radius": null,
+          "corners": [
+            {
+              "x": 24.5,
+              "z": -1058.3
+            },
+            {
+              "x": 25.4,
+              "z": -1050.8
+            },
+            {
+              "x": 14.4,
+              "z": -1049.6
+            },
+            {
+              "x": 13.5,
+              "z": -1057
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akagashi Workshop",
+          "address": "akagashi-workshop"
+        },
+        "spot": {
+          "map": "world",
+          "x": 11.4,
+          "y": 34,
+          "z": -1054.1
+        },
+        "ground": {
+          "x": 11.4,
+          "z": -1054.1,
+          "radius": 3,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 19.4,
+      "z": -1053.9,
+      "radius": null,
+      "corners": [
+        {
+          "x": 24.5,
+          "z": -1058.3
+        },
+        {
+          "x": 25.4,
+          "z": -1050.8
+        },
+        {
+          "x": 14.4,
+          "z": -1049.6
+        },
+        {
+          "x": 13.5,
+          "z": -1057
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Artisan Ayarva",
+        "called": "Artisan Ayarva"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

@@ -1,0 +1,205 @@
+{
+  "kind": "faction",
+  "address": "tsubaki-otsoboro",
+  "name": "Tsubaki Otsoboro",
+  "icon": {
+    "sha256": "0384c9d1164ad2a3791e91966f0637e53bc9e7372b0dd5944daa4e00af72514d",
+    "tint": null
+  },
+  "about": [
+    {
+      "text": {
+        "mark": null,
+        "text": "One of the Otsoboros, the clans that own the land of Ardenfall. They rule the Southern Coast.",
+        "links": []
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Kiyasodan Osoga",
+          "address": "kiyasodan-osoga"
+        }
+      ],
+      "books": [],
+      "isWord": true
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "After they lost the Battle of Akaga Bay, they gave land to the Sazziad Empire.",
+        "links": []
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Kiyonori Takeo",
+          "address": "kiyonori-takeo"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "Officer Ajashi of the Arakasha says that they betrayed their own people for profit.",
+        "links": [
+          {
+            "text": "Officer Ajashi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Officer Ajashi",
+              "address": "officer-ajashi"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Officer Ajashi",
+          "address": "officer-ajashi"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    }
+  ],
+  "home": null,
+  "gains": [],
+  "losses": [
+    {
+      "page": null,
+      "item": null,
+      "quests": [],
+      "brief": null,
+      "text": "Its people tell you rumors.",
+      "only": "Its people only tell you rumors",
+      "without": "Its people no longer tell you rumors.",
+      "step": "Disliked",
+      "isPersonal": true
+    }
+  ],
+  "raises": [
+    {
+      "quest": "A Bone to Pick",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    },
+    {
+      "quest": "Cart before the Yanaki",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    },
+    {
+      "quest": "Out of their Hands",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        10
+      ]
+    }
+  ],
+  "lowers": [],
+  "worn": [
+    {
+      "name": "Arakasha Armor",
+      "items": [
+        {
+          "name": "Arakashi Robes",
+          "address": "arakashi-robes"
+        },
+        {
+          "name": "Arakashi Shoes",
+          "address": "arakashi-shoes"
+        }
+      ],
+      "amount": -30
+    }
+  ],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Handler Hara",
+      "address": "handler-hara"
+    },
+    {
+      "kind": "person",
+      "name": "Handler Nuru",
+      "address": "handler-nuru"
+    },
+    {
+      "kind": "person",
+      "name": "Kiyasodan Osoga",
+      "address": "kiyasodan-osoga"
+    },
+    {
+      "kind": "person",
+      "name": "Manager Kumanosuki",
+      "address": "manager-kumanosuki"
+    },
+    {
+      "kind": "person",
+      "name": "Nanami Osoga",
+      "address": "nanami-osoga"
+    },
+    {
+      "kind": "person",
+      "name": "Sadegh qul Abaza",
+      "address": "sadegh-qul-abaza"
+    },
+    {
+      "kind": "person",
+      "name": "Tai Abaza",
+      "address": "tai-abaza"
+    },
+    {
+      "kind": "person",
+      "name": "Technician Sukaru",
+      "address": "technician-sukaru"
+    },
+    {
+      "kind": "person",
+      "name": "Tsubaki Blademaster Kenza",
+      "address": "tsubaki-blademaster-kenza"
+    },
+    {
+      "kind": "person",
+      "name": "Tsubaki Clerk Aratsa",
+      "address": "tsubaki-clerk-aratsa"
+    },
+    {
+      "kind": "person",
+      "name": "Tsubaki Warhand Rosanjin",
+      "address": "tsubaki-warhand-rosanjin"
+    },
+    {
+      "kind": "person",
+      "name": "War Hand",
+      "address": "war-hand"
+    }
+  ],
+  "traders": []
+}

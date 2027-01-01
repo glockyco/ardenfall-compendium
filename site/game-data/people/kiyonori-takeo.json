@@ -1,0 +1,890 @@
+{
+  "kind": "person",
+  "address": "kiyonori-takeo",
+  "name": "Kiyonori Takeo",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Kiyonori Takeo",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Kiyonori Takeo in Akaga",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Suromi Fisher Boots",
+        "address": "suromi-fisher-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kiyonori Takeo",
+          "kind": "kill",
+          "text": "Kiyonori Takeo wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Shirt",
+        "address": "suromi-shirt"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kiyonori Takeo",
+          "kind": "kill",
+          "text": "Kiyonori Takeo wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kiyonori Takeo",
+          "kind": "kill",
+          "text": "Kiyonori Takeo wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kiyonori Takeo",
+          "kind": "kill",
+          "text": "Kiyonori Takeo wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Basket",
+        "address": "basket"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kiyonori Takeo",
+          "kind": "kill",
+          "text": "Kiyonori Takeo wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The fisherman looks up from his nets.",
+                  "isAct": true
+                },
+                {
+                  "text": "Another outsider. What do you want?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Akaga is Hated or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Go away, wicked neyovan.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga Laborers is Loved or better or if your reputation with Akaga is Loved or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Aye, [your name]. What's on your mind?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "How is Osoga responsible for the port?",
+              "needs": []
+            }
+          ],
+          "after": "What's leadership like around here?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He's a member of House Tsubaki. They sent our families to fight on the waters in their stead, and almost none came back.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "After House Tsubaki lost the Battle of Akaga Bay, they parceled off our land to the Sazziads.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "They cost us our family, our land, our pride... everything.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "What was the battle about?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It was about whatever wars are always about, outsider. Lords wanting more than they had, and common folk paying for it.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It was about sons and daughters being marched past Akaga and sent across the sea to die in the Mai Ri islands. Then one day the war came crawling back to our own bay.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "We hid in Ogobi Rock while ships burned outside. When the rubble was moved, it was not the Tsubaki standing there in green. It was the Sazziad, in their pretentious gold.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "After that, we worked, we fished - tried to go back to life as usual, but we couldn't even have that.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Now the sea glowed with their cursed mist, soldiers strutted through our streets, and the Nayyar started building their port over the bones of our loved ones.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "You lost someone in the battle?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I lost my only child, outsider. A pain that truly hollows a man.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Taken in the battle, swallowed by the bay, and never given back... Just another mark on the insufferable joke the Nayyar have made of my life.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What's leadership like around here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Osoga? He's a spoiled brat. Born into lordship, but not worth a lick of it. He's run this village into the ground. Above all else, he's responsible for this miserable port.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He's a neyovan - a liar and a cheat.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He spits on the ground.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Ask any of us laboring folk, they'll tell you the same.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about Akaga?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I can tell you that it's no longer what it used to be. We were a small and quiet town, a peaceful place where people caught fish and prayed to the spirits.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Now it's filled with the sounds of the Empire. Clanging armor, loud-mouthed sailors and merchants, the groan of ships docking at our harbor. One can barely form a clear thought with that noisome racket.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It was a much better place before you sky-worshippers came in and erected that hideous Beacon. Peaceful and quiet, where people caught fish and made offerings at the shrine.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Now it's filled with your sazzi noises, groaning and creaking and clattering and shouting all day long, every day of the week. Not even the spirits can think clearly under that racket.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "No wonder your people worship the faraway sky when you make life down here so unbearable.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": "What can you tell me about Akaga?",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Before the war, we fished the bay and made our offerings at the shrine. Then the Nayyar built their port over the bones of our kin.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The Beacon's gone now, and the bay is quiet again. If ever I haul a full net from these waters, the first fish goes to Gunozabyu.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -5.9,
+          "y": 36.2,
+          "z": -1074.2
+        },
+        "ground": {
+          "x": -5.9,
+          "z": -1074.2,
+          "radius": null,
+          "corners": [
+            {
+              "x": -0.4,
+              "z": -1070.3
+            },
+            {
+              "x": -7.5,
+              "z": -1067.7
+            },
+            {
+              "x": -11.4,
+              "z": -1078.1
+            },
+            {
+              "x": -4.3,
+              "z": -1080.7
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 12,
+        "act": "rest",
+        "doing": "Prays",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Gunozabyu Temple",
+          "address": "gunozabyu-temple"
+        },
+        "spot": {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        },
+        "ground": {
+          "x": 75.4,
+          "z": -1020.7,
+          "radius": null,
+          "corners": [
+            {
+              "x": 53.9,
+              "z": -1036.2
+            },
+            {
+              "x": 101.8,
+              "z": -1023
+            },
+            {
+              "x": 97,
+              "z": -1005.3
+            },
+            {
+              "x": 49,
+              "z": -1018.5
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 12,
+        "to": 18,
+        "act": "fish",
+        "doing": "Fishes",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        },
+        "ground": {
+          "x": 6.6,
+          "z": -1113.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": -9.9,
+              "z": -1138
+            },
+            {
+              "x": 23.1,
+              "z": -1138
+            },
+            {
+              "x": 23.1,
+              "z": -1088.3
+            },
+            {
+              "x": -9.9,
+              "z": -1088.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -2.2,
+          "y": 33.9,
+          "z": -1113.4
+        },
+        "ground": {
+          "x": -2.2,
+          "z": -1113.4,
+          "radius": null,
+          "corners": [
+            {
+              "x": 3.6,
+              "z": -1104.3
+            },
+            {
+              "x": -7.9,
+              "z": -1104.2
+            },
+            {
+              "x": -8.1,
+              "z": -1122.5
+            },
+            {
+              "x": 3.4,
+              "z": -1122.6
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -5.9,
+      "z": -1074.2,
+      "radius": null,
+      "corners": [
+        {
+          "x": -0.4,
+          "z": -1070.3
+        },
+        {
+          "x": -7.5,
+          "z": -1067.7
+        },
+        {
+          "x": -11.4,
+          "z": -1078.1
+        },
+        {
+          "x": -4.3,
+          "z": -1080.7
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Fisherman",
+        "called": "a Fisherman"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

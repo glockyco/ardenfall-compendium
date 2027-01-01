@@ -1,8 +1,7 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { dataDay, gameVersion, isDemo, isIndexed, titled } from "#lib/build.ts";
+  import { dataDay, gameVersion, isIndexed, titled } from "#lib/build.ts";
   import MenuArt from "#lib/components/MenuArt.svelte";
-  import { cavernPath } from "#lib/guide/islands.ts";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
   import Scene from "#lib/full/Scene.svelte";
@@ -10,8 +9,8 @@
   import { authorPicture, picture } from "#lib/pictures.ts";
   import {
     aboutPath,
+    compendiumsUrl,
     contactUrl,
-    demoUrl,
     discordUrl,
     gameUrl,
     guideUrl,
@@ -20,7 +19,7 @@
   } from "#lib/site.ts";
 
   const { data } = $props();
-  const campfire = { ...picture("demo-campfire"), width: 3840, height: 1920 };
+  const campfire = { ...picture("campfire"), width: 3840, height: 1920 };
   const map = picture("map");
 </script>
 
@@ -48,8 +47,8 @@
         Studios. I hope you enjoy using it as much as I enjoyed making&nbsp;it!
       </p>
       <p>
-        I also make compendiums for other games, which are at the bottom of every page. If you like
-        them, you can support me <a href={supportUrl}>on&nbsp;Ko-fi</a>.
+        I also make <a href={compendiumsUrl}>compendiums for other games</a>. If you like them, you
+        can support me <a href={supportUrl}>on&nbsp;Ko-fi</a>.
       </p>
     </div>
   </div>
@@ -84,17 +83,9 @@
         </p>
       </li>
       <li>
-        {#if data.played}{@render shot(data.played.src, data.played.srcset)}{/if}
+        {@render shot(data.played.src, data.played.srcset)}
         <h3>Tests</h3>
-        <p>
-          {#if isDemo}
-            If the files don't answer something, a script tests it in the Demo, such as the way into <a
-              href={cavernPath}
-            >
-              a hidden cave
-            </a>.
-          {:else}If the files don't answer something, a script tests it in the game.{/if}
-        </p>
+        <p>If the files don't answer something, a script tests it in the game.</p>
       </li>
       <li>
         {#if data.written}{@render shot(data.written.src, data.written.srcset)}{/if}
@@ -112,13 +103,10 @@
   <Part id="project" title="About the site">
     <ul class="three">
       <li id="game">
-        <h3>{isDemo ? "Demo and full game" : "The game"}</h3>
+        <h3>The game</h3>
         <p>
-          {#if isDemo}
-            All pages are about the <a href={demoUrl}>Ardenfall Demo</a>, which is free on Steam.
-            The full game follows once Early Access starts, planned for 25&nbsp;January 2027.
-          {:else}All pages are about <a href={gameUrl}>the full game</a>.{/if}
-          The data is from version {gameVersion}, as it was on {dataDay}.
+          All pages are about <a href={gameUrl}>the full game</a>. The data is from version {gameVersion},
+          as it was on {dataDay}.
         </p>
       </li>
       <li id="mistakes">

@@ -1,0 +1,240 @@
+{
+  "kind": "spell",
+  "address": "shock-shield",
+  "name": "Shock Shield",
+  "addition": null,
+  "icon": {
+    "sha256": "ab01d092250e0e928081db170b978098c500cb3fc15726e6f5f1815d2fefe561",
+    "tint": "#fff78aff"
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Standard Shock Shield",
+        "address": "scroll-of-shock-shield"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Shock Shield.",
+          "grows": null
+        },
+        {
+          "text": "+28% Shock Resistance over 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Shock Shield",
+        "address": "slate-of-shock-shield"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Shock Shield.",
+          "grows": null
+        },
+        {
+          "text": "+29% Shock Resistance over 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Shock Shield",
+        "address": "scroll-of-shock-shield"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Shock Shield.",
+          "grows": null
+        },
+        {
+          "text": "+57% Shock Resistance over 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  40
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Shock Shield",
+        "address": "slate-of-shock-shield"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Shock Shield.",
+          "grows": null
+        },
+        {
+          "text": "+61% Shock Resistance over 46 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  40
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

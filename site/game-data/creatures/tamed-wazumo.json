@@ -1,0 +1,438 @@
+{
+  "kind": "creature",
+  "address": "tamed-wazumo",
+  "name": "Tamed Wazumo",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -518,
+          "y": 37.5,
+          "z": -70.7
+        },
+        {
+          "map": "world",
+          "x": -512.9,
+          "y": 38.1,
+          "z": -75.9
+        },
+        {
+          "map": "world",
+          "x": -524.3,
+          "y": 37.5,
+          "z": -92.9
+        },
+        {
+          "map": "world",
+          "x": -523,
+          "y": 37.1,
+          "z": -85.6
+        },
+        {
+          "map": "world",
+          "x": -531.7,
+          "y": 37.7,
+          "z": -89.5
+        },
+        {
+          "map": "world",
+          "x": -512.3,
+          "y": 38.1,
+          "z": -70.2
+        },
+        {
+          "map": "world",
+          "x": -514.6,
+          "y": 37.1,
+          "z": -87.7
+        }
+      ],
+      "count": 7,
+      "most": 7,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, 130 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -583.2,
+          "y": 62,
+          "z": -53.5
+        },
+        {
+          "map": "world",
+          "x": -590.1,
+          "y": 62,
+          "z": -56.3
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, 286 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -585,
+          "y": 62,
+          "z": -63.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, 286 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 10, 130 health",
+      "name": "Tamed Wazumo",
+      "level": 10,
+      "health": 130,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 1,
+      "attacks": [
+        {
+          "kind": "Teleport",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Pull",
+              "level": 1,
+              "seconds": 1,
+              "helps": false
+            },
+            {
+              "effect": "Stunned",
+              "level": 1,
+              "seconds": 3,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, 286 health",
+      "name": "Tamed Wazumo",
+      "level": 10,
+      "health": 286,
+      "physicalArmor": 25,
+      "magicArmor": 15,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Teleport",
+          "damage": 72,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 60,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Pull",
+              "level": 1,
+              "seconds": 1,
+              "helps": false
+            },
+            {
+              "effect": "Stunned",
+              "level": 1,
+              "seconds": 3,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Tamed Wazumo lives in the Hakiya Wazumo Plantation, and northwest and west of the Hakiya Wazumo Plantation.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 25 damage or a spell of 15 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 10, 130 health"
+      ],
+      "armor": null
+    },
+    {
+      "forms": [
+        "Level 10, 286 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 25 damage or a spell of 15 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Low Quality Wazumo Egg Sac",
+        "address": "wazumo-egg-sac"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 4
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "count": 7,
+      "drops": [
+        {
+          "item": {
+            "name": "Low Quality Wazumo Egg Sac",
+            "address": "wazumo-egg-sac"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 4
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "count": 1,
+      "drops": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "count": 2,
+      "drops": []
+    }
+  ],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": null
+  }
+}

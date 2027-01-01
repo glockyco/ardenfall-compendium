@@ -6,7 +6,7 @@
   import MenuRound from "../components/MenuRound.svelte";
   import MenuTiles from "../components/MenuTiles.svelte";
   import type { MenuEntry, MenuParts } from "../menu.ts";
-  import { demoRoute, rulesRoute } from "#lib/site.ts";
+  import { rulesRoute } from "#lib/site.ts";
 
   /** Everything in the menu, for a reader who has typed nothing yet or found nothing. */
   const { rounds, groups: pages }: { rounds: readonly MenuEntry[]; groups: MenuParts["groups"] } =
@@ -20,7 +20,7 @@
   let find = $state.raw<ReturnType<typeof searcher>>();
   /** The mark of a result without a drawing, by the word that says what it is. */
   const markOf = ({ url, kind }: Result) =>
-    [rulesRoute, demoRoute].some((page) => url?.startsWith(page))
+    url?.startsWith(rulesRoute)
       ? "quests"
       : ({
           Person: "people",

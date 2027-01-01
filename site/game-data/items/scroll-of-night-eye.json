@@ -1,0 +1,99 @@
+{
+  "kind": "item",
+  "address": "scroll-of-night-eye",
+  "name": "Scroll of Night Eye",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Alteration Magic Scroll",
+  "icon": {
+    "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+    "tint": "#99b2ffff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Scroll of Night Eye",
+      "label": null,
+      "icon": {
+        "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+        "tint": "#99b2ffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 20,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Raises your night vision for 21 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Night Eye",
+            "address": "night-eye"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

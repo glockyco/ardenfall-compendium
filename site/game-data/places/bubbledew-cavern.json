@@ -1,0 +1,1233 @@
+{
+  "kind": "place",
+  "address": "bubbledew-cavern",
+  "name": "Bubbledew Cavern",
+  "addition": null,
+  "type": "Interior",
+  "isDungeon": true,
+  "opening": "The entrance is in Sinang Hollow.",
+  "whereabouts": "Entrance in Sinang Hollow",
+  "about": [
+    {
+      "mark": null,
+      "text": "The jellyfish that Chasa wants in \"A Lantern for the Sea\" floats in the pool on the west side of this cave.",
+      "links": [
+        {
+          "text": "Chasa",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Chasa",
+            "address": "chasa"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "A Lantern for the Sea",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "A Lantern for the Sea",
+            "address": "a-lantern-for-the-sea"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Dive there for the chest at the bottom, too.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "North of the pool, there is a narrow gap with another chest behind it, and you need Agility 8 or the Survivalist trait to squeeze through.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from Sinang Hollow.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -3091.7,
+        "y": 52.5,
+        "z": 3846.1
+      },
+      "there": {
+        "map": "interior",
+        "x": -3144.9,
+        "y": 19.6,
+        "z": 3995.1
+      },
+      "out": {
+        "door": "Moon Kissed Entryway",
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "appears",
+            "text": "Only there from 20:00 to 4:00.",
+            "short": "20:00 to 4:00",
+            "hours": "20:00 to 4:00",
+            "share": null
+          }
+        ]
+      },
+      "in": {
+        "door": "Moon Kissed Entryway",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -3155.3,
+        "y": 61.4,
+        "z": 3869.1
+      },
+      "there": {
+        "map": "world",
+        "x": -274.4,
+        "y": 42.3,
+        "z": -974.2
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Bubbledew Cavern",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Alpha Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3201.4,
+          "y": 21.3,
+          "z": 3747.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    },
+    {
+      "name": "Coratiba",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3163.4,
+          "y": 62.8,
+          "z": 3796.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 11 m above the paths there.",
+          "short": "about 11 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 11,
+          "to": 11
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Coratiba",
+        "address": "coratiba"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3094.5,
+          "y": 52.2,
+          "z": 3836.9
+        },
+        {
+          "map": "interior",
+          "x": -3091.8,
+          "y": 52.7,
+          "z": 3842.3
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 4, 60 health",
+        "Level 4, 85 health"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": null,
+      "count": 8,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3238,
+          "y": 23,
+          "z": 3792.2
+        },
+        {
+          "map": "interior",
+          "x": -3245.4,
+          "y": 23,
+          "z": 3780.9
+        },
+        {
+          "map": "interior",
+          "x": -3136.7,
+          "y": 37.9,
+          "z": 3803.2
+        },
+        {
+          "map": "interior",
+          "x": -3145.6,
+          "y": 39.7,
+          "z": 3801.3
+        },
+        {
+          "map": "interior",
+          "x": -3249.3,
+          "y": 23,
+          "z": 3792.9
+        },
+        {
+          "map": "interior",
+          "x": -3240.4,
+          "y": 23,
+          "z": 3785.6
+        },
+        {
+          "map": "interior",
+          "x": -3138,
+          "y": 39.3,
+          "z": 3818.8
+        },
+        {
+          "map": "interior",
+          "x": -3149.7,
+          "y": 39,
+          "z": 3821.2
+        }
+      ],
+      "conditions": [],
+      "most": 8,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3180.3,
+          "y": 60.1,
+          "z": 3835.6
+        },
+        {
+          "map": "interior",
+          "x": -3177.8,
+          "y": 60,
+          "z": 3835.2
+        },
+        {
+          "map": "interior",
+          "x": -3178,
+          "y": 60.3,
+          "z": 3837.7
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3194.2,
+          "y": 21.3,
+          "z": 3733.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    },
+    {
+      "name": "Niko",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3209.6,
+          "y": 29.7,
+          "z": 3792.2
+        },
+        {
+          "map": "interior",
+          "x": -3142.1,
+          "y": 57.7,
+          "z": 3845.1
+        },
+        {
+          "map": "interior",
+          "x": -3212.7,
+          "y": 29.7,
+          "z": 3785.3
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Niko",
+        "address": "niko"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    },
+    {
+      "name": "Treasured Ogobi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3155,
+          "y": 18.4,
+          "z": 3746.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Treasured Ogobi",
+        "address": "treasured-ogobi"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Amulet of The Delver",
+        "address": "amulet-of-the-delver"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3208.6,
+          "y": 20.5,
+          "z": 3733.4
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scrap Leather Backpack",
+        "address": "scrap-leather-backpack"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 200,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3233.6,
+          "y": 19.9,
+          "z": 3754.6
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Dig Attack",
+        "address": "slate-of-dig-attack"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 20,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Forceful Tide Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Chestplate",
+        "address": "yanaki-hide-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Glowing Cave Jellyfish",
+        "address": "glowing-cave-jellyfish"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3235.6,
+          "y": 19.3,
+          "z": 3748.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "A Lantern for the Sea"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"A Lantern for the Sea\".",
+          "short": "Quest: A Lantern for the Sea",
+          "moment": null,
+          "during": "A Lantern for the Sea"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3228,
+          "y": 19.6,
+          "z": 3753
+        },
+        {
+          "map": "interior",
+          "x": -3243.4,
+          "y": 23,
+          "z": 3779.2
+        },
+        {
+          "map": "interior",
+          "x": -3138.2,
+          "y": 39.8,
+          "z": 3822.3
+        },
+        {
+          "map": "interior",
+          "x": -3168.3,
+          "y": 18,
+          "z": 3751.6
+        },
+        {
+          "map": "interior",
+          "x": -3176.4,
+          "y": 32.1,
+          "z": 3806.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3194.9,
+          "y": 21.5,
+          "z": 3754.8
+        },
+        {
+          "map": "interior",
+          "x": -3174.2,
+          "y": 59.9,
+          "z": 3834.5
+        },
+        {
+          "map": "interior",
+          "x": -3192.7,
+          "y": 21.6,
+          "z": 3739.4
+        },
+        {
+          "map": "interior",
+          "x": -3205.3,
+          "y": 30.1,
+          "z": 3797.2
+        },
+        {
+          "map": "interior",
+          "x": -3152.5,
+          "y": 18.5,
+          "z": 3819.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen",
+        "address": "pearl-lichen"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 8,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3162.6,
+          "y": 18.2,
+          "z": 3820.5
+        },
+        {
+          "map": "interior",
+          "x": -3169.4,
+          "y": 18.3,
+          "z": 3806
+        },
+        {
+          "map": "interior",
+          "x": -3171.1,
+          "y": 18.2,
+          "z": 3793.2
+        },
+        {
+          "map": "interior",
+          "x": -3163.9,
+          "y": 18.4,
+          "z": 3743.5
+        },
+        {
+          "map": "interior",
+          "x": -3242.5,
+          "y": 19.2,
+          "z": 3737.4
+        },
+        {
+          "map": "interior",
+          "x": -3157.1,
+          "y": 18.4,
+          "z": 3741.5
+        },
+        {
+          "map": "interior",
+          "x": -3149.6,
+          "y": 18.2,
+          "z": 3785.1
+        },
+        {
+          "map": "interior",
+          "x": -3239.4,
+          "y": 19.1,
+          "z": 3752
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sargitsu Jelly",
+        "address": "sargitsu-jelly"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3183,
+          "y": 60.8,
+          "z": 3844.7
+        },
+        {
+          "map": "interior",
+          "x": -3249.7,
+          "y": 23.2,
+          "z": 3794.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 6 days.",
+          "short": "Back after 6 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3230.1,
+          "y": 17.5,
+          "z": 3742.5
+        },
+        {
+          "map": "interior",
+          "x": -3153.2,
+          "y": 16.7,
+          "z": 3777.8
+        },
+        {
+          "map": "interior",
+          "x": -3240.8,
+          "y": 15.7,
+          "z": 3740.4
+        },
+        {
+          "map": "interior",
+          "x": -3159.9,
+          "y": 16.9,
+          "z": 3771.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Buried Cache",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3205.5,
+          "y": 29.8,
+          "z": 3786.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 7,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3244.4,
+          "y": 23.2,
+          "z": 3788.7
+        },
+        {
+          "map": "interior",
+          "x": -3161,
+          "y": 62.5,
+          "z": 3790.8
+        },
+        {
+          "map": "interior",
+          "x": -3172.5,
+          "y": 31.9,
+          "z": 3835.6
+        },
+        {
+          "map": "interior",
+          "x": -3201.4,
+          "y": 21.2,
+          "z": 3732
+        },
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        },
+        {
+          "map": "interior",
+          "x": -3177,
+          "y": 16.3,
+          "z": 3799.4
+        },
+        {
+          "map": "interior",
+          "x": -3127.1,
+          "y": 65.5,
+          "z": 3784.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3097.9,
+          "y": 52.4,
+          "z": 3835.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Easy).",
+          "short": "Locked (Easy)",
+          "of": "itself",
+          "where": "Locked (Easy)",
+          "opens": "You need a lockpick (Easy).",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 8,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3173.4,
+          "y": 32.3,
+          "z": 3806.6
+        },
+        {
+          "map": "interior",
+          "x": -3132.2,
+          "y": 56.5,
+          "z": 3840.4
+        },
+        {
+          "map": "interior",
+          "x": -3172.6,
+          "y": 32.2,
+          "z": 3806.1
+        },
+        {
+          "map": "interior",
+          "x": -3233.9,
+          "y": 20.2,
+          "z": 3755.4
+        },
+        {
+          "map": "interior",
+          "x": -3172.6,
+          "y": 32.3,
+          "z": 3806.7
+        },
+        {
+          "map": "interior",
+          "x": -3185.2,
+          "y": 60.6,
+          "z": 3843.2
+        },
+        {
+          "map": "interior",
+          "x": -3184.2,
+          "y": 60.6,
+          "z": 3843.8
+        },
+        {
+          "map": "interior",
+          "x": -3234.4,
+          "y": 20,
+          "z": 3754.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Grave marker",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3150.5,
+          "y": 19.6,
+          "z": 3995.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

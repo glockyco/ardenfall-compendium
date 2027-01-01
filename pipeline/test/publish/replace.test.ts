@@ -8,7 +8,7 @@ let above: string;
 let output: string;
 const put = (folder: string, name: string, text: string) => Bun.write(join(folder, name), text);
 const held = async () => (await readdir(output, { recursive: true })).sort();
-const release = { game: "demo" };
+const release = { version: "1.0" };
 
 beforeEach(async () => {
   above = await mkdtemp(join(tmpdir(), "replace-"));

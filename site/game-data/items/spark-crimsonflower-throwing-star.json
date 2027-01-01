@@ -1,0 +1,107 @@
+{
+  "kind": "item",
+  "address": "spark-crimsonflower-throwing-star",
+  "name": "Spark Crimsonflower Throwing Star",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Throwing weapon",
+  "icon": null,
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Spark Crimsonflower Throwing Star",
+      "label": null,
+      "icon": null,
+      "facts": {
+        "description": null,
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 60,
+        "weight": 0,
+        "damage": 19,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": "Shock",
+            "text": "Applies 2.5 Shock Damage and reduces Stamina by 0.8 over 0.5 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    6
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    -0.5556,
+                    3.3333
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Shock"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

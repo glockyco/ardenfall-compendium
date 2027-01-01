@@ -2,25 +2,23 @@
   import { onMount } from "svelte";
   import { character } from "#lib/build.ts";
   import { ruleUrl } from "./statlinks.ts";
-  import { isUsableWithout, shareFor, statsOf, valueOf } from "./character/learned.svelte.ts";
+  import { shareFor, statsOf, valueOf } from "./character/learned.svelte.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Jumps from "./Jumps.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
   import { linked } from "./links.ts";
   import ListCount from "./ListCount.svelte";
-  import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
-  import Rows from "./Rows.svelte";
   import type { School, SpellRow } from "./spells.server.ts";
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
   import Title from "./Title.svelte";
-  import { effectOf, scaleOf, sentenceFor, summonedBy } from "./versions.ts";
+  import { effectOf, scaleOf, summonedBy } from "./versions.ts";
   import { NO_WAY } from "./words.ts";
 
-  const { schools, first }: { schools: readonly School[]; first: readonly SpellRow[] } = $props();
+  const { schools }: { schools: readonly School[] } = $props();
   /** Whether the list shows what nobody can get, too. */
   let isAll = $state(false);
   let isReady = $state(false);
@@ -35,12 +33,6 @@
       }))
       .filter(({ spells }) => spells.length > 0),
   );
-  const parts = $derived([
-    ...(first.length > 0 ? [{ id: "first", title: "Your first spell" }] : []),
-    ...shown,
-  ]);
-  /** A stave casts two spells, and stands once. */
-  const things = $derived([...Map.groupBy(first, ({ tool }) => tool.href).values()]);
   const stats = $derived(statsOf(shown.flatMap(({ spells }) => spells.flatMap(({ casts }) => scaleOf(casts) ?? [])))); // prettier-ignore
 
   const columns = [
@@ -49,12 +41,6 @@
     { label: "Needs" },
     { label: "Where to get it", isText: true },
   ];
-  const needsOf = ({ skill, school, casts }: SpellRow) => {
-    const scale = scaleOf(casts);
-    return skill === null || !scale
-      ? "You don't need any skill for it."
-      : `You need ${school} ${skill}${isUsableWithout(scale) ? " for its full effect" : ""}.`;
-  };
   /** What the character has of a skill that is too low. Some spells work the same at every skill, but still ask for one. */
   const lackingIn = (school: string | null, skill: number | null) => {
     const own = character.stats.find(({ name }) => name === school);
@@ -83,10 +69,10 @@
       isFaint: !isObtainable,
       cells: [
         { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
-        `${mana.spent}`,
+        `${mana}`,
         { text: skill === null ? "No skill" : `${skill}`, note: lacks, isLack: lacks !== null },
         isObtainable
-          ? { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way], note: more }
+          ? { text: [{ text: tool.short, href: tool.href }, { text: ": " }, ...way], note: more }
           : `${NO_WAY}.`,
       ],
     };
@@ -104,31 +90,9 @@
   />
 {/snippet}
 
-<Page {parts} isHeld hasJumps={false}>
+<Page parts={shown} isHeld hasJumps={false}>
   <Title name="Spells" />
-  <Jumps {parts} />
-  {#if things.length > 0}
-    <Part id="first" title="Your first spell">
-      <Rows>
-        {#each things as own (own[0]!.tool.href)}
-          {@const { tool, way } = own[0]!}
-          <ListRow
-            name={tool.name}
-            href={tool.href}
-            look={tool.look ?? ""}
-            lines={[
-              ...own.map(({ name, href, casts, line }) => [
-                { text: name, href },
-                { text: ": " },
-                ...linked(sentenceFor(casts, line, shareFor), summonedBy(casts)),
-              ]),
-              [...way, { text: `. ${needsOf(own[0]!)}` }],
-            ]}
-          />
-        {/each}
-      </Rows>
-    </Part>
-  {/if}
+  <Jumps parts={shown} />
   <More title="Casting spells">
     <ul>
       <li>

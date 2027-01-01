@@ -1,0 +1,1587 @@
+{
+  "kind": "place",
+  "address": "hakiya-wazumo-plantation",
+  "name": "Hakiya Wazumo Plantation",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Hakiya Wazumo Plantation is northwest of Ishgana in the Plains of Gan.",
+  "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
+  "about": [
+    {
+      "mark": null,
+      "text": "Worm Warden Hakiya keeps large worms called Wazumo in pits here and sells their silk.",
+      "links": [
+        {
+          "text": "Worm Warden Hakiya",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Worm Warden Hakiya",
+            "address": "worm-warden-hakiya"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Wazumo",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Wazumo",
+            "address": "wazumo"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Bone Charmers work for him as slaves, and Bondservant Piya says that he beats her.",
+      "links": [
+        {
+          "text": "Bondservant Piya",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Bondservant Piya",
+            "address": "bondservant-piya"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "One of the worms refuses to eat, and in \"Cure the Wazumo\" you look for a remedy.",
+      "links": [
+        {
+          "text": "Cure the Wazumo",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Cure the Wazumo",
+            "address": "cure-the-wazumo"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "On the hill in the west is a camp of people who worship these animals and call what he does torture.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -493.6,
+    "y": 45.2,
+    "z": -99.4
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "who": "Stranger",
+      "page": null,
+      "spot": {
+        "map": "world",
+        "x": -376.5,
+        "y": 38.4,
+        "z": -626.5
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -281.2,
+        "y": 44.5,
+        "z": -438.4
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -248.1,
+        "y": 44.6,
+        "z": -429.6
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "who": "Traveler Ise",
+      "page": {
+        "kind": "person",
+        "name": "Traveler Ise",
+        "address": "traveler-ise"
+      },
+      "spot": {
+        "map": "world",
+        "x": -132.8,
+        "y": 43.4,
+        "z": -348.4
+      },
+      "price": 70,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": null
+    }
+  ],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": -483.9,
+          "y": 45.3,
+          "z": -98.7
+        },
+        {
+          "map": "world",
+          "x": -479.9,
+          "y": 49.3,
+          "z": -98.7
+        },
+        {
+          "map": "world",
+          "x": -573.5,
+          "y": 48.5,
+          "z": -131.1
+        },
+        {
+          "map": "world",
+          "x": -569.9,
+          "y": 48.5,
+          "z": -120.6
+        },
+        {
+          "map": "world",
+          "x": -578.8,
+          "y": 54.5,
+          "z": -100.9
+        },
+        {
+          "map": "world",
+          "x": -495,
+          "y": 45.3,
+          "z": -112.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Bondservant Piya",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -572.6,
+          "y": 48.7,
+          "z": -121.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bondservant Piya",
+        "address": "bondservant-piya"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Bone Charmer Bondservant",
+      "where": null,
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": -574.7,
+          "y": 48.5,
+          "z": -133.7
+        },
+        {
+          "map": "world",
+          "x": -575.7,
+          "y": 48.5,
+          "z": -131.8
+        },
+        {
+          "map": "world",
+          "x": -581.5,
+          "y": 54.5,
+          "z": -102.3
+        },
+        {
+          "map": "world",
+          "x": -571.6,
+          "y": 48.5,
+          "z": -119.3
+        },
+        {
+          "map": "world",
+          "x": -581.7,
+          "y": 54.5,
+          "z": -100.6
+        }
+      ],
+      "conditions": [],
+      "most": 5,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer Bondservant",
+        "address": "bone-charmer-bondservant"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Karu Elf",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -477.5,
+          "y": 45.4,
+          "z": -97.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Karu Elf",
+        "address": "karu-elf"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Worm Maiden Hakiya",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -476.3,
+          "y": 45.4,
+          "z": -105.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Worm Maiden Hakiya",
+        "address": "worm-maiden-hakiya"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Worm Warden Hakiya",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -482,
+          "y": 45.4,
+          "z": -101.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Worm Warden Hakiya",
+        "address": "worm-warden-hakiya"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Keeper of Wazishi",
+      "where": "Northwest of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -588.4,
+          "y": 62.1,
+          "z": -49.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Keeper of Wazishi",
+        "address": "keeper-of-wazishi"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Pilgrim",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Pilgrim",
+        "address": "pilgrim"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Ryu Yoshiaki",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -467.7,
+          "y": 42.3,
+          "z": -150.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Ryu Yoshiaki",
+        "address": "ryu-yoshiaki"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 10, up to 12 damage",
+        "Level 10, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 10, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Nobleman",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Stranger",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Arakasha Otsoboro)",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Tsubaki Otsoboro)",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Wazumo Worshipper",
+      "where": "Northwest of the Hakiya Wazumo Plantation",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -564.8,
+          "y": 62,
+          "z": -63.3
+        },
+        {
+          "map": "world",
+          "x": -563.6,
+          "y": 62,
+          "z": -62.1
+        },
+        {
+          "map": "world",
+          "x": -586.6,
+          "y": 62,
+          "z": -44
+        },
+        {
+          "map": "world",
+          "x": -584.3,
+          "y": 62,
+          "z": -45.8
+        }
+      ],
+      "conditions": [],
+      "most": 4,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Wazumo Worshipper",
+        "address": "wazumo-worshipper"
+      },
+      "forms": [
+        "Level 1, 100 health",
+        "Level 1, 250 health"
+      ]
+    },
+    {
+      "name": "Wazumo Worshipper",
+      "where": "West of the Hakiya Wazumo Plantation",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -611.6,
+          "y": 62,
+          "z": -71.8
+        },
+        {
+          "map": "world",
+          "x": -605.8,
+          "y": 62,
+          "z": -80.1
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Wazumo Worshipper",
+        "address": "wazumo-worshipper"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Sick Wazumo",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -539.2,
+          "y": 37.1,
+          "z": -109.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Sick Wazumo",
+        "address": "sick-wazumo"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -492.3,
+          "y": 44.5,
+          "z": -86.9
+        },
+        {
+          "map": "world",
+          "x": -494,
+          "y": 44.4,
+          "z": -88.6
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Tamed Wazumo",
+      "where": null,
+      "count": 7,
+      "spots": [
+        {
+          "map": "world",
+          "x": -518,
+          "y": 37.5,
+          "z": -70.7
+        },
+        {
+          "map": "world",
+          "x": -512.9,
+          "y": 38.1,
+          "z": -75.9
+        },
+        {
+          "map": "world",
+          "x": -524.3,
+          "y": 37.5,
+          "z": -92.9
+        },
+        {
+          "map": "world",
+          "x": -523,
+          "y": 37.1,
+          "z": -85.6
+        },
+        {
+          "map": "world",
+          "x": -531.7,
+          "y": 37.7,
+          "z": -89.5
+        },
+        {
+          "map": "world",
+          "x": -512.3,
+          "y": 38.1,
+          "z": -70.2
+        },
+        {
+          "map": "world",
+          "x": -514.6,
+          "y": 37.1,
+          "z": -87.7
+        }
+      ],
+      "conditions": [],
+      "most": 7,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tamed Wazumo",
+        "address": "tamed-wazumo"
+      },
+      "forms": [
+        "Level 10, 130 health"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Tamed Wazumo",
+      "where": "West of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -585,
+          "y": 62,
+          "z": -63.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tamed Wazumo",
+        "address": "tamed-wazumo"
+      },
+      "forms": [
+        "Level 10, 286 health"
+      ]
+    },
+    {
+      "name": "Tamed Wazumo",
+      "where": "Northwest of the Hakiya Wazumo Plantation",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -583.2,
+          "y": 62,
+          "z": -53.5
+        },
+        {
+          "map": "world",
+          "x": -590.1,
+          "y": 62,
+          "z": -56.3
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tamed Wazumo",
+        "address": "tamed-wazumo"
+      },
+      "forms": [
+        "Level 10, 286 health"
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "quest": "Cure the Wazumo",
+      "from": "Worm Warden Hakiya",
+      "page": {
+        "kind": "person",
+        "name": "Worm Warden Hakiya",
+        "address": "worm-warden-hakiya"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -482,
+          "y": 45.4,
+          "z": -101.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [
+    {
+      "merchant": "Merchant",
+      "page": null,
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "merchant": "Sazziad Nobleman",
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "where": "Southeast of the Hakiya Wazumo Plantation",
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "The Worm of the World",
+        "address": "the-worm-of-the-world"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": "Northwest of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -592.9,
+          "y": 63.4,
+          "z": -44.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Summon Wazumo",
+        "address": "slate-of-summon-wazumo"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "kind": "person",
+      "from": "Keeper of Wazishi",
+      "where": "Northwest of the Hakiya Wazumo Plantation",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -588.4,
+          "y": 62.1,
+          "z": -49.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "the Keeper of Wazishi",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dagger of the Waking Worm",
+        "address": "dagger-of-the-waking-worm"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "kind": "person",
+      "from": "Wazumo Worshipper",
+      "where": "West of the Hakiya Wazumo Plantation",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -611.6,
+          "y": 62,
+          "z": -71.8
+        },
+        {
+          "map": "world",
+          "x": -605.8,
+          "y": 62,
+          "z": -80.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Wazumo Worshipper",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 2,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": -468.8,
+          "y": 45.3,
+          "z": -94.7
+        },
+        {
+          "map": "world",
+          "x": -474.7,
+          "y": 45.3,
+          "z": -106.8
+        },
+        {
+          "map": "world",
+          "x": -473.6,
+          "y": 45.3,
+          "z": -106.8
+        },
+        {
+          "map": "world",
+          "x": -501.5,
+          "y": 45.3,
+          "z": -119.2
+        },
+        {
+          "map": "world",
+          "x": -501.2,
+          "y": 45.3,
+          "z": -120.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -473.6,
+          "y": 50.6,
+          "z": -101.2
+        },
+        {
+          "map": "world",
+          "x": -472.6,
+          "y": 51.1,
+          "z": -101.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -472.3,
+          "y": 50,
+          "z": -101.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard).",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

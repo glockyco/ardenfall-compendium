@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, isDemo, titled } from "#lib/build.ts";
+  import { game, titled } from "#lib/build.ts";
   import CastList from "#lib/full/CastList.svelte";
   import Opening from "#lib/full/Opening.svelte";
 
@@ -20,7 +20,5 @@
   noun={["person", "people"]}
   isRows
 >
-  {#if !isDemo}
-    <Opening><p>Many of them belong to a <a href="/factions">faction</a>.</p></Opening>
-  {/if}
+  <Opening><p>Many of them belong to a <a href="/factions">faction</a>.</p></Opening>
 </CastList>

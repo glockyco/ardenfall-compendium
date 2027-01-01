@@ -1,6 +1,6 @@
 import type { ItemDocument } from "../../../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../../../pipeline/src/publish/numbers.ts";
-import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
+import { lookOf, madeBy, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
 import { aboutVersions } from "#lib/full/itemabout.server.ts";
@@ -12,12 +12,9 @@ import { onlyInFiles, peopleNamed, unobtainable, wayTo } from "#lib/full/named.s
 import type { Look } from "#lib/full/photos.ts";
 import { isRelated } from "#lib/full/reading.ts";
 import { stepsThatGet } from "#lib/full/questguides.server.ts";
-import { reachOf } from "#lib/full/reach.server.ts";
 import { castersOf } from "#lib/full/spells.server.ts";
 import { easiestVersion, money } from "#lib/full/sources.ts";
 import { usesOf } from "#lib/full/uses.server.ts";
-import { fightingWith } from "#lib/full/weapons.server.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
 
 import { loreRead } from "#lib/full/lore.server.ts";
 
@@ -52,18 +49,13 @@ export function load({ params: { address } }: { params: { address: string } }) {
     if ("address" in value && typeof value.address === "string") linked.add(value.address);
     for (const [key, part] of Object.entries(value)) if (!elsewhere.has(key)) collect(part);
   };
-  // What a player needs for the flight says how to fly itself.
-  const isTold = uses.rows.some(({ href }) => href === islandsPath);
   const versions = item.versions.map((version, at) => ({
     name: version.name,
     book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
     raises: version.facts.book?.raises ?? null,
     teaches: version.facts.teaches,
     recipes: recipesOf(version),
-    sources: {
-      ...sourcesOf(version, at, uses.rows, item.type === "Money"),
-      ...(isTold ? { flight: undefined } : {}),
-    },
+    sources: sourcesOf(version, at, uses.rows, item.type === "Money"),
   }));
   collect([versions, item.uses.ingredientOf]);
   const looks: Record<string, Look> = {};
@@ -78,6 +70,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       tool.address === address && summons?.page ? [summons.page.name] : [],
     ),
   );
+  const look = lookOf(address);
   // The one that lists and the search name.
   const start = easiestVersion(item);
   return {
@@ -89,21 +82,15 @@ export function load({ params: { address } }: { params: { address: string } }) {
       way: item.easiest?.text,
       /** What search engines show when nobody knows where to get it. */
       worth: worthOf(item.versions[0]!.facts.value),
-      icon: item.icon,
+      /** What stands for it without a picture of its own, as in every list. */
+      icon: typeof look === "string" ? look : undefined,
       uses,
       steps: stepsThatGet(address),
       ingredientOf: item.uses.ingredientOf,
       unobtainable: item.obtainable ? null : unobtainable("this", item.whyNot),
       leftOut: onlyInFiles(item.onlyInFiles, "version", "versions"),
       about: aboutVersions(item),
-      fighting: fightingWith(address),
       rivals: item.obtainable ? rivalsOf(item) : null,
-      reach: reachOf(
-        item.versions.map(({ name, facts }) => ({
-          name,
-          texts: facts.effects.map(({ text }) => text),
-        })),
-      ),
       casters: castersOf(item),
       versions,
       related: relatedTo(item),
@@ -111,7 +98,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     },
     first: start ? item.versions.indexOf(start) : 0,
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
-    render: pictureOf(address),
+    render: pictureOf(address) ?? pictureOf(madeBy(item)),
     looks,
     /** Those of its enchantments that the page about them has. It leaves out what only the files have. */
     enchantments: item.versions

@@ -1,0 +1,1692 @@
+{
+  "kind": "person",
+  "address": "bone-charmer",
+  "name": "Bone Charmer",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Adventurer's Camp",
+        "address": "adventurers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -504.1,
+          "y": 46.3,
+          "z": -704.5
+        },
+        {
+          "map": "world",
+          "x": -510.3,
+          "y": 46.3,
+          "z": -698.7
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 6
+      },
+      "forms": [
+        "Level 1, 109 health",
+        "Level 6, up to 10 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -221.8,
+          "y": 57.9,
+          "z": -813.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1, 109 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -537.8,
+          "y": 37.7,
+          "z": -270.3
+        },
+        {
+          "map": "world",
+          "x": -540.3,
+          "y": 37.3,
+          "z": -261.2
+        },
+        {
+          "map": "world",
+          "x": -538.3,
+          "y": 37.4,
+          "z": -262.8
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1, 187 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Adventurer's Camp",
+        "address": "adventurers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -505.1,
+          "y": 46.3,
+          "z": -717.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, up to 8 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -552.9,
+          "y": 52.3,
+          "z": -408.3
+        },
+        {
+          "map": "world",
+          "x": -545.9,
+          "y": 52.3,
+          "z": -406.5
+        },
+        {
+          "map": "world",
+          "x": -543.7,
+          "y": 52.3,
+          "z": -407.8
+        },
+        {
+          "map": "world",
+          "x": -553.2,
+          "y": 52.3,
+          "z": -401.3
+        },
+        {
+          "map": "world",
+          "x": -563.3,
+          "y": 57,
+          "z": -388.9
+        }
+      ],
+      "count": 5,
+      "most": 5,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 156 health, up to 10 damage",
+        "Level 7, 156 health, up to 9 damage",
+        "Level 7, 187 health, up to 11 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 39.5,
+          "y": 62.7,
+          "z": -404.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, 187 health, up to 10 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 92.4,
+          "y": 44.1,
+          "z": -347.9
+        },
+        {
+          "map": "world",
+          "x": 76,
+          "y": 44.1,
+          "z": -358.6
+        },
+        {
+          "map": "world",
+          "x": 93.4,
+          "y": 44.1,
+          "z": -351.9
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, 187 health, up to 10 damage",
+        "Level 9, 187 health, up to 11 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Falanas-Maro Settlement",
+        "address": "falanas-maro-settlement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -79.9,
+          "y": 60.4,
+          "z": -11.1
+        },
+        {
+          "map": "world",
+          "x": -78.8,
+          "y": 60.2,
+          "z": -6.4
+        },
+        {
+          "map": "world",
+          "x": -81,
+          "y": 60.2,
+          "z": -10.4
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, 187 health, up to 9 damage",
+        "Level 9, 203 health, up to 10 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1, 109 health",
+      "name": "Bone Charmer",
+      "level": 1,
+      "health": 109,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 8,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 1, 187 health",
+      "name": "Bone Charmer",
+      "level": 1,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 6, up to 10 damage",
+      "name": "Bone Charmer",
+      "level": 6,
+      "health": 109,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 6, up to 8 damage",
+      "name": "Bone Charmer",
+      "level": 6,
+      "health": 109,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 8,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 156 health, up to 9 damage",
+      "name": "Bone Charmer",
+      "level": 7,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 156 health, up to 10 damage",
+      "name": "Bone Charmer",
+      "level": 7,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 187 health, up to 11 damage",
+      "name": "Bone Charmer",
+      "level": 7,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, 187 health, up to 9 damage",
+      "name": "Bone Charmer",
+      "level": 9,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, 187 health, up to 10 damage",
+      "name": "Bone Charmer",
+      "level": 9,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, 187 health, up to 11 damage",
+      "name": "Bone Charmer",
+      "level": 9,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, 203 health, up to 10 damage",
+      "name": "Bone Charmer",
+      "level": 9,
+      "health": 203,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Yanaki Graveyard",
+      "address": "yanaki-graveyard"
+    },
+    "quests": [
+      "Horn in one's side"
+    ],
+    "tells": [],
+    "first": "There are 19 Bone Charmers",
+    "others": [
+      "You meet them northeast and east of Adventurer's Camp, southwest of the Tsubaki Hold of Administrative Enforcement and in 5 other places.",
+      "One of them, southwest of the Tsubaki Hold of Administrative Enforcement, starts the quest \"Horn in one's side\"."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Horn in one's side",
+      "conditions": []
+    }
+  ],
+  "fight": {
+    "level": {
+      "from": 7,
+      "to": 9
+    },
+    "health": {
+      "from": 156,
+      "to": 187
+    },
+    "hit": 15
+  },
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Stave of Greater Bone Shard",
+        "address": "stave-of-bone-shard"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Bone Shard",
+        "address": "stave-of-bone-shard"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Boots",
+        "address": "maromaset-boots"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Boots",
+        "address": "maromaset-boots"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Boots",
+        "address": "maromaset-boots"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Bone Shard",
+        "address": "stave-of-bone-shard"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "A Bone Charmer carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Gloves",
+        "address": "maromaset-gloves"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Gloves",
+        "address": "maromaset-gloves"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Gloves",
+        "address": "maromaset-gloves"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Spine's Reckoning",
+        "address": "slate-of-spines-reckoning"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Cuirass",
+        "address": "maromaset-cuirass"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Cuirass",
+        "address": "maromaset-cuirass"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Cuirass",
+        "address": "maromaset-cuirass"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Hood",
+        "address": "maromaset-hood"
+      },
+      "version": "Light Armor 10, less physical armor",
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "A Bone Charmer wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Hood",
+        "address": "maromaset-hood"
+      },
+      "version": "Light Armor 10, more physical armor",
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "A Bone Charmer wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Hood",
+        "address": "maromaset-hood"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Hood",
+        "address": "maromaset-hood"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Pants",
+        "address": "maromaset-pants"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Pants",
+        "address": "maromaset-pants"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Pants",
+        "address": "maromaset-pants"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Spine's Reckoning",
+        "address": "slate-of-spines-reckoning"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Dagger",
+        "address": "bone-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "A Bone Charmer carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Dagger",
+        "address": "bone-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "kill",
+          "text": "A Bone Charmer carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Bone Charmer",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "Horn in one's side",
+      "stages": [
+        "before",
+        "during"
+      ]
+    },
+    {
+      "quest": "A Bone to Pick",
+      "stages": [
+        "before"
+      ]
+    }
+  ],
+  "voice": null,
+  "talks": [],
+  "day": null,
+  "home": null,
+  "closed": []
+}

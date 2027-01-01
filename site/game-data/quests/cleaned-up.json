@@ -1,0 +1,997 @@
+{
+  "kind": "quest",
+  "address": "cleaned-up",
+  "name": "Cleaned Up",
+  "opening": "Flamemaker Hidari starts this quest in Ishgana.",
+  "about": "Hidari is going on a date, and wants to look his best. He's asked me to find a way to improve his appearance. Getting him cleaned up may help.",
+  "starts": [
+    {
+      "name": "Flamemaker Hidari",
+      "page": {
+        "kind": "person",
+        "name": "Flamemaker Hidari",
+        "address": "flamemaker-hidari"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Do the step \"Rescue the hostage Wind Wizards from the Blood Mages\" of the quest \"Where the Wind Blows\" first.",
+      "quest": {
+        "name": "Where the Wind Blows",
+        "address": "where-the-wind-blows"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "reach",
+        "isForSome": false
+      }
+    }
+  ],
+  "closes": [
+    {
+      "text": "If Flamemaker Hidari or Mechanist Shunisa dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Flamemaker Hidari",
+          "address": "flamemaker-hidari"
+        },
+        {
+          "kind": "person",
+          "name": "Mechanist Shunisa",
+          "address": "mechanist-shunisa"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Ask Shunisa what she thinks of Hidari",
+      "optional": true,
+      "journal": [],
+      "people": [
+        {
+          "name": "Mechanist Shunisa",
+          "page": {
+            "kind": "person",
+            "name": "Mechanist Shunisa",
+            "address": "mechanist-shunisa"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -301.8,
+          "y": 52.2,
+          "z": -494.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Help find a way to improve Hidari's image",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Flamemaker Hidari",
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [
+        {
+          "item": {
+            "name": "Soap",
+            "address": "soap"
+          },
+          "count": 1,
+          "way": "You can find it at the Nasuke Homestead.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [
+        {
+          "title": "Tell Hidari what Shunisa thinks of him",
+          "optional": false,
+          "journal": [],
+          "people": [
+            {
+              "name": "Flamemaker Hidari",
+              "page": {
+                "kind": "person",
+                "name": "Flamemaker Hidari",
+                "address": "flamemaker-hidari"
+              },
+              "count": 1,
+              "part": "talk"
+            }
+          ],
+          "items": [],
+          "place": {
+            "kind": "place",
+            "name": "Ishgana",
+            "address": "ishgana"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -281.4,
+              "y": 47.9,
+              "z": -462.5
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": "Do step 1 first.",
+          "hints": [
+            {
+              "text": "The journal then ends with \"Hidari's date went wonderfully! Turns out Shunisa likes him just the way he is.\"",
+              "quest": null,
+              "pages": [],
+              "about": null
+            }
+          ]
+        }
+      ],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "It's also enough if Flamemaker Hidari gets the effect Wet, for example if you throw a Potion of Raincloud.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Flamemaker Hidari",
+              "address": "flamemaker-hidari"
+            }
+          ],
+          "about": null
+        },
+        {
+          "text": "The journal then ends with \"Hidari's date went well after all - though it turns out Shunisa liked him better covered in soot. All that scrubbing, for nothing.\"",
+          "quest": null,
+          "pages": [],
+          "about": null
+        }
+      ]
+    },
+    {
+      "title": "See Hidari through his date",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Flamemaker Hidari",
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -307,
+          "y": 82.1,
+          "z": -496
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Speak to Hidari",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Flamemaker Hidari",
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "Dazzling Star",
+      "item": {
+        "name": "Dazzling Star",
+        "address": "dazzling-star"
+      },
+      "standing": null
+    },
+    {
+      "text": "+30 reputation with Ishgana Wind Wizards",
+      "item": null,
+      "standing": {
+        "faction": "Ishgana Wind Wizards",
+        "by": 30
+      }
+    },
+    {
+      "text": "+50 reputation with Flamemaker Hidari",
+      "item": null,
+      "standing": {
+        "faction": "Flamemaker Hidari",
+        "by": 50
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Get Flamemaker Hidari ready for his date with Mechanist Shunisa.",
+        "links": [
+          {
+            "text": "Flamemaker Hidari",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Flamemaker Hidari",
+              "address": "flamemaker-hidari"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Mechanist Shunisa",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Mechanist Shunisa",
+              "address": "mechanist-shunisa"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Flamemaker Hidari in Ishgana, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Flamemaker Hidari",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Flamemaker Hidari",
+                "address": "flamemaker-hidari"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Unlocked by",
+        "value": {
+          "mark": null,
+          "text": "The rescue in \"Where the Wind Blows\"",
+          "links": [
+            {
+              "text": "Where the Wind Blows",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Where the Wind Blows",
+                "address": "where-the-wind-blows"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "hidari-washes",
+        "name": "Hidari washes",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Soap or a Potion of Raincloud",
+              "links": [
+                {
+                  "text": "Soap",
+                  "item": {
+                    "name": "Soap",
+                    "address": "soap"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                },
+                {
+                  "text": "Potion of Raincloud",
+                  "item": {
+                    "name": "Potion of Raincloud",
+                    "address": "potion-of-raincloud"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "hidari-stays-as-he-is",
+        "name": "Hidari stays as he is",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "A talk with Shunisa first",
+              "links": [
+                {
+                  "text": "Shunisa",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Mechanist Shunisa",
+                    "address": "mechanist-shunisa"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "The date goes well in both endings, although Shunisa likes Hidari better covered in soot.",
+        "links": [
+          {
+            "text": "Shunisa",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Mechanist Shunisa",
+              "address": "mechanist-shunisa"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Hidari",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Flamemaker Hidari",
+              "address": "flamemaker-hidari"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "You always get 100 XP, a Dazzling Star,",
+        "links": [
+          {
+            "text": "Dazzling Star",
+            "item": {
+              "name": "Dazzling Star",
+              "address": "dazzling-star"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "+30 reputation with the Ishgana Wind Wizards and +50 reputation with Flamemaker Hidari.",
+        "links": [
+          {
+            "text": "Ishgana Wind Wizards",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Ishgana Wind Wizards",
+              "address": "ishgana-wind-wizards"
+            },
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask Hidari what is on his mind",
+          "links": [
+            {
+              "text": "Hidari",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Flamemaker Hidari",
+                "address": "flamemaker-hidari"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "hidari-washes",
+          "hidari-stays-as-he-is"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is in Ishgana from 6:00 to midnight.",
+            "links": [
+              {
+                "text": "Ishgana",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "He only tells you after you have freed the two wizards in \"Where the Wind Blows\".",
+            "links": [
+              {
+                "text": "Where the Wind Blows",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Where the Wind Blows",
+                  "address": "where-the-wind-blows"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get him ready for the date",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "hidari-washes",
+          "hidari-stays-as-he-is"
+        ],
+        "texts": [],
+        "picture": null,
+        "at": "people/flamemaker-hidari",
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Give him Soap",
+              "links": [
+                {
+                  "text": "Soap",
+                  "item": {
+                    "name": "Soap",
+                    "address": "soap"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "hidari-washes"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Two pieces belong to nobody. One is in Ishgana, next to a piece that you would have to steal, and the other is at the Silver Stream northwest of the village.",
+                "links": [
+                  {
+                    "text": "Ishgana",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Ishgana",
+                      "address": "ishgana"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Silver Stream",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Silver Stream",
+                      "address": "silver-stream"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Throwing a Potion of Raincloud at him works too.",
+                "links": [
+                  {
+                    "text": "Potion of Raincloud",
+                    "item": {
+                      "name": "Potion of Raincloud",
+                      "address": "potion-of-raincloud"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -312.1,
+                "y": 51.9,
+                "z": -373.8
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Ask Shunisa about him",
+              "links": [
+                {
+                  "text": "Shunisa",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Mechanist Shunisa",
+                    "address": "mechanist-shunisa"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "hidari-stays-as-he-is"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Ask her what she thinks of him, then tell him that she likes him as he is.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "Shunisa is in Ishgana too and sleeps from 3:00 to 6:00.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go with him to the date",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "hidari-washes",
+          "hidari-stays-as-he-is"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can watch it or let him go alone.",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": "people/mechanist-shunisa",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Hidari once more",
+          "links": [
+            {
+              "text": "Hidari",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Flamemaker Hidari",
+                "address": "flamemaker-hidari"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "hidari-washes",
+          "hidari-stays-as-he-is"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He gives you your reward when you talk to him after the date.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Hidari or Shunisa is dead",
+          "links": [
+            {
+              "text": "Hidari",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Flamemaker Hidari",
+                "address": "flamemaker-hidari"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Shunisa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Mechanist Shunisa",
+                "address": "mechanist-shunisa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "hidari-washes",
+          "hidari-stays-as-he-is"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

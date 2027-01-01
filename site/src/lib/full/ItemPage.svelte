@@ -32,7 +32,7 @@
   import { slug } from "./marks.ts";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
-  import { bookPictureUrl, iconUrl } from "./pictures.ts";
+  import { bookPictureUrl } from "./pictures.ts";
   import Pieces from "./Pieces.svelte";
   import Recipe from "./Recipe.svelte";
   import { paragraphsOf } from "./reading.ts";
@@ -322,7 +322,7 @@
   name={called}
   kind="thing"
   figure={data.render}
-  icon={item.icon ? iconUrl(item.icon) : undefined}
+  icon={item.icon}
   isLarge
   {glance}
   {what}
@@ -354,13 +354,6 @@
         {/if}
       </p>
     {/if}
-    {#if item.fighting}
-      <p><Pieces pieces={item.fighting} /></p>
-    {/if}
-    {#if item.reach}
-      <p><Pieces pieces={item.reach} /></p>
-    {/if}
-    {#if uses.note}<p>{uses.note}</p>{/if}
     {#if properties.length > 0}
       <p>{properties.length === 1 ? "Property" : "Properties"}: <b>{and(properties)}</b></p>
     {/if}

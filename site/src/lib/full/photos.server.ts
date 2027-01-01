@@ -17,6 +17,7 @@ const folders = {
   faction: "factions",
   kind: "kinds",
   menu: "menu",
+  guess: "guesses",
 };
 export type PhotoKind = keyof typeof folders;
 

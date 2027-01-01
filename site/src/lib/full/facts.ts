@@ -1,5 +1,5 @@
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
-import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/scaling.ts";
+import { type Scale, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
 import {
   type EffectLine,
@@ -32,6 +32,7 @@ export interface Fact {
 }
 /** What an item asks for. */
 export const NEEDS = "Needs";
+export const SPEED = "Attack speed";
 /** One number of an item. Those that hardly anyone asks for are minor. */
 interface Numbered extends Fact {
   isMinor?: boolean;
@@ -42,7 +43,7 @@ interface Numbered extends Fact {
 }
 
 /** What the character makes of the numbers that follow a scale. */
-type ShareFor = (scale: Scale) => Share;
+type ShareFor = (scale: Scale) => number;
 /** A version of an item with what its page needs in the browser. */
 export interface AboutVersion {
   id: string;
@@ -54,15 +55,6 @@ export interface AboutVersion {
 }
 /** What a merchant pays the reader's character for a value. */
 export type PaidFor = (value: number, isOwn: boolean) => number;
-
-/** The Mana that a cast spends, and a note where a player has to have more than that. */
-export const manaOf = ({ manaCost, manaNeeded }: Pick<Facts, "manaCost" | "manaNeeded">) => ({
-  spent: manaCost ?? 0,
-  needs:
-    manaNeeded !== null && manaNeeded > (manaCost ?? 0)
-      ? `You need at least ${manaNeeded} Mana to cast it, but it only uses ${manaCost ?? 0}`
-      : undefined,
-});
 
 /** The numbers of the game's tooltip for a character, in the order in which a player asks. */
 function numbersOf(
@@ -82,8 +74,8 @@ function numbersOf(
       ]),
     });
   const damage = damageOf(facts);
-  const { heavyAttackDamage: heavy, armorNote, skill, scale, magicScale } = facts;
-  const own = (number: number, by = scale) => reached(number, by, shareFor, facts.addsToBow);
+  const { heavyAttackDamage: heavy, skill, scale, magicScale } = facts;
+  const own = (number: number, by = scale) => reached(number, by, shareFor);
   if (damage !== null) {
     const shot = facts.shot && shotWith(facts.shot);
     list.push({
@@ -96,14 +88,10 @@ function numbersOf(
     });
     if (heavy !== null) add("Heavy attack", own(heavy));
   }
-  if (facts.physicalArmor) add("Physical armor", own(facts.physicalArmor), armorNote ?? undefined); // prettier-ignore
-  if (facts.magicArmor)
-    add("Magic armor", own(facts.magicArmor, magicScale), armorNote ?? undefined);
+  if (facts.physicalArmor) add("Physical armor", own(facts.physicalArmor));
+  if (facts.magicArmor) add("Magic armor", own(facts.magicArmor, magicScale));
   if (facts.addedMana !== null) add("Maximum Mana", `+${facts.addedMana}`);
-  if (facts.manaCost !== null) {
-    const { spent, needs } = manaOf(facts);
-    add("Mana", `${spent}`, needs);
-  }
+  if (facts.manaCost !== null) add("Mana", `${facts.manaCost}`);
   if (facts.cooldown !== null) add("Cooldown", `${facts.cooldown} s`);
   // The line of the character names a skill that nothing asks for.
   if (skill && skill.minimum > 1 && !(scale === null && isSameForAll(facts.effects))) {
@@ -316,13 +304,13 @@ export function skillTable(
   versions: readonly AboutVersion[],
   chosen: number,
   skills: readonly number[],
-  shareAt: (scale: Scale, skill: number) => Share,
+  shareAt: (scale: Scale, skill: number) => number,
 ): SkillTable | null {
   const over = ({ facts }: AboutVersion): Measure[][] => {
     const rows = skills.map((skill): Measure[] => {
       const { heavyAttackDamage: heavy, physicalArmor, magicArmor, scale, magicScale } = facts; // prettier-ignore
       const own = (label: string, number: number | null, by = scale) =>
-        number ? [{ label, value: reached(number, by, (one) => shareAt(one, skill), facts.addsToBow) }] : []; // prettier-ignore
+        number ? [{ label, value: reached(number, by, (one) => shareAt(one, skill)) }] : []; // prettier-ignore
       return [
         ...own(heavy === null ? "Damage" : "Attack", damageOf(facts)),
         ...own("Heavy attack", heavy),

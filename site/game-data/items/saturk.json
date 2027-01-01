@@ -1,0 +1,281 @@
+{
+  "kind": "item",
+  "address": "saturk",
+  "name": "Saturk",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Perfume",
+  "icon": {
+    "sha256": "e50c16d089ad5e1158ef4c6cbf87a323b681fb0e92e661baa3b1d0497f20ddfc",
+    "tint": "#77cbe0ff"
+  },
+  "easiest": {
+    "text": "The Sazziad Merchant sells it for 62 Diyuul in Akaga, with a 31% chance to be in stock. Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Sazziad Merchant",
+      "address": "sazziad-merchant"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "price": 62,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.3056,
+        "to": 0.3056
+      },
+      "any": 0.3056
+    },
+    "condition": {
+      "items": [],
+      "factions": [],
+      "quests": [
+        "Beneath the Beacon's Glow"
+      ],
+      "people": [],
+      "kind": "later",
+      "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+      "short": "Quest: Beneath the Beacon's Glow",
+      "moment": {
+        "relation": "until",
+        "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+        "secret": null
+      },
+      "during": null
+    }
+  },
+  "versions": [
+    {
+      "name": "Saturk",
+      "label": null,
+      "icon": {
+        "sha256": "e50c16d089ad5e1158ef4c6cbf87a323b681fb0e92e661baa3b1d0497f20ddfc",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": "A heavy perfume that smells of flowers and rain",
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "from": null,
+            "text": "Enhances the Speech skill by 10 for 15 seconds. Enhances the Charisma attribute by 2 for 60 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "speech",
+            "points": {
+              "by": [
+                10
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": 15
+          },
+          {
+            "stat": "charisma",
+            "points": {
+              "by": [
+                2
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Speech",
+            "level": 10,
+            "seconds": 15
+          },
+          {
+            "effect": "Enhance Charisma",
+            "level": 2,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Sazziad Merchant",
+          "page": {
+            "kind": "person",
+            "name": "Sazziad Merchant",
+            "address": "sazziad-merchant"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 42.3,
+              "y": 33.5,
+              "z": -1109.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3056,
+              "to": 0.3056
+            },
+            "any": 0.3056
+          },
+          "price": 62,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Beneath the Beacon's Glow"
+              ],
+              "people": [],
+              "kind": "later",
+              "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+              "short": "Quest: Beneath the Beacon's Glow",
+              "moment": {
+                "relation": "until",
+                "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

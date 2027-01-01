@@ -1,0 +1,360 @@
+{
+  "kind": "person",
+  "address": "redashi-of-iron-wings",
+  "name": "Redashi of Iron Wings",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -364.8,
+          "y": 79.2,
+          "z": -224.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Redashi of Iron Wings",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Utsu-Ara Watchtower",
+      "address": "utsu-ara-watchtower"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Redashi of Iron Wings at the Utsu-Ara Watchtower",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Arakashi Robes",
+        "address": "arakashi-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Redashi of Iron Wings",
+          "kind": "kill",
+          "text": "Redashi of Iron Wings wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arakashi Shoes",
+        "address": "arakashi-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Redashi of Iron Wings",
+          "kind": "kill",
+          "text": "Redashi of Iron Wings wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "Or perhaps you wished to ask wherefore they are here and not otherwhere. A simple answer: because they live here. This tower is their home and I tend to their wellbeing.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Traveler. The wind carried word of your arrival to my ears upon fluttering wings. Your presence here has been noted.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with him is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Traveler. The wind carried word of your arrival to my ears upon fluttering wings. Your presence here is not unwelcome.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with him is Disliked or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Traveler. The wind carried word of your arrival to my ears upon fluttering wings. Let no ill deed be done by your hands; you are being watched.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What are the butterflies for?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "What for? What for. What is anything for? They are for the wind, to carry its whispers. They are for the sky, to soar to its heights. They are to fly and to flutter and revel in their being. What else should they be for?",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Would it be polite of me to ask what you are for? Is there reason to your being? You are, they are, I am, we are. All is as it is and the truth is spoken on the wind. Not more, not less.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Or perhaps you wished to ask wherefore they are here and not otherwhere. A simple answer: because they live here. This tower is their home and I tend to their wellbeing.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I see a lot of butterflies flying this way and that. Where are they going?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Wherever their wings carry them, wanderer! Just like you wander with your legs, they wander with their wings. They look and they see and they listen, and with the wind they carry news from all the lands they spied. There is much to see when you look from above, things you would not see from the ground.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Do you ask because you worry what they may have seen of you, perhaps? Keep to the law and you have nothing to worry about. Only those who violate Lord Arakasha's peace have reason to fear his retribution.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Utsu-Ara Watchtower",
+          "address": "utsu-ara-watchtower"
+        },
+        "spot": {
+          "map": "world",
+          "x": -364.8,
+          "y": 79.2,
+          "z": -224.8
+        },
+        "ground": {
+          "x": -364.8,
+          "z": -224.8,
+          "radius": null,
+          "corners": [
+            {
+              "x": -374.8,
+              "z": -234.8
+            },
+            {
+              "x": -354.8,
+              "z": -234.8
+            },
+            {
+              "x": -354.8,
+              "z": -214.8
+            },
+            {
+              "x": -374.8,
+              "z": -214.8
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

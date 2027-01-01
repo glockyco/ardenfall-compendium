@@ -1,0 +1,279 @@
+{
+  "kind": "item",
+  "address": "throwing-potion-of-calming",
+  "name": "Throwing Potion of Calming",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Throwing potion",
+  "icon": {
+    "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+    "tint": "#7cffcbff"
+  },
+  "easiest": {
+    "text": "You can brew it from the recipe Throwing Potion of Calm with Alchemy 20 or more.",
+    "version": null,
+    "kind": "recipe",
+    "page": null,
+    "place": null,
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "skill",
+      "text": "With Alchemy 20 or more.",
+      "short": "Alchemy 20 or more",
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": [],
+      "isMet": false
+    }
+  },
+  "versions": [
+    {
+      "name": "Throwing Potion of Calming",
+      "label": null,
+      "icon": {
+        "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+        "tint": "#7cffcbff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 8,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Radius",
+            "value": "3 m",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": null,
+            "text": "Forces the target to leave combat for 2 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Calm",
+            "level": 1,
+            "seconds": 2
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Throwing Potion of Calm",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy 20 or more.",
+              "short": "Alchemy 20 or more",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": false
+            },
+            {
+              "kind": "learn",
+              "how": "from the Throwing Potion of Calm Recipe",
+              "text": "You learn it from the Throwing Potion of Calm Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Throwing Potion of Calm Recipe",
+                  "address": "throwing-potion-of-calm-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Throwing Potion of Calm",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Throwing Potion of Calming",
+                  "address": "throwing-potion-of-calming"
+                },
+                "skill": {
+                  "from": 20,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 2,
+                "name": "Light",
+                "items": [
+                  {
+                    "name": "Brightcap",
+                    "address": "brightcap"
+                  },
+                  {
+                    "name": "Cotton",
+                    "address": "cotton"
+                  },
+                  {
+                    "name": "Raw Silk",
+                    "address": "raw-silk"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

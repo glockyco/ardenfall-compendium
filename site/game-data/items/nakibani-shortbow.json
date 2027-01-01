@@ -1,0 +1,540 @@
+{
+  "kind": "item",
+  "address": "nakibani-shortbow",
+  "name": "Nakibani Shortbow",
+  "addition": null,
+  "alsoCalled": [
+    "Deadeye Nakibani Shortbow",
+    "Hunter's Nakibani Shortbow",
+    "Stalker's Nakibani Shortbow"
+  ],
+  "type": "Shortbow",
+  "icon": {
+    "sha256": "5f3f00d47b20f5d1731b4fd26ee8de2e09c44be7fdaa521e30aa648ff430af16",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Nakibani Shortbow",
+      "label": "Plain",
+      "icon": {
+        "sha256": "5f3f00d47b20f5d1731b4fd26ee8de2e09c44be7fdaa521e30aa648ff430af16",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A bow formed from the rare Nakibani tree deep in the wetlands",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 280,
+        "weight": 7,
+        "damage": 20,
+        "shot": {
+          "arrow": {
+            "name": "Shell Arrow",
+            "address": "shell-arrow"
+          },
+          "damage": 28
+        },
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "bow",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "50%",
+            "note": "1.5x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "30%",
+            "note": "4.95 damage over 1 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "2x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Range",
+            "value": "30.5 m",
+            "note": "full damage up to 30 m",
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "800 shots",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Deadeye Nakibani Shortbow",
+      "label": "Deadeye Nakibani Shortbow",
+      "icon": {
+        "sha256": "5f3f00d47b20f5d1731b4fd26ee8de2e09c44be7fdaa521e30aa648ff430af16",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A bow formed from the rare Nakibani tree deep in the wetlands",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 560,
+        "weight": 7,
+        "damage": 20,
+        "shot": {
+          "arrow": {
+            "name": "Shell Arrow",
+            "address": "shell-arrow"
+          },
+          "damage": 28
+        },
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "bow",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "50%",
+            "note": "1.5x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "30%",
+            "note": "4.95 damage over 1 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "2x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Range",
+            "value": "30.5 m",
+            "note": "full damage up to 30 m",
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "800 shots",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Deadeye",
+            "text": "Increases Headshot Damage by 3.1%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          },
+          {
+            "when": null,
+            "from": "Sundering",
+            "text": "Ignores 3.1% of the target's armor",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Deadeye",
+          "Sundering"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Hunter's Nakibani Shortbow",
+      "label": "Hunter's Nakibani Shortbow",
+      "icon": {
+        "sha256": "5f3f00d47b20f5d1731b4fd26ee8de2e09c44be7fdaa521e30aa648ff430af16",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A bow formed from the rare Nakibani tree deep in the wetlands",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 560,
+        "weight": 7,
+        "damage": 20,
+        "shot": {
+          "arrow": {
+            "name": "Shell Arrow",
+            "address": "shell-arrow"
+          },
+          "damage": 28
+        },
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "bow",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "50%",
+            "note": "1.5x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "30%",
+            "note": "4.95 damage over 1 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "2x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Range",
+            "value": "30.5 m",
+            "note": "full damage up to 30 m",
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "800 shots",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Kill",
+            "from": "Rallying",
+            "text": "Restores 3.7 Stamina over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          },
+          {
+            "when": null,
+            "from": "Keen",
+            "text": "Increases Crit Chance by 1.9%",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Rallying",
+          "Keen"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Stalker's Nakibani Shortbow",
+      "label": "Stalker's Nakibani Shortbow",
+      "icon": {
+        "sha256": "5f3f00d47b20f5d1731b4fd26ee8de2e09c44be7fdaa521e30aa648ff430af16",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A bow formed from the rare Nakibani tree deep in the wetlands",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 560,
+        "weight": 7,
+        "damage": 20,
+        "shot": {
+          "arrow": {
+            "name": "Shell Arrow",
+            "address": "shell-arrow"
+          },
+          "damage": 28
+        },
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "bow",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "50%",
+            "note": "1.5x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "30%",
+            "note": "4.95 damage over 1 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "2x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Range",
+            "value": "30.5 m",
+            "note": "full damage up to 30 m",
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "800 shots",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Assassin's Edge",
+            "text": "Stealth attacks deal +7.5% damage",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    60
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          },
+          {
+            "when": null,
+            "from": "Quickblade",
+            "text": "Increases Attack Speed by 1.9%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Assassin's Edge",
+          "Quickblade"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

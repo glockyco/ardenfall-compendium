@@ -1,0 +1,235 @@
+{
+  "kind": "place",
+  "address": "wahasi-forest",
+  "name": "Wahasi Forest",
+  "addition": null,
+  "type": "Region",
+  "isDungeon": false,
+  "opening": "The Wahasi Forest is northwest of Bisawa.",
+  "whereabouts": "Region northwest of Bisawa",
+  "about": [],
+  "region": null,
+  "centre": {
+    "map": "world",
+    "x": -410,
+    "y": 90.7,
+    "z": -837.2
+  },
+  "places": [
+    {
+      "kind": "place",
+      "name": "Adventurer's Camp",
+      "address": "adventurers-camp"
+    },
+    {
+      "kind": "place",
+      "name": "Butcher's Camp",
+      "address": "butchers-camp"
+    },
+    {
+      "kind": "place",
+      "name": "Lucentmere",
+      "address": "lucentmere"
+    },
+    {
+      "kind": "place",
+      "name": "Meiji Teahouse",
+      "address": "meiji-teahouse"
+    },
+    {
+      "kind": "place",
+      "name": "Shattered Sanctum",
+      "address": "shattered-sanctum"
+    },
+    {
+      "kind": "place",
+      "name": "Waterlogged Cavern",
+      "address": "waterlogged-cavern"
+    }
+  ],
+  "access": null,
+  "ways": [],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-akaga"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Kijuro Tetsune",
+      "page": {
+        "kind": "person",
+        "name": "Kijuro Tetsune",
+        "address": "kijuro-tetsune"
+      },
+      "spot": {
+        "map": "world",
+        "x": 77.2,
+        "y": 44.9,
+        "z": -951.6
+      },
+      "price": 35,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs Strength 9. You don't need that once you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp.",
+          "short": "Strength 9, or after you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "ask": null,
+          "until": null
+        }
+      ],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -281.2,
+        "y": 44.5,
+        "z": -438.4
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Traveler Ise",
+      "page": {
+        "kind": "person",
+        "name": "Traveler Ise",
+        "address": "traveler-ise"
+      },
+      "spot": {
+        "map": "world",
+        "x": -132.8,
+        "y": 43.4,
+        "z": -348.4
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -248.1,
+        "y": 44.6,
+        "z": -429.6
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-north-of-hakiya-wazumo-plantation"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Roku Takamaro",
+      "page": {
+        "kind": "person",
+        "name": "Roku Takamaro",
+        "address": "roku-takamaro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -524,
+        "y": 42.5,
+        "z": -12.1
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": null
+    }
+  ],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null
+}

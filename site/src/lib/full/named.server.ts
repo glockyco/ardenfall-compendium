@@ -1,16 +1,11 @@
 import { gameVersion } from "#lib/build.ts";
-import type {
-  Condition,
-  ItemDocument,
-  PlaceLink,
-  Version,
-} from "../../../../pipeline/src/publish/document.ts";
+import type { Condition, PlaceLink, Version } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
 import { creatures, people, placeDocuments, questUrl, obtainable } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { behind, linked, type Named, type Piece } from "./links.ts";
 import { lockNamed } from "./statlinks.ts";
-import { easiest, easiestLabel, easiestVersion, secretIn, type Source, told } from "./sources.ts";
+import { easiest, secretIn, type Source, told } from "./sources.ts";
 import { linksOf } from "./ways.server.ts";
 import { capitalized, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
@@ -32,7 +27,7 @@ export const questNamed = (name: string): Named[] => to(name, questUrl(name));
 export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address">): Named[] =>
   [...new Set([name, spotName(name)])].map((each) => ({
     name: each,
-    href: placePath({ name, address }),
+    href: placePath({ address }),
   }));
 
 /** The places whose name no other one has, so that a text can link them. */
@@ -62,9 +57,16 @@ export const conditionText = (condition: Condition, text = told(condition)): Pie
   ...secretsOf(condition),
 ];
 
-/** The first of some sources in a few words, as `easiest` says it, with links to who has it and where. */
-export function wayBy(sources: readonly Source[], version: string | null = null): Piece[] {
-  const text = easiest(sources, version);
+/**
+ * The first of some sources in a few words, as `easiest` says it, with links to who has it and where. `isBrief` is for
+ * a row of a long list.
+ */
+export function wayBy(
+  sources: readonly Source[],
+  version: string | null = null,
+  isBrief = false,
+): Piece[] {
+  const text = easiest(sources, version, false, isBrief);
   const [source] = sources;
   if (!source) return [{ text }];
   return linked(text, [
@@ -90,12 +92,6 @@ export const onlyInFiles = (count: number, one: string, many: string): string | 
   count === 0
     ? null
     : `The game's files have ${count === 1 ? `one more ${one}` : `${count} more ${many}`} that you can't get.`;
-/** The easiest way to an item, as `easiestOf` says it. Null when nobody can get it. */
-export function wayToItem(item: ItemDocument): Piece[] | null {
-  const version = easiestVersion(item);
-  return version ? wayBy(version.sources, easiestLabel(item, version)) : null;
-}
-
 /** Leaves each page a link only where it stands first. `seen` holds those that are links already. */
 export const onlyFirst = (pieces: readonly Piece[], seen: Set<string>): Piece[] =>
   pieces.map((piece) => {

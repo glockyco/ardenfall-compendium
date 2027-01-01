@@ -1,0 +1,342 @@
+{
+  "kind": "place",
+  "address": "traveling-caravan-northeast-of-akaga",
+  "name": "Traveling Caravan",
+  "addition": "northeast of Akaga",
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Traveling Caravan is in the northeast of Akaga.",
+  "whereabouts": "In the northeast of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "Look for Kijuro Tetsune and his wagon just inside the northern gate.",
+      "links": [
+        {
+          "text": "Kijuro Tetsune",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Kijuro Tetsune",
+            "address": "kijuro-tetsune"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "He brings supplies from Norakoji to Akaga and takes goods of the Sazziad back, and you can ride along for a fee.",
+      "links": [
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "He is afraid of the outlaws on the roads, so he only takes you along if you have killed those in the Beast Breaker Camp or convince him with Strength 9 that you can protect him.",
+      "links": [
+        {
+          "text": "Beast Breaker Camp",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Beast Breaker Camp",
+            "address": "beast-breaker-camp"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "There is a second wagon a few steps away, where Yugen the Silk has work for you in \"The Caravan's New Clothes\".",
+      "links": [
+        {
+          "text": "Yugen the Silk",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "The Caravan's New Clothes",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "The Caravan's New Clothes",
+            "address": "the-caravans-new-clothes"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": {
+    "map": "world",
+    "x": 78,
+    "y": 48.7,
+    "z": -951.7
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-akaga"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Kijuro Tetsune",
+      "page": {
+        "kind": "person",
+        "name": "Kijuro Tetsune",
+        "address": "kijuro-tetsune"
+      },
+      "spot": {
+        "map": "world",
+        "x": 77.2,
+        "y": 44.9,
+        "z": -951.6
+      },
+      "price": 35,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs Strength 9. You don't need that once you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp.",
+          "short": "Strength 9, or after you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "ask": null,
+          "until": null
+        }
+      ],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-akaga"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "who": "Kijuro Tetsune",
+      "page": {
+        "kind": "person",
+        "name": "Kijuro Tetsune",
+        "address": "kijuro-tetsune"
+      },
+      "spot": {
+        "map": "world",
+        "x": 77.2,
+        "y": 44.9,
+        "z": -951.6
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs Strength 9. You don't need that once you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp.",
+          "short": "Strength 9, or after you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "ask": null,
+          "until": null
+        }
+      ],
+      "refusal": null
+    }
+  ],
+  "doors": [],
+  "people": [
+    {
+      "name": "Kijuro Tetsune",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 77.2,
+          "y": 44.9,
+          "z": -951.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Kijuro Tetsune",
+        "address": "kijuro-tetsune"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Tame Yanaki",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 77.9,
+          "y": 45.4,
+          "z": -947.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Traveling Caravan",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 100.4,
+          "y": 48.9,
+          "z": -899.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": "North of the Traveling Caravan",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 94.8,
+          "y": 49,
+          "z": -893.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

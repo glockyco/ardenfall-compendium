@@ -1,0 +1,916 @@
+{
+  "kind": "item",
+  "address": "potion-of-shock-resistance",
+  "name": "Potion of Shock Resistance",
+  "addition": null,
+  "alsoCalled": [
+    "Potion of Lesser Shock Resistance",
+    "Potion of Standard Shock Resistance",
+    "Potion of Greater Shock Resistance"
+  ],
+  "type": "Potion",
+  "icon": {
+    "sha256": "74e328dfad36b619c4ba031b0883c45e1001dfaa98aa7e9e492ee38b89a419f6",
+    "tint": null
+  },
+  "easiest": {
+    "text": "You can brew a Potion of Lesser Shock Resistance from the recipe Potion of Shock Resistance. You learn the recipe from the Potion of Shock Resistance Recipe.",
+    "version": "Potion of Lesser Shock Resistance",
+    "kind": "recipe",
+    "page": null,
+    "place": null,
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "learn",
+      "how": "from the Potion of Shock Resistance Recipe",
+      "text": "You learn it from the Potion of Shock Resistance Recipe.",
+      "short": "Needs the recipe",
+      "items": [
+        {
+          "name": "Potion of Shock Resistance Recipe",
+          "address": "potion-of-shock-resistance-recipe"
+        }
+      ],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Potion of Lesser Shock Resistance",
+      "label": "Lesser",
+      "icon": {
+        "sha256": "74e328dfad36b619c4ba031b0883c45e1001dfaa98aa7e9e492ee38b89a419f6",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "+13% Shock Damage Resistance over 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Shock Resistance",
+            "level": 25,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Shock Resistance",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy up to 14.",
+              "short": "Alchemy up to 14",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": true
+            },
+            {
+              "kind": "learn",
+              "how": "from the Potion of Shock Resistance Recipe",
+              "text": "You learn it from the Potion of Shock Resistance Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Shock Resistance Recipe",
+                  "address": "potion-of-shock-resistance-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Shock Resistance",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Lesser Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 0,
+                  "to": 14
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Standard Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 15,
+                  "to": 29
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Greater Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 30,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 2,
+                "name": "Shocking",
+                "items": [
+                  {
+                    "name": "Longcap",
+                    "address": "longcap"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "name": "Hard",
+                "items": [
+                  {
+                    "name": "Dunokuno Shell Plates",
+                    "address": "dunokuno-shell-plates"
+                  },
+                  {
+                    "name": "Laiken Teeth",
+                    "address": "laiken-teeth"
+                  },
+                  {
+                    "name": "Silver Fara",
+                    "address": "silver-fara"
+                  },
+                  {
+                    "name": "Suromi Barnacle",
+                    "address": "suromi-barnacle"
+                  },
+                  {
+                    "name": "Wild Itsaru Egg",
+                    "address": "wild-itsaru-egg"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Potion of Standard Shock Resistance",
+      "label": "Standard",
+      "icon": {
+        "sha256": "74e328dfad36b619c4ba031b0883c45e1001dfaa98aa7e9e492ee38b89a419f6",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "+26% Shock Damage Resistance over 90 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    50
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Shock Resistance",
+            "level": 50,
+            "seconds": 90
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Shock Resistance",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy 15 to 29.",
+              "short": "Alchemy 15 to 29",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": false
+            },
+            {
+              "kind": "learn",
+              "how": "from the Potion of Shock Resistance Recipe",
+              "text": "You learn it from the Potion of Shock Resistance Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Shock Resistance Recipe",
+                  "address": "potion-of-shock-resistance-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Shock Resistance",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Lesser Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 0,
+                  "to": 14
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Standard Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 15,
+                  "to": 29
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Greater Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 30,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 2,
+                "name": "Shocking",
+                "items": [
+                  {
+                    "name": "Longcap",
+                    "address": "longcap"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "name": "Hard",
+                "items": [
+                  {
+                    "name": "Dunokuno Shell Plates",
+                    "address": "dunokuno-shell-plates"
+                  },
+                  {
+                    "name": "Laiken Teeth",
+                    "address": "laiken-teeth"
+                  },
+                  {
+                    "name": "Silver Fara",
+                    "address": "silver-fara"
+                  },
+                  {
+                    "name": "Suromi Barnacle",
+                    "address": "suromi-barnacle"
+                  },
+                  {
+                    "name": "Wild Itsaru Egg",
+                    "address": "wild-itsaru-egg"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Potion of Greater Shock Resistance",
+      "label": "Greater",
+      "icon": {
+        "sha256": "74e328dfad36b619c4ba031b0883c45e1001dfaa98aa7e9e492ee38b89a419f6",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "+39% Shock Damage Resistance over 120 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    75
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Shock Resistance",
+            "level": 75,
+            "seconds": 120
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Shock Resistance",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy 30 or more.",
+              "short": "Alchemy 30 or more",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": false
+            },
+            {
+              "kind": "learn",
+              "how": "from the Potion of Shock Resistance Recipe",
+              "text": "You learn it from the Potion of Shock Resistance Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Shock Resistance Recipe",
+                  "address": "potion-of-shock-resistance-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Shock Resistance",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Lesser Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 0,
+                  "to": 14
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Standard Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 15,
+                  "to": 29
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Greater Shock Resistance",
+                  "address": "potion-of-shock-resistance"
+                },
+                "skill": {
+                  "from": 30,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 2,
+                "name": "Shocking",
+                "items": [
+                  {
+                    "name": "Longcap",
+                    "address": "longcap"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "name": "Hard",
+                "items": [
+                  {
+                    "name": "Dunokuno Shell Plates",
+                    "address": "dunokuno-shell-plates"
+                  },
+                  {
+                    "name": "Laiken Teeth",
+                    "address": "laiken-teeth"
+                  },
+                  {
+                    "name": "Silver Fara",
+                    "address": "silver-fara"
+                  },
+                  {
+                    "name": "Suromi Barnacle",
+                    "address": "suromi-barnacle"
+                  },
+                  {
+                    "name": "Wild Itsaru Egg",
+                    "address": "wild-itsaru-egg"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

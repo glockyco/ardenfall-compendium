@@ -1,0 +1,195 @@
+{
+  "kind": "place",
+  "address": "sazziad-lighthouse",
+  "name": "Sazziad Lighthouse",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Sazziad Lighthouse is in the southeast of Akaga.",
+  "whereabouts": "In the southeast of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "The Sazziad Empire built this lighthouse for its ships, and everyone calls it the Beacon.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Its light is broken when you arrive.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The keeper, Khosh qul Zesh, asks you to repair the light in \"Beneath the Beacon's Glow\", but Metalsmith Sagyo wants to blow up the whole tower in \"Dying Light\".",
+      "links": [
+        {
+          "text": "Khosh qul Zesh",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Khosh qul Zesh",
+            "address": "khosh-qul-zesh"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Beneath the Beacon's Glow",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Beneath the Beacon's Glow",
+            "address": "beneath-the-beacons-glow"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Metalsmith Sagyo",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Dying Light",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Dying Light",
+            "address": "dying-light"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "The lantern is at the top of the tower, and the fuel pump is in the cellar, which has its own door outside.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": {
+    "map": "world",
+    "x": 96.7,
+    "y": 76.7,
+    "z": -1120.4
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Sazziad Lighthouse",
+        "address": "sazziad-lighthouse"
+      },
+      "where": null,
+      "here": {
+        "map": "world",
+        "x": 100.6,
+        "y": 75.4,
+        "z": -1120.4
+      },
+      "there": {
+        "map": "world",
+        "x": 96.5,
+        "y": 46.5,
+        "z": -1117.6
+      },
+      "out": {
+        "door": "Akaga",
+        "conditions": []
+      },
+      "in": {
+        "door": "Beacon Room",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Cellar Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 103,
+          "y": 40.8,
+          "z": -1114.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Lighthouse Cellar Key",
+              "address": "lighthouse-cellar-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy). The Lighthouse Cellar Key opens it too.",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need the Lighthouse Cellar Key or a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 92.4,
+          "y": 40.7,
+          "z": -1128.4
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null
+}

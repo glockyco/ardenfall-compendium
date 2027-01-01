@@ -1,5 +1,5 @@
 import type { Attack, CharacterFacts, Snapshot } from "../../../contract/generated/snapshot.ts";
-import { checkThreshold, type PassedCheck, type StatCheck } from "./checks.ts";
+import { checkExperience, checkThreshold, type PassedCheck, type StatCheck } from "./checks.ts";
 import { killBounty, type Victim } from "./crimes.ts";
 import { experienceAfter } from "./experience.ts";
 import { skillAt } from "./learned.ts";
@@ -25,8 +25,8 @@ export interface GameRules {
   readonly skillAt: (level: number) => number;
   /** The number that a stat has to reach in a conversation. */
   readonly checkThreshold: (check: StatCheck) => number;
-  /** The XP that a reply gives when its check is passed for the first time. Null, because nobody has read the rule. */
-  readonly checkExperience: (check: PassedCheck) => number | null;
+  /** The XP that a reply gives when its check is passed for the first time. */
+  readonly checkExperience: (check: PassedCheck) => number;
   /** The XP that a player needs at this level for the next one. */
   readonly experienceAfter: (level: number) => number;
   /** The bounty for killing someone in front of a witness. Null when there is none. */
@@ -39,7 +39,7 @@ export function rulesOf({ balance }: Pick<Snapshot, "balance">): GameRules {
     price: (value) => buyingPrice(balance, newCharacter(balance), value),
     skillAt: (level) => skillAt(balance, level),
     checkThreshold: (check) => checkThreshold(balance, check),
-    checkExperience: () => null,
+    checkExperience: (check) => checkExperience(balance, check),
     experienceAfter: (level) => experienceAfter(balance, level),
     killBounty: (victim) => killBounty(balance, victim),
     strength: strengthRules(balance),

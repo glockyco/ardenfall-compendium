@@ -43,6 +43,11 @@ export interface TableRow {
   note?: string | null;
   /** What it does or is for, below the name. */
   line?: string | readonly Piece[];
+  /**
+   * What its number becomes with the skill that the character lacks, such as `32 damage with skill 40`. A narrow list
+   * has no room for that at the number.
+   */
+  later?: string | undefined;
   /** A word that sets it apart because the law forbids it, before the line. */
   tag?: string | null;
   /** Whether it stands back, because nobody can get it. */

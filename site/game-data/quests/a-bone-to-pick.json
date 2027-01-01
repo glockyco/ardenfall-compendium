@@ -1,0 +1,805 @@
+{
+  "kind": "quest",
+  "address": "a-bone-to-pick",
+  "name": "A Bone to Pick",
+  "opening": "Tsubaki Clerk Aratsa starts this quest in the Tsubaki Hold of Administrative Enforcement.",
+  "about": "I have been sent to demand taxes from several bone charmers. There is one camp north of the Tsubaki Hold within a cavern, and another on the western edge of the Wahasi Forest, west of the Tsubaki Hold.",
+  "starts": [
+    {
+      "name": "Tsubaki Clerk Aratsa",
+      "page": {
+        "kind": "person",
+        "name": "Tsubaki Clerk Aratsa",
+        "address": "tsubaki-clerk-aratsa"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -123.6,
+          "y": 47.1,
+          "z": -707
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Complete the quest \"Cart before the Yanaki\" first.",
+      "quest": {
+        "name": "Cart before the Yanaki",
+        "address": "cart-before-the-yanaki"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "complete",
+        "isForSome": false
+      }
+    }
+  ],
+  "closes": [
+    {
+      "text": "If Tsubaki Clerk Aratsa dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Tsubaki Clerk Aratsa",
+          "address": "tsubaki-clerk-aratsa"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "You can't start it anymore once Dirisa of Bawasi-Maro or Bone Charmer is dead.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Dirisa of Bawasi-Maro",
+          "address": "dirisa-of-bawasi-maro"
+        },
+        {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Demand taxes from Cavern Bone Charmers",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Dirisa of Bawasi-Maro",
+          "page": {
+            "kind": "person",
+            "name": "Dirisa of Bawasi-Maro",
+            "address": "dirisa-of-bawasi-maro"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Bone Charmer Cave",
+        "address": "bone-charmer-cave"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1532.9,
+          "y": 2.9,
+          "z": 3653.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "If Dirisa of Bawasi-Maro is dead, you can skip this step.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Dirisa of Bawasi-Maro",
+              "address": "dirisa-of-bawasi-maro"
+            }
+          ],
+          "about": null
+        }
+      ]
+    },
+    {
+      "title": "Demand taxes from Forest Bone Charmers",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Adventurer's Camp",
+        "address": "adventurers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -504.1,
+          "y": 46.3,
+          "z": -704.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "After the reply \"Touch me, and the enforcers of House Tsubaki will shatter every bone in your body. You don't threaten a representative.\" all Wahazi Bone Charmers attack you from then on.",
+          "quest": null,
+          "pages": [],
+          "about": null
+        },
+        {
+          "text": "If Bone Charmer is dead, you can skip this step.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Bone Charmer",
+              "address": "bone-charmer"
+            }
+          ],
+          "about": null
+        }
+      ]
+    },
+    {
+      "title": "Return to the clerk",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Tsubaki Clerk Aratsa",
+          "page": {
+            "kind": "person",
+            "name": "Tsubaki Clerk Aratsa",
+            "address": "tsubaki-clerk-aratsa"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -123.6,
+          "y": 47.1,
+          "z": -707
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "400 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+30 reputation with Tsubaki Otsoboro",
+      "item": null,
+      "standing": {
+        "faction": "Tsubaki Otsoboro",
+        "by": 30
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "I completed my mission from the Tsubaki Hold."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Collect unpaid taxes from two Bone Charmer camps for the clerk Aratsa.",
+        "links": [
+          {
+            "text": "Bone Charmer",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Bone Charmer",
+              "address": "bone-charmer"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Aratsa",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Tsubaki Clerk Aratsa",
+              "address": "tsubaki-clerk-aratsa"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Tsubaki Clerk Aratsa in the Tsubaki Hold of Administrative Enforcement, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Tsubaki Clerk Aratsa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tsubaki Clerk Aratsa",
+                "address": "tsubaki-clerk-aratsa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Tsubaki Hold of Administrative Enforcement",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Tsubaki Hold of Administrative Enforcement",
+                "address": "tsubaki-hold-of-administrative-enforcement"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Unlocked by",
+        "value": {
+          "mark": null,
+          "text": "\"Cart before the Yanaki\"",
+          "links": [
+            {
+              "text": "Cart before the Yanaki",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Cart before the Yanaki",
+                "address": "cart-before-the-yanaki"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 400 Diyuul, 100 XP and +30 reputation with Tsubaki Otsoboro.",
+        "links": [
+          {
+            "text": "Tsubaki Otsoboro",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Tsubaki Otsoboro",
+              "address": "tsubaki-otsoboro"
+            },
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask Aratsa for more work",
+          "links": [
+            {
+              "text": "Aratsa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tsubaki Clerk Aratsa",
+                "address": "tsubaki-clerk-aratsa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is in the Tsubaki Hold of Administrative Enforcement from 6:00 to midnight.",
+            "links": [
+              {
+                "text": "Tsubaki Hold of Administrative Enforcement",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Tsubaki Hold of Administrative Enforcement",
+                  "address": "tsubaki-hold-of-administrative-enforcement"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "He only gives you this job after you have completed \"Cart before the Yanaki\" for him.",
+            "links": [
+              {
+                "text": "Cart before the Yanaki",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Cart before the Yanaki",
+                  "address": "cart-before-the-yanaki"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Dirisa in the Bone Charmer Cave",
+          "links": [
+            {
+              "text": "Dirisa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Dirisa of Bawasi-Maro",
+                "address": "dirisa-of-bawasi-maro"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Bone Charmer Cave",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bone Charmer Cave",
+                "address": "bone-charmer-cave"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The cave is north of the Hold.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "When you ask her for the tax, she pays whether you threaten her or calm her down.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to the Bone Charmer northeast of Adventurer's Camp",
+          "links": [
+            {
+              "text": "Bone Charmer",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Bone Charmer",
+                "address": "bone-charmer"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Adventurer's Camp",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Adventurer's Camp",
+                "address": "adventurers-camp"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He draws a blade, but he pays if you tell him that others will follow if he kills you.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If you threaten him instead, he attacks, and all Wahazi Bone Charmers become hostile to you.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Aratsa",
+          "links": [
+            {
+              "text": "Aratsa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tsubaki Clerk Aratsa",
+                "address": "tsubaki-clerk-aratsa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell him that both camps agreed to pay. If people died at both camps, he fires you, and the quest fails.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "One of the two is dead",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "If Dirisa or the Bone Charmer died during the quest, tell Aratsa, and he still pays you.",
+            "links": [
+              {
+                "text": "Dirisa",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Dirisa of Bawasi-Maro",
+                  "address": "dirisa-of-bawasi-maro"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Bone Charmer",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Bone Charmer",
+                  "address": "bone-charmer"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Aratsa",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Tsubaki Clerk Aratsa",
+                  "address": "tsubaki-clerk-aratsa"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "If one of them died before the quest, you can't start it anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Both are dead",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Aratsa fires you, and the quest fails.",
+            "links": [
+              {
+                "text": "Aratsa",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Tsubaki Clerk Aratsa",
+                  "address": "tsubaki-clerk-aratsa"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Aratsa is dead",
+          "links": [
+            {
+              "text": "Aratsa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tsubaki Clerk Aratsa",
+                "address": "tsubaki-clerk-aratsa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

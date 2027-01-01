@@ -1,0 +1,171 @@
+{
+  "kind": "spell",
+  "address": "manifested-bolt",
+  "name": "Manifested Bolt",
+  "addition": null,
+  "icon": {
+    "sha256": "9d8329120061f45af4c1f271af6b4c3d6f3ca29883a145e21264379c0e8ffdc4",
+    "tint": "#c9f1ffff"
+  },
+  "skill": "Conjuring Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Lesser Manifested Bolt",
+        "address": "stave-of-manifested-bolt"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a summoned arrow.",
+          "grows": null
+        },
+        {
+          "text": "Applies 5.7 Planar Damage on impact.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  4
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 12,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "shop",
+        "from": "Yoichi Shuncho",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "name": "Akaga",
+          "address": "akaga",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 17.8,
+            "y": 44.8,
+            "z": -1036.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.3333,
+            "to": 0.3333
+          },
+          "any": 0.3333
+        },
+        "price": 156,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Behind a door that is locked from midnight to 6:00.",
+            "short": "Behind a door that is locked from midnight to 6:00",
+            "of": "door",
+            "where": "Behind a door that is locked from midnight to 6:00",
+            "opens": null,
+            "level": "Medium",
+            "isByHours": true,
+            "isCrime": false
+          },
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Medium or Hard). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Yoichi Shuncho sells it for 156 Diyuul in Akaga behind a door that is locked from midnight to 6:00, with a 33% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "price": 156,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.3333,
+            "to": 0.3333
+          },
+          "any": 0.3333
+        },
+        "condition": {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        }
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 3
+}

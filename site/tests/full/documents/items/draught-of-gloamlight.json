@@ -47,10 +47,8 @@
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
-        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
-        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -489,7 +487,6 @@
               "of": "itself",
               "where": "Locked",
               "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
-              "isOpenable": true,
               "level": "Hard",
               "isByHours": false,
               "isCrime": false
@@ -605,7 +602,6 @@
               "of": "itself",
               "where": "Locked",
               "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
-              "isOpenable": true,
               "level": "Hard",
               "isByHours": false,
               "isCrime": false
@@ -721,7 +717,6 @@
               "of": "itself",
               "where": "Locked",
               "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
-              "isOpenable": true,
               "level": "Hard",
               "isByHours": false,
               "isCrime": false
@@ -837,7 +832,6 @@
               "of": "itself",
               "where": "Locked",
               "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
-              "isOpenable": true,
               "level": "Hard",
               "isByHours": false,
               "isCrime": false
@@ -953,7 +947,6 @@
               "of": "itself",
               "where": "Locked",
               "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
-              "isOpenable": true,
               "level": "Hard",
               "isByHours": false,
               "isCrime": false
@@ -1069,7 +1062,6 @@
               "of": "itself",
               "where": "Locked",
               "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
-              "isOpenable": true,
               "level": "Hard",
               "isByHours": false,
               "isCrime": false
@@ -1155,10 +1147,8 @@
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
-        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
-        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {

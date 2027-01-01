@@ -1,0 +1,297 @@
+{
+  "kind": "item",
+  "address": "potion-of-muffle",
+  "name": "Potion of Muffle",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Potion",
+  "icon": {
+    "sha256": "63b47f9aeac2036b1963d2ad7e9aaa7da7cbb300d82f701b9cb63e8a03fee0d3",
+    "tint": "#7b7b7bff"
+  },
+  "easiest": {
+    "text": "You can brew it. You learn the recipe from the Potion of Muffle Recipe.",
+    "version": null,
+    "kind": "recipe",
+    "page": null,
+    "place": null,
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "learn",
+      "how": "from the Potion of Muffle Recipe",
+      "text": "You learn it from the Potion of Muffle Recipe.",
+      "short": "Needs the recipe",
+      "items": [
+        {
+          "name": "Potion of Muffle Recipe",
+          "address": "potion-of-muffle-recipe"
+        }
+      ],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Potion of Muffle",
+      "label": null,
+      "icon": {
+        "sha256": "63b47f9aeac2036b1963d2ad7e9aaa7da7cbb300d82f701b9cb63e8a03fee0d3",
+        "tint": "#7b7b7bff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Muffles footsteps by 26% over 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    50
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Muffle",
+            "level": 50,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Muffle",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "learn",
+              "how": "from the Potion of Muffle Recipe",
+              "text": "You learn it from the Potion of Muffle Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Muffle Recipe",
+                  "address": "potion-of-muffle-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Muffle",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Muffle",
+                  "address": "potion-of-muffle"
+                },
+                "skill": null
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 3,
+                "name": "Weak",
+                "items": [
+                  {
+                    "name": "Bubble Sack",
+                    "address": "bubble-sack"
+                  },
+                  {
+                    "name": "Dunokuno Spicules",
+                    "address": "dunokuno-spicules"
+                  },
+                  {
+                    "name": "Javak Skin",
+                    "address": "javak-skin"
+                  },
+                  {
+                    "name": "Low Quality Wazumo Egg Sac",
+                    "address": "wazumo-egg-sac"
+                  },
+                  {
+                    "name": "Ogobi Legs",
+                    "address": "ogobi-legs"
+                  },
+                  {
+                    "name": "Ogobi Shell",
+                    "address": "ogobi-shell"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

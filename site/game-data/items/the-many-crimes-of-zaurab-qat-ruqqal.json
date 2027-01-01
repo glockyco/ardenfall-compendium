@@ -1,0 +1,218 @@
+{
+  "kind": "item",
+  "address": "the-many-crimes-of-zaurab-qat-ruqqal",
+  "name": "The Many Crimes of Zaurab qat Ruqqal",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "You can find it in the Tsubaki Hold of Administrative Enforcement, but taking it is stealing.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "theft",
+      "text": "Theft.",
+      "short": "Theft",
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
+  },
+  "versions": [
+    {
+      "name": "The Many Crimes of Zaurab qat Ruqqal",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Penned by Harun qul Zindar, Imperial Judge in the Province of Lar Sabi, 28th Year of Suliyya, Third of Her Name, and Tarqun, Fourth of His Name. May Their Reign Be Forever Blessed.",
+            "By the vigilance of our stalwart lawmen, it has come to pass that the Empire’s most notorious yet unknown criminal was caught within the bounds of my jurisdiction. Zaurab qat Ruqqal, a woman of high birth, was deemed responsible for the most brazen heists in the Empire’s recent history. Her apprehension was made possible by a thoughtless display of overconfidence, the eventual downfall of any wrongdoer. Under the guise of a priestess – a most despicable deception – she had infiltrated the home of an Imperial official with the pretension of offering counsel. In truth, she planned to appropriate his Royal Seals to use in further criminal activity.\nAn expert actor, she had grown too confident in her abilities and overplayed her hand. She played the part of a priestess well, yet toyed with her prey a little too boldly. The official, vigilant as all the Throne’s servants should be, grew suspicious of her behavior and notified the guard. Even so, she managed to acquire the seals and flee the scene, donning a new disguise in the process. Had she vanished into the night then and there, she would have gotten away with another successful crime, yet was led to her own doom by the seductive whispers of her vanity.\nClad in a courtesan’s revealing clothes, she approached the guards around the manor’s perimeter. Boldly she toyed with them, prodding about the investigation while she pretended to be drunk. Yet the guard, loyal to his duties, pushed her away; as he did so, the wig she concealed her bald head under, shaved to assume the guise of a priestess, slipped away. Startled by this sudden revelation, he apprehended her, had her searched, and discovered the stolen seals cleverly concealed within the folds of her scant clothing.\nThus, her desire to celebrate her crime and toy with the enforcers of Imperial law brought forth her own demise.\nIn the following investigation, she has been found responsible for a series of major heists, and the goods she had thusly acquired were discovered in a secret chamber within her own domicile.\nIn the following, I shall detail her most devious techniques, in order to aid law enforcement in uncovering the secret methods of criminals.\n\nAmong her tools of the trade, we found a pair of boots with removable soles. She commonly wore them when she intended to remain unseen and untraceable. With several sets of attachable soles, she could easily vary the size, shape, and direction of footprints. The most ingenious of them had an inverted shape, uncomfortable to wear yet powerful in obfuscation, as they make footprints appear as if they went into the opposite direction.\nThis set of boots is a great asset for a thief working under cover of night. Oftentimes, footprints left after the deed are the only trail available to investigators. If a thief leaves behind differently-sized and shaped prints, it is much harder to follow his tracks. Investigators should take note of that possibility and analyze not only shape and direction, but grouped patterns of footprints.\n\nAnother frequent tool she made use of was the change of disguises. When we interrogated witnesses of her final heist, we received many descriptions, few of which shared similarities. While a suspicious woman had been observed by many, her appearance always differed. She never wore the same clothes twice and even went so far as to cut off her hair to assume the desired disguise.\nIn addition to her constantly changing appearance, she operated under many different names, some of which we have still not ascertained. We uncovered many of her contacts in our investigation, but each referred to her by a different name. We cannot even be certain if all of these names were her own, or whether she worked with an accomplice.\nA multitude of identities complicates the hunt for a criminal severely. Had we not extracted a confession from Zaurab herself and discovered the spoils of her crimes in her home, we would never have managed to connect all these different cases to her: every time we read through witness reports, we discovered another name. One man remembered a red-haired concubine who called herself Qirit inquiring about the layout of a target’s manor; a supplier of lockpicks admitted under interrogation that he had sold a large batch of tools to a woman named Ummaya.\nDespite her expert attempts at obfuscation, our investigators managed to discover striking similarities between the cases Zaurab was involved in. While her methods often differed – be it stealthy infiltration in the dead of night or impersonation to get past guarded entrances – the particularities of her behavior are consistent.\nShe performed her crimes not for survival like a desperate thief, but for sport. Thus, she chose particular targets, prioritizing status and excitement over monetary value. Most of her targets were of the highest profile, often affiliated with the Imperial administration. She frequently stole objects whose symbolic value surpassed the material; the Imperial seals she appropriated on her last heist are a perfect example. Furthermore, she preferred tightly guarded, difficult to acquire objects over those more easily gained.\nWhile her pride led ultimately to her downfall, it is also an important connector between the cases. Each crime she committed was inspired by that pride. Even the cleverest, most thorough criminal inevitably reveals something about himself: it is the core of his personality that drives him to crime, and so did Zaurab’s vainglorious character lead to hers.\nWith the lessons learned from this investigation, I hope that future cases may be more easily solved. Perhaps we may even discover ties between unsolved cases of old, and figure out the culprit through meticulous comparison of known witness accounts, evidence, and modus operandi.\n\nThus concludes\nHarun qul Zindar\nImperial Judge in the Province of Lar Sabi"
+          ],
+          "pictureSha256": null,
+          "raises": {
+            "name": "Thievery",
+            "by": 5
+          }
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -134.6,
+              "y": 46.9,
+              "z": -706.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Bookseller",
+          "address": "bookseller"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

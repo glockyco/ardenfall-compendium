@@ -1,6 +1,5 @@
 <script lang="ts">
   import { picture } from "#lib/pictures.ts";
-  import { isDemo } from "#lib/build.ts";
   import { siteName } from "#lib/site.ts";
 
   /** The harbor with the name of the site and its search. It leaves room for what follows in the first screen. */
@@ -30,10 +29,7 @@
   <div class="lead">
     <div>
       <h1>Ardenfall <span>Compendium</span></h1>
-      <p>
-        Fan-made wiki, guides, and map for {isDemo ? "the Demo of " : ""}the open-world RPG by
-        Spellcast Studios
-      </p>
+      <p>Fan-made wiki, guides, and map for the open-world RPG by Spellcast Studios</p>
     </div>
     <!-- It opens the window of the search in the header, also before the scripts run. -->
     <button type="button" class="search" command="show-modal" commandfor="search">

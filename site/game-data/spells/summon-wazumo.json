@@ -1,0 +1,155 @@
+{
+  "kind": "spell",
+  "address": "summon-wazumo",
+  "name": "Summon Wazumo",
+  "addition": null,
+  "icon": {
+    "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
+    "tint": null
+  },
+  "skill": "Conjuring Magic",
+  "strength": "The duration applies during a fight. Outside of one, the creature stays 2.5 times as long. Each hit that it takes shortens its time by 1 second.",
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Summon Wazumo",
+        "address": "slate-of-summon-wazumo"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons 1 Wazumo for 46 seconds",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              null,
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 5,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "person",
+        "from": "Keeper of Wazishi",
+        "page": {
+          "kind": "person",
+          "name": "Keeper of Wazishi",
+          "address": "keeper-of-wazishi"
+        },
+        "place": {
+          "name": "Northwest of the Hakiya Wazumo Plantation",
+          "address": "hakiya-wazumo-plantation",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -588.4,
+            "y": 62.1,
+            "z": -49.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "the Keeper of Wazishi",
+            "kind": "take",
+            "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+            "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+            "short": "Pickpocket or kill them"
+          },
+          {
+            "kind": "bounty",
+            "text": "If anyone sees the kill, you get a bounty of 1,000.",
+            "short": "bounty of 1,000",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from the Keeper of Wazishi northwest of the Hakiya Wazumo Plantation.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Keeper of Wazishi",
+          "address": "keeper-of-wazishi"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Northwest of the Hakiya Wazumo Plantation",
+          "address": "hakiya-wazumo-plantation"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": {
+        "count": 1,
+        "page": {
+          "kind": "creature",
+          "name": "Wazumo",
+          "address": "wazumo"
+        },
+        "scale": {
+          "curve": "slate",
+          "attribute": "intelligence",
+          "skill": "conjuring_magic",
+          "minimum": 15
+        },
+        "forms": [
+          {
+            "from": 0,
+            "level": 1,
+            "health": 117,
+            "hardestHit": 8
+          }
+        ]
+      }
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

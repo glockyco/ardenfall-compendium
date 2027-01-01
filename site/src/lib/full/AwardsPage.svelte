@@ -14,7 +14,7 @@
   import Title from "./Title.svelte";
 
   /**
-   * All achievements of the full game. Those for the endings of a quest stay closed until a reader asks for them.
+   * All achievements. Those for the endings of a quest stay closed until a reader asks for them.
    */
   const { data }: { data: Awards } = $props();
   const quests = $derived(data.groups.flatMap((group) => group.quests));
@@ -57,7 +57,7 @@
         <ul class={id === "levels" ? "levels" : "deeds"}>
           {#each awards as award (award.address)}<AwardRow
               {award}
-              tone={id === "levels" ? "blossom" : undefined}
+              isGolden={id === "levels"}
             />{/each}
         </ul>
       {/if}
@@ -97,10 +97,7 @@
               {#if !isOpen}
                 <div class="closed" class:for-scripts={!ready}>
                   <span class="rings">
-                    {#each awards as { address: ring } (ring)}<Medallion
-                        tone="step"
-                        isPlain
-                      />{/each}
+                    {#each awards as { address: ring } (ring)}<Medallion />{/each}
                   </span>
                   <button
                     type="button"

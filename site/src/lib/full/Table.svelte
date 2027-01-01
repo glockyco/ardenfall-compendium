@@ -66,6 +66,9 @@
   /** Several columns of words share the room beside the name, and so does one beside many numbers. */
   const words = $derived(columns.filter(({ isText }) => isText).length);
   const numbers = $derived(columns.length - words);
+  /** Whether a line ends with a full stop, or holds nothing yet. */
+  const isEnded = (line: TableRow["line"] = "") =>
+    /(?:^|[.!?])$/.test(typeof line === "string" ? line : textOf(ended(line)));
   /** Whoever speaks to their computer says what they see, so the whole name has to hold the short one. */
   const calledFor = (short: string, whole: string) =>
     short === whole ? undefined : whole.includes(short) ? whole : `${short}, ${whole}`;
@@ -202,11 +205,13 @@
                   <span class="name">
                     {@render name(row)}{#if row.note}&nbsp;<small>{row.note}</small>{/if}
                   </span>
-                  {#if row.tag || row.line}<span class="line">
+                  {#if row.tag || row.line || row.later}<span class="line">
                       {#if row.tag}<Tag text={row.tag} isCrime />{/if}
                       {#if row.line}{@render said(
                           ended(typeof row.line === "string" ? [{ text: row.line }] : row.line),
-                        )}{/if}
+                        )}{/if}{#if row.later}<span class="later">
+                          {isEnded(row.line) ? " " : ". "}{row.later}
+                        </span>{/if}
                     </span>{/if}
                 </span>
               </div>
@@ -232,6 +237,7 @@
                   {@render said(text)}
                 </span>
                 {#if note}<small>{note}</small>{/if}
+                {#if isLack && row.later}<small class="later">{row.later}</small>{/if}
               </td>
             {/each}
           </tr>
@@ -329,6 +335,9 @@
   }
   .number small {
     white-space: nowrap;
+  }
+  .later {
+    display: none;
   }
   .line {
     display: block;
@@ -713,6 +722,10 @@
     .led > table > tbody:not(.heading) > tr:not(.below) > .number {
       grid-area: 1 / var(--at);
     }
+    /* Below the numbers there is room for what one of them becomes. */
+    .led .line > .later {
+      display: inline;
+    }
     .led td.number:not(.lack) > small {
       display: none;
     }
@@ -813,9 +826,16 @@
     .led > table > tbody > tr:not(.below) > .empty {
       display: none;
     }
+    .led td.lack:not(.lead) > .later::before {
+      content: ". ";
+      margin-left: -0.25em;
+    }
     .led td.lack:not(.lead) > :is(i, small) {
       display: inline;
       margin: 0;
+    }
+    .led td.lack.lead > .later {
+      display: none;
     }
     .led td.lack:not(.lead) > span:has(+ small)::after {
       content: ",";
@@ -826,7 +846,8 @@
       top: calc(var(--header) + var(--held, 0rem));
       z-index: 1;
       display: block;
-      padding-block: 0 var(--space-1);
+      /* The rough edge of a held heading hangs over it. */
+      padding-block: var(--space-2) var(--space-1);
       background: var(--ground);
     }
     /* The rough edge of the header hangs over the field. */

@@ -10,4 +10,4 @@ mod-tests/obj/
 contract/generated/
 snapshots/
 *.lock
-site/demo/
+site/game-data/

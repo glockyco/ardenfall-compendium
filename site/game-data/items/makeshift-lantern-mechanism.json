@@ -1,0 +1,69 @@
+{
+  "kind": "item",
+  "address": "makeshift-lantern-mechanism",
+  "name": "Makeshift Lantern Mechanism",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Quest item",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#6fa4e9ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Makeshift Lantern Mechanism",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#6fa4e9ff"
+      },
+      "facts": {
+        "description": "A replacement lantern mechanism for the Beacon of Akaga.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": true,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": [
+      {
+        "quest": null,
+        "text": "You can use it at the lantern mechanism at the Sazziad Lighthouse.",
+        "people": []
+      }
+    ]
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

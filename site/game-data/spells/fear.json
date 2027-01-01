@@ -1,0 +1,453 @@
+{
+  "kind": "spell",
+  "address": "fear",
+  "name": "Fear",
+  "addition": null,
+  "icon": null,
+  "skill": "Psychic Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Standard Fear",
+        "address": "slate-of-fear"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Fear on the target up to Level 5 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Makes the target run away for 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Hiamo",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -217.6,
+            "y": 35.3,
+            "z": -1122.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 4
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5177,
+            "to": 0.5177
+          },
+          "any": 0.5177
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Hiamo sells it for 62 Diyuul in Bisawa, with a 52% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5177,
+            "to": 0.5177
+          },
+          "any": 0.5177
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Dread",
+        "address": "scroll-of-dread"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Fear on the target up to Level 10 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Makes the target run away for 28 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "shop",
+        "from": "Hiamo",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -217.6,
+            "y": 35.3,
+            "z": -1122.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 3,
+          "to": 24
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5177,
+            "to": 0.5177
+          },
+          "any": 0.5177
+        },
+        "price": 31,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Hiamo sells it for 31 Diyuul in Bisawa, with a 52% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": 31,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5177,
+            "to": 0.5177
+          },
+          "any": 0.5177
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Fear",
+        "address": "slate-of-fear"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Fear on the target up to Level 10 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Makes the target run away for 30 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -534.3,
+            "y": 39.8,
+            "z": -883.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.01843,
+            "to": 0.01843
+          },
+          "any": 0.01843
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 2% chance to find it in a chest in the Shattered Sanctum.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.01843,
+            "to": 0.01843
+          },
+          "any": 0.01843
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Undying Terror",
+        "address": "scroll-of-undying-terror"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Fear on the target up to Level 15 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Makes the target run away for 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Sharabyu Ruins",
+          "address": "sharabyu-ruins",
+          "region": "Shisivi Wood",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 161.5,
+            "y": 70.1,
+            "z": -212.5
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it in the Sharabyu Ruins.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Sharabyu Ruins",
+          "address": "sharabyu-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

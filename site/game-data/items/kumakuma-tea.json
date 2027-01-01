@@ -1,0 +1,76 @@
+{
+  "kind": "item",
+  "address": "kumakuma-tea",
+  "name": "Kumakuma Tea",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Tea",
+  "icon": {
+    "sha256": "e50c16d089ad5e1158ef4c6cbf87a323b681fb0e92e661baa3b1d0497f20ddfc",
+    "tint": "#77cbe0ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Kumakuma Tea",
+      "label": null,
+      "icon": {
+        "sha256": "e50c16d089ad5e1158ef4c6cbf87a323b681fb0e92e661baa3b1d0497f20ddfc",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": "A bold infusion with sharp, tangy notes, steeped to a deep, dark richness that lingers in both color and taste.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 30,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "from": null,
+            "text": "Increases Mana by 50 for 60 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Enhance Max Mana",
+            "level": 50,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

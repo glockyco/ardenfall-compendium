@@ -1,0 +1,106 @@
+{
+  "kind": "item",
+  "address": "slate-of-tempests-teeth",
+  "name": "Slate of Tempest's Teeth",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Elemental Magic Slate",
+  "icon": {
+    "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+    "tint": null
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Tempest's Teeth",
+      "label": null,
+      "icon": {
+        "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+        "tint": null
+      },
+      "facts": {
+        "description": "A spell embued with the powerful Ishgana Bloodline. A chaotic energy surrounds the spell.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 2,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts a chaotic wind projectile.",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Applies 207 Damage on impact. Knocks back the target with 1 Force.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    144
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Tempest's Teeth",
+            "address": "tempests-teeth"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -2,29 +2,25 @@ import { itemUrl } from "./itemlinks.server.ts";
 import type {
   Casting,
   ItemDocument,
-  Place,
   SpellDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 import { items, obtainable, spells } from "./documents.server.ts";
 import { marked, merged, shared, shortly } from "./effects.ts";
-import { manaOf } from "./facts.ts";
 import type { VersionSources } from "./itemsources.ts";
 import { sourcesOf } from "./itemways.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { fixedText, spellText } from "./spelltext.ts";
-import { whereFirst } from "./ways.server.ts";
 import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
 import type { TipTool } from "./tips.ts";
 import { type Casts, columnsOf } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
-import { and } from "./words.ts";
+import { and, capitalized } from "./words.ts";
 import { idOf, leftOut, rankOf } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
-import { reachOf } from "./reach.server.ts";
-import { onlyInFiles, placeNamed, unobtainable, wayBy, wayTo } from "./named.server.ts";
+import { onlyInFiles, unobtainable, wayBy, wayTo } from "./named.server.ts";
 
 /** The things that cast spells, in the order in which a page shows them, with what sets each apart. */
 const tools = [
@@ -87,7 +83,7 @@ export interface Strength {
   attacks: { attack: string; effects: readonly GrownText[]; own: readonly GrownText[] }[];
   /** The creature that comes, at every strength. */
   summons: Casting["summons"];
-  mana: ReturnType<typeof manaOf>;
+  mana: number;
   /** The button for it on a stave whose other button casts something else. */
   button: string | null;
   cooldown: string | null;
@@ -126,7 +122,7 @@ function oddityIn(strengths: readonly (Strength & { casting: Casting })[]): stri
       const sorted = own.toSorted(
         (a, b) => STRENGTHS.indexOf(a.short) - STRENGTHS.indexOf(b.short),
       );
-      const all = columnsOf(sorted, () => ({ times: 1, plus: 0 })) ?? [];
+      const all = columnsOf(sorted, () => 1) ?? [];
       if (all.some((measures) => measures.length !== 1 || measures[0]!.label !== "Duration"))
         return [];
       const times = all.map(([time]) => Number.parseFloat(time!.value));
@@ -177,7 +173,7 @@ export function spellAt(address: string) {
             : said.flatMap(({ own }) => own.get(each) ?? []),
       })),
       summons,
-      mana: manaOf(casting),
+      mana: casting.manaCost,
       button: slot && !isDouble ? attackNames[slot] : null,
       cooldown: cooldown === null ? null : `${cooldown} s`,
       skill: skillOf(casting) === null ? null : `${skillOf(casting)}`,
@@ -226,9 +222,6 @@ export function spellAt(address: string) {
     })),
     /** Whether the opening holds the numbers already. */
     isTold: told !== null,
-    reach: reachOf(
-      spell.castings.map((casting) => ({ name: casting.item.name, texts: textsOf(casting) })),
-    ),
     unobtainable: spell.obtainable ? null : unobtainable("this spell"),
     leftOut: onlyInFiles(spell.onlyInFiles, "item with this spell", "items with this spell"),
     parts,
@@ -279,12 +272,17 @@ export interface SpellRow {
   name: string;
   look: string;
   line: string;
-  tool: { name: string; href: string; look: Look | undefined };
+  tool: {
+    name: string;
+    /** Without the name of the spell. */ short: string;
+    href: string;
+    look: Look | undefined;
+  };
   way: readonly Piece[];
   /** What the row leaves out of all things that cast it and of all ways to them. */
   more: string | null;
   casts: Casts;
-  mana: ReturnType<typeof manaOf>;
+  mana: number;
   skill: number | null;
   school: string | null;
   isObtainable: boolean;
@@ -302,7 +300,12 @@ const easeOf = (casting: Casting) => rankOf(sourcesFor(casting)) + (casting.type
 const easiestOf = (spell: SpellDocument): Casting =>
   spell.castings.toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
 
-export function rowOf(spell: SpellDocument): SpellRow {
+/** `Lesser slate` for the Slate of Lesser Fireball in the row of Fireball, whose name stands there already. */
+function withoutSpell(item: string, spell: string): string {
+  const [, form, grade] = item.endsWith(` ${spell}`) ? (/^(Slate|Scroll|Stave) of (?:(\w+) )?$/.exec(item.slice(0, -spell.length)) ?? []) : []; // prettier-ignore
+  return form === undefined ? item : capitalized(`${grade ?? ""} ${form.toLowerCase()}`.trim());
+}
+function rowOf(spell: SpellDocument): SpellRow {
   const casting = easiestOf(spell);
   const { item, summons } = casting;
   // Both attacks of a stave can be the same spell.
@@ -315,11 +318,16 @@ export function rowOf(spell: SpellDocument): SpellRow {
     name: titleOf(spell),
     look: iconOfSpell(spell) ?? "",
     line: lineOf(spell),
-    tool: { name: item.name, href: itemUrl(item)!, look: lookOf(item.address ?? "") },
-    way: wayBy(sourcesFor(casting)),
+    tool: {
+      name: item.name,
+      short: withoutSpell(item.name, spell.name),
+      href: itemUrl(item)!,
+      look: lookOf(item.address ?? ""),
+    },
+    way: wayBy(sourcesFor(casting), null, true),
     more: leftOut(versionOf(casting)!, others, { called: "item" }),
     casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
-    mana: manaOf(casting),
+    mana: casting.manaCost,
     skill: skillOf(casting),
     school: spell.skill,
     isObtainable: spell.obtainable,
@@ -343,7 +351,7 @@ export function spellTipOf(spell: SpellDocument) {
         return {
           name: casting.item.name,
           casts: { attacks: attacks.map(({ effects }) => ({ effects })), summons: casting.summons },
-          mana: manaOf(casting).spent,
+          mana: casting.manaCost,
           skill: skill !== null && skill > 1 ? `${school} ${skill}` : null,
         };
       });
@@ -367,33 +375,6 @@ export function schools(): School[] {
     }));
 }
 
-/** Where something lies, by the name that a new player has for the place, with a link to it. */
-function firstCave(place: Place): Piece[] {
-  const text = whereFirst(place);
-  const [{ href } = { href: "" }] = placeNamed(place);
-  return linked(text, [...placeNamed(place), { name: text.replace(/^in /, ""), href }]);
-}
-/**
- * What a new character can cast again and again: slates and staves that always lie somewhere, free and without a way
- * that takes something first. Each stands once with all its spells.
- */
-export function firstSpells(): SpellRow[] {
-  return obtainable.spells.flatMap((spell) => {
-    const casting = easiestOf(spell);
-    const sources = sourcesFor(casting);
-    const [source] = sources;
-    if (!/(?:Slate|Stave)$/.test(casting.type) || !source) return [];
-    if (rankOf([source]) !== 0 || source.conditions.length > 0) return [];
-    const row = rowOf(spell);
-    const { kind, from, place } = source;
-    if (!place || !(kind === "lying" || (kind === "container" && from))) return row;
-    const [first, ...others] = firstCave(place);
-    const { text } = first!;
-    const start = kind === "lying" ? text.charAt(0).toUpperCase() + text.slice(1) : `In a ${from!.toLowerCase()} ${text}`; // prettier-ignore
-    return { ...row, way: [{ ...first!, text: start }, ...others] };
-  });
-}
-
 /** What a slate, a scroll or a stave casts, with the attack of the left mouse button first. */
 export function castsOf(address: string, version: string): Casts | null {
   const own = [...spells.values()]
@@ -413,7 +394,7 @@ export interface Caster {
   href: string | null;
   look: Look | undefined;
   casts: Casts;
-  mana: ReturnType<typeof manaOf>;
+  mana: number;
   skill: number | null;
   way: readonly Piece[];
   /** How many more ways lead to it. */
@@ -437,7 +418,7 @@ export function castersOf({ address }: ItemDocument): { spell: string; list: Cas
         href: isHere ? version || null : `/items/${item.address}${version}`,
         look: lookOf(item.address ?? ""),
         casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
-        mana: manaOf(own[0]!),
+        mana: own[0]!.manaCost,
         skill: skillOf(own[0]!),
         way: wayBy(sourcesFor(own[0]!)),
         more: leftOut(versionOf(own[0]!)!),

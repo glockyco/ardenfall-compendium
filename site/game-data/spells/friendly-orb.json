@@ -1,0 +1,165 @@
+{
+  "kind": "spell",
+  "address": "friendly-orb",
+  "name": "Friendly Orb",
+  "addition": null,
+  "icon": {
+    "sha256": "c0ba9fddca1120ca63975c7decf8a573f3ff6a0627831f74f8975116ddf04a9f",
+    "tint": "#d279ffff"
+  },
+  "skill": "Conjuring Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Standard Friendly Orb",
+        "address": "slate-of-friendly-orb"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons 2 spirits to protect you for 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              null,
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "person",
+        "from": "Sazziad Guard",
+        "page": {
+          "kind": "person",
+          "name": "Sazziad Guard",
+          "address": "sazziad-guard"
+        },
+        "place": {
+          "name": "North of the Nasuke Homestead",
+          "address": "nasuke-homestead",
+          "region": "Yakuvaru",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 26.5,
+            "y": 42.7,
+            "z": -862.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.04167,
+            "to": 0.04167
+          },
+          "any": 0.04167
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "a Sazziad Guard",
+            "kind": "take",
+            "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+            "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+            "short": "Pickpocket or kill them"
+          },
+          {
+            "kind": "bounty",
+            "text": "If anyone sees the kill, you get a bounty of 1,000.",
+            "short": "bounty of 1,000",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "appears",
+            "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+            "short": "17% each day",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "hours": null,
+            "share": "17%"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from a Sazziad Guard north of the Nasuke Homestead. 17% chance to be there each day. If nobody is there, come back the next day.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Sazziad Guard",
+          "address": "sazziad-guard"
+        },
+        "place": {
+          "kind": "place",
+          "name": "North of the Nasuke Homestead",
+          "address": "nasuke-homestead"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.04167,
+            "to": 0.04167
+          },
+          "any": 0.04167
+        },
+        "condition": {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 4
+}

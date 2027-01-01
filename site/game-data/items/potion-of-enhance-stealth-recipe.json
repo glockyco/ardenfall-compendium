@@ -1,0 +1,134 @@
+{
+  "kind": "item",
+  "address": "potion-of-enhance-stealth-recipe",
+  "name": "Potion of Enhance Stealth Recipe",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Recipe",
+  "icon": {
+    "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Potion of Enhance Stealth Recipe",
+      "label": null,
+      "icon": {
+        "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "You can learn this recipe, adding it to your recipe book.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 150,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": null,
+            "text": "Enhances Stealth skill.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": {
+          "name": "Potion of Enhance Stealth",
+          "craft": "Alchemy",
+          "skill": "Alchemy",
+          "products": [
+            {
+              "item": {
+                "name": "Potion of Lesser Enhance Stealth",
+                "address": "potion-of-enhance-stealth"
+              },
+              "skill": {
+                "from": 0,
+                "to": 14
+              }
+            },
+            {
+              "item": {
+                "name": "Potion of Standard Enhance Stealth",
+                "address": "potion-of-enhance-stealth"
+              },
+              "skill": {
+                "from": 15,
+                "to": 29
+              }
+            }
+          ],
+          "ingredients": [
+            {
+              "count": 1,
+              "name": "Binding",
+              "items": [
+                {
+                  "name": "Byoyaki Morel",
+                  "address": "byoyaki-morel"
+                },
+                {
+                  "name": "Ganura Seed",
+                  "address": "ganura-seed"
+                },
+                {
+                  "name": "Sweetleaf",
+                  "address": "sweetleaf"
+                },
+                {
+                  "name": "Tomaku Leg",
+                  "address": "tomaku-leg"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "name": "Dark",
+              "items": [
+                {
+                  "name": "Dozaru Antennae",
+                  "address": "dozaru-antennae"
+                },
+                {
+                  "name": "Fitsu Pod",
+                  "address": "fitsu-pod"
+                }
+              ]
+            }
+          ]
+        },
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

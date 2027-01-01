@@ -14,7 +14,6 @@ import {
   pocketChance,
   type Scale,
   type Learned,
-  type Share,
   shareOf,
   written,
 } from "../../../../../pipeline/src/rules/scaling.ts";
@@ -100,7 +99,7 @@ export const shareAt =
     { curves }: CharacterDocument,
     learnedFor: (scale: Scale) => Learned,
   ) =>
-  (scale: Scale, points: number): Share =>
+  (scale: Scale, points: number): number =>
     shareOf(curves[scale.curve]!, scale, {
       ...learnedFor(scale),
       ...(isAttribute ? { attribute: points } : { skill: points }),
@@ -115,7 +114,7 @@ export function changesOf(
     pocket,
   }: Pick<StatView, "stat" | "followers" | "locks" | "ware" | "pocket">,
   character: CharacterDocument,
-  shareAt: (scale: Scale, points: number) => Share,
+  shareAt: (scale: Scale, points: number) => number,
   valueOf: (id: string) => number,
   level: number,
 ): Change[] {

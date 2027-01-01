@@ -1,0 +1,766 @@
+{
+  "kind": "place",
+  "address": "wazumo-ruin",
+  "name": "Wazumo Ruin",
+  "addition": null,
+  "type": "Interior",
+  "isDungeon": true,
+  "opening": "The entrance is west of Ishgana.",
+  "whereabouts": "Entrance west of Ishgana",
+  "about": [
+    {
+      "mark": null,
+      "text": "Wazumo have dug holes through this ruin and laid eggs between its columns.",
+      "links": [
+        {
+          "text": "Wazumo",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Wazumo",
+            "address": "wazumo"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Larvae hatch from the eggs when you come close.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "You need Agility 7 or Athletics 10 to crawl through the holes to the other halls.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The skeleton of a mage is on a ledge in one of these halls, beside a robe and a cup of tea.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from west of Ishgana.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "West of Ishgana",
+        "address": "ishgana"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -2844.2,
+        "y": 28.3,
+        "z": 3105.1
+      },
+      "there": {
+        "map": "world",
+        "x": -492.2,
+        "y": 46.8,
+        "z": -413.4
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Wazumo Ruin",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Wazumo Hole",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2845.7,
+          "y": 35.2,
+          "z": 3109.4
+        },
+        {
+          "map": "interior",
+          "x": -2897.9,
+          "y": 35.7,
+          "z": 3150.2
+        },
+        {
+          "map": "interior",
+          "x": -2873.8,
+          "y": 33.1,
+          "z": 3079.4
+        },
+        {
+          "map": "interior",
+          "x": -2873.5,
+          "y": 32.9,
+          "z": 3081.5
+        },
+        {
+          "map": "interior",
+          "x": -2866.8,
+          "y": 13.4,
+          "z": 3225.4
+        },
+        {
+          "map": "interior",
+          "x": -2864.4,
+          "y": 12.7,
+          "z": 3225.8
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Armored Wazumo",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2836.1,
+          "y": 12.4,
+          "z": 3304.3
+        },
+        {
+          "map": "interior",
+          "x": -2822.4,
+          "y": -2.2,
+          "z": 3175
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Armored Wazumo",
+        "address": "armored-wazumo"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Wazumo",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2846.9,
+          "y": 4.8,
+          "z": 3297.4
+        },
+        {
+          "map": "interior",
+          "x": -2839.7,
+          "y": 10.6,
+          "z": 3306
+        },
+        {
+          "map": "interior",
+          "x": -2927.9,
+          "y": 32.5,
+          "z": 3121.9
+        },
+        {
+          "map": "interior",
+          "x": -2840.6,
+          "y": -1.7,
+          "z": 3189.7
+        },
+        {
+          "map": "interior",
+          "x": -2868.4,
+          "y": 3.4,
+          "z": 3168.6
+        },
+        {
+          "map": "interior",
+          "x": -2856.5,
+          "y": 6.6,
+          "z": 3226.8
+        }
+      ],
+      "conditions": [],
+      "most": 6,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo",
+        "address": "wazumo"
+      },
+      "forms": [
+        "Level 1, Mystic Fortified, attacks with teleports, strikes and shots",
+        "Level 1, without an effect, attacks with a blow when it wakes, teleports, strikes and shots",
+        "Level 1, without an effect, attacks with teleports, strikes and shots"
+      ]
+    },
+    {
+      "name": "Wazumo Larvae",
+      "where": null,
+      "count": 16,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2854.4,
+          "y": 7,
+          "z": 3302.6
+        },
+        {
+          "map": "interior",
+          "x": -2851.4,
+          "y": 8.5,
+          "z": 3299.6
+        },
+        {
+          "map": "interior",
+          "x": -2841.1,
+          "y": 5.9,
+          "z": 3302.1
+        },
+        {
+          "map": "interior",
+          "x": -2847.1,
+          "y": -5.6,
+          "z": 3181.9
+        },
+        {
+          "map": "interior",
+          "x": -2894.6,
+          "y": 1.3,
+          "z": 3148.4
+        },
+        {
+          "map": "interior",
+          "x": -2895.4,
+          "y": 1.8,
+          "z": 3148.2
+        },
+        {
+          "map": "interior",
+          "x": -2893.1,
+          "y": 0.9,
+          "z": 3138.6
+        },
+        {
+          "map": "interior",
+          "x": -2917.7,
+          "y": 29.4,
+          "z": 3126
+        },
+        {
+          "map": "interior",
+          "x": -2917.1,
+          "y": 30.1,
+          "z": 3124.7
+        },
+        {
+          "map": "interior",
+          "x": -2915.7,
+          "y": 29.4,
+          "z": 3123.1
+        },
+        {
+          "map": "interior",
+          "x": -2830,
+          "y": -5.3,
+          "z": 3168.9
+        },
+        {
+          "map": "interior",
+          "x": -2828.8,
+          "y": -5.3,
+          "z": 3170
+        },
+        {
+          "map": "interior",
+          "x": -2828.2,
+          "y": -5.2,
+          "z": 3168.6
+        },
+        {
+          "map": "interior",
+          "x": -2823.5,
+          "y": -5.3,
+          "z": 3166.1
+        },
+        {
+          "map": "interior",
+          "x": -2823.8,
+          "y": -4.5,
+          "z": 3167.3
+        },
+        {
+          "map": "interior",
+          "x": -2853.6,
+          "y": -11.7,
+          "z": 3218.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "Hatches from an egg when you get close.",
+          "short": "Hatches nearby",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": null
+        }
+      ],
+      "most": 16,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo Larvae",
+        "address": "wazumo-larvae"
+      },
+      "forms": [
+        "Level 1, 45 health",
+        "Level 1, 50 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Berserk Shadow Greataxe",
+        "address": "ostiiko-slate-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 330,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2843.9,
+          "y": 12.2,
+          "z": 3293.2
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Conjuring Dawn Bristle Robes",
+        "address": "dawn-bristle-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 400,
+      "kind": "body",
+      "from": "Mage Skeleton",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2824.3,
+          "y": 6.6,
+          "z": 3172.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 6 m above the paths there.",
+          "short": "about 6 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 6,
+          "to": 6
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Shroud",
+        "address": "slate-of-shroud"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 40,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2839,
+          "y": -1.7,
+          "z": 3172
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sunran Morning Tea",
+        "address": "sunran-morning-tea"
+      },
+      "version": null,
+      "type": "Tea",
+      "value": 30,
+      "kind": "body",
+      "from": "Mage Skeleton",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2824.3,
+          "y": 6.6,
+          "z": 3172.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 6 m above the paths there.",
+          "short": "about 6 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 6,
+          "to": 6
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2839.5,
+          "y": -1.3,
+          "z": 3174.1
+        },
+        {
+          "map": "interior",
+          "x": -2832.4,
+          "y": 9.3,
+          "z": 3301.8
+        },
+        {
+          "map": "interior",
+          "x": -2877.6,
+          "y": 31.6,
+          "z": 3086.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2832.2,
+          "y": 9.4,
+          "z": 3306.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 10,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2850.1,
+          "y": 4.8,
+          "z": 3299.3
+        },
+        {
+          "map": "interior",
+          "x": -2851.1,
+          "y": 4.8,
+          "z": 3299
+        },
+        {
+          "map": "interior",
+          "x": -2838.6,
+          "y": -5.1,
+          "z": 3173.7
+        },
+        {
+          "map": "interior",
+          "x": -2823.6,
+          "y": 5.3,
+          "z": 3167
+        },
+        {
+          "map": "interior",
+          "x": -2824.4,
+          "y": 5.5,
+          "z": 3168.6
+        },
+        {
+          "map": "interior",
+          "x": -2853.1,
+          "y": 11.7,
+          "z": 3304.3
+        },
+        {
+          "map": "interior",
+          "x": -2843.7,
+          "y": 28,
+          "z": 3112.2
+        },
+        {
+          "map": "interior",
+          "x": -2842.8,
+          "y": 28,
+          "z": 3112.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Mage Skeleton",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2824.3,
+          "y": 6.6,
+          "z": 3172.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 6 m above the paths there.",
+          "short": "about 6 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 6,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "name": "Magically Reinforced Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2819.9,
+          "y": 5.1,
+          "z": 3168.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Alteration Magic 45.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Alteration Magic 45.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "away",
+          "text": "Look up, about 10 m above the paths there.",
+          "short": "about 10 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 10,
+          "to": 10
+        }
+      ]
+    },
+    {
+      "name": "Reinforced Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2857.6,
+          "y": 11.6,
+          "z": 3285.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Strength 11 or Athletics 55.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Strength 11 or Athletics 55.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

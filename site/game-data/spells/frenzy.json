@@ -1,0 +1,196 @@
+{
+  "kind": "spell",
+  "address": "frenzy",
+  "name": "Frenzy",
+  "addition": null,
+  "icon": {
+    "sha256": "eeb0ce607c61f7a5f35b6613ca6932da5ca107352477d97d77e23748d555f75a",
+    "tint": "#ff7979ff"
+  },
+  "skill": "Psychic Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Standard Frenzy",
+        "address": "scroll-of-frenzy"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Frenzy on the target up to Level 5 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Forces the target to attack anyone nearby for 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Frenzy",
+        "address": "slate-of-frenzy"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Frenzy on the target up to Level 5 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Forces the target to attack anyone nearby for 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Frenzy",
+        "address": "scroll-of-frenzy"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Frenzy on the target up to Level 10 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Forces the target to attack anyone nearby for 85 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Frenzy",
+        "address": "slate-of-frenzy"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts Frenzy on the target up to Level 10 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Forces the target to attack anyone nearby for 91 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

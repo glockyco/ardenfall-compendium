@@ -13,18 +13,16 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountIn, carriersAt, dropHere, dropLine, isDroppedByAll } from "./drops.server.ts";
-import { insideOf, textAbout } from "./houses.server.ts";
 import { insidesOf } from "./insides.server.ts";
-import { flightFor } from "./ways.server.ts";
 import { onlyFirst } from "./named.server.ts";
 import { alsoOf, commonOf, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import { valueBehind } from "./values.server.ts";
 import type { Find, Home, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import { joined, type Piece } from "./links.ts";
 import { type Joint, together } from "./oneplace.ts";
-import { items, people } from "./documents.server.ts";
+import { people } from "./documents.server.ts";
 import { pocketOf } from "./thefts.server.ts";
-import { eachOdds, eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, told as sayTold, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
+import { eachOdds, eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, KILL, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, told as sayTold, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
 import {
   beforePlace,
   and,
@@ -130,23 +128,13 @@ function amountOf(way: Way): Range {
 }
 const dropOf = (way: Way, item: string) =>
   dropLine(way[0], item, amountOf(way), way.length > 1 || way[0].count > 1);
-/** What the guide says of the one spot of a quest item, which the page of its place says too. */
-function toldThere({ kind, place }: Source, item: string): string | null {
-  if (!place || !/^(?:gift|lying|plant)$/.test(kind)) return null;
-  const own = Object.entries(textAbout(place.address)?.things ?? {}).find(([address]) => items.get(address)?.name === item); // prettier-ignore
-  return own?.[1] ?? null;
-}
 /** How it is there, for a row that has no heading to say it. */
 function howOf(way: Way, item: string): string | null {
   const [{ kind, count, amount, chance }] = way;
   const isMany = chance.kind === "certain" && count * amount.to > 1;
   const all = range({ from: count * amount.from, to: count * amount.to });
-  const house = insideOf(way[0]);
-  const written = way.length === 1 ? toldThere(way[0], item) : null;
-  if (written) return written;
   // The row names the place, and a single thing there needs no words.
-  if (kind === "lying")
-    return isMany || house ? `You find ${isMany ? all : "it"} ${house ?? "there"}` : null;
+  if (kind === "lying") return isMany ? `You find ${all} there` : null;
   if (kind === "plant") return isMany ? `${all} grow there` : "One grows there";
   if (kind === "gift" && way.length > 1) return "Gift";
   return kind === "creature" && chance.kind === "certain" ? dropOf(way, item) : null;
@@ -189,9 +177,7 @@ function holdersRow(way: Way, id: string, said: ReadonlySet<string>): SourceRow 
   const row = rowOf(first, id, new Set([...said, ...notes]));
   const { many: _, value: __, unit: ___, what: ____, together: _____, ...rest } = row;
   const spots = way.flatMap((source) => rowOf(source, id, said).spots);
-  const house = insideOf({ ...first, spots: way.flatMap((source) => source.spots) });
-  const namesOf = (sources: readonly Source[]) =>
-    [and(alike(sources).map(giver)), ...(house ? [house] : [])].join(" ");
+  const namesOf = (sources: readonly Source[]) => and(alike(sources).map(giver));
   if (isSteady(first)) {
     const sum = (end: "from" | "to") =>
       way.reduce((total, { count, amount }) => total + count * amount[end], 0);
@@ -312,9 +298,6 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
     spots: rows.flatMap(spotsOf),
   };
 }
-/** What stands behind the chance of someone in several places. */
-const KILL = "chance per kill";
-
 /** One way as a row. `said` holds the texts that stand above the list. */
 function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): WayRow {
   const [first, ...others] = way;
@@ -633,12 +616,9 @@ export function sourcesOf(
   const rest = isShort
     ? []
     : waysOf(left).flatMap(byMoment).map(({ id, title, rows }): SourceGroup => ({ id, title, ...listOf(rows) })); // prettier-ignore
-  const first = flightFor(shown.flat());
-  const flight = first ?? flightFor(left);
   return {
     ...once({ notes, rows }),
     rest,
-    ...(flight ? { flight: { pieces: flight, isOpen: first !== undefined } } : {}),
     insides: insidesOf([...others, ...rows, ...rest.flatMap((group) => group.rows)]),
   };
 }

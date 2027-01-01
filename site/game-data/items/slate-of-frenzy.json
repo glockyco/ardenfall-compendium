@@ -1,0 +1,190 @@
+{
+  "kind": "item",
+  "address": "slate-of-frenzy",
+  "name": "Slate of Frenzy",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Standard Frenzy",
+    "Slate of Greater Frenzy"
+  ],
+  "type": "Psychic Magic Slate",
+  "icon": {
+    "sha256": "eeb0ce607c61f7a5f35b6613ca6932da5ca107352477d97d77e23748d555f75a",
+    "tint": "#ff7979ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Standard Frenzy",
+      "label": "Standard",
+      "icon": {
+        "sha256": "eeb0ce607c61f7a5f35b6613ca6932da5ca107352477d97d77e23748d555f75a",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts Frenzy on the target up to Level 5 on Touch",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forces the target to attack anyone nearby for 43 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Frenzy",
+            "address": "frenzy"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Greater Frenzy",
+      "label": "Greater",
+      "icon": {
+        "sha256": "eeb0ce607c61f7a5f35b6613ca6932da5ca107352477d97d77e23748d555f75a",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 100,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 15,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts Frenzy on the target up to Level 10 on Touch",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forces the target to attack anyone nearby for 91 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    60
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Frenzy",
+            "address": "frenzy"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

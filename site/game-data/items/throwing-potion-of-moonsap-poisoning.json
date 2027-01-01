@@ -1,0 +1,368 @@
+{
+  "kind": "item",
+  "address": "throwing-potion-of-moonsap-poisoning",
+  "name": "Throwing Potion of Moonsap Poisoning",
+  "addition": null,
+  "alsoCalled": [
+    "Throwing Potion of Lesser Moonsap Poisoning",
+    "Throwing Potion of Standard Moonsap Poisoning",
+    "Throwing Potion of Greater Moonsap Poisoning",
+    "Throwing Potion of Supreme Moonsap Poisoning"
+  ],
+  "type": "Throwing potion",
+  "icon": {
+    "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
+    "tint": "#70c4e7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Throwing Potion of Lesser Moonsap Poisoning",
+      "label": "Lesser",
+      "icon": {
+        "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
+        "tint": "#70c4e7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 4,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Radius",
+            "value": "3 m",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": null,
+            "text": "Applies 0.5 Poison Damage over 10 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    1
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Moonsap Poisoning",
+            "level": 1,
+            "seconds": 10
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Throwing Potion of Standard Moonsap Poisoning",
+      "label": "Standard",
+      "icon": {
+        "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
+        "tint": "#70c4e7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 8,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Radius",
+            "value": "3 m",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": null,
+            "text": "Applies 4.2 Poison Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    8
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Moonsap Poisoning",
+            "level": 8,
+            "seconds": 3
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Throwing Potion of Greater Moonsap Poisoning",
+      "label": "Greater",
+      "icon": {
+        "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
+        "tint": "#70c4e7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 16,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Radius",
+            "value": "3 m",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": null,
+            "text": "Applies 1.6 Poison Damage over 10 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    3
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Moonsap Poisoning",
+            "level": 3,
+            "seconds": 10
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Throwing Potion of Supreme Moonsap Poisoning",
+      "label": "Supreme",
+      "icon": {
+        "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
+        "tint": "#70c4e7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 30,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Radius",
+            "value": "3 m",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": null,
+            "text": "Applies 2.1 Poison Damage over 10 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    4
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Moonsap Poisoning",
+            "level": 4,
+            "seconds": 10
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

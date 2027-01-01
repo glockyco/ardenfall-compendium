@@ -1,0 +1,317 @@
+{
+  "kind": "faction",
+  "address": "sazziad-empire",
+  "name": "Sazziad Empire",
+  "icon": {
+    "sha256": "7a72f55a532eeacdff9c4a40fdc28da812dae2d4645ea70278cd9d62d6ca4d2b",
+    "tint": null
+  },
+  "about": [
+    {
+      "text": {
+        "mark": null,
+        "text": "A powerful empire of Sand Elves from the dunes of Saeaqan.",
+        "links": []
+      },
+      "people": [],
+      "books": [],
+      "isWord": true
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "Its writers call Ardenfall a part of the Empire. Officer Ajashi of the Arakasha says that it has no claim to the land.",
+        "links": [
+          {
+            "text": "Officer Ajashi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Officer Ajashi",
+              "address": "officer-ajashi"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Officer Ajashi",
+          "address": "officer-ajashi"
+        }
+      ],
+      "books": [
+        {
+          "name": "A True and Unembelleshed Encounter",
+          "address": "a-true-and-unembelleshed-encounter"
+        },
+        {
+          "name": "The Wall of Islands",
+          "address": "the-wall-of-islands"
+        }
+      ],
+      "isWord": false
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "Port Guard Zeregh says that it built the port of Akaga about ten years ago.",
+        "links": [
+          {
+            "text": "Port Guard Zeregh",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Port Guard Zeregh",
+              "address": "port-guard-zeregh"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Port Guard Zeregh",
+          "address": "port-guard-zeregh"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    }
+  ],
+  "home": null,
+  "gains": [],
+  "losses": [
+    {
+      "page": null,
+      "item": null,
+      "quests": [],
+      "brief": null,
+      "text": "Its people tell you rumors.",
+      "only": "Its people only tell you rumors",
+      "without": "Its people no longer tell you rumors.",
+      "step": "Disliked",
+      "isPersonal": true
+    }
+  ],
+  "raises": [
+    {
+      "quest": "Beneath the Beacon's Glow",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    },
+    {
+      "quest": "Disenchanted",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    },
+    {
+      "quest": null,
+      "page": {
+        "kind": "person",
+        "name": "Port Guard Zeregh",
+        "address": "port-guard-zeregh"
+      },
+      "reply": "Your work seems important.",
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    },
+    {
+      "quest": null,
+      "page": {
+        "kind": "person",
+        "name": "Port Guard Zeregh",
+        "address": "port-guard-zeregh"
+      },
+      "reply": "You stand unmoved. Do these lives truly mean so little to you?",
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        10
+      ]
+    }
+  ],
+  "lowers": [
+    {
+      "quest": "Disenchanted",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        -50
+      ]
+    },
+    {
+      "quest": "Dying Light",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        -30
+      ]
+    },
+    {
+      "quest": null,
+      "page": {
+        "kind": "person",
+        "name": "Port Guard Zeregh",
+        "address": "port-guard-zeregh"
+      },
+      "reply": "Aye, the Empire's a shining Beacon, and you're its proudest pawn.",
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        -30
+      ]
+    }
+  ],
+  "worn": [
+    {
+      "name": "Arakasha Armor",
+      "items": [
+        {
+          "name": "Arakashi Robes",
+          "address": "arakashi-robes"
+        },
+        {
+          "name": "Arakashi Shoes",
+          "address": "arakashi-shoes"
+        }
+      ],
+      "amount": -10
+    }
+  ],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Bookseller",
+      "address": "bookseller"
+    },
+    {
+      "kind": "person",
+      "name": "Eman qul Rasharut",
+      "address": "eman-qul-rasharut"
+    },
+    {
+      "kind": "person",
+      "name": "Observer Arayim",
+      "address": "observer-arayim"
+    },
+    {
+      "kind": "person",
+      "name": "Port Guard Zeregh",
+      "address": "port-guard-zeregh"
+    },
+    {
+      "kind": "person",
+      "name": "Sadegh qul Abaza",
+      "address": "sadegh-qul-abaza"
+    },
+    {
+      "kind": "person",
+      "name": "Sazziad Guard",
+      "address": "sazziad-guard"
+    },
+    {
+      "kind": "person",
+      "name": "Sazziad Merchant",
+      "address": "sazziad-merchant"
+    },
+    {
+      "kind": "person",
+      "name": "Sazziad Nobleman",
+      "address": "sazziad-nobleman"
+    },
+    {
+      "kind": "person",
+      "name": "Sazziad Port Guard",
+      "address": "sazziad-port-guard"
+    },
+    {
+      "kind": "person",
+      "name": "Sazziad Worker",
+      "address": "sazziad-worker"
+    },
+    {
+      "kind": "person",
+      "name": "Thorne Abazar",
+      "address": "thorne-abazar"
+    },
+    {
+      "kind": "person",
+      "name": "Traveling Businessman",
+      "address": "traveling-businessman"
+    }
+  ],
+  "traders": [
+    {
+      "kind": "person",
+      "name": "Bookseller",
+      "address": "bookseller"
+    },
+    {
+      "kind": "person",
+      "name": "Sazziad Merchant",
+      "address": "sazziad-merchant"
+    },
+    {
+      "kind": "person",
+      "name": "Sazziad Nobleman",
+      "address": "sazziad-nobleman"
+    },
+    {
+      "kind": "person",
+      "name": "Traveling Businessman",
+      "address": "traveling-businessman"
+    }
+  ]
+}

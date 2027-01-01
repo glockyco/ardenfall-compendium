@@ -12,7 +12,6 @@ import {
   UNOBTAINABLE,
 } from "../src/lib/full/search.ts";
 import { pageWords } from "../src/lib/full/searchlists.ts";
-import { ruleWords } from "../src/lib/guide/rulewords.ts";
 import { rulesRoute } from "../src/lib/site.ts";
 import { fullBuild } from "../playwright.config.ts";
 import { some } from "./pages.ts";
@@ -51,24 +50,18 @@ test.each([
 });
 
 test.each([
-  ["public", publicIndex],
-  ["full", fullIndex],
+  ["real", publicIndex],
+  ["invented", fullIndex],
 ])("every page of the %s site is found by its name", (_, index) => {
   const search = searcher(index);
   const lost = some("entry", index.entries).filter(([url, name]) => url !== null && !search(name).some((one) => one.url === url)); // prettier-ignore
   expect(lost.map(([url, name]) => `${name} doesn't find ${url}`)).toEqual([]);
 });
 
-test.each([
-  ["public", publicIndex, pageWords],
-  ["full", fullIndex, ruleWords],
-])(
-  "every page of the %s site that has search words of its own is still there",
-  (_, index, words) => {
-    const known = new Set(index.entries.flatMap(([url, , , , , others]) => [url, ...others.map(([, part]) => `${url?.replace(/#.*$/, "")}#${part}`)])); // prettier-ignore
-    expect(Object.keys(words).filter((url) => !known.has(url))).toEqual([]);
-  },
-);
+test("every page that has search words of its own is still there", () => {
+  const known = new Set(publicIndex.entries.flatMap(([url, , , , , others]) => [url, ...others.map(([, part]) => `${url?.replace(/#.*$/, "")}#${part}`)])); // prettier-ignore
+  expect(Object.keys(pageWords).filter((url) => !known.has(url))).toEqual([]);
+});
 
 test("a name is found in spite of a typo and of the words around it", () => {
   const names = namesAmong("Snorfblatt", "Snorfblatt Heart", "Gander Axe");
@@ -213,6 +206,15 @@ test("all results stand by the kind of their pages, the kind of the best one fir
     [hat],
     [quest],
   ]);
+});
+
+test("a page with exactly the typed name is found, however much else holds the word", () => {
+  const entry = (name: string, effort = 1): Entry => [`/items/${name}`, name, 0, -1, "", [], "", "", effort]; // prettier-ignore
+  const others = Array.from({ length: 12 }, (_, at) => entry(`Dusk Hat ${at}`));
+  const search = searcher({ kinds: ["Item"], icons: [], entries: [entry("Dusk", UNOBTAINABLE), ...others] }); // prettier-ignore
+  const found = search("dusk", 8);
+  expect(found).toHaveLength(8);
+  expect(found.at(-1)?.name).toBe("Dusk");
 });
 
 test("what nobody can get comes after everything else that a query finds", () => {

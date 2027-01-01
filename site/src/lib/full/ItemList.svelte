@@ -107,6 +107,12 @@
     order: sort.by === id ? (sort.down ? "descending" : "ascending") : undefined,
     onSort: ready ? () => sortBy(id) : undefined,
   });
+  /** The word for the number of the column, such as "armor" for the physical one, because a list can show another number. */
+  function laterOf(cells: Counted["cells"]): string | undefined {
+    const at = cells.findIndex(({ asks, note }) => !asks && note);
+    const word = listing.columns[at]?.label.split(" ").at(-1)!.toLowerCase();
+    return word && cells[at]!.note!.replace(" with ", ` ${word} with `);
+  }
   const rowOf = ({
     href,
     name,
@@ -126,6 +132,7 @@
     look: look ?? "",
     href,
     isFaint: source === null,
+    later: laterOf(cells),
     cells: [
       ...cells.map(({ text, names: called = [], asks, note: then }, at) => ({
         text: text ? linked(text, called) : listing.columns[at]!.isPartial ? "" : "None",

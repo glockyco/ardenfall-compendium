@@ -1,0 +1,121 @@
+{
+  "kind": "spell",
+  "address": "summon-caruntak",
+  "name": "Summon Caruntak",
+  "addition": null,
+  "icon": {
+    "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
+    "tint": null
+  },
+  "skill": "Conjuring Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Lesser Summon Caruntak",
+        "address": "scroll-of-summon-caruntak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons a Caruntak",
+          "grows": null
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 30,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Summon Caruntak",
+        "address": "scroll-of-summon-caruntak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons a Caruntak",
+          "grows": null
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 30,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Summon Caruntak",
+        "address": "scroll-of-summon-caruntak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons a Caruntak",
+          "grows": null
+        }
+      ],
+      "manaCost": 60,
+      "cooldown": 30,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Summon Caruntak",
+        "address": "slate-of-summon-caruntak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons a Caruntak",
+          "grows": null
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 30,
+      "minimumSkill": 40,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Supreme Summon Caruntak",
+        "address": "slate-of-summon-caruntak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons a Caruntak",
+          "grows": null
+        }
+      ],
+      "manaCost": 200,
+      "cooldown": 30,
+      "minimumSkill": 75,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

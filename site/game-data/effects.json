@@ -1,0 +1,135 @@
+[
+  {
+    "name": "Bleeding",
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#ff6464ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Blind",
+    "icon": {
+      "sha256": "31fc67cfc78651524ae3e631979e4162faf2aa36c212451eb58d5e746c39b384",
+      "tint": "#323963ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Bubble Dew",
+    "icon": {
+      "sha256": "91763d1876c3f1342a844a57840db73ffc37a3030ea91580a556faa7de0c1c2b",
+      "tint": null
+    },
+    "ends": []
+  },
+  {
+    "name": "Burning",
+    "icon": {
+      "sha256": "1db95abd0a1751cf1aa45b5f707f5d4d1640cc0414c13bd4b49956d790ed2733",
+      "tint": null
+    },
+    "ends": []
+  },
+  {
+    "name": "Dirty",
+    "icon": {
+      "sha256": "821dc211385b3ca70f49017e7204fb9bc07a4e72b31041b2f9071f220e38f759",
+      "tint": null
+    },
+    "ends": []
+  },
+  {
+    "name": "Enforced",
+    "icon": {
+      "sha256": "55d648f3999884b4dcad66abd135aa28f4c61266877c97c0acb63a70d5c4da1f",
+      "tint": null
+    },
+    "ends": []
+  },
+  {
+    "name": "Exhausted",
+    "icon": {
+      "sha256": "32fafe23cd5e759131ea1ea4a238910c983d8fe9058fa9525afccd6ad0426f05",
+      "tint": "#6ab990ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Fire",
+    "icon": {
+      "sha256": "1db95abd0a1751cf1aa45b5f707f5d4d1640cc0414c13bd4b49956d790ed2733",
+      "tint": "#ff845fff"
+    },
+    "ends": [
+      "Wet"
+    ]
+  },
+  {
+    "name": "Frost",
+    "icon": {
+      "sha256": "00c8c80e6e9483a33edc1e5230a09e0676aa02315c139cc8b3f035d10153e907",
+      "tint": "#72cfffff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Overburdened",
+    "icon": {
+      "sha256": "192594566a9d13ac1e1785c24722c5990752fba22d918fddcb2897d4a897250b",
+      "tint": "#e27072ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Poison",
+    "icon": {
+      "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
+      "tint": "#7fb754ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Shock",
+    "icon": {
+      "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+      "tint": "#fff188ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Stun",
+    "icon": {
+      "sha256": "b0de810f05624d1294e65f3c30c9ece634cf9da39ef4135951a1d1ad6db9a1e4",
+      "tint": "#ffe461ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Weakened",
+    "icon": {
+      "sha256": "3da383fdf2e1884ef54ec7bc649fdeb39afb1739d4eb22cc135a15d668dea82e",
+      "tint": "#ff7b75ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Well Rested",
+    "icon": {
+      "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+      "tint": "#86ffc6ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Wet",
+    "icon": {
+      "sha256": "c5d9a18abb63b081cdc61c13155fa85b0dbfa02b4fc48fb4879e12c409409c59",
+      "tint": "#86d7ffff"
+    },
+    "ends": [
+      "Dirty",
+      "Fire"
+    ]
+  }
+]

@@ -1,0 +1,839 @@
+{
+  "kind": "quest",
+  "address": "festival-of-the-wandering-wind",
+  "name": "Festival of the Wandering Wind",
+  "opening": "Chief Renhai starts this quest in Ishgana.",
+  "about": "The festival is ready to begin. I am to travel to the Ori Tree to commence the ceremony.",
+  "starts": [
+    {
+      "name": "Chief Renhai",
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Get to the step \"When you are ready, return to Renhai to begin the events\" of the quest \"A Breath of Fresh Air\" first.",
+      "quest": {
+        "name": "A Breath of Fresh Air",
+        "address": "a-breath-of-fresh-air"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "reach",
+        "isForSome": false
+      }
+    }
+  ],
+  "closes": [
+    {
+      "text": "The quest fails if Chief Renhai dies while you are on it.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Chief Renhai",
+          "address": "chief-renhai"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Travel to the Ori Tree",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Shrinemaiden Tama",
+          "page": {
+            "kind": "person",
+            "name": "Shrinemaiden Tama",
+            "address": "shrinemaiden-tama"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -251.7,
+          "y": 43.7,
+          "z": -426.4
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Water the Ori Tree",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.7,
+          "y": 43.7,
+          "z": -426.4
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Talk to Renhai to begin the festivities",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Chief Renhai",
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -252.9,
+          "y": 43.4,
+          "z": -423.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Talk to Renhai to complete the festival",
+      "optional": false,
+      "journal": [
+        "The festival has begun! I should take a look around and enjoy myself. I can return to Renhai to end the event."
+      ],
+      "people": [
+        {
+          "name": "Chief Renhai",
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -252.9,
+          "y": 43.4,
+          "z": -423.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "Weaver Ume gives you Wish Charm if you've done the step \"Enlist the help of Ume to weave some banners\" of the quest \"A Breath of Fresh Air\".",
+          "quest": {
+            "name": "A Breath of Fresh Air",
+            "address": "a-breath-of-fresh-air"
+          },
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Weaver Ume",
+              "address": "weaver-ume"
+            }
+          ],
+          "about": null
+        },
+        {
+          "text": "Yurtkeeper Nori, Mechanist Shunisa, Watcher Tetsuya, Flyer Mochihiro or Tillmaster Motoshi can give you Rasaki Koji (3).",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Yurtkeeper Nori",
+              "address": "yurtkeeper-nori"
+            },
+            {
+              "kind": "person",
+              "name": "Mechanist Shunisa",
+              "address": "mechanist-shunisa"
+            },
+            {
+              "kind": "person",
+              "name": "Watcher Tetsuya",
+              "address": "watcher-tetsuya"
+            },
+            {
+              "kind": "person",
+              "name": "Flyer Mochihiro",
+              "address": "flyer-mochihiro"
+            },
+            {
+              "kind": "person",
+              "name": "Tillmaster Motoshi",
+              "address": "tillmaster-motoshi"
+            }
+          ],
+          "about": null
+        },
+        {
+          "text": "Hunter Ninsei gives you Prepared Itsaru Meat (3) and Tsanma (3).",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Hunter Ninsei",
+              "address": "hunter-ninsei"
+            }
+          ],
+          "about": null
+        }
+      ]
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "50 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Water the Ori Tree for the ceremony at the festival in Ishgana.",
+        "links": [
+          {
+            "text": "Ishgana",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Chief Renhai, at the end of \"A Breath of Fresh Air\"",
+          "links": [
+            {
+              "text": "Chief Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "A Breath of Fresh Air",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "A Breath of Fresh Air",
+                "address": "a-breath-of-fresh-air"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 50 XP, and food, drinks and a charm from the guests.",
+        "links": []
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Tama at the Ori Tree",
+          "links": [
+            {
+              "text": "Tama",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Tama",
+                "address": "shrinemaiden-tama"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "ishgana-holy-water"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She gives you holy water.",
+            "links": [
+              {
+                "text": "holy water",
+                "item": {
+                  "name": "Ishgana Holy Water",
+                  "address": "ishgana-holy-water"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The quest starts automatically when you tell Renhai that you are ready at the end of \"A Breath of Fresh Air\".",
+            "links": [
+              {
+                "text": "Renhai",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Chief Renhai",
+                  "address": "chief-renhai"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "A Breath of Fresh Air",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "A Breath of Fresh Air",
+                  "address": "a-breath-of-fresh-air"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": "people/shrinemaiden-tama",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Water the tree",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Pour the water the way Tama tells you to. If you just pour it on the roots, she gets angry with you.",
+            "links": [
+              {
+                "text": "Tama",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Shrinemaiden Tama",
+                  "address": "shrinemaiden-tama"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": "people/shrinemaiden-tama",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tell Renhai to begin",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Collect your gifts before you go",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": null,
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Hunter Ninsei: Prepared Itsaru Meat (3) and Tsanma (3)",
+                "links": [
+                  {
+                    "text": "Hunter Ninsei",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Hunter Ninsei",
+                      "address": "hunter-ninsei"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Prepared Itsaru Meat",
+                    "item": {
+                      "name": "Prepared Itsaru Meat",
+                      "address": "prepared-itsaru-meat"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Tsanma",
+                    "item": {
+                      "name": "Tsanma",
+                      "address": "tsanma"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": null,
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "One of the guests: Rasaki Koji (3)",
+                "links": [
+                  {
+                    "text": "Rasaki Koji",
+                    "item": {
+                      "name": "Rasaki Koji",
+                      "address": "rasaki-koji"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": null,
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Weaver Ume: Wish Charm, if you asked her for banners",
+                "links": [
+                  {
+                    "text": "Weaver Ume",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Weaver Ume",
+                      "address": "weaver-ume"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Wish Charm",
+                    "item": {
+                      "name": "Wish Charm",
+                      "address": "wish-charm"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tell Renhai that you are done",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "This ends the festival.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If you try to leave the area before that, the game asks whether you want to end it.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "The festival is suddenly over",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "It ends early if someone gets hurt there.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Renhai is dead",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

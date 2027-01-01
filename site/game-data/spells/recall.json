@@ -1,0 +1,235 @@
+{
+  "kind": "spell",
+  "address": "recall",
+  "name": "Recall",
+  "addition": null,
+  "icon": {
+    "sha256": "57495acb409e5f1c9d17d2e4cb4c200e3b7576d810f8a522f66ac7827b16e731",
+    "tint": null
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Recall",
+        "address": "scroll-of-recall"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Use Recall to transport your vessel to the marked position using the Mark spell.",
+          "grows": null
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 60,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "West of Bisawa",
+          "address": "bisawa",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -430.6,
+            "y": 73.8,
+            "z": -1031.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 5,
+          "to": 5
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+            "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+            "short": "Pickpocket or kill them"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from an Outlaw west of Bisawa.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "West of Bisawa",
+          "address": "bisawa"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Recall",
+        "address": "slate-of-recall"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Use Recall to transport your vessel to the marked position using the Mark spell.",
+          "grows": null
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 60,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Yoichi Shuncho",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "name": "Akaga",
+          "address": "akaga",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 17.8,
+            "y": 44.8,
+            "z": -1036.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 4,
+          "to": 20
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1314,
+            "to": 0.1314
+          },
+          "any": 0.1314
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Behind a door that is locked from midnight to 6:00.",
+            "short": "Behind a door that is locked from midnight to 6:00",
+            "of": "door",
+            "where": "Behind a door that is locked from midnight to 6:00",
+            "opens": null,
+            "level": "Medium",
+            "isByHours": true,
+            "isCrime": false
+          },
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Yoichi Shuncho sells it for 62 Diyuul in Akaga behind a door that is locked from midnight to 6:00, with a 13% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1314,
+            "to": 0.1314
+          },
+          "any": 0.1314
+        },
+        "condition": {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        }
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 1
+}
