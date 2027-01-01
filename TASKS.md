@@ -88,7 +88,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Fill or remove the empty half beside the map on the pages of interiors and of people with little content.
 - [ ] Shorten the long lists of sources on item pages.
 - [ ] Find better pictures for the 361 items that show a shared symbol, first for quest items. The Vine of Chaos shows the three dots that the game uses for 72 items, and only the picture of its step shows where it grows.
-- [ ] Separate the overview of the skills from the planner on the page Character.
+- [x] Separate the overview of the skills from the planner on the page Character.
 - [ ] Show no hover card in lists where it covers the rows and repeats them.
 - [ ] Show the reward at the same place on every quest page.
 - [ ] Keep the selected mark on the map when someone clicks beside it.
