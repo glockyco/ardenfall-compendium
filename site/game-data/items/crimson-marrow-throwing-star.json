@@ -26,6 +26,8 @@
         "weight": 0,
         "damage": 20,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "thrown",

@@ -26,6 +26,8 @@
         "weight": 9,
         "damage": 32,
         "shot": null,
+        "attackSeconds": 0.667,
+        "hardlyHits": false,
         "heavyAttackDamage": 38.4,
         "scale": {
           "curve": "melee",
