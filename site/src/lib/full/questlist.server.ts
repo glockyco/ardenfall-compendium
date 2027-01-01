@@ -10,8 +10,7 @@ import { onWorld } from "./insides.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { inOne, linked, type Piece, textOf } from "./links.ts";
-import { conditionText } from "./named.server.ts";
-import { lossesOf, servicesOf, shopLossesOf } from "./services.server.ts";
+import { takenFrom, withoutQuest } from "./services.server.ts";
 import { placePath } from "./placelinks.ts";
 import { photosOf } from "./photos.server.ts";
 import { farOf, nearest } from "./regionorder.server.ts";
@@ -242,21 +241,36 @@ export function lostOf() {
     atRisk: all.filter(({ isAtRisk }) => isAtRisk).length,
   };
 }
-/** What a quest can take from a player for good besides other quests: those who sell or do something, and achievements. */
-export function lostBesides(): { name: string; href: string; look?: Look; lines: Piece[][] }[] {
-  const merchants = [...people.values()].flatMap((person) => {
+/** What a player loses for good with a quest: what someone sells or does for them, or an achievement. */
+export interface Loss {
+  name: string;
+  href: string;
+  look?: Look;
+  /** Such as `Healing`. */
+  what: string;
+  line: Piece[];
+}
+/** The quests that take something besides other quests, in the order of the list. */
+export function lostBesides(): { id: string; name: string; href: string; losses: Loss[] }[] {
+  const taken = [...people.values()].flatMap((person) => {
     const href = castUrl({ kind: "person", name: person.name, address: person.address });
-    const until = person.sells.flatMap(({ conditions }) => conditions.filter((one) => one.kind === "needs" && one.until !== null)); // prettier-ignore
-    const lines = [
-      ...[...Map.groupBy(until, ({ text }) => text).values()].map(([one]) => conditionText(one!, one!.text)), // prettier-ignore
-      ...servicesOf(person).flatMap(({ loss }) => (loss ? [loss] : [])),
-      ...shopLossesOf(person),
-      ...lossesOf(person),
-    ];
-    if (!href || lines.length === 0) return [];
+    if (!href) return [];
     const look = figureOf("person", isCutout("person", person.address) ? faceOf("person", person.address) : undefined); // prettier-ignore
-    return [{ name: person.name, href, ...(look ? { look } : {}), lines }];
+    return takenFrom(person).map(({ quest, what, when }) => ({ quest, loss: { name: person.name, href, ...(look ? { look } : {}), what, line: when } })); // prettier-ignore
   });
-  const awards = missable.map(({ name, entry, icon, texts }) => ({ name, href: entry, look: { src: icon, isMedal: true as const }, lines: [inOne(texts.map(piecesOf))] })); // prettier-ignore
-  return [...merchants, ...awards];
+  const awards = missable.map(({ name, entry, icon, texts }) => {
+    const quest = texts.flatMap(({ links }) => links.flatMap((link) => link.quest?.name ?? [])).at(-1); // prettier-ignore
+    if (!quest) throw new Error(`no quest ends the achievement ${name}`);
+    const line = inOne(texts.map((one) => (one.text.includes(`"${quest}"`) ? [{ text: withoutQuest(one.text, quest) }] : piecesOf(one)))); // prettier-ignore
+    return { quest, loss: { name, href: entry, look: { src: icon, isMedal: true as const }, what: "Achievement", line } }; // prettier-ignore
+  });
+  const all = Map.groupBy([...taken, ...awards], ({ quest }) => quest);
+  const listed = questRegions().flatMap((region) => region.quests);
+  const groups = listed.flatMap(({ id, name, href }) => {
+    const own = all.get(name);
+    return own ? [{ id, name, href, losses: own.map(({ loss }) => loss) }] : [];
+  });
+  const missing = [...all.keys()].filter((name) => !groups.some((one) => one.name === name));
+  if (missing.length > 0) throw new Error(`the list has no quest ${missing.join(", ")}`);
+  return groups;
 }
