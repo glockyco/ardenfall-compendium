@@ -294,7 +294,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "gongs",
           title: "Gongs",
-          text: `There are ${gongs}. An enemy can ring a gong to call allies within ${GONGS.metres} m of it to the fight. If you ring one, people near it attack your enemies.`,
+          text: `There are ${gongs}. An enemy can ring a gong to call allies within ${GONGS.metres} m of it to the fight. If you ring one, people near it attack your enemies. You can break a gong with a few hits, and then nobody can ring it anymore.`,
         },
         {
           id: "journal-creatures",

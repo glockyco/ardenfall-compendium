@@ -92,7 +92,7 @@ const words: Readonly<Record<string, string>> = {
   "field-of-view": "fov brightness bright gamma dark settings options",
   quickslots: "quickslot quick slot hotbar hotkey assign equip",
   mods: "mod modding modded workshop nexus vortex install load order",
-  gongs: "gong bell alarm ring alert",
+  gongs: "gong bell alarm ring alert break destroy",
   "journal-creatures": "knowledge bestiary codex kills",
   "steam-deck": "verified steamdeck handheld portable linux proton controller small text",
   overburdened: "slow heavy encumbered",
