@@ -49,7 +49,7 @@ People in this game contradict each other on purpose. Before you state something
 
 ## Write about the first hour
 
-`start/first-hour.md` leads a new player from the beach to Bisawa, in the form of a walkthrough without endings. The places that its introduction names link to it. It names what is worth taking and where, and leaves the quests to their own walkthroughs. What waits in a hidden place stands in a folded point that begins with "Spoiler:", and the step names only the place.
+`start/first-hour.md` leads a new player from the beach to Bisawa, in the form of a walkthrough without endings. The places that its introduction names link to it. It names what is worth taking and where, and leaves the quests to their own walkthroughs. A hidden place or a surprise is no step, because its heading and its pin would give it away. It stands in a folded point that begins with "Spoiler:" and names nothing of it.
 
 ## Write about the floating islands
 

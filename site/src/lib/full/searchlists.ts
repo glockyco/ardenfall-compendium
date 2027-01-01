@@ -269,7 +269,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   ...ruleWords,
   [firstHourPath]:
     "start starting beginning beginner beginners first steps new player newbie tutorial guide walkthrough shipwreck",
-  [`${firstHourPath}#swim-into-the-underwater-cave`]:
+  [`${firstHourPath}#secret`]:
     "strange cavern hidden secret underwater passage trench pirate's chest",
   "/places/floating-islands": "fly flying sky island bubble vent up down get reach",
   "/places/akaga": "harbor harbour port dock docks",
