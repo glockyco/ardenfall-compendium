@@ -69,7 +69,6 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 
 ## 7. Be ready for the next update of the game
 
-- [ ] Notice when Steam has a new version of the game, through the common system of all compendiums. The Creator Dashboard has watched for the release since 1 January and then follows every version. Until the release, Diffodil has to add the version of our testers to its hourly job (`spikes/session/updates-0101`).
 - [ ] Make a page `/updates` that tells players what an update changed, from the first version after the release on. It has a part for each version, the newest on top, and "About" and the version number link to it. Each part says in a sentence which kinds of weapons, armor and spells became stronger or weaker and by how much, with the full list in a fold, and which quests and people changed, without endings. The numbers come from the two exports and are those of the game's inventory, which the page has to say. Somebody writes the sentences about quests by hand.
 - [ ] Export the game again after the studio's large update, and play what changed.
 - [ ] Read the mini quests and the quests written as code, once the game uses them.
