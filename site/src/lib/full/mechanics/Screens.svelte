@@ -71,7 +71,6 @@
   }
   .picture {
     position: relative;
-    background: var(--ground-deep);
   }
   img {
     display: block;

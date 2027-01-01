@@ -266,7 +266,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "replies",
           title: "Checks in conversations",
-          text: "A reply that begins with a symbol and brackets is a check of what stands in them. You get XP the first time you pass a check. If you fail one, the person likes you less, so save first.",
+          text: "A reply that begins with a symbol and brackets is a check. What stands in the brackets decides whether it works. You get XP the first time you pass a check. If you fail one, the person likes you less, so save first.",
           sign: {
             kind: "replies",
             replies: [
@@ -417,7 +417,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "mana",
           title: "Mana",
-          text: `Your Mana refills by itself, except right after a cast and while you attack. ${intelligence} gives you more Mana and makes it refill faster.`,
+          text: `Your Mana refills by itself, except right after you cast a spell and while you attack. ${intelligence} gives you more Mana and makes it refill faster.`,
         },
       ],
     },

@@ -32,7 +32,7 @@ export interface ScreenText {
 }
 
 /** The space between two cuts, as a part of their width. */
-const GAP = 0.008;
+const GAP = 0.024;
 /** Where each cut begins and how high the picture of a phone is, as parts of its width. */
 export function stacked(cuts: readonly Cut[]): { tops: number[]; height: number } {
   const tops: number[] = [];
@@ -141,7 +141,7 @@ export const screens: readonly ScreenText[] = [
         begins: "Your inventory shows",
         sentences: 2,
       },
-      { name: "Durability", at: [996, 803], topic: "durability", begins: "Weapons, armor" },
+      { name: "Durability", at: [994, 797], topic: "durability", begins: "Weapons, armor" },
     ],
   },
 ];
