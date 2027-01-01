@@ -2428,7 +2428,8 @@
               "skill": "light_armor",
               "minimum": 10
             },
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],

@@ -451,7 +451,7 @@
         "from": 6,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Chops wood or works in the field",
         "isAtHome": false,
         "place": {
           "kind": "place",

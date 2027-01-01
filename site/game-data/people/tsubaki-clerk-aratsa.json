@@ -624,8 +624,8 @@
       {
         "from": 6,
         "to": 24,
-        "act": "work",
-        "doing": "Works",
+        "act": "rest",
+        "doing": "Sits on a chair",
         "isAtHome": false,
         "place": {
           "kind": "place",

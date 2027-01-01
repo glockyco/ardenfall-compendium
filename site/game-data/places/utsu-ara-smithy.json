@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Utsu-Ara Smithy is northwest of Ishgana in the Plains of Gan.",
   "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
   "about": [
@@ -83,6 +84,7 @@
         "name": "Arakasha Guard",
         "address": "arakasha-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 1, 203 health, gives 25 XP"
       ]
@@ -113,6 +115,7 @@
         "name": "Metalsmith Kita",
         "address": "metalsmith-kita"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -167,5 +170,6 @@
   "finds": [],
   "plants": [],
   "containers": [],
+  "vines": [],
   "nothing": null
 }

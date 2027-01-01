@@ -425,7 +425,7 @@
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "If you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -445,7 +445,7 @@
             },
             {
               "ask": null,
-              "when": null,
+              "when": "If you have freed the captive wizards, when you come back",
               "beats": [
                 {
                   "kind": "says",
@@ -645,7 +645,7 @@
         "from": 18,
         "to": 24,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Eats, leans against a wall or warms up at a fire",
         "isAtHome": false,
         "place": {
           "kind": "place",

@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 2
+    },
+    "most": {
+      "from": 1,
+      "to": 1
+    }
+  },
   "opening": "The entrance is northeast of Shuko-Yan.",
   "whereabouts": "Entrance northeast of Shuko-Yan",
   "about": [
@@ -181,6 +191,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 1, Wisped, 187 health, up to 12 damage",
         "Level 1, Wisped, 187 health, up to 13 damage",
@@ -309,5 +320,6 @@
       ]
     }
   ],
+  "vines": [],
   "nothing": null
 }

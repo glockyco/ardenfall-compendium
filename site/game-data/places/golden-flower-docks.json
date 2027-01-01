@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Golden Flower Docks are in the south of Akaga.",
   "whereabouts": "In the south of Akaga",
   "about": [
@@ -99,6 +100,7 @@
         "name": "Port Guard Zeregh",
         "address": "port-guard-zeregh"
       },
+      "attacks": false,
       "forms": [
         "Level 15"
       ]
@@ -129,6 +131,7 @@
         "name": "Sazziad Port Guard",
         "address": "sazziad-port-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 15"
       ]
@@ -159,6 +162,7 @@
         "name": "Yi'toya",
         "address": "yitoya"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -333,5 +337,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

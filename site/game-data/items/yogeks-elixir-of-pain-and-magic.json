@@ -103,7 +103,8 @@
               "skill": "alchemy",
               "minimum": 0
             },
-            "seconds": 45
+            "seconds": 45,
+            "isInRain": false
           }
         ],
         "applies": [

@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Settlement",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 3,
+      "to": 3
+    },
+    "most": {
+      "from": 3,
+      "to": 3
+    }
+  },
   "opening": "Bisawa is a settlement on the Suromi Southern Coast, west of Akaga. You first get there through the Katsowa Coastal Cavern.",
   "whereabouts": "Settlement on the Suromi Southern Coast, west of Akaga",
   "about": [
@@ -439,6 +449,7 @@
         "name": "Bisawa Villager",
         "address": "bisawa-villager"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -469,6 +480,7 @@
         "name": "Chasa",
         "address": "chasa"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -499,6 +511,7 @@
         "name": "Delver Nisa",
         "address": "delver-nisa"
       },
+      "attacks": false,
       "forms": [
         "Level 6"
       ]
@@ -529,6 +542,7 @@
         "name": "Hiamo",
         "address": "hiamo"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -559,6 +573,7 @@
         "name": "Iago the Old",
         "address": "iago-the-old"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -589,6 +604,7 @@
         "name": "Mirk",
         "address": "mirk"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -619,6 +635,7 @@
         "name": "Zoa",
         "address": "zoa"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -649,6 +666,7 @@
         "name": "Gekki",
         "address": "gekki"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -715,6 +733,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 3, up to 6 damage",
         "Level 3, up to 7 damage"
@@ -746,6 +765,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 3, up to 6 damage"
       ]
@@ -778,6 +798,7 @@
         "name": "Coratiba",
         "address": "coratiba"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -808,6 +829,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 1, without an effect"
       ]
@@ -862,6 +884,7 @@
         "name": "Kawamoku",
         "address": "kawamoku"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -892,6 +915,7 @@
         "name": "Kimashi",
         "address": "kimashi"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 120 health"
       ]
@@ -922,6 +946,7 @@
         "name": "Overburdened Treasured Ogobi",
         "address": "overburdened-treasured-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -952,6 +977,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 1, without an effect"
       ]
@@ -3647,6 +3673,20 @@
         }
       ],
       "conditions": []
+    }
+  ],
+  "vines": [
+    {
+      "name": "Vines",
+      "text": "They block the way. Cut them with a weapon for 20 XP.",
+      "spots": [
+        {
+          "map": "world",
+          "x": -372.3,
+          "y": 41.1,
+          "z": -1097
+        }
+      ]
     }
   ],
   "nothing": null

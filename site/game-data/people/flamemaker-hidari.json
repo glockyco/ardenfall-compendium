@@ -935,7 +935,7 @@
             },
             {
               "ask": "I'd rather hear more of what you do.",
-              "when": "After you complete the quest",
+              "when": "After you complete \"Where the Wind Blows\" and \"Festival of the Wandering Wind\"",
               "beats": [
                 {
                   "kind": "says",
@@ -1003,7 +1003,7 @@
             },
             {
               "ask": "You don't seem as bothered about the disappearances as everyone else.",
-              "when": "While you're on the quest",
+              "when": "While you're on the quest or if you have heard of the missing wizards",
               "beats": [
                 {
                   "kind": "says",

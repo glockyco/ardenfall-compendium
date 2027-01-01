@@ -5,6 +5,7 @@
   "addition": "north of the Hakiya Wazumo Plantation",
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Traveling Caravan is northwest of Ishgana in the Plains of Gan.",
   "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
   "about": [],
@@ -144,6 +145,7 @@
         "name": "Roku Takamaro",
         "address": "roku-takamaro"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -170,6 +172,7 @@
         "kind": "certain"
       },
       "page": null,
+      "attacks": false,
       "forms": []
     }
   ],
@@ -232,5 +235,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

@@ -3038,8 +3038,8 @@
       {
         "from": 0,
         "to": 24,
-        "act": "stand",
-        "doing": "Stands around",
+        "act": "rest",
+        "doing": "Sits on a chair, leans on a counter or leans against a wall",
         "isAtHome": false,
         "place": {
           "kind": "place",

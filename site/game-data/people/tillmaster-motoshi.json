@@ -756,7 +756,7 @@
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "If you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -785,7 +785,7 @@
             },
             {
               "ask": null,
-              "when": null,
+              "when": "If you have freed the captive wizards, when you come back",
               "beats": [
                 {
                   "kind": "says",
@@ -795,6 +795,35 @@
                       "parts": [
                         {
                           "text": "Huh? What is it? Can't you see I have my hands full here?",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "You too believe a mysterious group of hooded figures took the missing wizards?",
+              "when": "If you have heard of the missing wizards",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Why do you think I'm working on these palisades? For fun?",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Whatever's in that forest, it's caused us enough trouble already. It's about time we did something about it, that's what I think.",
                           "isAct": false
                         }
                       ]
@@ -879,7 +908,7 @@
           "answers": [
             {
               "ask": null,
-              "when": "After you complete the quest",
+              "when": "After you complete \"To The Slaughter\" or if you have freed the captive wizards in the quest \"Where the Wind Blows\"",
               "beats": [
                 {
                   "kind": "says",
@@ -950,7 +979,7 @@
         "from": 6,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Saws wood or hammers",
         "isAtHome": false,
         "place": {
           "kind": "place",

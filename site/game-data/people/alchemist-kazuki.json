@@ -1000,7 +1000,7 @@
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "After you complete \"To The Slaughter\" or \"Snooping Around\", while you're on \"Where the Wind Blows\"",
               "beats": [
                 {
                   "kind": "says",
@@ -1045,7 +1045,7 @@
             },
             {
               "ask": null,
-              "when": "While you're on the quest",
+              "when": "While you're on the quest, if you got it from Tama",
               "beats": [
                 {
                   "kind": "says",
@@ -1055,6 +1055,26 @@
                       "parts": [
                         {
                           "text": "I hear Tama has chosen to involve you despite Renhai's objections. I cannot say I share her confidence. Bring Kinji and Ninsei home safely, and perhaps that will change.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "While you're on the quest, when you come back",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Complete what you have undertaken and return Kinji and Ninsei to sacred ground. Until then, I see little reason for us to speak.",
                           "isAct": false
                         }
                       ]

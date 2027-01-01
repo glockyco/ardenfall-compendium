@@ -104,7 +104,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],

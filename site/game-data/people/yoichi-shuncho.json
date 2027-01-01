@@ -6056,7 +6056,7 @@
             },
             {
               "ask": "How has the Sazziad port affected business?",
-              "when": "After you complete the quest and if your reputation with him is Accepted and better",
+              "when": "After you complete the quest, if your reputation with him is Accepted or better",
               "beats": [
                 {
                   "kind": "says",

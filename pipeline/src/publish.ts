@@ -66,6 +66,7 @@ async function main(): Promise<number> {
     lore: site.lore,
     closed: publishClosedPlaces(site),
   };
+  const things = thingsOf(items, places, rules.basics.brewing.stations);
   const guesses = publishGuesses(chosenGuesses, places.documents);
   const pages = new Set(
     Object.entries({
@@ -109,6 +110,8 @@ async function main(): Promise<number> {
       places: places.index,
       gallery: gallery.documents,
       guesses: guesses.documents,
+      // The site has to answer these only. The others fill a file larger than all rules together.
+      things: things.filter(({ is }) => is === "open"),
       ...rules,
     };
     for (const [name, document] of Object.entries(single))
@@ -147,7 +150,7 @@ async function main(): Promise<number> {
       `${shown} of ${total} ${kind} on them`,
       ...[...left].map(([reason, ids]) => `  ${ids.length} left out: ${reason}`),
     ]),
-    ...countsOf(thingsOf(items, places)),
+    ...countsOf(things),
     ...drawn,
   ];
   process.stdout.write(`${lines.join("\n")}\n`);

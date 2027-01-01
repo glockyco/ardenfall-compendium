@@ -2875,7 +2875,8 @@
               "skill": "heavy_armor",
               "minimum": 15
             },
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           },
           {
             "stat": "speech",
@@ -2896,7 +2897,8 @@
               "skill": "heavy_armor",
               "minimum": 15
             },
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],

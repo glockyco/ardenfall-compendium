@@ -27,7 +27,7 @@ function verdicts(own: Partial<Snapshot>): Record<string, string> {
     snapshotOf({ ...WORLD, grounds: [floors("outside", [-10, -10, 10, 10])], ...own }),
   );
   const items = publishItems(loaded, NO_PLAYS, new Wording(new Map()));
-  const things = thingsOf(items, publishPlaces(items));
+  const things = thingsOf(items, publishPlaces(items), []);
   return Object.fromEntries(
     things.map(({ name, spot, is, why }) => [`${name} ${spot.x}`, why === null ? is : `${is}. ${why}`]), // prettier-ignore
   );

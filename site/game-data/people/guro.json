@@ -317,8 +317,8 @@
       {
         "from": 6,
         "to": 24,
-        "act": "work",
-        "doing": "Works at home",
+        "act": "rest",
+        "doing": "Begs",
         "isAtHome": true,
         "place": {
           "kind": "place",

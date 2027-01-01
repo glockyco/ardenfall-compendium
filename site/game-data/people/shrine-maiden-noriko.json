@@ -682,7 +682,7 @@
           "answers": [
             {
               "ask": "The devices of the invaders?",
-              "when": null,
+              "when": "If the Beacon has exploded",
               "beats": [
                 {
                   "kind": "says",
@@ -702,7 +702,7 @@
             },
             {
               "ask": "The devices of the invaders?",
-              "when": null,
+              "when": "If you have repaired the Beacon",
               "beats": [
                 {
                   "kind": "says",
@@ -773,7 +773,7 @@
         "from": 6,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Cleans the shrine, sweeps, dances for the spirits or meditates",
         "isAtHome": false,
         "place": {
           "kind": "place",

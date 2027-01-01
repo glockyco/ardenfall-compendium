@@ -458,7 +458,7 @@
         "from": 0,
         "to": 24,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Leans against a wall",
         "isAtHome": false,
         "place": {
           "kind": "place",

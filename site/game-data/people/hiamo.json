@@ -2190,7 +2190,7 @@
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "If you have broken the beam in the food store or made the Giant Creature explode",
               "beats": [
                 {
                   "kind": "says",
@@ -2210,7 +2210,7 @@
             },
             {
               "ask": "What can you tell me about the land beyond the pass?",
-              "when": null,
+              "when": "If you have broken the beam in the food store or made the Giant Creature explode",
               "beats": [
                 {
                   "kind": "says",
@@ -2230,7 +2230,7 @@
             },
             {
               "ask": "I'd like to see what's for sale.",
-              "when": null,
+              "when": "If you have broken the beam in the food store or made the Giant Creature explode",
               "beats": [
                 {
                   "kind": "says",
@@ -2321,7 +2321,7 @@
         "from": 18,
         "to": 24,
         "act": "fire",
-        "doing": "Rests at the campfire on the beach",
+        "doing": "Eats or warms up at the campfire on the beach",
         "isAtHome": false,
         "place": {
           "kind": "place",
