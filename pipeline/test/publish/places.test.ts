@@ -293,32 +293,72 @@ describe("who is here", () => {
     });
   });
 
-  test("an interior is a dungeon only when someone fights a player there", () => {
+  describe("the enemies of a place", () => {
+    const of = (...ids: string[]) => ({
+      factions: ids.map((id) => ({ kind: "faction" as const, id })),
+    });
+    const against = (id: string) => ({
+      stances: [{ faction: { kind: "faction" as const, id }, standing: -600, enemy: true }],
+    });
     const inside = { position: at(5, 0, "hut") };
-    const isDungeon = (members: Partial<Snapshot>) =>
+    const hut = (members: Partial<Snapshot>) =>
       placePage(
         {
-          characters: [character("someone"), character("imp", { facts: facts({ name: "Imp" }) })],
+          characters: [
+            character("someone"),
+            character("hero", { facts: facts({ name: "Hero", ...of("Player", "Humans") }) }),
+            character("wolf", { facts: facts({ name: "Wolf", ...of("Beasts") }) }),
+            character("cow", { facts: facts({ name: "Cow", ...of("Herd") }) }),
+          ],
           portals: [portal("in", at(10), "out"), portal("out", at(0, 0, "hut"), "in")],
           doors: [door("in", through("in")), door("out", through("out"))],
           factions: [
             faction("Player"),
-            faction("Robbers", {
-              stances: [
-                { faction: { kind: "faction", id: "Player" }, standing: -600, enemy: true },
-              ],
-            }),
+            faction("Humans"),
+            faction("Herd"),
+            faction("Beasts", against("Humans")),
+            faction("Robbers", against("Player")),
           ],
           ...members,
         },
         "old-hut",
-      ).isDungeon;
-    const robber = { factions: [{ kind: "faction" as const, id: "Robbers" }] };
-    expect(isDungeon({ people: [{ ...person("p", "Ann"), ...inside }] })).toBe(false);
-    expect(isDungeon({ people: [{ ...person("p", "Ann", robber), ...inside }] })).toBe(true);
-    const imps = { character: { kind: "character" as const, id: "imp" }, rule: null };
-    const pack = { weight: 1, during: null, size: null, spawns: [imps] };
-    expect(isDungeon({ spawners: [spawner("s", { respawns: [pack], ...inside })] })).toBe(true);
+      );
+    const pack = (id: string) => ({
+      weight: 1,
+      during: null,
+      size: null,
+      spawns: [{ character: { kind: "character" as const, id }, rule: null }],
+    });
+    const ann = (members = {}) => ({ people: [{ ...person("p", "Ann", members), ...inside }] });
+    const packOf = (id: string, members = {}) => ({
+      spawners: [spawner("s", { respawns: [pack(id)], ...inside, ...members })],
+    });
+
+    test("are those who attack on sight, and make an interior a dungeon", () => {
+      for (const members of [ann(of("Robbers")), packOf("wolf")])
+        expect(hut(members)).toMatchObject({
+          isDungeon: true,
+          enemies: { all: { from: 1, to: 1 }, most: { from: 1, to: 1 } },
+        });
+      for (const members of [ann(), packOf("cow")])
+        expect(hut(members)).toMatchObject({ isDungeon: false, enemies: null });
+    });
+
+    test("are not those whom only a quest brings", () => {
+      const members = {
+        ...packOf("wolf", { presentAtStart: false }),
+        quests: [startedQuest("war", { name: "War" })],
+        switches: [
+          sceneSwitch("horn", {
+            when: check({ kind: "questState", value: "started", questPart: part("war") }),
+            turnsOn: [{ kind: "spawner" as const, id: "s" }],
+          }),
+        ],
+      };
+      const { creatures, enemies } = hut(members);
+      expect(creatures).toMatchObject([{ name: "Wolf" }]);
+      expect(enemies).toBeNull();
+    });
   });
 
   test("a merchant tells the kinds of the stock", () => {

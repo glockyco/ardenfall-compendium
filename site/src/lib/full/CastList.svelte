@@ -164,8 +164,9 @@
     {#if last}<Part id="all" title="All {noun[1]}">{@render list(cards, title, "h3")}</Part>
     {:else}<div class="everyone">{@render list(cards, title, "h2")}</div>{/if}
   {:else}
-    {#each shown as { id, title: name, href, picture, cards: some } (id)}
+    {#each shown as { id, title: name, href, picture, line, cards: some } (id)}
       <Part {id} title={name} {href} {picture} note={picture && counted(some.length)}>
+        {#if line}<p class="line">{line}</p>{/if}
         {@render list(some, name, "h3")}
       </Part>
     {/each}
@@ -179,6 +180,11 @@
   }
   .count:not(:empty) {
     margin-top: var(--space-2);
+    color: var(--ink-soft);
+    font: var(--font-small);
+  }
+  .line {
+    margin: 0 0 var(--space-3);
     color: var(--ink-soft);
     font: var(--font-small);
   }

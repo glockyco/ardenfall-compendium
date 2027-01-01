@@ -42,7 +42,7 @@ import { personAt } from "./people.server.ts";
 import { figureOf } from "./photos.ts";
 import { photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { dangerOf } from "./danger.server.ts";
+import { allLevels } from "./danger.ts";
 import { sceneAt } from "./quests.server.ts";
 import { isAfterQuest, servicesOf } from "./services.server.ts";
 import { idOf, isTimed } from "./sources.ts";
@@ -190,7 +190,7 @@ function placeTip(place: PlaceDocument): TipData {
   );
   // Nobody goes to a village for a fight, but to those who help there.
   const isVillage = isSettlement(place);
-  const danger = dangerOf(place);
+  const danger = allLevels(place);
   const helpers = isVillage ? place.people.flatMap(({ page }) => people.get(page?.address ?? "") ?? []) : []; // prettier-ignore
   return {
     of: "words",

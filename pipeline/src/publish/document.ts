@@ -558,6 +558,11 @@ export interface PlaceDocument {
   readonly type: "Region" | "Settlement" | "Place" | "Interior" | null;
   /** An interior where someone fights a player. Others, such as a cellar, are only interiors. */
   readonly isDungeon: boolean;
+  /**
+   * The levels of those who attack a player there on sight, in a region with those at its places. It leaves out who
+   * comes only with a quest or stands on a floating island. `most` holds most of them. Null where nobody attacks.
+   */
+  readonly enemies: { readonly all: Range; readonly most: Range } | null;
   /** The first sentence of the page: where it is, by its region and the nearest town. */
   readonly opening: string | null;
   /** The same as a line below the title, such as `North of Westford, in the Old Fens`. It names no lock and no passage. */
@@ -645,6 +650,8 @@ export interface PlaceRow {
 
 export interface Resident extends PlaceRow {
   readonly page: CastLink | null;
+  /** Whether any of them attacks a player on sight. */
+  readonly attacks: boolean;
   /** `count` is the least number, or the least that come together when they may be away. This is the most. */
   readonly most: number;
   readonly level: Range;

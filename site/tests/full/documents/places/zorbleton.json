@@ -3,6 +3,7 @@
   "addition": null,
   "type": "Settlement",
   "isDungeon": false,
+  "enemies": null,
   "region": {
     "kind": "place",
     "name": "Invented Fens",
@@ -130,7 +131,8 @@
         "kind": "person",
         "name": "Old Wimble",
         "address": "old-wimble"
-      }
+      },
+      "attacks": false
     },
     {
       "name": "Old Wimble",
@@ -174,7 +176,8 @@
         "kind": "person",
         "name": "Old Wimble",
         "address": "old-wimble"
-      }
+      },
+      "attacks": false
     },
     {
       "name": "Zorbleton Villager",
@@ -220,7 +223,8 @@
         "kind": "person",
         "name": "Zorbleton Villager",
         "address": "zorbleton-villager"
-      }
+      },
+      "attacks": false
     },
     {
       "name": "Merla Thistlewick",
@@ -248,7 +252,8 @@
         "kind": "person",
         "name": "Merla Thistlewick",
         "address": "merla-thistlewick"
-      }
+      },
+      "attacks": false
     },
     {
       "name": "Ferrywoman Plim",
@@ -276,7 +281,8 @@
         "kind": "person",
         "name": "Ferrywoman Plim",
         "address": "ferrywoman-plim"
-      }
+      },
+      "attacks": false
     }
   ],
   "creatures": [],

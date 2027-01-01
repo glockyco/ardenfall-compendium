@@ -15,7 +15,7 @@ import {
   restOf,
   withPlaces,
 } from "#lib/full/places.server.ts";
-import { dangerOf } from "#lib/full/danger.server.ts";
+import { enemiesInFull } from "#lib/full/danger.ts";
 import { startAt } from "#lib/full/start.server.ts";
 import { loreOf } from "#lib/full/lore.server.ts";
 
@@ -56,7 +56,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     isSaid: namesRegion || (line.length > 0 && type !== "Interior"),
     whereabouts: line,
     region: region && { name: region.name, href: placeUrl(region.address) },
-    danger: dangerOf(place),
+    enemies: enemiesInFull(place),
     centre,
     opening: joined([isListed || line.length > 0 ? [] : sentence, ...texts]),
     /** Search engines cut off anything longer. */

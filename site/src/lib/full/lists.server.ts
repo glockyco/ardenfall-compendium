@@ -8,7 +8,6 @@ import { scaleIn } from "./character/steps.ts";
 import { lookOf } from "./cast.server.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { isSettlement, items, placeDocuments, spells } from "./documents.server.ts";
-import { beastsIn } from "./danger.server.ts";
 import { effectsIn, isPlainWhen } from "./effects.ts";
 import { SPEED } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
@@ -294,7 +293,7 @@ function gradesOf(others: readonly Version[]): string[] {
 
 /** The first way in a few words. The price has a column of its own. */
 const wayWithin = (sources: readonly Source[]) => wayBy(sources.map((source) => ({ ...source, price: null })), null, true); // prettier-ignore
-/** How strong the creatures are where something lies. Those of a town belong to its people. */
+/** How strong the creatures are that attack a player where something lies. Those of a town belong to its people. */
 function dangerAt(source: Source | undefined): string | null {
   const place = source?.place && placeDocuments.get(source.place.address);
   if (
@@ -304,9 +303,12 @@ function dangerAt(source: Source | undefined): string | null {
   )
     return null;
   const isThere = (where: string | null) => (where ?? place.name) === source.place!.name;
-  const beasts = beastsIn(place, isThere);
-  if (beasts.length === 0) return null;
-  const [from, to] = [Math.min(...beasts.map((each) => each.from)), Math.max(...beasts.map((each) => each.to))]; // prettier-ignore
+  const levels = place.creatures
+    .filter(({ where, attacks }) => attacks && isThere(where))
+    .map(({ level }) => level);
+  if (levels.length === 0) return null;
+  const from = Math.min(...levels.map((each) => each.from));
+  const to = Math.max(...levels.map((each) => each.to));
   return `Creatures of level ${range({ from, to })}`.replace(/(?<=level.*) | (?=\d)/g, FIXED);
 }
 

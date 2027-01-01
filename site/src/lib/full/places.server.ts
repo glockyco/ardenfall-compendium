@@ -22,6 +22,7 @@ import {
   whoOf,
 } from "./cast.server.ts";
 import { isHelpful, isTrader, lineFor, namesFor } from "./castlists.server.ts";
+import { enemiesLine, withLevels } from "./danger.ts";
 import {
   interiorMaps,
   isSettlement,
@@ -89,17 +90,21 @@ export const withPlaces = (
   // prettier-ignore
   linked(text, [...onlyPlaces.filter(({ href }) => href !== placeUrl(own)), ...others]);
 
-/** A place as a card. Its line says what tells it apart: its namesakes or what kind of place it is. */
+/**
+ * A place as a card. Its line says what tells it apart, its namesakes or what kind of place it is, and how strong its
+ * enemies are.
+ */
 export function tileOf(place: PlaceDocument) {
   const { address, name, addition, type } = place;
   const { scene } = photosOf("place", address);
+  // Most are just outdoors.
+  const what = addition ?? (type === "Place" ? null : typeOf(place));
   return {
     href: placeUrl(address),
     name,
     kind: type === "Interior" ? "interiors" : "places",
     ...(scene ? { picture: scene } : {}),
-    // Most are just outdoors.
-    line: addition ?? (type === "Place" ? "" : (typeOf(place) ?? "")),
+    line: what ? withLevels(what, place) : (enemiesLine(place) ?? ""),
   };
 }
 /** Settlements come first, because most of what a player looks for is there. */
