@@ -6,20 +6,27 @@
 import { join } from "node:path";
 import { searcher, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
 import { openProblems, pageWords } from "../src/lib/full/searchlists.ts";
-import { guessPath } from "../src/lib/site.ts";
+import { galleryPath, guessPath } from "../src/lib/site.ts";
 
 const firstQuest = "/quests/between-a-rock-and-a-hard-place";
 const stuck = `${firstQuest}#you-are-stuck-on-the-island-above-bisawa`;
 /** Each has to stand among the first four results. */
 const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["how do i heal", "/people/zoa"],
+  ["gallery", galleryPath],
+  ["screenshots", galleryPath],
+  ["wallpaper", galleryPath],
   ["guess", guessPath],
   ["game", guessPath],
   ["quiz", guessPath],
   ["too dark", "/game-mechanics#night"],
   ["first spell", "/spells"],
-  ["what to do first", firstQuest],
-  ["beginner guide", firstQuest],
+  ["what to do first", "/first-hour"],
+  ["beginner guide", "/first-hour"],
+  ["beginner", "/first-hour"],
+  ["start", "/first-hour"],
+  ["first steps", "/first-hour"],
+  ["new player", "/first-hour"],
   ["how do i get down", stuck],
   ["stuck on island", stuck],
   ["floating island", stuck],

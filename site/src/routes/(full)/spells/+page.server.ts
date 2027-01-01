@@ -1,3 +1,3 @@
-import { schools } from "#lib/full/spells.server.ts";
+import { firstSpells, schools } from "#lib/full/spells.server.ts";
 
-export const load = () => ({ schools: schools() });
+export const load = () => ({ schools: schools(), first: firstSpells() });

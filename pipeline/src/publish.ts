@@ -1,6 +1,7 @@
 import { uncheckedRefusal } from "./check.ts";
 import { wordingOf } from "./guides/moments.ts";
 import { mkdir, writeFile } from "node:fs/promises";
+import chosenGallery from "../gallery.json";
 import chosenGuesses from "../guesses.json";
 import { join } from "node:path";
 
@@ -12,6 +13,7 @@ import { publishRules } from "./publish/basics.ts";
 import { publishClosedPlaces } from "./publish/closed-places.ts";
 import { publishCharacter } from "./publish/character.ts";
 import { publishCreation } from "./publish/creation.ts";
+import { type ChosenPicture, publishGallery } from "./publish/gallery.ts";
 import { publishGuesses } from "./publish/guesses.ts";
 import { mapRefusals, refusals, type RuleDocuments, rulesRefusals } from "./publish/refusals.ts";
 import { replaceDocuments } from "./publish/replace.ts";
@@ -65,7 +67,17 @@ async function main(): Promise<number> {
     closed: publishClosedPlaces(site),
   };
   const guesses = publishGuesses(chosenGuesses, places.documents);
+  const pages = new Set(
+    Object.entries({
+      places: places.documents,
+      people: cast.people,
+      creatures: cast.creatures,
+      quests: quests.documents,
+    }).flatMap(([kind, all]) => all.map(({ address }) => `${kind}/${address}`)),
+  );
+  const gallery = publishGallery(chosenGallery as readonly ChosenPicture[], pages);
   const problems = [
+    ...gallery.problems,
     ...guesses.problems,
     ...refusals(site, guides?.spoken),
     ...rulesRefusals(site, rules, guides?.spoken ?? new Set()),
@@ -92,7 +104,9 @@ async function main(): Promise<number> {
     const single = {
       standings: factions.standings,
       achievements: site.achievements,
+      start: site.start,
       places: places.index,
+      gallery: gallery.documents,
       guesses: guesses.documents,
       ...rules,
     };

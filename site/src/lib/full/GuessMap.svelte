@@ -41,7 +41,7 @@
 </script>
 
 <div class="guess">
-  <MapFrame {mount} bind:map whole="Show the whole map">
+  <MapFrame {mount} bind:map whole="Show the whole map" keys="Enter marks its middle.">
     <div class="small" class:shown={isTravelling} bind:this={small} aria-hidden="true">
       <img src={picture.srcset.split(" ")[0]} srcset={picture.srcset} sizes="9rem" alt="" />
     </div>

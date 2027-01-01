@@ -5,6 +5,7 @@ import type {
   AchievementsDocument,
   EnchantmentDocument,
   LoreDocument,
+  StartDocument,
   SpellDocument,
   WordDocument,
 } from "./document.ts";
@@ -32,6 +33,8 @@ export interface Published {
   readonly achievements: AchievementsDocument | null;
   /** The same. */
   readonly lore: LoreDocument | null;
+  /** The same. */
+  readonly start: StartDocument | null;
 }
 
 export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wording): Published {
@@ -51,5 +54,6 @@ export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wordi
     enchantments: publishEnchantments(items),
     achievements: null,
     lore: null,
+    start: null,
   };
 }

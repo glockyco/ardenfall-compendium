@@ -569,7 +569,6 @@
       "conditions": []
     }
   ],
-  "nothing": null,
   "address": "zorbleton-cellar",
   "name": "Zorbleton Cellar",
   "opening": "The entrance is in Zorbleton. It is locked and opens with Gloamgate Key or a lockpick (Easy).",
@@ -596,5 +595,20 @@
         }
       ]
     }
-  ]
+  ],
+  "vines": [
+    {
+      "name": "Vines",
+      "text": "They block the way. Cut them with a weapon for 15 XP.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 4,
+          "y": 20,
+          "z": 4
+        }
+      ]
+    }
+  ],
+  "nothing": null
 }

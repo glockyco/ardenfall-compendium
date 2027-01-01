@@ -423,6 +423,8 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       ...forbidden({ kind: "container", from: name, conditions }),
     });
   }
+  for (const { name, text, spots } of place.vines)
+    add({ kind: "vines", name, where: place.name, lines: [text], at: spots });
   // A door that anyone can open keeps nobody out, so it has no mark.
   for (const { name, where, spots, conditions } of place.doors)
     for (const spot of spots.filter(isHere)) {

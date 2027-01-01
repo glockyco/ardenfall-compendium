@@ -113,6 +113,14 @@ export const kinds: readonly Kind[] = [
       "M2 7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v.5H9.500V6.500h-3v1H2zM2 9h4.500v1.500h3V9H14v4.500H2z",
   },
   {
+    id: "vines",
+    title: "Vines",
+    one: "Vines",
+    tone: "--tone-plant",
+    drawing:
+      "M4.500 1.500C8 4 1.500 6 5 8.500S2.500 12.500 5 14.500h2C4.500 12 8.500 10.500 6.500 8S9 4.500 6.500 1.500zM9.500 1.500C13 4 6.500 6 10 8.500s-2.500 4 0 6h2c-2.500-2.500 1.500-4 -.5-6.500s2.500-3.500 0-6.500z",
+  },
+  {
     id: "doors",
     title: "Doors",
     one: "Door",

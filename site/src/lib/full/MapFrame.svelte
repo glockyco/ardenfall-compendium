@@ -28,6 +28,8 @@
     map?: M | undefined;
     /** What the button for the first view says. */
     whole: string;
+    /** What another key does on this map, for screen readers. */
+    keys?: string;
     /** What stands above the map. */
     above?: Snippet;
     /** What lies over the map. */
@@ -44,6 +46,7 @@
     map = $bindable(),
     isLost = $bindable(false),
     whole,
+    keys,
     above,
     children,
     links,
@@ -118,7 +121,9 @@
         bind:this={container}
         tabindex="0"
         role="group"
-        aria-label="Map. Move it with the arrow keys, and zoom with plus and minus."
+        aria-label="Map. Move it with the arrow keys, and zoom with plus and minus.{keys
+          ? ` ${keys}`
+          : ''}"
       ></div>
       {@render children?.()}
       <noscript>

@@ -600,3 +600,32 @@ test("what a player finds first says so, and what is on an island in the sky nam
     ["Urn", "East of Westford"],
   ]);
 });
+
+test("vines say what breaks them, and those that aren't there have no row", () => {
+  const vines = (id: string, x: number, own: Partial<Snapshot["vines"][number]> = {}) => ({
+    id,
+    hasSavedId: true,
+    position: at(x),
+    presentAtStart: true,
+    weakTo: null,
+    harmedBy: null,
+    health: 20,
+    experience: 15,
+    ...own,
+  });
+  const { vines: shown } = placePage(
+    {
+      vines: [
+        vines("plain", 1),
+        vines("same", 3),
+        vines("icy", 5, { weakTo: "element_frost", harmedBy: "Frost", experience: 0 }),
+        vines("gone", 7, { presentAtStart: false }),
+      ],
+    },
+    "westford",
+  );
+  expect(shown.map(({ name, text, spots }) => [name, text, spots.map(({ x }) => x)])).toEqual([
+    ["Vines", expect.stringContaining("15 XP"), [1, 3]],
+    ["Vines weak to Frost", expect.not.stringContaining("XP"), [5]],
+  ]);
+});

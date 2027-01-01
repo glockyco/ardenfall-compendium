@@ -1,5 +1,6 @@
 import type { Item, LeveledValue, SpellAction } from "../../../contract/generated/snapshot.ts";
 import { growthBy, type Scale } from "../rules/scaling.ts";
+import { IN_RAIN } from "../rules/unexported.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Bonus } from "./document.ts";
 import { rounded4 } from "./growth.ts";
@@ -17,7 +18,15 @@ export function bonusesOf(
   scales: { readonly potion: Scale; readonly enchantment: Scale; readonly spell: Scale | null },
 ): Bonus[] {
   const found: Bonus[] = [];
-  const add = (effectId: string, level: Level, lifetime: number | null, scale: Scale | null) => {
+  const add = (
+    effectId: string,
+    level: Level,
+    lifetime: number | null,
+    scale: Scale | null,
+    isInRain = false,
+  ) => {
+    const rain = IN_RAIN[effectId];
+    if (rain) add(rain.effect, { fixed: rain.level, grown: 0 }, lifetime, null, true);
     for (const { stat, isFactor, amount } of rows.effect.get(effectId)?.statChanges ?? []) {
       const id = rows.stat.get(stat.id)?.gameId;
       const [fixed, grown] = [
@@ -32,6 +41,7 @@ export function bonusesOf(
         points: growthBy(grown === 0 ? [fixed] : [fixed, grown], { round: "up" }),
         scale: grown === 0 ? null : scale,
         seconds: lifetime,
+        isInRain,
       });
     }
   };
