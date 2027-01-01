@@ -15,7 +15,7 @@ import { isInSight, questLook } from "../questlinks.server.ts";
 import { slug } from "../marks.ts";
 import { placePath } from "../placelinks.ts";
 import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
-import { and } from "../words.ts";
+import { and, capitalized, splitPlace } from "../words.ts";
 
 /** Where the points of attributes or of skills come from, in the same words on every page. */
 export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {
@@ -129,8 +129,9 @@ export function rowOf(reward: Reward): RewardRow {
   const isNameless = kind === "reply" && from === null;
   const at = places.flatMap(({ name, address }, index): Piece[] => {
     const before = index === 0 ? "" : index === places.length - 1 ? " and " : ", ";
-    const one = places.length === 1 ? "In " : index === 0 ? "One in " : "one in ";
-    return [{ text: `${before}${one}` }, { text: name, href: `/places/${address}` }];
+    const [at, title] = splitPlace(name);
+    const one = places.length === 1 ? capitalized(at) : `${index === 0 ? "One" : "one"} ${at}`;
+    return [{ text: `${before}${one}` }, { text: title, href: `/places/${address}` }];
   });
   const whom: Piece[] = from === null || isThing || isReply ? [] : [{ text: from, ...(who ? { href: who } : {}) }]; // prettier-ignore
   const isKnown = isGiverKnown(reward);

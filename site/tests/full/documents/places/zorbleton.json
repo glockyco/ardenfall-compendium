@@ -267,7 +267,23 @@
           "z": -1100
         }
       ],
-      "conditions": [],
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Appears after you have talked to Old Wimble in the quest \"The Missing Teapot\".",
+          "short": "Quest: The Missing Teapot",
+          "items": [],
+          "factions": [],
+          "quests": ["The Missing Teapot"],
+          "people": ["Old Wimble"],
+          "moment": {
+            "relation": "until",
+            "clause": "you have talked to Old Wimble in the quest \"The Missing Teapot\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
       "most": 1,
       "level": {
         "from": 3,

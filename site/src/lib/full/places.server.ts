@@ -1007,8 +1007,10 @@ function briefly(condition: Condition): string {
     if (during !== null) return `Only during "${during}"`;
     if (moment?.relation === "sale") return text.replace(/\.$/, "");
     if (moment?.clause === null) return "Not at the start of the game";
+    // Many of these moments are in the middle of a quest, and a merchant who comes then can be gone at its end.
+    const isOver = moment !== null && /^the quest ".+" is over$/.test(moment.clause!);
     return quests.length > 0
-      ? `Only after ${and(
+      ? `Only ${isOver ? "after" : "once you have started"} ${and(
           quests.map((name) => `"${name}"`),
           "or",
         )}`
