@@ -623,7 +623,7 @@
             "label": "You get",
             "value": {
               "mark": null,
-              "text": "No reward, and the quest fails",
+              "text": "10 XP for the kill, and the quest fails",
               "links": []
             }
           }

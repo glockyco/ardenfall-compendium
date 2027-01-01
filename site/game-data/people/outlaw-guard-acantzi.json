@@ -94,6 +94,39 @@
   "carries": [
     {
       "item": {
+        "name": "Bonedrain Greataxe",
+        "address": "crimson-marrow-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 370,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Kill her and take it from her body, or pickpocket it while she isn't holding it.",
+          "also": "You can also kill her and take it from her body, or pickpocket it while she isn't holding it.",
+          "short": "Kill or pickpocket them"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Emerald Blade of Vengeance",
         "address": "emerald-wing-katana"
       },
@@ -115,13 +148,13 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
-          "isInPocketsUnworn": false,
+          "isInPocketsUnworn": true,
           "isWorn": false,
           "who": "Outlaw Guard Acantzi",
           "kind": "kill",
-          "text": "Outlaw Guard Acantzi carries it. Kill her and take it from her body.",
-          "also": "You can also kill her and take it from her body.",
-          "short": "Kill them"
+          "text": "Kill her and take it from her body, or pickpocket it while she isn't holding it.",
+          "also": "You can also kill her and take it from her body, or pickpocket it while she isn't holding it.",
+          "short": "Kill or pickpocket them"
         }
       ]
     },
