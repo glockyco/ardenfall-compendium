@@ -7,6 +7,9 @@ export const pages = ["/", "/game-mechanics", "/about"] as const;
  */
 export const rulesRoute = pages[1];
 export const aboutPath = pages[2];
+/** All chosen pictures of the game. The icons of items lie below `/pictures`. */
+export const galleryPath = "/gallery";
+export const galleryName = "Pictures";
 /** The game with the pictures of places. */
 export const guessPath = "/guess-the-place";
 export const guessName = "Guess the place";
