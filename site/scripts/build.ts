@@ -13,6 +13,7 @@ import { compare } from "./compare.ts";
 import { gameData, misfits } from "./gamedata.ts";
 import { unanswered } from "./questions.ts";
 import { strayRedirects } from "./redirects.ts";
+import { undecided } from "./things.ts";
 
 const site = join(import.meta.dirname, "..");
 /** `live/wrangler.toml` and `preview/wrangler.toml` publish these folders. */
@@ -51,10 +52,13 @@ export async function buildSite(parts: Parts) {
   await drawSite(parts);
   refuse(await compare(parts.output, parts.documents, parts.isPublic));
 }
-/** The same for documents of the game. The invented ones answer no question of a player. */
+/** The same for documents of the game. The invented ones answer no question of a player and hold no world. */
 async function buildGame(parts: Parts) {
   await buildSite(parts);
-  refuse(unanswered(await Bun.file(join(parts.output, "search.json")).json()));
+  refuse([
+    ...unanswered(await Bun.file(join(parts.output, "search.json")).json()),
+    ...(await undecided(parts.output, parts.documents)),
+  ]);
 }
 /** The same for a folder that holds a release: nothing in it may be missing or left over, and old addresses still lead here. */
 export async function buildRelease(parts: Parts) {

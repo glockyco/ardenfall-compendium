@@ -46,7 +46,7 @@ async function all<T>(documents: string, kind: string): Promise<T[]> {
 }
 
 /** What a page brings along in the script that starts it. */
-function dataOf(html: string): unknown[] {
+export function dataOf(html: string): unknown[] {
   const [, data = "[]"] = /^\s*data: (\[.*\]),$/m.exec(html) ?? [];
   // SvelteKit writes it as a program, because JSON can't hold everything.
   const nodes = new Function(`return ${data}`)() as ({ data: unknown } | null)[];
@@ -61,6 +61,12 @@ function* addressesIn(value: unknown): Generator<string> {
       for (const each of value.split(", ")) yield each.replace(/ \d+w$/, "");
   } else if (value && typeof value === "object")
     for (const each of Object.values(value)) yield* addressesIn(each);
+}
+
+/** Every row of the map of the world. The page of the map brings the first ones along. */
+export function worldRows(mapPage: readonly unknown[], others: readonly MarkRow[]): MarkRow[] {
+  const first = (mapPage as { rows?: MarkRow[] }[]).flatMap((node) => node?.rows ?? []);
+  return [...first, ...others];
 }
 
 /** The names by which an address can choose something on the map, on the world and in each interior. */
@@ -144,8 +150,7 @@ export async function compare(
     entries.flatMap(([url, , , , , others]) => others.flatMap(([, part]) => (url && part ? `${url.replace(/#.*$/, "")}#${part}` : []))), // prettier-ignore
   ]);
 
-  const [first] = (data.get("map.html") as { rows?: MarkRow[] }[]).flatMap((node) => node?.rows ? [node.rows] : []); // prettier-ignore
-  const world = [...first!, ...(data.get("map/marks.json") as MarkRow[])];
+  const world = worldRows(data.get("map.html") as unknown[], data.get("map/marks.json") as MarkRow[]); // prettier-ignore
   const insides = data.get("map/interiors.json") as Inside[];
   const marks = markNames(world, insides);
   const idsOf = new Map(
