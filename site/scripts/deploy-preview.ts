@@ -78,12 +78,12 @@ async function checkLocally(files: readonly string[]) {
   await probe.stop();
   const origin = `http://127.0.0.1:${port}`;
   const server = Bun.spawn(
-    ["wrangler", "dev", "--config", config, "--ip", "127.0.0.1", "--port", `${port}`, "--var", `PASSWORD:${password}`], // prettier-ignore
+    ["node", "scripts/serve.ts", "--config", config, "--port", `${port}`, "--password", password],
     { cwd: site, stdio: ["ignore", "ignore", "inherit"] },
   );
   try {
     for (let tries = 0; !(await request(origin).catch(() => null)); tries++) {
-      if (tries > 120 || server.exitCode !== null) throw new Error("wrangler dev didn't start");
+      if (tries > 120 || server.exitCode !== null) throw new Error("the server didn't start");
       await Bun.sleep(500);
     }
     const enter = (typed: string) =>
