@@ -129,6 +129,7 @@
 
 {#snippet opening()}
   <Opening pieces={data.opening}>
+    {#if data.islands.length > 0}<p><Pieces pieces={data.islands} /></p>{/if}
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
     {#if data.start}<NewHere start={data.start} />{/if}
   </Opening>
@@ -166,7 +167,12 @@
 
 <Page
   {parts}
-  above={data.opening.length > 0 || data.closed.length > 0 || data.entrance ? above : undefined}
+  above={data.opening.length > 0 ||
+  data.islands.length > 0 ||
+  data.closed.length > 0 ||
+  data.entrance
+    ? above
+    : undefined}
   map={hasMap ? placeMap : undefined}
   isMapMain
   label="Map of {data.name}"

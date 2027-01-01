@@ -32,6 +32,8 @@ import { character } from "#lib/build.ts";
 import { rulesRoute } from "#lib/site.ts";
 import { title as rulesTitle } from "#lib/guide/topics.ts";
 import { type Piece, textOf } from "./links.ts";
+import { islandNames, islandsText } from "./islandnames.server.ts";
+import { islandId, islandsPath } from "./placelinks.ts";
 import { contentOf } from "./places.server.ts";
 import { regionOf } from "./regions.server.ts";
 import { atPlace, capitalized, lower, NO_WAY } from "./words.ts";
@@ -226,6 +228,11 @@ export function searchIndex(): SearchIndex {
       "",
       checkedIn(({ place: where }) => where === address),
     ]);
+  }
+  if (islandsText) {
+    const { name, guide } = islandsText;
+    const others = islandNames.map((island): Other => [island, islandId(island), name]);
+    entries.push([islandsPath, name, at(kinds, "Place"), -1, "", others, "", toldIn(inAll(guide.intro.map(piecesOf)))]); // prettier-ignore
   }
   for (const someone of [...people.values(), ...creatures.values()]) {
     const { kind, address, name, places } = someone;

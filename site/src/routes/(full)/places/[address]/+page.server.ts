@@ -4,6 +4,7 @@ import { insideOf } from "#lib/full/insides.server.ts";
 import { regionOf } from "#lib/full/regions.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
 import { piecesOf } from "#lib/full/guidetext.server.ts";
+import { islandsNear } from "#lib/full/islands.server.ts";
 import { joined, textOf } from "#lib/full/links.ts";
 import { entranceOf, photosOf } from "#lib/full/photos.server.ts";
 import {
@@ -63,6 +64,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     description: textOf(joined([sentence, ...texts.slice(0, 1)])),
     /** The places behind invisible walls that a player sees from here. */
     closed: closedBeside(address),
+    islands: islandsNear(address),
     faction: factionNamed(name),
     lore: loreOf(`/places/${address}`),
     start: startAt(address),

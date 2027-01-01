@@ -128,7 +128,7 @@ export function thingsOf(
     );
   }
 
-  const inPlaces = spotsOf(places.documents.flatMap(({ vines }) => vines));
+  const inPlaces = spotsOf(places.documents.flatMap(({ vines, sparks }) => [...vines, ...sparks]));
   const judgeSpot = (
     kind: SceneKind,
     row: { id: string; presentAtStart: boolean; position: Position },

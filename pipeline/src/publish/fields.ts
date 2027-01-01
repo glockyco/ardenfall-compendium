@@ -47,7 +47,7 @@ import type {
   Spot,
   StandingEffect,
   StandingsDocument,
-  StartDocument,
+  WrittenDocument,
   WordDocument,
   LoreAnswersDocument,
   LoreDocument,
@@ -515,6 +515,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   plants: list(find),
   containers: list(fields(placeRow)),
   vines: list(fields({ name: ours, text: ours, spots: list(spot) } as const)),
+  sparks: list(fields({ name: ours, text: ours, spots: list(spot) } as const)),
   nothing: ours,
 };
 
@@ -938,7 +939,7 @@ export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
   isSecret: value,
   isMissable: value,
 };
-export const START_FIELDS: FieldsOf<StartDocument> = { name: written, guide };
+export const WRITTEN_FIELDS: FieldsOf<WrittenDocument> = { name: written, guide };
 /** The groups in which the achievements stand. */
 export const GROUPS_FIELDS = {
   groups: list(fields({ id: code, heading: written, texts: list(guideText) } as const)),
@@ -1355,7 +1356,6 @@ export const RULES_FIELDS: FieldsOf<RulesDocument> = {
   sight: fields({
     day: value,
     night: value,
-    torch: value,
     angle: value,
     near: fields({ angle: value, metres: value } as const),
   } as const),

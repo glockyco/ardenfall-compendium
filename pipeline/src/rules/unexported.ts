@@ -32,10 +32,25 @@ export const DARK = { from: 0.8, to: 0.2 };
 
 /**
  * From how far someone who sees `ahead` metres notices a player in front of them, by `NPCSensors` with the curves of
- * `AIBalance` and a visibility of 0.2. Under the sky of the day a player is fully lit, at night to about 0.13 of that,
- * and a torch in the hand adds 0.47. Crouching and Stealth change each of these by less than a metre.
+ * `AIBalance` and a visibility of 0.2. Under the sky of the day a player is fully lit, and at night to about 0.13 of
+ * that. Crouching and Stealth change each of these by less than a metre.
  */
-export const SEEN = { ahead: 20, day: 17, night: 13, torch: 16 };
+export const SEEN = { ahead: 20, day: 17, night: 13 };
+
+/**
+ * Sparks that help whoever steps into them, by the effect of their `DamageTrigger`, whose strength stands only in its
+ * `leveledStatusEffects`. Each was seen to work in 0.8.3.22. The export has others, which wait for that.
+ */
+export const SPARKS: Readonly<Record<string, { readonly name: string; readonly does: string }>> = {
+  "831e97d9199a1e449bb0e716350edcad.11400000": { name: "Healing sparks", does: "restore about 50 health" }, // prettier-ignore
+  "ce52b0594cf64394a8ca65d5b06a7614.11400000": { name: "Jump sparks", does: "jump much higher for 10 seconds" }, // prettier-ignore
+  "5bb842e83d3c35444b57304de6b7f05c.11400000": { name: "Speed sparks", does: "move faster for 12 seconds" }, // prettier-ignore
+};
+/** What those with another strength do, by the id of their area. */
+export const STRONGER_SPARKS: Readonly<Record<string, string>> = {
+  // In the Wazumo Ruin.
+  "interior_-5.5/DamageTrigger/-291873_3117_319720": "restore about 140 health",
+};
 
 /** `AddEffectOnWeatherEffect`: the effect and its level that another one brings while it rains. */
 export const IN_RAIN: Readonly<

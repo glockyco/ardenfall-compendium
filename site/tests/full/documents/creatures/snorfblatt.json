@@ -76,6 +76,70 @@
           "during": null
         }
       ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island south of Quaggy End",
+        "address": "quaggy-end"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -320,
+          "y": 20,
+          "z": -1140
+        },
+        {
+          "map": "world",
+          "x": -300,
+          "y": 20,
+          "z": -1120
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 2,
+        "to": 2
+      },
+      "forms": ["Level 2"],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island east of Quaggy End",
+        "address": "quaggy-end"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -320,
+          "y": 20,
+          "z": -1140
+        },
+        {
+          "map": "world",
+          "x": -300,
+          "y": 20,
+          "z": -1120
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 2,
+        "to": 2
+      },
+      "forms": ["Level 2"],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
     }
   ],
   "forms": [

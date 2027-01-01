@@ -490,6 +490,19 @@ test("a place says what someone wrote about it, also where a list names its entr
   }
 });
 
+test("the name of a floating island leads to how a player gets up, or to that nobody knows it", () => {
+  const island = "/places/floating-islands";
+  const [named, page] = [built.get("/creatures/snorfblatt")!, built.get(island)!];
+  const ids = [...named.matchAll(/href="\/places\/floating-islands#([^"]+)"/g)].map(
+    ([, id]) => id!,
+  );
+  const [south, east] = ["south", "east"].map((side) => ids.find((id) => id.startsWith(side))!);
+  expect(saidIn(partOf(page, south!))).toContain("Whistle three times");
+  const others = saidIn(partOf(page, "others"));
+  expect(others).toContain("We don't know yet how to get up");
+  expect(partOf(page, "others")).toContain(`id="${east}"`);
+  expect(others).not.toContain("Whistle three times");
+});
 test("a place that nobody gets to is found by its name, and the search and the pages say so", async () => {
   const closed = await single<ClosedPlaceDocument[]>("closed");
   const { entries } = await search();
