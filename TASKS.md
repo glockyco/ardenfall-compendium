@@ -6,7 +6,6 @@ When the studio publishes its next large update, section 10 comes first.
 
 ## 1. Publish what is already corrected
 
-- [ ] Run all checks on the current state of `main`, ask for permission and push it. The last two pushes failed on GitHub, each in one browser test.
 - [ ] Publish the preview for Josh again, after permission. It still has the broken sentence "Most everyone pay these prices" and the old directions in several walkthroughs.
 
 ## 2. Make sure that nothing can get lost
@@ -34,9 +33,9 @@ At the moment, `main` can publish the preview but not the real site.
 
 ## 5. Play the full game
 
-Ask the coordinator for a time before starting the game. The plan is in `spikes/session/plays-plan.md`. We have played parts of 5 of the 25 walkthroughs, and nearly every session found mistakes.
+The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been played in 0.8.3.22, and nearly every session found mistakes.
 
-- [ ] Follow the walkthroughs of all 25 quests, including every ending.
+- [ ] Play the single replies and ways of the walkthroughs that nobody has tried yet.
 - [ ] Check the other walkthroughs for directions and things in buildings before playing them, because most mistakes were of that kind.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`), and check the slam of a greataxe and the reach of a dagger.
 - [ ] Go to the things that no path leads to, and look for the Rusty Key and the Pearl Lichen (`spikes/audit/ea-1230/PlaysToMake.md`).
