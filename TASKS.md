@@ -16,12 +16,12 @@ When the studio publishes its next large update, section 9 comes first.
 ## 3. Prepare the switch to the full game
 
 - [ ] Prepare the release day: the site goes online with the last version that we have checked, and each page names it. The new version follows as soon as it is exported and compared.
-- [ ] Compare each page of the live Demo with the full game, so that nothing else gets lost in the switch.
+- [ ] Take over what the comparison of the live Demo with the full game found and left open (`spikes/audit/demo-compare-0101.md`). Part A are suggestions for the pages, and part B are plays with their spots and steps.
 - [ ] Practice the release and the way back to the old site, after permission.
 
 ## 4. Correct what is wrong
 
-- [ ] Tell nobody to open a lock for a quest when the quest can't notice it. The cage in "An Unlikely Unlocking" stays without effect, because the quest's link to its door is deleted in the game. The export has such links without an object and a position.
+Nothing is open here.
 
 ## 5. Play the full game
 
@@ -47,11 +47,10 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
   - Kawasi Plantation: what do Ami and Ore Kawasi grow, and how do you get to the chest on the floating island at (-444, 199, -243)? The place has no text.
   - Katsowa Coastal Cavern, for the page about the first hour: try a Scroll of Standard Ice Spike on the blue vines at (2581, 41, -886). The stave breaks them.
   - Katsowa Coastal Cavern: how do you get up to the two Potions of Standard Levitation at (2675, 45, -909)? Jumping over the rocks at (2666, 38, -913) ends at a height of 42.
-  - Strange Cavern under the first beach: what is in the Pirate's Chest at (-580, 31, -1154)? The way in is the opening at (-527, 2, -1210), and you come up at (-584, 24, -1159).
 
 ## 6. Answer the questions that readers have
 
-- [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
+- [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the dive to the Strange Cavern in words, the places of some 30 chests in words, and what each house of Bisawa holds. Part B of `spikes/audit/demo-compare-0101.md` has the spots and steps.
 - [ ] Find a way up to the floating islands that `/places/floating-islands` lists without one. Near the Kawasi Plantation and the Yanaki Graveyard, 32 winds hang between (-531, 144, -368) and (-414, 175, -238), but two Potions of Standard Levitation from the ground below end 18 m under the lowest. Add each way to `pipeline/guides-full/islands/floating-islands.md` once it has worked.
 - [ ] Step again into the sparks that did nothing in 0.8.3.22: those for Mana, for Intellect in the Waterlogged Cavern at (2462, 13, 24), and for Levitation in the Asagyashu Arohari Ruins. Add those that work to `SPARKS` in `unexported.ts`.
 - [ ] Watch in a game with a window from how far enemies see a player with a torch at night, and say it in "Sight" on `/game-mechanics`. Without a window, a torch made the distance shorter, 8 to 9 m instead of 14 m, because its flame hid the head.
