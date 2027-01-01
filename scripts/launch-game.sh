@@ -21,7 +21,8 @@ fi
 display=(-batchmode)
 if [ "${1:-}" = --window ]; then
   shift
-  display=(-screen-fullscreen 0 -screen-width 1280 -screen-height 720)
+  # The last argument is no setting of the game. By it, the controller tells this start from a game of the player.
+  display=(-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -ardenfall-compendium)
 fi
 
 log="$ARDENFALL_GAME_DIR/BepInEx/LogOutput.log"
