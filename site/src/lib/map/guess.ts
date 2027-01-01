@@ -96,7 +96,7 @@ export async function mountGuess(options: Options) {
         // The way comes from one side, so the name stands on the other.
         const isAbove = i === 0 ? other.y > spot.y : other.y >= spot.y;
         const away = 16 + height / 2;
-        const place = placeAbove(isAbove ? spot : { x: spot.x, y: spot.y + 2 * away }, { width, height }, away, pane, buttons); // prettier-ignore
+        const place = placeAbove(isAbove ? spot : { x: spot.x, y: spot.y + 2 * away }, { width, height }, away, pane, buttons, []); // prettier-ignore
         put(element, place);
         taken.push({ left: place.x - width / 2, right: place.x + width / 2, top: place.y - height / 2, bottom: place.y + height / 2 }); // prettier-ignore
       }

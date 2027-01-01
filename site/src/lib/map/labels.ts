@@ -94,7 +94,8 @@ export function placeLabels(labels: Label[], radius: number, taken: Box[], withi
 
 /**
  * The middle of a name above its mark, moved so that the edge of the pane and its buttons don't cut it. Where there is no
- * room above, it stands below. `away` is the way from the middle of the mark to that of the name.
+ * room above, or where it would cover something `busy` there and not below, it stands below. `away` is the way from the
+ * middle of the mark to that of the name.
  */
 export function placeAbove(
   mark: { x: number; y: number },
@@ -102,14 +103,20 @@ export function placeAbove(
   away: number,
   within: Box,
   buttons: Box,
+  busy: readonly Box[],
 ): { x: number; y: number } {
-  const above = mark.y - away;
-  const y = above - height / 2 < within.top ? mark.y + away : above;
-  const right = y - height / 2 < buttons.bottom ? Math.min(within.right, buttons.left) : within.right; // prettier-ignore
-  return {
-    x: Math.max(within.left + width / 2, Math.min(mark.x, right - width / 2)),
-    y,
+  const at = (y: number) => {
+    const right = y - height / 2 < buttons.bottom ? Math.min(within.right, buttons.left) : within.right; // prettier-ignore
+    return { x: Math.max(within.left + width / 2, Math.min(mark.x, right - width / 2)), y };
   };
+  const covers = ({ x, y }: { x: number; y: number }) => {
+    const box = { left: x - width / 2, right: x + width / 2, top: y - height / 2, bottom: y + height / 2 }; // prettier-ignore
+    return busy.some((other) => meet(box, other, 0));
+  };
+  const [above, below] = [at(mark.y - away), at(mark.y + away)];
+  if (above.y - height / 2 < within.top) return below;
+  const isFreeBelow = below.y + height / 2 <= within.bottom && !covers(below);
+  return covers(above) && isFreeBelow ? below : above;
 }
 
 /**

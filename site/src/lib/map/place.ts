@@ -436,7 +436,6 @@ export async function mountPlace(options: Options) {
         }),
         counts,
       ),
-      ...(told ? [signs("label", labelAt(topOf(named), told, ring, moment), told.letters)] : []),
       dots("pointed", ringsAt(front, ring, moment), ink),
       dots("chosen", ringsAt(picked, ring, moment), beam),
       signs(
@@ -455,6 +454,8 @@ export async function mountPlace(options: Options) {
         }),
         counts,
       ),
+      // Nothing covers what the reader wants to read.
+      ...(told ? [signs("label", labelAt(topOf(named), told, ring, moment), told.letters)] : []),
     ];
   }
   const ringsAt = (some: readonly PlaceMark[], radius: number, moment: Moment): Dot[] =>
@@ -478,7 +479,12 @@ export async function mountPlace(options: Options) {
     const part = parts[name]!;
     const size = { width: part.width / sharpness, height: part.height / sharpness };
     const pane = { left: 6, top: 2, right: width - 6, bottom: height - 2 };
-    const { x, y } = placeAbove(at, size, ring + size.height / 2 - 2, pane, corner(moment.size));
+    /** The chosen marks, which a reader wants to keep in sight. */
+    const busy = picked
+      .filter((each) => keyOf(each) !== keyOf(mark))
+      .map((each) => standing(moment).at(each))
+      .map(({ x, y }) => ({ left: x - ring, right: x + ring, top: y - ring, bottom: y + ring }));
+    const { x, y } = placeAbove(at, size, ring + size.height / 2 - 2, pane, corner(moment.size), busy); // prettier-ignore
     return [{ x: mark.x, y: mark.y, part: name, shift: [x - spot.x, y - spot.y] }];
   }
   const found = (press: Point, moment: Moment) =>
