@@ -10,13 +10,13 @@ import { benches, benchUrl } from "./benches.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { risenBy, riseOf } from "./character/creation.server.ts";
 import { castUrl, isTaken, lookOf } from "./cast.server.ts";
-import { basics, creation, itemAt, people, placeDocuments, states, sure, titleOf, obtainable } from "./documents.server.ts"; // prettier-ignore
+import { basics, creation, isSettlement, itemAt, people, placeDocuments, states, sure, titleOf, obtainable } from "./documents.server.ts"; // prettier-ignore
 import { withIcons } from "./effects.server.ts";
 import { factionList } from "./factions.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { joined, linked, type Named, type Piece } from "./links.ts";
-import { conditionText, peopleNamed } from "./named.server.ts";
+import { conditionText, peopleNamed, placeNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -26,7 +26,7 @@ import { levelsOf, money } from "./sources.ts";
 import { ruleUrl } from "./statlinks.ts";
 import type { TableRow } from "./table.ts";
 import { shownTopics } from "./topics.server.ts";
-import { and, atPlace } from "./words.ts";
+import { and, atPlace, capitalized } from "./words.ts";
 
 // The page "Game Mechanics".
 
@@ -117,6 +117,21 @@ const helpers = (kind: "heal" | "bed" | "repair") =>
         terms: servicesOf(person).find(({ price }) => price === count(service.price!))?.terms ?? [],
       })),
   );
+/** Who takes the money for a bounty in a town. Not every guard does. */
+function bountyTakers(): Piece[] {
+  const takers = [...people.values()]
+    .filter(({ takesBounty }) => takesBounty)
+    .flatMap((person) => {
+      const place =
+        person.places.length === 1 && placeDocuments.get(person.places[0]!.place.address);
+      return place && isSettlement(place) ? [{ person, place }] : [];
+    });
+  const towns = [...Map.groupBy(takers, ({ place }) => place)].map(([place, own]) => ` ${capitalized(atPlace(titleOf(place)))}, these include ${and(own.map(({ person }) => person.name))}.`); // prettier-ignore
+  return linked(`You can pay off your bounty by talking to certain guards.${towns.join("")}`, [
+    ...peopleNamed(takers.map(({ person }) => person.name)),
+    ...takers.flatMap(({ place }) => placeNamed({ name: titleOf(place), address: place.address })),
+  ]);
+}
 const linkOfItem = (name: string, item: ItemDocument): Named => ({ name, href: itemUrl(item)! });
 
 /** What brings health back: the potions, some food, the healers and what a player needs to rest. */
@@ -523,7 +538,7 @@ function drawings() {
       ...n.bounties,
       ...n.guards,
       refused: `Your bounty rises by ${n.crime.refusal}, and the guards of the region attack you on sight for a day. Above ${count(n.crime.attackAt)}, they attack you at once.`, // prettier-ignore
-      below: [{ text: "The guards leave you alone. You can pay off your bounty by talking to any guard of the region." }] as Piece[], // prettier-ignore
+      below: [{ text: "The guards leave you alone. " }, ...bountyTakers()] as Piece[],
     },
     benches: benchTable(),
     reputation: { steps: reputation.steps, start: reputation.start },

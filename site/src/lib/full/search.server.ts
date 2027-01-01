@@ -77,6 +77,7 @@ import {
   pageWords,
   questList,
   restWords,
+  bountyWords,
   serviceWords,
   trainerWords,
 } from "./searchlists.ts";
@@ -402,12 +403,12 @@ export function searchIndex(): SearchIndex {
     ]);
   entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
   for (const person of people.values()) {
-    const { name, address, services, teaches } = person;
+    const { name, address, services, teaches, takesBounty } = person;
     const url = castUrl({ kind: "person", name, address });
     const entry = entries.find((each) => url !== undefined && each[0] === url);
-    if (!entry || services.length + teaches.length === 0) continue;
+    if (!entry || (services.length + teaches.length === 0 && !takesBounty)) continue;
     entry[4] = [entry[4], ...servicesOf(person).map(({ brief }) => lower(brief))].join(", ");
-    entry[6] = [...services.map(({ kind }) => serviceWords[kind]), ...(teaches.length > 0 ? [trainerWords] : [])].join(" "); // prettier-ignore
+    entry[6] = [...services.map(({ kind }) => serviceWords[kind]), ...(teaches.length > 0 ? [trainerWords] : []), ...(takesBounty ? [bountyWords] : [])].join(" "); // prettier-ignore
   }
   // Someone who heals and the potion for it come before the food.
   for (const { address, type, versions, obtainable: canGet } of items.values()) {

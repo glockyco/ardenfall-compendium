@@ -234,6 +234,7 @@ export const serviceWords = {
   bed: "bed bedroll sleep sleeping inn rent room",
   repair: "repair fix blacksmith smith",
 } as const;
+export const bountyWords = "bounty pay fine crime guard jail";
 export const trainerWords = "trainer train training teacher teach";
 
 /** By the kind of a mark on the map. */
