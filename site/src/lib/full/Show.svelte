@@ -72,10 +72,16 @@
     height: 1.25rem;
     stroke-width: 1.75;
   }
-  /* An outline says what a press would choose, and a filled sign what the map shows. */
+  /* A dark ground says what a press would choose, and a green one what the map shows. Both have torn edges. */
+  .sign:is(:hover, .pointed, [aria-pressed="true"])::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ground);
+    clip-path: var(--chipped);
+  }
   .sign:is(:hover, .pointed) {
-    outline: 1px solid var(--line-control);
-    outline-offset: -1px;
     color: var(--ink);
   }
   .sign:focus-visible {
@@ -85,13 +91,13 @@
   .sign[aria-pressed="true"] {
     color: var(--ink-dark);
   }
+  /* On green, a green ring would only look like straight edges. */
+  .sign[aria-pressed="true"]:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: 0;
+  }
   .sign[aria-pressed="true"]::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
     background: var(--beam);
-    clip-path: var(--chipped);
   }
   .pin {
     position: relative;
@@ -113,7 +119,7 @@
     height: 1.05em;
     stroke-width: 2;
   }
-  button.pin:is(:hover, .pointed) {
+  button.pin:is(:hover, .pointed):not([aria-pressed="true"]) {
     box-shadow:
       0 0 0 2px var(--ground),
       0 0 0 4px var(--ink);
