@@ -7,6 +7,7 @@
   import Homes from "./Homes.svelte";
   import { type Piece, textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
+  import LoreNotes from "./LoreNotes.svelte";
   import type { MapTie } from "./maptie.svelte.ts";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
@@ -52,6 +53,9 @@
     const here = data.drops.find(isHere) ?? data.drops[0];
     return { here, others: data.drops.filter((group) => group !== here) };
   };
+  const hasLore = $derived(data.story !== null || data.lore.length > 0);
+  /** A text about the creature names the books that matter, so the lines found by its name go. */
+  const sayings = $derived(data.story ? [] : data.sayings);
   /** The parts in their order. Where nothing drops in the chosen place, it still drops elsewhere. */
   const parts = $derived.by(() => {
     return [
@@ -62,8 +66,9 @@
         : []),
       ...(data.quests.length > 0 ? [{ id: "quests", title: data.quests.length === 1 ? "Quest" : "Quests" }] : []), // prettier-ignore
       ...(data.callers.length > 0 ? [{ id: "callers", title: "Summoned by" }] : []),
+      ...(hasLore ? [{ id: "lore", title: "Lore" }] : []),
       ...(data.notes ? [{ id: "notes", title: "Journal notes" }] : []),
-      ...(data.sayings.length > 0 ? [{ id: "sayings", title: "In books and on items" }] : []),
+      ...(sayings.length > 0 ? [{ id: "sayings", title: "In books and on items" }] : []),
     ];
   });
 </script>
@@ -75,6 +80,7 @@
 />
 
 {#snippet lore()}
+  <LoreNotes notes={data.lore} story={data.story} />
   {#if data.notes}
     <Part id="notes" title="Journal notes">
       <p><Pieces pieces={data.notes.intro} /></p>
@@ -83,8 +89,8 @@
       {/each}
     </Part>
   {/if}
-  {#if data.sayings.length > 0}
-    <Part id="sayings" title="In books and on items"><Sayings sayings={data.sayings} /></Part>
+  {#if sayings.length > 0}
+    <Part id="sayings" title="In books and on items"><Sayings {sayings} /></Part>
   {/if}
 {/snippet}
 {#snippet top({ chosen }: MapTie<Row>)}
@@ -163,7 +169,7 @@
   data.quests.length + data.callers.length > 0
     ? spoils
     : undefined}
-  below={data.notes || data.sayings.length > 0 ? lore : undefined}
+  below={hasLore || data.notes || sayings.length > 0 ? lore : undefined}
 >
   {#snippet children({ chosen })}
     {@const { advice, armor, attacks } = viewAt(chosen)}

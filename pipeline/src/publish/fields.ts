@@ -51,6 +51,7 @@ import type {
   WordDocument,
   LoreAnswersDocument,
   LoreDocument,
+  LoreSaidDocument,
   LoreText,
   LorePost,
   StateDocument,
@@ -1067,19 +1068,14 @@ const lorePost: ShapeOf<LorePost> = fields({
   site: term,
   date: term,
 });
+const loreSaid: FieldsOf<LoreSaidDocument> = {
+  person: castLink("from"),
+  book: itemLink("from"),
+  quote: game,
+  answer: fields({ talk: value, ask: spoken } as const),
+};
 const loreAnswers: FieldsOf<LoreAnswersDocument> = {
-  exchanges: list(
-    list(
-      fields({
-        person: castLink("from"),
-        book: itemLink("from"),
-        who: loreText,
-        quote: game,
-        note: loreText,
-        answer: fields({ talk: value, ask: spoken } as const),
-      } as const),
-    ),
-  ),
+  exchanges: list(list(fields({ ...loreSaid, who: loreText, note: loreText } as const))),
   post: lorePost,
 };
 export const LORE_FIELDS: FieldsOf<LoreDocument> = {
@@ -1136,6 +1132,18 @@ export const LORE_FIELDS: FieldsOf<LoreDocument> = {
       next: list(code),
     },
   } as const),
+  pages: list(
+    fields({
+      page: code,
+      sections: list(
+        fields({
+          title: written,
+          blocks: list(fields({ text: loreText, said: fields(loreSaid), post: lorePost } as const)),
+        } as const),
+      ),
+      books: list(fields({ book: itemLink("concerns"), line: written } as const)),
+    } as const),
+  ),
 };
 
 export const ENCHANTMENT_FIELDS: FieldsOf<EnchantmentDocument> = {

@@ -209,5 +209,67 @@
       "next": ["how-deep-is-the-marsh"],
       "focus": null
     }
+  ],
+  "pages": [
+    {
+      "page": "/places/quaggy-end",
+      "sections": [
+        {
+          "title": "The ferry",
+          "blocks": [
+            {
+              "text": {
+                "text": "Plim has the only boat.",
+                "links": [
+                  {
+                    "text": "Plim",
+                    "href": "/people/ferrywoman-plim"
+                  }
+                ]
+              },
+              "said": null,
+              "post": null
+            },
+            {
+              "text": null,
+              "said": {
+                "person": {
+                  "kind": "person",
+                  "name": "Ferrywoman Plim",
+                  "address": "ferrywoman-plim"
+                },
+                "book": null,
+                "quote": "Deep enough for three carts and a wizard.",
+                "answer": {
+                  "talk": 0,
+                  "ask": "How deep is it?"
+                }
+              },
+              "post": null
+            },
+            {
+              "text": null,
+              "said": null,
+              "post": {
+                "quote": "The boat leaks.",
+                "href": "https://example.org/boat",
+                "title": "Boats",
+                "site": "Blog",
+                "date": "4 May 2026"
+              }
+            }
+          ]
+        }
+      ],
+      "books": [
+        {
+          "book": {
+            "name": "The Ledger of Snorfblatts",
+            "address": "the-ledger-of-snorfblatts"
+          },
+          "line": "Who crossed the marsh"
+        }
+      ]
+    }
   ]
 }

@@ -78,7 +78,7 @@
     </Part>
   {/if}
   <Members members={data.members} />
-  <LoreNotes notes={data.lore} />
+  <LoreNotes notes={data.lore} story={data.story} />
   {#if data.namedBy.length > 0}
     <Part id="read" title="Books and items that mention {data.name}">
       <Rows>

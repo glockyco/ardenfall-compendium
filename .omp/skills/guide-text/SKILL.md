@@ -75,6 +75,12 @@ Each file in `lore` asks one question that several people or books of the game a
 - `<!-- shown: places/westford, words#word-honka -->` names the pages that lead to the question. Those of the people and books in it do so by themselves.
 - `list.md` sorts the questions and names books that belong together. The publication stops when it lacks a question.
 
+## Write the lore of a page
+
+Each file in `lore-pages` tells the lore of one page that exists, which its first line names with `<!-- page: places/ishgana -->`. A subject has its lore on its own page, so never make a second page for it. `##` begins a section of paragraphs, quotations and posts of the developers. A quotation names its speaker with `by:`. "Read more" lists books that a player can get.
+
+In `lore/overview.md` and in these files, write what a player would tell a friend, with one fact in each sentence. Show a difference between two sources only when it says something about the world. One line that nothing else in the game supports, such as a fourth clan that only Kenza names, makes readers doubt the page and teaches them nothing. Leave it out, and note it in a `D:` comment.
+
 ## Word the steps of quests elsewhere
 
 Merchants, people and things come once a player has done something in a quest. Pages say what has happened in the world, such as "once you have repaired the Beacon", because nobody remembers the names in the journal. `moments/list.md` has these words. A point's bold text is what a player says, in a form that fits behind "once", and each `<!-- moment: ... -->` is a clause of the journal for which it stands. The pages add the name of the quest. The publication stops for a clause without words and for one that no page needs anymore. Name no ending and nobody whom the quest hides.
