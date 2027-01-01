@@ -36,7 +36,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 
 - Answer first what a reader comes for: the goods of a merchant, how to fight a creature, where to get an item. What the map doesn't help with follows across the page.
 - A card holds the name and one line that the name and picture don't say. Prices, times and conditions stand on the page behind it.
-- `Cards` lets the first photo fill the last line of a grid. Settlements come first for that.
+- `Cards` makes photos equally wide, three or four to a line. Only for a number that leaves a place in the last line empty, such as five or seven, the first one or two are wider, and settlements come first for that.
 - A place whose name another one shares is shown by `placeTitle`, and compared by its address.
 - A row has its value at the right edge, without dots leading there. The number beside a chest is the chance of that one chest.
 - An item shows its picture, or else a recipe what it makes, a quest item the sign of a quest and anything else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
