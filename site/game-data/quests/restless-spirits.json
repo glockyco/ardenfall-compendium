@@ -521,6 +521,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-bone-charmers-go",
@@ -589,6 +590,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-bone-charmers-go",
@@ -634,6 +636,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "the-bone-charmers-go"
@@ -678,6 +681,7 @@
                 },
                 "isOptional": false,
                 "losesQuest": false,
+                "isBug": false,
                 "gets": [],
                 "endings": [
                   "the-bone-charmers-go"
@@ -708,6 +712,7 @@
                 },
                 "isOptional": false,
                 "losesQuest": false,
+                "isBug": false,
                 "gets": [],
                 "endings": [
                   "the-bone-charmers-go"
@@ -741,6 +746,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "the-bone-charmers-stay"
@@ -769,6 +775,7 @@
                 },
                 "isOptional": false,
                 "losesQuest": false,
+                "isBug": false,
                 "gets": [],
                 "endings": [
                   "the-bone-charmers-stay"
@@ -804,6 +811,7 @@
                 },
                 "isOptional": false,
                 "losesQuest": false,
+                "isBug": false,
                 "gets": [],
                 "endings": [
                   "the-bone-charmers-stay"
@@ -858,6 +866,7 @@
         },
         "isOptional": false,
         "losesQuest": true,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-bone-charmers-go",
@@ -889,6 +898,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-bone-charmers-go",

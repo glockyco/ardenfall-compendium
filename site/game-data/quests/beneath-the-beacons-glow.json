@@ -888,6 +888,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -987,6 +988,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [
           "beacon-lantern-mechanism",
           "couriers-journal"
@@ -1077,6 +1079,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [
           "beacon-lens"
         ],
@@ -1145,6 +1148,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -1244,6 +1248,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -1290,6 +1295,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -1333,6 +1339,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -1397,6 +1404,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [

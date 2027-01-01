@@ -94,6 +94,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -198,6 +199,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [],
             "texts": [
@@ -260,6 +262,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -330,6 +333,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -405,6 +409,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -455,6 +460,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -576,6 +582,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -657,6 +664,7 @@
         },
         "isOptional": true,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -746,6 +754,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -844,6 +853,7 @@
         },
         "isOptional": true,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -884,6 +894,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -981,6 +992,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [],
             "texts": [
@@ -1084,6 +1096,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -1196,6 +1209,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -1296,6 +1310,7 @@
         },
         "isOptional": true,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [

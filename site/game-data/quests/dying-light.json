@@ -1327,6 +1327,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",
@@ -1430,6 +1431,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",
@@ -1481,6 +1483,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [
           "raw-moon-crystal",
           "sanai-arohari-tower-key"
@@ -1623,6 +1626,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",
@@ -1685,6 +1689,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [
           "lighthouse-cellar-key"
         ],
@@ -1792,6 +1797,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",
@@ -1821,6 +1827,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "khosh-lives"
@@ -1851,6 +1858,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "khosh-dies"
@@ -1900,6 +1908,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",
@@ -1970,6 +1979,7 @@
         },
         "isOptional": false,
         "losesQuest": true,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",
@@ -2032,6 +2042,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",
@@ -2095,6 +2106,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",
@@ -2142,6 +2154,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "khosh-lives",

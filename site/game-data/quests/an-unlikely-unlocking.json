@@ -682,6 +682,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-adventurers-learn-to-pick-locks",
@@ -712,6 +713,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "the-adventurers-learn-to-pick-locks"
@@ -742,6 +744,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "the-adventurers-learn-to-pick-locks",
@@ -772,6 +775,7 @@
                 },
                 "isOptional": false,
                 "losesQuest": false,
+                "isBug": false,
                 "gets": [],
                 "endings": [
                   "the-adventurers-learn-to-pick-locks",
@@ -802,6 +806,7 @@
                     },
                     "isOptional": false,
                     "losesQuest": false,
+                    "isBug": false,
                     "gets": [],
                     "endings": [
                       "the-adventurers-learn-to-pick-locks"
@@ -832,6 +837,7 @@
                     },
                     "isOptional": false,
                     "losesQuest": false,
+                    "isBug": false,
                     "gets": [],
                     "endings": [
                       "you-break-the-agent-out"
@@ -862,6 +868,7 @@
                     },
                     "isOptional": false,
                     "losesQuest": false,
+                    "isBug": false,
                     "gets": [],
                     "endings": [
                       "you-kill-him"
@@ -917,6 +924,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-adventurers-learn-to-pick-locks"
@@ -949,6 +957,7 @@
         },
         "isOptional": false,
         "losesQuest": true,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-adventurers-learn-to-pick-locks",
@@ -986,6 +995,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": true,
         "gets": [],
         "endings": [
           "the-adventurers-learn-to-pick-locks",
@@ -1034,6 +1044,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-adventurers-learn-to-pick-locks",

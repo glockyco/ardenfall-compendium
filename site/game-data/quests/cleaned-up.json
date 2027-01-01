@@ -614,6 +614,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "hidari-washes",
@@ -681,6 +682,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "hidari-washes",
@@ -719,6 +721,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "hidari-washes"
@@ -823,6 +826,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "hidari-stays-as-he-is"
@@ -861,6 +865,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "hidari-washes",
@@ -908,6 +913,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "hidari-washes",
@@ -972,6 +978,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "hidari-washes",

@@ -508,6 +508,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [
@@ -572,6 +573,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [
           "carved-figurine"
         ],
@@ -601,6 +603,7 @@
             "title": null,
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [],
             "texts": [
@@ -625,6 +628,7 @@
             "title": null,
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [],
             "texts": [
@@ -673,6 +677,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [],
         "texts": [

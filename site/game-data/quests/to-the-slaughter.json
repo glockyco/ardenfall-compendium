@@ -580,6 +580,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "gorash-dies",
@@ -648,6 +649,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "gorash-dies",
@@ -693,6 +695,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "gorash-dies"
@@ -717,6 +720,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "gorash-goes-home"
@@ -771,6 +775,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "gorash-dies",
@@ -835,6 +840,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "gorash-dies",
@@ -897,6 +903,7 @@
         },
         "isOptional": false,
         "losesQuest": true,
+        "isBug": false,
         "gets": [],
         "endings": [
           "gorash-dies",
@@ -944,6 +951,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "gorash-dies",

@@ -532,6 +532,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-worshippers-live",
@@ -584,6 +585,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-worshippers-live",
@@ -613,6 +615,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "the-worshippers-live"
@@ -686,6 +689,7 @@
             },
             "isOptional": false,
             "losesQuest": false,
+            "isBug": false,
             "gets": [],
             "endings": [
               "the-worshippers-die"
@@ -786,6 +790,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [
           "acidic-wisp"
         ],
@@ -841,6 +846,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-worshippers-live"
@@ -938,6 +944,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-worshippers-live"
@@ -986,6 +993,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-worshippers-live",
@@ -1033,6 +1041,7 @@
         },
         "isOptional": false,
         "losesQuest": true,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-worshippers-live",
@@ -1095,6 +1104,7 @@
         },
         "isOptional": false,
         "losesQuest": false,
+        "isBug": false,
         "gets": [],
         "endings": [
           "the-worshippers-live",

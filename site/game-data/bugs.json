@@ -1,0 +1,999 @@
+[
+  {
+    "id": "giant-creature-scene",
+    "title": "The game hangs when your fourth hit kills the Giant Creature",
+    "text": [
+      {
+        "mark": null,
+        "text": "Your fourth hit on the Giant Creature starts a scene.",
+        "links": [
+          {
+            "text": "Giant Creature",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "creature",
+              "name": "Giant Creature",
+              "address": "giant-creature"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "If that hit also kills it, the scene never ends. You can't move or open the menu anymore.",
+        "links": []
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "Save before you attack it, and use a weak weapon, so that it survives four hits. It has 300 health.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "If the game already hangs, close it with Alt+F4 and load your save.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Hit the Giant Creature three times, and kill it with the fourth hit.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "If the first hit kills it, no scene starts and you can walk on.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The game counts the hits, but doesn't ask whether the creature is still alive before it starts the scene.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "The scene probably waits for the creature to move.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "quests/between-a-rock-and-a-hard-place#attack-the-creature",
+        "text": "If your fourth hit kills the Giant Creature, the game hangs. Save before, and use a weak weapon, so that it survives four hits."
+      }
+    ],
+    "picture": "creatures/giant-creature",
+    "search": "giant creature ogobi cutscene scene stuck freeze frozen hang hangs softlock menu bisawa pass beam",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "stolen-items",
+    "title": "Stolen items disappear after most jails",
+    "text": [
+      {
+        "mark": null,
+        "text": "When you go to jail or pay your bounty, the guards take your stolen items.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "In Akaga, you can steal them back from the Confiscation Lockbox next to the jail.",
+        "links": [
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "After the jails of Bisawa, Ishgana and the Tsubaki Hold, that box is empty and your stolen items are gone for good.",
+        "links": [
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Ishgana",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "Before you talk to a guard about your bounty, put your stolen items into a chest, such as the Public Storage Chest in Bisawa, Akaga or Ishgana.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Steal an item, get a bounty and go to jail. Then open the Confiscation Lockbox next to the jail.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "For each jail, the game has to know which box gets the stolen items.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "It only knows that for Akaga, so the boxes next to the other jails never get any.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "game-mechanics#stolen",
+        "text": "Everywhere but in Akaga, the lockbox stays empty and your stolen items are gone for good. Put them into a chest before you talk to a guard about your bounty."
+      }
+    ],
+    "picture": "people/war-hand",
+    "search": "stolen stealing theft jail prison guard bounty lockbox confiscated confiscation lost gone",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "korsa-niru-trapdoor",
+    "title": "The trapdoor in the Korsa Niru tower doesn't lead down",
+    "text": [
+      {
+        "mark": null,
+        "text": "The trapdoor \"Lower Level\" in the tower of the Korsa Niru Temple Ruins brings you back to the floor where you already are.",
+        "links": [
+          {
+            "text": "Korsa Niru Temple Ruins",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Korsa Niru Temple Ruins",
+              "address": "korsa-niru-temple-ruins"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "Save before you go up into the tower, and load that save to get out again.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "No other way down is known yet.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Open the trapdoor \"Lower Level\". You are then 3 m away on the same floor.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The two ends of this passage are only 1 m apart in height, so the lower end lies in the floor of the same room.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "places/korsa-niru-temple-ruins",
+        "text": "The trapdoor \"Lower Level\" in the tower doesn't lead down, and no other way down is known. Save before you go up."
+      }
+    ],
+    "picture": "places/korsa-niru-temple-ruins",
+    "search": "trapdoor trap door tower korsa niru temple ruins lower level stuck down",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "clubs-miss",
+    "title": "Clubs miss with almost every quick attack",
+    "text": [
+      {
+        "mark": null,
+        "text": "Quick attacks with the Yan Herder Club and the Club of Yanaki's Brawn almost never hit, not even when the enemy is right in front of you.",
+        "links": [
+          {
+            "text": "Yan Herder Club",
+            "item": {
+              "name": "Yan Herder Club",
+              "address": "yan-herder-club"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Club of Yanaki's Brawn",
+            "item": {
+              "name": "Club of Yanaki's Brawn",
+              "address": "club-of-yanakis-brawn"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "Enemies with a club have the same problem.",
+        "links": []
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "Use heavy attacks, and stand as close to the enemy as you can.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Hit an enemy who stands still. From half a meter away, only 4 of 88 quick attacks hit, but all 40 heavy attacks did.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "From 1.7 m away, the Yan Herder Club missed with all 40 quick and all 20 heavy attacks.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The game checks for hits along a line on the weapon. The line of both clubs has no length and lies in your hand.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "In a test with the line of a greatsword, the Yan Herder Club hit with 38 of 39 quick attacks.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "items/yan-herder-club",
+        "text": "Quick attacks with this club almost never hit. Use heavy attacks, and stand as close to the enemy as you can."
+      },
+      {
+        "page": "items/club-of-yanakis-brawn",
+        "text": "Quick attacks with this club almost never hit. Use heavy attacks, and stand as close to the enemy as you can."
+      },
+      {
+        "page": "game-mechanics#clubs-miss",
+        "text": "Quick attacks with a club almost never hit, not even when the enemy is right in front of you. Use heavy attacks, and stand as close as you can."
+      }
+    ],
+    "picture": "items/yan-herder-club",
+    "search": "club clubs mace hammer miss misses hit",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "bow-attack-speed",
+    "title": "Attack speed does nothing for bows",
+    "text": [
+      {
+        "mark": null,
+        "text": "The Quickdraw Wind Carved Shortbow and the Fleetstring Kumiho Shortbow promise a higher attack speed, but they don't shoot faster than any other bow.",
+        "links": [
+          {
+            "text": "Quickdraw Wind Carved Shortbow",
+            "item": {
+              "name": "Wind Carved Shortbow",
+              "address": "wind-carved-shortbow"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": "Stalker's Wind Carved Shortbow"
+          },
+          {
+            "text": "Fleetstring Kumiho Shortbow",
+            "item": {
+              "name": "Kumiho Shortbow",
+              "address": "kumiho-shortbow"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": "Hunter's Kumiho Shortbow"
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "The Potion of Attack Speed doesn't help with a bow either.",
+        "links": [
+          {
+            "text": "Potion of Attack Speed",
+            "item": {
+              "name": "Potion of Attack Speed",
+              "address": "potion-of-attack-speed"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "Choose a bow for its damage or another enchantment, and keep the potion for melee weapons.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Hold the attack button until the bow is ready, shoot, and repeat this for 15 seconds. You get one shot each 1.37 seconds, with or without more attack speed.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The game ignores the speed of a weapon while you aim with a shortbow or a longbow.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "items/wind-carved-shortbow",
+        "text": "The Quickdraw Wind Carved Shortbow shoots no faster than the others. Choose a bow for its damage or another enchantment."
+      },
+      {
+        "page": "items/kumiho-shortbow",
+        "text": "The Fleetstring Kumiho Shortbow shoots no faster than the others. Choose a bow for its damage or another enchantment."
+      },
+      {
+        "page": "items/potion-of-attack-speed",
+        "text": "The potion doesn't make you shoot faster with a bow. Use it with melee weapons."
+      },
+      {
+        "page": "game-mechanics#bows",
+        "text": "More attack speed doesn't make you shoot faster with a bow. Choose a bow for its damage or another enchantment."
+      }
+    ],
+    "picture": "items/wind-carved-shortbow",
+    "search": "bow bows shortbow longbow attack speed quickblade quickdraw fleetstring potion faster",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "daggers-dont-stun",
+    "title": "Daggers don't stun unaware enemies",
+    "text": [
+      {
+        "mark": null,
+        "text": "The tutorial about daggers says that they stun unaware enemies.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "They don't, neither with quick nor with heavy attacks.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "You still deal more damage to an enemy who hasn't noticed you.",
+        "links": []
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "Parry an attack to stun an enemy.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Crouch behind an enemy who hasn't noticed you and hit it with a dagger. In 30 attacks with the Rusted Dagger, the enemy was never stunned.",
+        "links": [
+          {
+            "text": "Rusted Dagger",
+            "item": {
+              "name": "Rusted Dagger",
+              "address": "rusted-dagger"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The chance to stun an unaware enemy is set to 0% for every dagger.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "game-mechanics#daggers-stun",
+        "text": "The tutorial says that daggers stun unaware enemies. They don't, but they deal more damage to them."
+      }
+    ],
+    "picture": "items/rusted-dagger",
+    "search": "dagger daggers stun stealth sneak unaware assassinate backstab hidden",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "absorb-health",
+    "title": "Absorb Health stops when the enemy dies",
+    "text": [
+      {
+        "mark": null,
+        "text": "After a heavy attack, the Bonedrain Greataxe drains health from the enemy for 1 second and gives it to you.",
+        "links": [
+          {
+            "text": "Bonedrain Greataxe",
+            "item": {
+              "name": "Bonedrain Greataxe",
+              "address": "crimson-marrow-greataxe"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "If the attack kills the enemy, you get almost nothing.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "This may be on purpose.",
+        "links": []
+      }
+    ],
+    "secret": null,
+    "help": [],
+    "how": [
+      {
+        "mark": null,
+        "text": "Hit an enemy with a heavy attack and watch your health. With Strength 8 and Heavy Weapon 20, you get about 6 health if the enemy survives, and less than 1 if it dies.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The effect runs on the enemy for 1 second, and it ends when the enemy dies.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "items/crimson-marrow-greataxe",
+        "text": "The Bonedrain Greataxe gives you almost no health if the heavy attack kills the enemy."
+      }
+    ],
+    "picture": "items/crimson-marrow-greataxe",
+    "search": "absorb health leech lifesteal life steal heal bonedrain",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "kai-ejas-prices",
+    "title": "Magic Fence Kai-eja doesn't keep her word about prices",
+    "text": [
+      {
+        "mark": null,
+        "text": "One choice in \"Disenchanted\" changes the prices of Magic Fence Kai-eja, but not in the way that she says.",
+        "links": [
+          {
+            "text": "Disenchanted",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": {
+              "name": "Disenchanted",
+              "address": "disenchanted"
+            },
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Magic Fence Kai-eja",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Magic Fence Kai-eja",
+              "address": "magic-fence-kai-eja"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "secret": {
+      "title": "Show what happens",
+      "texts": [
+        {
+          "mark": null,
+          "text": "If you warn her about Eman, she says: \"From now on, you'll find my prices kinder than most.\"",
+          "links": [
+            {
+              "text": "Eman",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Eman qul Rasharut",
+                "address": "eman-qul-rasharut"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "She then asks the same as before for her goods and pays you 20% less for yours.",
+          "links": []
+        }
+      ]
+    },
+    "help": [
+      {
+        "mark": null,
+        "text": "After that choice, sell your items to somebody else. Gekki buys stolen ones too.",
+        "links": [
+          {
+            "text": "Gekki",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Gekki",
+              "address": "gekki"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Compare what Kai-eja asks and pays for the same items before and after that choice.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "How much she likes you changes her prices too.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "Her discount should lower what you pay, but the trade window takes it off what she pays you.",
+        "links": []
+      }
+    ],
+    "notes": [],
+    "picture": "people/magic-fence-kai-eja",
+    "search": "kai-eja fence price prices discount sell disenchanted",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "promised-discounts",
+    "title": "Two merchants promise discounts that never come",
+    "text": [
+      {
+        "mark": null,
+        "text": "In \"Where the Wind Blows\" and \"Cart before the Yanaki\", a merchant can promise you lower prices, but you don't get them.",
+        "links": [
+          {
+            "text": "Where the Wind Blows",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": {
+              "name": "Where the Wind Blows",
+              "address": "where-the-wind-blows"
+            },
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Cart before the Yanaki",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": {
+              "name": "Cart before the Yanaki",
+              "address": "cart-before-the-yanaki"
+            },
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "secret": {
+      "title": "Show who",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Trader Shono promises them after you bring Ninsei home: \"From this day on, you will find my prices kinder than most.\"",
+          "links": [
+            {
+              "text": "Trader Shono",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Trader Shono",
+                "address": "trader-shono"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ninsei",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hunter Ninsei",
+                "address": "hunter-ninsei"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "Takiji promises you \"a few good discounts\" if you don't make him pay the fine.",
+          "links": [
+            {
+              "text": "Takiji",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Takiji",
+                "address": "takiji"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      ]
+    },
+    "help": [
+      {
+        "mark": null,
+        "text": "Nothing helps yet, so don't let the promise decide what you choose.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Compare the prices of the merchant before and after the promise.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "Prices can still change a little, because a quest changes how much a merchant likes you.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "A shop only gives the discounts that stand in its own list. The lists of these two shops don't have the promised ones.",
+        "links": []
+      }
+    ],
+    "notes": [],
+    "picture": "items/diyuul",
+    "search": "shono takiji discount price prices merchant cheaper",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "butchers-knife",
+    "title": "One Butcher's Knife does no damage",
+    "text": [
+      {
+        "mark": null,
+        "text": "One kind of Butcher's Knife does 0 damage with quick and heavy attacks.",
+        "links": [
+          {
+            "text": "Butcher's Knife",
+            "item": {
+              "name": "Butcher's Knife",
+              "address": "butchers-knife"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "The other one looks the same and does 24 damage.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "This may be on purpose.",
+        "links": []
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "Look at the damage in your inventory before you fight with it.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Hit an enemy with the Butcher's Knife that lies in Akaga.",
+        "links": [
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "It loses no health.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The damage of this knife is set to 0.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "items/butchers-knife",
+        "text": "One of the knives does 0 damage. Look at the damage in your inventory before you fight with it."
+      }
+    ],
+    "picture": "items/butchers-knife",
+    "search": "butcher knife dagger zero damage akaga",
+    "seen": "0.8.3.22",
+    "fixed": null
+  },
+  {
+    "id": "rope-anchor-point",
+    "title": "You get an extra rope at the Anchor Point",
+    "text": [
+      {
+        "mark": null,
+        "text": "The game has one Anchor Point, on a cliff south of the Wazumo Ruin.",
+        "links": [
+          {
+            "text": "Wazumo Ruin",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Wazumo Ruin",
+              "address": "wazumo-ruin"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "When you tie your Yanaki Hair Rope to it, you keep the rope and get another one.",
+        "links": [
+          {
+            "text": "Yanaki Hair Rope",
+            "item": {
+              "name": "Yanaki Hair Rope",
+              "address": "yanaki-hair-rope"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "You don't have to do anything. Climbing works as usual.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Look at the number of ropes in your inventory before and after you tie one to the Anchor Point.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The Anchor Point gives you a rope where it should take one.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "items/yanaki-hair-rope",
+        "text": "When you tie a rope to the Anchor Point south of the Wazumo Ruin, you keep it and get another one. Climbing works as usual."
+      }
+    ],
+    "picture": "items/yanaki-hair-rope",
+    "search": "rope ropes anchor climb duplicate double",
+    "seen": "0.8.3.22",
+    "fixed": null
+  }
+]
