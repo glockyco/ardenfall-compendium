@@ -8,7 +8,7 @@
 
 <div>
   <blockquote class="spoken">"{typeset([{ text: quote }])[0]!.text}"</blockquote>
-  <p class="from"><a {href}>{title}</a>, {site}, {date}</p>
+  <p class="from"><a {href}>{title}</a>, {site}, {date.replaceAll(" ", "\u00a0")}</p>
 </div>
 
 <style>

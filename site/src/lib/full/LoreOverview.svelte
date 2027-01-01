@@ -44,7 +44,6 @@
     <Part id="subjects" title={subjects.title}><Cards items={subjects.cards} /></Part>
   {/if}
   <Part id="questions" title="What people disagree about">
-    <LorePost {...data.post} />
     {#each data.groups as { id, title, cards } (id)}
       <section {id}>
         <h3>{title}</h3>

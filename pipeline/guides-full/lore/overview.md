@@ -11,17 +11,21 @@ The Empire won the war. For about ten years it has had a port here, and it broug
 
 <!-- part: powers -->
 
-Clans of Karu Elves rule the island, each in its own part. [Tsubaki Blademaster Kenza](/people/tsubaki-blademaster-kenza) counts four of them, with Shinwa in the north, and the developers count three. <!-- talk e8cdb25c #31: You have Tsubaki in the south, Arakasha and Shinwa in the north, and Kitaru in the west. -->
+Clans of Karu Elves rule the island, each in its own part. [Tsubaki Blademaster Kenza](/people/tsubaki-blademaster-kenza) counts four of them, with Shinwa in the north, and the developers count three. Nobody says who rules the regions that have no symbol on the map. <!-- D: no text or talk that names Shisivi Wood, Wahasi Forest or Yakuvaru says who rules it, and the developers name only the coast, the crags, the plains and the Wetlands --> <!-- talk e8cdb25c #31: You have Tsubaki in the south, Arakasha and Shinwa in the north, and Kitaru in the west. -->
 
 > There are three major clans of Ardenfall in the current day: Tsubaki, Arakasha, and Kitaru <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1491863718131404985 | Spellcast Studios | Discord | 9 April 2026 -->
 
 ### [Tsubaki](/factions/tsubaki-otsoboro)
 
-They rule the [Suromi Southern Coast](/places/suromi-southern-coast) and the [Arawasi Crags](/places/arawasi-crags). They lost the war, gave land to the Empire and now earn money with it. <!-- talk 3a29bb4b #28: House Tsubaki rules the Southern Coast of Aruden --> <!-- talk 0cf7dfa7 #3: It was granted to those damn Tsubaki traitors after the war. --> <!-- talk 01d1a0d5 #34: they parceled off our land to the Sazziads --> <!-- page items/navarakanlu-land-rights-treaty: Navarakanlu Land Rights Treaty -->
+<!-- rules: places/suromi-southern-coast, places/arawasi-crags -->
+
+They rule the [Suromi Southern Coast](/places/suromi-southern-coast) and the [Arawasi Crags](/places/arawasi-crags). They lost the war, gave land to the Empire and now earn money with it. [Officer Ajashi](/people/officer-ajashi) of the Arakasha says that the crags used to be theirs. <!-- talk 0cf7dfa7 #3: That land used to be ours --> <!-- talk 3a29bb4b #28: House Tsubaki rules the Southern Coast of Aruden --> <!-- talk 0cf7dfa7 #3: It was granted to those damn Tsubaki traitors after the war. --> <!-- talk 01d1a0d5 #34: they parceled off our land to the Sazziads --> <!-- page items/navarakanlu-land-rights-treaty: Navarakanlu Land Rights Treaty -->
 
 > They're pretty content because of the money they're making, but many of the poorer working class citizens on Tsubaki land are very upset about all the change. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1580659289339592735 | Spellcast Studios | Discord | 10 December 2026 -->
 
 ### [Arakasha](/factions/arakasha-otsoboro)
+
+<!-- rules: places/plains-of-gan -->
 
 They rule the [Plains of Gan](/places/plains-of-gan). They pay taxes to the Empire and hate it, because they see themselves as the rightful lords of the whole island. <!-- talk d98e344c.4427 #29: Arakasha believes they are the rightful lords of this entire land --> <!-- talk 46b774f9 #20: As long as our 'dear' Lord Arakasha pays them their tribute and taxes -->
 
@@ -29,7 +33,9 @@ They rule the [Plains of Gan](/places/plains-of-gan). They pay taxes to the Empi
 
 ### [Sazziad Empire](/factions/sazziad-empire)
 
-It won the war and built the port of [Akaga](/places/akaga). In a part of the crags, its own law counts. <!-- talk e8cdb25c #25: Then the Sazziad won leave to build their port. --> <!-- page items/navarakanlu-land-rights-treaty: under Imperial Sazziad law -->
+<!-- rules: places/arawasi-crags -->
+
+It won the war and built the port of [Akaga](/places/akaga). In a part of the crags, its own law applies. <!-- talk e8cdb25c #25: Then the Sazziad won leave to build their port. --> <!-- page items/navarakanlu-land-rights-treaty: under Imperial Sazziad law -->
 
 > The Sazziad Empire, originating in a country called Saeaqan is currently in the process of trying to take over Ardenfall. [...] letting people keep their traditions and whatnot as long as they submit to Sazziad law and tax. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1477430779213775021 | Spellcast Studios | Discord | 28 February 2026 -->
 
@@ -43,14 +49,14 @@ They rule the Garako Wetlands in the west, which the Empire hasn't conquered. Yo
 
 <!-- part: history -->
 
-> There is no history, including the creation of the universe, that you will be able to say happened for sure. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1475959268573446325 | Spellcast Studios | Discord | 24 February 2026 -->
+> There is no history, including the creation of the universe, that you will be able to say happened for sure. You may be pretty convinced a certain thing happened, but all lore comes from either books or from people's mouths <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1475959268573446325 | Spellcast Studios | Discord | 24 February 2026 -->
 
 ### On the coast
 
 #### The Tsukasa rule the island
 
 <!-- when: Centuries ago -->
-<!-- picture: places/plains-of-gan -->
+<!-- picture: places/tsubaki-hold-of-administrative-enforcement/eye -->
 
 They build machines that people still dig up, such as the Watchful Eye, and [some say that it is alive](/lore/is-the-watchful-eye-alive). The Tsubaki call the Tsukasa their ancestors. <!-- talk cc29fe4c #5: The people who knew how to operate it have been dead for centuries. --> <!-- talk 425f6de6 #7: Why then could a thing forged of metal not have a spirit, too? --> <!-- talk 8d6e8fcd #20: some ruins of our Tsukasa ancestors -->
 
@@ -89,7 +95,7 @@ A storm breaks its light. No ship has docked for weeks when yours sinks off the 
 <!-- when: Centuries ago -->
 <!-- picture: places/ishgana -->
 
-A stranger comes to a valley with nothing but a sapling and swears that he will never take a life. His people still live around the tree in [Ishgana](/places/ishgana), and [what he fled from](/lore/who-was-lord-ishgana) is a story of its own. <!-- talk d6e70426 #108: He came to this valley long ago, alone, bearing naught but a sapling. He planted it here and swore upon it that his hands would never take a life. --> <!-- talk b437b148 #31: He came to this land centuries ago, planted the Ori Tree -->
+A stranger comes to a valley with nothing but a sapling and swears that he will never take a life. His people still live around the tree in [Ishgana](/places/ishgana). [His life before that](/lore/who-was-lord-ishgana) is written in the Black Book, which only the family of the chief may read. <!-- talk d6e70426 #108: He came to this valley long ago, alone, bearing naught but a sapling. He planted it here and swore upon it that his hands would never take a life. --> <!-- talk b437b148 #31: He came to this land centuries ago, planted the Ori Tree --> <!-- talk d6e70426 #108: Such things are written only in the Black Book, and that is for the eyes of the Chief's line alone. -->
 
 #### A temple on every hill
 

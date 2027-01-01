@@ -24,7 +24,8 @@
       <ol>
         {#each events as { when, name, text, picture } (name)}
           <li>
-            <img src={picture.src} srcset={picture.srcset} sizes="9rem" alt="" loading="lazy" />
+            <!-- The picture is wider than the part of it that shows. -->
+            <img src={picture.src} srcset={picture.srcset} sizes="12rem" alt="" loading="lazy" />
             <div>
               <p class="when">{when}</p>
               <h4>{name}</h4>

@@ -1088,7 +1088,15 @@ export const LORE_FIELDS: FieldsOf<LoreDocument> = {
       title: written,
       text: loreText,
       post: lorePost,
-      all: list(fields({ name: written, href: code, text: loreText, post: lorePost } as const)),
+      all: list(
+        fields({
+          name: written,
+          href: code,
+          rules: list(code),
+          text: loreText,
+          post: lorePost,
+        } as const),
+      ),
     } as const),
     history: fields({
       title: written,
@@ -1106,7 +1114,6 @@ export const LORE_FIELDS: FieldsOf<LoreDocument> = {
     } as const),
   } as const),
   description: written,
-  post: lorePost,
   groups: list(fields({ title: written, questions: list(code) } as const)),
   books: list(fields({ text: written, books: list(itemLink("concerns")) } as const)),
   questions: list({

@@ -228,6 +228,11 @@ class LoreChecker {
       this.#page(at, line, `/${picture.split("/").slice(0, 2).join("/")}`);
       return picture;
     };
+    const rulesOf = ({ line, settings }: Entry): string[] => {
+      const regions = (settings.get("rules") ?? "").split(", ").filter((one) => one !== "");
+      for (const region of regions) this.#page(at, line, `/${region}`);
+      return regions.map((region) => `/${region}`);
+    };
     const textOf = ({ text: own }: Entry) => this.#text(at, own);
     for (const { line, href } of [...powers.all, ...subjects.all])
       if (href !== null) this.#page(at, line, href);
@@ -239,7 +244,7 @@ class LoreChecker {
         title: powers.name,
         text: powers.text.length === 0 ? null : textOf(powers),
         post: powers.post,
-        all: powers.all.map((one) => ({ name: one.name, href: one.href, text: textOf(one), post: one.post })), // prettier-ignore
+        all: powers.all.map((one) => ({ name: one.name, href: one.href, rules: rulesOf(one), text: textOf(one), post: one.post })), // prettier-ignore
       },
       history: {
         title: history.name,
@@ -268,7 +273,7 @@ class LoreChecker {
     });
     const overview = this.overview(about);
     if (read === undefined || overview === undefined) return null;
-    const { description, post, groups } = read;
+    const { description, groups } = read;
     const listed = groups.flatMap((group) => group.questions);
     for (const one of listed) this.#question(at, one);
     for (const address of this.known) {
@@ -286,7 +291,6 @@ class LoreChecker {
     return {
       overview,
       description,
-      post,
       groups: groups.map(({ title, questions: own }) => ({ title, questions: own.map((one) => one.text) })), // prettier-ignore
       books,
       questions: [...questions],

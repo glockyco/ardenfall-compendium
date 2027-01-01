@@ -22,7 +22,7 @@ export interface LoreOverviewText {
   readonly byHand: LoreSentence[];
 }
 
-const SETTINGS = ["picture", "when", "part"];
+const SETTINGS = ["picture", "when", "part", "rules"];
 const LINK = /^\[([^\]]+)\]\((\/\S+)\)$/;
 
 export function parseLoreOverview(file: string, text: string): LoreOverviewText {

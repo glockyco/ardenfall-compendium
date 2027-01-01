@@ -1834,6 +1834,8 @@ export interface LoreOverviewDocument {
       readonly name: string;
       /** The page, or null for one without it. */
       readonly href: string | null;
+      /** The pages of the regions that they rule. */
+      readonly rules: readonly string[];
       readonly text: LoreText;
       readonly post: LorePost | null;
     }[];
@@ -1866,7 +1868,6 @@ export interface LoreOverviewDocument {
 export interface LoreDocument {
   readonly overview: LoreOverviewDocument;
   readonly description: string;
-  readonly post: LorePost;
   readonly groups: readonly { readonly title: string; readonly questions: readonly string[] }[];
   /** Books that belong together, with what they are about. */
   readonly books: readonly { readonly text: string; readonly books: readonly Link[] }[];

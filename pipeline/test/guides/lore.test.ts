@@ -40,8 +40,6 @@ const LIST = `# Lore
 
 <!-- description: Who took the goose. -->
 
-> Nobody knows. <!-- post: https://example.org/post | Geese | Blog | 1 May 2026 -->
-
 - Westford
   - who-took-the-goose
 `;

@@ -20,9 +20,9 @@ function overviewOf({ picture, intro, post, powers, history, subjects }: LoreOve
       title: powers.title,
       text: powers.text ? piecesOf(powers.text) : [],
       post: powers.post,
-      all: powers.all.map(({ name, href, text, post: added }) => {
+      all: powers.all.map(({ name, href, rules, text, post: added }) => {
         const emblem = href ? emblemOf(href) : null;
-        return { name, href: href ?? undefined, text: piecesOf(text), post: added, emblem: emblem ? iconUrl(emblem) : undefined }; // prettier-ignore
+        return { name, href: href ?? undefined, rules, text: piecesOf(text), post: added, emblem: emblem ? iconUrl(emblem) : undefined }; // prettier-ignore
       }),
     },
     world: homeWorld(),
@@ -41,11 +41,10 @@ function overviewOf({ picture, intro, post, powers, history, subjects }: LoreOve
 }
 
 export function loreOverview() {
-  const { overview, description, post, groups, books } = lore;
+  const { overview, description, groups, books } = lore;
   return {
     overview: overviewOf(overview),
     description,
-    post,
     groups: groups.map(({ title, questions: own }) => ({ id: slug(title), title, cards: own.map(cardOf) })), // prettier-ignore
     books: books.map(({ text, books: own }) => ({
       text,
