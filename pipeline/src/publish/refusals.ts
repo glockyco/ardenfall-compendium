@@ -37,6 +37,7 @@ import {
   type Shape,
   SPELL_FIELDS,
   STANDINGS_FIELDS,
+  WRITTEN_FIELDS,
   STATE_FIELDS,
   type Target,
   type TextRule,
@@ -98,6 +99,8 @@ export function refusals(
     const { groups } = published.achievements;
     reader.read({ groups }, GROUPS_FIELDS, "achievements");
   }
+  if (published.start !== null) reader.read(published.start, WRITTEN_FIELDS, "start");
+  if (published.islands !== null) reader.read(published.islands, WRITTEN_FIELDS, "islands");
 
   for (const { kind, documents } of kinds) {
     for (const [address, same] of Map.groupBy(documents, (document) => document.address)) {
@@ -118,6 +121,11 @@ export function refusals(
       if (sources.length > 0 !== obtainable)
         problems.add(
           `${address}: the page and its version ${name} don't agree on whether a player can get it`,
+        );
+      const isSwung = facts.shot !== null || facts.heavyAttackDamage !== null;
+      if (obtainable && isSwung && facts.attackSeconds === null)
+        problems.add(
+          `${address}: nobody has read how long an attack with ${name} takes, for SWINGS in unexported.ts`,
         );
       if (facts.teaches !== null && facts.teaches.products.length === 0)
         problems.add(`${address}: the recipe makes nothing`);

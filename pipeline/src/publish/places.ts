@@ -32,6 +32,8 @@ import type {
   Version,
   Way,
 } from "./document.ts";
+import { isFloating } from "./at-place.ts";
+import { levelsOf } from "../rules/levels.ts";
 import { sharedConditions, sharedKey } from "./hints.ts";
 import { merchantsOf } from "./merchants.ts";
 import type { PublishedItems } from "./items.ts";
@@ -49,6 +51,8 @@ import { versionName } from "./version-name.ts";
 import type { PlacePage, World } from "./world.ts";
 import type { Crossing } from "../reach/evidence.ts";
 import { reasonsFor } from "./worthwhile.ts";
+import { sparksIn, vinesIn } from "./vines.ts";
+import type { Evidence } from "../reach/evidence.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 const KINDS = [
@@ -87,7 +91,9 @@ type Section =
   | "shops"
   | "finds"
   | "plants"
-  | "containers";
+  | "containers"
+  | "vines"
+  | "sparks";
 type Sections = { -readonly [S in Section]: PlaceDocument[S][number][] };
 
 /** One spot of a row, before equal ones in a place become one. */
@@ -98,7 +104,7 @@ interface Seen {
 }
 
 export function publishPlaces(
-  published: Pick<PublishedItems, "context" | "documents">,
+  published: Pick<PublishedItems, "context" | "documents" | "evidence">,
 ): PublishedPlaces {
   return new PlacePublisher(published).publish();
 }
@@ -113,14 +119,16 @@ class PlacePublisher {
 
   private readonly context: SourceContext;
   private readonly items: readonly ItemDocument[];
+  private readonly evidence: Evidence;
   /** By the address of an interior, the doors that everyone has passed who is in it. */
   readonly #passed = new Map<string, readonly Door[]>();
-  /** The addresses of places where someone fights a player without a quest. */
-  readonly #dangerous = new Set<string>();
+  /** By the address of a place, who attacks a player there on sight without a quest. */
+  readonly #attackers = new Map<string, Appearance[]>();
 
-  constructor({ context, documents }: Parameters<typeof publishPlaces>[0]) {
+  constructor({ context, documents, evidence }: Parameters<typeof publishPlaces>[0]) {
     this.context = context;
     this.items = documents;
+    this.evidence = evidence;
     this.#pages = new Map(context.world.pages.map((page) => [page.address, page]));
     for (const address of this.#pages.keys()) {
       this.#sections.set(address, {
@@ -134,6 +142,8 @@ class PlacePublisher {
         finds: [],
         plants: [],
         containers: [],
+        vines: [],
+        sparks: [],
       });
     }
   }
@@ -149,6 +159,8 @@ class PlacePublisher {
     this.#rides();
     this.#finds();
     this.#containers();
+    this.#things("vines", vinesIn(this.context, this.evidence));
+    this.#things("sparks", sparksIn(this.context, this.evidence));
     this.#named();
     const totals: Record<CountedKind, number> = {
       places: snapshot.places.length,
@@ -205,7 +217,8 @@ class PlacePublisher {
       name,
       addition,
       type,
-      isDungeon: type === "Interior" && this.#dangerous.has(address),
+      isDungeon: type === "Interior" && this.#attackers.has(address),
+      enemies: this.#enemies([address, ...(type === "Region" ? places : []).map((place) => place.address)]), // prettier-ignore
       opening: opening.sentence,
       whereabouts: opening.line,
       // The written texts come in with the guides.
@@ -234,6 +247,8 @@ class PlacePublisher {
       containers: sections.containers.sort(
         (a, b) => inside(a) - inside(b) || byName(a, b) || b.count - a.count,
       ),
+      vines: sections.vines.sort(byName),
+      sparks: sections.sparks.sort(byName),
       nothing: isEmpty && places.length === 0 ? "No entries for this place." : null,
     };
   }
@@ -369,12 +384,15 @@ class PlacePublisher {
 
   #residents(): void {
     const { loaded, cast } = this.context;
-    for (const { facts, conditions, position } of cast.appearances)
-      if (
-        !cast.isPeaceful(facts) &&
-        !conditions.some(({ kind }) => kind === "quest" || kind === "later")
-      )
-        this.#dangerous.add(this.#link(position).address);
+    for (const one of cast.appearances) {
+      const { address, name } = this.#link(one.position);
+      const isLater = one.conditions.some(({ kind }) => kind === "quest" || kind === "later");
+      // Nobody meets what lives on an island in the sky on the way through the place below it.
+      if (!cast.isHostile(one.facts) || isLater || isFloating(name)) continue;
+      const others = this.#attackers.get(address);
+      if (others === undefined) this.#attackers.set(address, [one]);
+      else others.push(one);
+    }
     for (const person of loaded.snapshot.people) {
       if (cast.people.has(person.id)) this.#show("people", person.id);
       else this.#there("people", "person", { ...person, presentAtStart: true });
@@ -406,6 +424,7 @@ class PlacePublisher {
         this.#of(place.address)[section].push({
           ...resident(this.#row(place, same), same),
           page: pageOf(this.context, same[0]),
+          attacks: same.some(({ facts }) => cast.isHostile(facts)),
           forms: [...new Set(same.flatMap(({ form }) => form ?? []))].sort(),
         });
       }
@@ -615,6 +634,13 @@ class PlacePublisher {
     this.#addRows("containers", seen);
   }
 
+  #things(section: "vines" | "sparks", seen: ReturnType<typeof vinesIn>): void {
+    // A part of the world without a page has no row for them.
+    const placed = seen.filter(({ position }) => this.#sections.has(this.#link(position).address));
+    for (const [place, same] of this.#grouped(placed, ({ row }) => row))
+      this.#of(place.address)[section].push({ ...same[0]!.row, spots: this.#spots(same) });
+  }
+
   #addRows(section: "doors" | "containers", seen: readonly Seen[]): void {
     for (const [place, same] of this.#grouped(seen, ({ name, conditions }) => [name, conditions])) {
       this.#of(place.address)[section].push(this.#row(place, same));
@@ -652,6 +678,14 @@ class PlacePublisher {
   #spots(same: readonly { readonly position: Position }[]): Spot[] {
     const spots = same.map(({ position }) => this.context.world.spot(position));
     return [...new Map(spots.map((spot) => [JSON.stringify(spot), spot])).values()];
+  }
+
+  /** Null where nobody attacks a player on sight. */
+  #enemies(addresses: readonly string[]): PlaceDocument["enemies"] {
+    const all = addresses.flatMap((address) => this.#attackers.get(address) ?? []);
+    return all.length === 0
+      ? null
+      : levelsOf(all.map(({ level, most, chance }) => ({ level, count: most * chance })));
   }
 
   #link(position: Position): PlaceLink {
@@ -723,7 +757,10 @@ function pageOf({ cast }: SourceContext, appearance: Appearance | undefined): Re
     : cast.linkOf(appearance.name, kindOf(appearance.facts));
 }
 
-function resident(row: PlaceRow, same: readonly Appearance[]): Omit<Resident, "page" | "forms"> {
+function resident(
+  row: PlaceRow,
+  same: readonly Appearance[],
+): Omit<Resident, "page" | "attacks" | "forms"> {
   const levels = same.map(({ level }) => level);
   const chance = chanceOf(same);
   const isCertain = chance.kind === "certain";

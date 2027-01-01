@@ -5,9 +5,25 @@
   "addition": "in the Arawasi Crags",
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 3,
+      "to": 5
+    },
+    "most": {
+      "from": 5,
+      "to": 5
+    }
+  },
   "opening": "The Small Cavern is north of Akaga in the Arawasi Crags.",
   "whereabouts": "North of Akaga, in the Arawasi Crags",
-  "about": [],
+  "about": [
+    {
+      "mark": null,
+      "text": "West of this cave is a Small Gap, and you need Agility 8 or the Survivalist trait to squeeze through.",
+      "links": []
+    }
+  ],
   "region": {
     "kind": "place",
     "name": "Arawasi Crags",
@@ -81,6 +97,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -111,6 +128,7 @@
         "name": "Sazziad Worker",
         "address": "sazziad-worker"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -149,6 +167,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 5"
       ]
@@ -194,6 +213,7 @@
         "name": "Duno",
         "address": "duno"
       },
+      "attacks": true,
       "forms": [
         "Level 5"
       ]
@@ -234,6 +254,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 5, without an effect"
       ]
@@ -264,6 +285,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 98 health"
       ]
@@ -686,5 +708,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

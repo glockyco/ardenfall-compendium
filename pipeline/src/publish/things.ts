@@ -3,9 +3,10 @@ import type { SceneKind } from "../reach/keys.ts";
 import { allOf, type Reach } from "../reach/reach.ts";
 import { Contents } from "../rules/contents.ts";
 import { containerName } from "./conditions.ts";
-import type { Spot } from "./document.ts";
+import type { RulesDocument, Spot } from "./document.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
+import { cutOffAt, isUnproven } from "./vines.ts";
 import { shownText } from "./text.ts";
 
 /**
@@ -19,7 +20,7 @@ export interface Thing {
   readonly spot: Spot;
   /**
    * `shown`: a document has it. `leftOut`: no page needs it, for the reason in `why`. `open`: the documents don't tell
-   * of it, so the site has to, or somebody decides why not. `compare.ts` of the site stops at any other. When it stands
+   * of it, so the site has to, or somebody decides why not. `things.ts` of the site stops at any other. When it stands
    * there and nobody has proven a way to it, `why` says so.
    */
   readonly is: "shown" | "leftOut" | "open";
@@ -35,9 +36,6 @@ const ZONES: Readonly<Record<string, string>> = {
   SavePoint: "It only saves the game.",
 };
 
-/** Whether nobody has proven a way, while nothing named closes one. */
-const isUnproven = (reach: Reach) => reach.kind === "unavailable" && reach.cut.by === null;
-
 type Verdict = Pick<Thing, "is" | "why">;
 const SHOWN: Verdict = { is: "shown", why: null };
 const OPEN: Verdict = { is: "open", why: null };
@@ -52,6 +50,8 @@ export function thingsOf(
     pageOf,
   }: Pick<PublishedItems, "context" | "documents" | "evidence" | "pageOf">,
   places: Pick<PublishedPlaces, "documents">,
+  /** Where the rules say that a player can brew and cook. */
+  stations: RulesDocument["brewing"]["stations"],
 ): Thing[] {
   const { world, loaded } = context;
   const { snapshot, rows } = loaded;
@@ -128,23 +128,37 @@ export function thingsOf(
     );
   }
 
-  // The calculation doesn't follow these. What stands in the open sea or hangs in a passage has no ground to walk on, so
-  // only something that cuts it off is a reason.
+  const inPlaces = spotsOf(places.documents.flatMap(({ vines, sparks }) => [...vines, ...sparks]));
   const judgeSpot = (
     kind: SceneKind,
     row: { id: string; presentAtStart: boolean; position: Position },
   ): Verdict => {
-    const presence = missingIn(evidence.reachOf(evidence.presenceOf(kind, row).need));
-    if (presence !== null) return leftOut(presence);
-    const reach = evidence.at(row.position);
-    return reach.kind === "unavailable" && !isUnproven(reach) ? leftOut(reach.cut.reason) : OPEN;
+    if (inPlaces.has(keyOf(world.ground(row.position)))) return SHOWN;
+    const why = cutOffAt(evidence, kind, row);
+    return why === null ? OPEN : leftOut(why);
   };
   for (const vines of snapshot.vines)
     add("vines", "Vines", vines.position, judgeSpot("vines", vines));
-  for (const lift of snapshot.bubbleLifts)
-    add("lift", "Bubble lift", lift.position, judgeSpot("bubbleLift", lift));
-  for (const station of snapshot.craftingStations)
-    add("station", station.name, station.position, judgeSpot("craftingStation", station));
+  // A lift whose vent is blocked is switched off at first. The reply that unblocks the vent switches it on, and only the
+  // spot that they share says so.
+  const switches = new Set(
+    snapshot.dialogues
+      .filter(({ graph }) =>
+        graph.nodes.some(({ actions }) => actions.some(({ kind }) => kind === "changeScene")),
+      )
+      .flatMap(({ speakers }) => speakers.map(({ position }) => keyOf(world.ground(position)))),
+  );
+  for (const lift of snapshot.bubbleLifts) {
+    const isSwitched = switches.has(keyOf(world.ground(lift.position)));
+    const own = isSwitched ? OPEN : judgeSpot("bubbleLift", lift);
+    add("lift", "Bubble lift", lift.position, own);
+  }
+  const benches = spotsOf([{ spots: stations.map(({ spot }) => spot) }]);
+  for (const station of snapshot.craftingStations) {
+    const isShown = benches.has(keyOf(world.ground(station.position)));
+    const own = isShown ? SHOWN : judgeSpot("craftingStation", station);
+    add("station", station.name, station.position, own);
+  }
   const speakers = snapshot.dialogues.flatMap((dialogue) => dialogue.speakers);
   for (const one of new Map(speakers.map((speaker) => [speaker.objectId, speaker])).values())
     add(

@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 1
+    },
+    "most": {
+      "from": 1,
+      "to": 1
+    }
+  },
   "opening": "The entrance is west of Ishgana.",
   "whereabouts": "Entrance west of Ishgana",
   "about": [
@@ -37,6 +47,11 @@
     {
       "mark": null,
       "text": "You need Agility 7 or Athletics 10 to crawl through the holes to the other halls.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Once you have crawled through one hole, you can get through the others without them.",
       "links": []
     },
     {
@@ -165,6 +180,7 @@
         "name": "Armored Wazumo",
         "address": "armored-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -225,6 +241,7 @@
         "name": "Wazumo",
         "address": "wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 1, Mystic Fortified, attacks with teleports, strikes and shots",
         "Level 1, without an effect, attacks with a blow when it wakes, teleports, strikes and shots",
@@ -359,6 +376,7 @@
         "name": "Wazumo Larvae",
         "address": "wazumo-larvae"
       },
+      "attacks": true,
       "forms": [
         "Level 1, 45 health",
         "Level 1, 50 health"
@@ -758,6 +776,21 @@
           "level": null,
           "isByHours": false,
           "isCrime": false
+        }
+      ]
+    }
+  ],
+  "vines": [],
+  "sparks": [
+    {
+      "name": "Healing sparks",
+      "text": "Step into them to restore about 140 health.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2918.7,
+          "y": 31.2,
+          "z": 3197.2
         }
       ]
     }

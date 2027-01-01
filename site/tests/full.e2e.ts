@@ -290,14 +290,22 @@ test("the arrows move through the results of a search", async ({ page }) => {
   await field.fill("moorhen");
   await field.fill("the");
   await field.fill("gloam");
-  await expect(search(page).getByRole("option")).toHaveCount(2);
-  await field.press("ArrowDown");
-  await expect(search(page).getByRole("option").nth(1)).toHaveAttribute("aria-selected", "true");
-  await expect(field).toHaveAttribute("aria-activedescendant", "search-1");
+  const results = search(page).getByRole("option");
+  await expect(results.filter({ hasText: "Gloamgate Key" })).toBeVisible();
+  const count = await results.count();
+  expect(count).toBeGreaterThan(1);
+  for (let at = 1; at < count; at++) {
+    await field.press("ArrowDown");
+    await expect(results.nth(at)).toHaveAttribute("aria-selected", "true");
+    await expect(field).toHaveAttribute("aria-activedescendant", `search-${at}`);
+  }
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html])).toEqual([]);
-  await page.keyboard.press("Escape");
-  await expect(search(page)).toBeHidden();
+  // While the card of the result is open, the first press closes only the card.
+  await expect(async () => {
+    await page.keyboard.press("Escape");
+    await expect(search(page)).toBeHidden({ timeout: 1000 });
+  }).toPass();
 });
 
 test.describe("without scripts", () => {

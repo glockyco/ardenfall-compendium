@@ -2341,7 +2341,7 @@
         "from": 6,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Saws wood or hammers",
         "isAtHome": false,
         "place": {
           "kind": "place",

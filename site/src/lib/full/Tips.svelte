@@ -25,6 +25,7 @@
   let panel = $state<HTMLElement>();
   let Card = $state.raw<typeof import("./Tip.svelte").default>();
   let shown = $state.raw<TipData>();
+  let said = $state("");
 
   onMount(() => {
     if (!("popover" in HTMLElement.prototype)) return;
@@ -99,6 +100,7 @@
       open = link;
       Card = card.default;
       shown = data;
+      said = link.getAttribute("aria-label") ?? link.textContent;
       link.setAttribute("aria-describedby", [link.getAttribute("aria-describedby"), ID].filter(Boolean).join(" ")); // prettier-ignore
       // Behind an open window nothing can be pointed at, so the card belongs into it.
       (link.closest("dialog[open]") ?? document.body).append(panel);
@@ -233,7 +235,7 @@
 
 <!-- The browser of Steam's overlay is years behind. It has this kind of popover, but neither "hint" nor anchors in CSS. -->
 <div bind:this={panel} id={ID} role="tooltip" popover="manual">
-  {#if Card && shown}<Card data={shown} />{/if}
+  {#if Card && shown}<Card data={shown} link={said} />{/if}
 </div>
 
 <style>

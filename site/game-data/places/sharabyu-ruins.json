@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 10
+    },
+    "most": {
+      "from": 9,
+      "to": 9
+    }
+  },
   "opening": "The Sharabyu Ruins are northeast of Ishgana in Shisivi Wood.",
   "whereabouts": "Northeast of Ishgana, in Shisivi Wood",
   "about": [
@@ -72,6 +82,21 @@
           "version": null
         }
       ]
+    },
+    {
+      "mark": null,
+      "text": "A Bloodbound Heart floats in the ruins.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "With Alteration Magic 65, you can merge with it. You permanently gain 5 Alteration Magic and 20 health, and lose 2 Charisma.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "With Strength 11, you can destroy it instead.",
+      "links": []
     }
   ],
   "region": {
@@ -238,6 +263,7 @@
         "name": "Crimson Serpent Alchemist",
         "address": "crimson-serpent-alchemist"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -298,6 +324,7 @@
         "name": "Crimson Serpent Disciple",
         "address": "crimson-serpent-disciple"
       },
+      "attacks": true,
       "forms": [
         "Level 1",
         "Level 9"
@@ -371,6 +398,7 @@
         "name": "Crimson Serpent Invoker",
         "address": "crimson-serpent-invoker"
       },
+      "attacks": true,
       "forms": [
         "Level 1",
         "Level 10",
@@ -403,6 +431,7 @@
         "name": "Cult Leader Hebichi",
         "address": "cult-leader-hebichi"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -445,6 +474,7 @@
         "name": "Bone Charmer",
         "address": "bone-charmer"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 187 health, up to 10 damage",
         "Level 9, 187 health, up to 11 damage"
@@ -482,6 +512,7 @@
         "name": "Bone Charmer Bondservant",
         "address": "bone-charmer-bondservant"
       },
+      "attacks": false,
       "forms": [
         "Level 9"
       ]
@@ -512,6 +543,7 @@
         "name": "Bone Charmer Bondservant",
         "address": "bone-charmer-bondservant"
       },
+      "attacks": false,
       "forms": [
         "Level 9"
       ]
@@ -548,6 +580,7 @@
         "name": "Crimson Serpent Invoker",
         "address": "crimson-serpent-invoker"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -593,6 +626,7 @@
         "name": "Armored Dunokuno",
         "address": "armored-dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -636,6 +670,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -679,6 +714,7 @@
         "name": "Rotvine",
         "address": "rotvine"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -719,6 +755,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 120 health"
       ]
@@ -749,6 +786,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 120 health"
       ]
@@ -779,6 +817,7 @@
         "name": "Armored Wazumo",
         "address": "armored-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 9, attacks with teleports, strikes and shots"
       ]
@@ -819,6 +858,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 9, without an effect"
       ]
@@ -868,6 +908,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 9, Poisonous"
       ]
@@ -908,6 +949,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -938,6 +980,7 @@
         "name": "Kimashi",
         "address": "kimashi"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -978,6 +1021,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 100 health"
       ]
@@ -1018,6 +1062,7 @@
         "name": "Niko",
         "address": "niko"
       },
+      "attacks": true,
       "forms": [
         "Level 9, attacks with shots, strikes and leaps, 90 health",
         "Level 9, attacks with strikes, 50 health"
@@ -1049,6 +1094,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -1079,6 +1125,7 @@
         "name": "Rotvine",
         "address": "rotvine"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -1109,6 +1156,7 @@
         "name": "Wazumo",
         "address": "wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -1139,6 +1187,7 @@
         "name": "Wazumo",
         "address": "wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -3039,5 +3088,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

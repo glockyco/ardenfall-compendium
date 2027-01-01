@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 9,
+      "to": 11
+    },
+    "most": {
+      "from": 9,
+      "to": 9
+    }
+  },
   "opening": "Twisted Hollow is northeast of Ishgana in the Plains of Gan.",
   "whereabouts": "Northeast of Ishgana, in the Plains of Gan",
   "about": [],
@@ -52,6 +62,7 @@
         "name": "Kimashi",
         "address": "kimashi"
       },
+      "attacks": true,
       "forms": [
         "Level 11"
       ]
@@ -88,6 +99,7 @@
         "name": "Bunayu",
         "address": "bunayu"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -128,6 +140,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -158,6 +171,7 @@
         "name": "Kimashi",
         "address": "kimashi"
       },
+      "attacks": true,
       "forms": [
         "Level 11"
       ]
@@ -188,6 +202,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -433,5 +448,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

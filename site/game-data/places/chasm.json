@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 9,
+      "to": 9
+    },
+    "most": {
+      "from": 9,
+      "to": 9
+    }
+  },
   "opening": "The entrance is east of the Merchant Camp.",
   "whereabouts": "Entrance east of the Merchant Camp",
   "about": [
@@ -67,6 +77,11 @@
     {
       "mark": null,
       "text": "It opens the chest between the crates on the floor of the cave, or else you have to pick a lock that is Very Hard.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "East of the Kimashi is a Small Gap, and you need Agility 9 or the Survivalist trait to squeeze through.",
       "links": []
     }
   ],
@@ -151,6 +166,7 @@
         "name": "Armored Wazumo",
         "address": "armored-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 9, attacks with a blow when it wakes, teleports, strikes and shots",
         "Level 9, attacks with teleports, strikes and shots"
@@ -201,6 +217,7 @@
         "name": "Fara Laiken",
         "address": "fara-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -237,6 +254,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -267,6 +285,7 @@
         "name": "Kimashi",
         "address": "kimashi"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -309,6 +328,7 @@
         "name": "Niko",
         "address": "niko"
       },
+      "attacks": true,
       "forms": [
         "Level 9, attacks with shots, strikes and leaps, 100 health"
       ]
@@ -1079,5 +1099,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

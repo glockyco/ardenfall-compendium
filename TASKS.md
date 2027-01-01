@@ -6,7 +6,6 @@ When the studio publishes its next large update, section 10 comes first.
 
 ## 1. Publish what is already corrected
 
-- [ ] Run all checks on the current state of `main`, ask for permission and push it. The last two pushes failed on GitHub, each in one browser test.
 - [ ] Publish the preview for Josh again, after permission. It still has the broken sentence "Most everyone pay these prices" and the old directions in several walkthroughs.
 
 ## 2. Make sure that nothing can get lost
@@ -28,15 +27,14 @@ At the moment, `main` can publish the preview but not the real site.
 
 ## 4. Correct what is wrong
 
-- [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Tell nobody to open a lock for a quest when the quest can't notice it. The cage in "An Unlikely Unlocking" stays without effect, because the quest's link to its door is deleted in the game. The export has such links without an object and a position.
 - [x] Name the game's version on every page.
 
 ## 5. Play the full game
 
-Ask the coordinator for a time before starting the game. The plan is in `spikes/session/plays-plan.md`. We have played parts of 5 of the 25 walkthroughs, and nearly every session found mistakes.
+The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been played in 0.8.3.22, and nearly every session found mistakes.
 
-- [ ] Follow the walkthroughs of all 25 quests, including every ending.
+- [ ] Play the single replies and ways of the walkthroughs that nobody has tried yet.
 - [ ] Check the other walkthroughs for directions and things in buildings before playing them, because most mistakes were of that kind.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`), and check the slam of a greataxe and the reach of a dagger.
 - [ ] Go to the things that no path leads to, and look for the Rusty Key and the Pearl Lichen (`spikes/audit/ea-1230/PlaysToMake.md`).
@@ -44,46 +42,37 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, how to assign items with a controller, and whether you can still pass the Giant Creature by sea.
 - [ ] Look at Arakasha Stronghold and Utsu-Ara Smithy, and describe what is there.
 - [ ] Answer what the texts about places couldn't say. The spots are x, height and z:
-  - Small Cavern southwest of Ishgana: does the heap of bones outside (-430, 41, -588) talk and sell spells of necromancy, and does the man inside (-2919, 52, 3650) admit that the voice is his? The export has both talks, but nothing that starts their quest, so our page only shows a nameless stranger.
   - Sari Outlook: where in Akaga does the way up to (-19, 52, -1097) begin?
-  - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest, and what does it take to cross the loose ground at (2722, 77, 4019) to the reinforced chest?
+  - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest? They yield to fire.
   - Haneyura Temple of the Flower: how do you get to the bandit at (-143, 73, -123), who isn't in the tower?
-  - Katsowa Coastal Cavern: do the red sparks at (2602, 34, -782) heal, and is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
+  - Katsowa Coastal Cavern: is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
   - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
-  - Korsa Niru Temple Ruins: does the black ball at (-452, 79, 73) shoot, and who is the stranger of level 13 at (-451, 65, 70)?
-  - Waterlogged Cavern: does the water run off, and can you reach the Fallen Star at (2462, 13, 25) only then?
-  - Chasm: where does the Small Gap at (145, 23, -1026) lead?
-  - Wazumo Ruin: do the holes in the walls take you to the other halls?
+  - Korsa Niru Temple Ruins: see the black ball at (-452, 79, 73) shoot. With the outlaws below it dead, a character lost about 21 health every 3 seconds there and got the effect Shock, but nobody saw where that came from.
   - Sharabyu Ruins: where is the way down to the captives at (142, 67, -231)?
   - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
   - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
   - Kawasi Plantation: what do Ami and Ore Kawasi grow, and how do you get to the chest on the floating island at (-444, 199, -243)? The place has no text.
+  - Katsowa Coastal Cavern, for the page about the first hour: try a Scroll of Standard Ice Spike on the blue vines at (2581, 41, -886). The stave breaks them.
+  - Katsowa Coastal Cavern: how do you get up to the two Potions of Standard Levitation at (2675, 45, -909)? Jumping over the rocks at (2666, 38, -913) ends at a height of 42.
+  - Strange Cavern under the first beach: what is in the Pirate's Chest at (-580, 31, -1154)? The way in is the opening at (-527, 2, -1210), and you come up at (-584, 24, -1159).
 
 ## 6. Answer the questions that readers have
 
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
-- [ ] Say in which order a new player gets to the first places, such as on the page for the first hour.
-- [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
-- [ ] Say how strong the creatures of each region and place are.
-- [ ] Write a page for the first hour of the game, based on what we saw while playing.
-- [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
-- [ ] Say in Game Mechanics what else each kind of weapon does, such as the dash of a dagger, and how much Stamina a block or a shot costs. The Demo's site says it, as it does for the next eight tasks. `spikes/audit/state-1231/DemoPages.md` lists the texts. Check each number in the full game first.
-- [ ] Say from how far an enemy hears and sees you, by day and by night, and with how much Stealth. Our bars only compare the ways of walking.
-- [ ] Tell of the Sun Kissed chests and doors, which are there by day. We only tell of the Moon Kissed ones.
-- [ ] Say from when to when a night is dark, how far a torch shines and that the Amulet of The Delver lets you see in the dark.
-- [ ] Say how to sell only a part of a stack.
-- [ ] Show the sparks in caves that heal you or make you faster, and the vines that you can cut for XP.
-- [ ] Show on the page of a skill the quests and spells that raise it, such as the wishes of "A Lantern for the Sea".
-- [ ] Name the best first spells on the page of the spells.
-- [ ] Say what the people of Bisawa really do through the day, such as "Kneels in front of his house" instead of "Works".
-- [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
-- [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".
+- [ ] Find a way up to the floating islands that `/places/floating-islands` lists without one. Near the Kawasi Plantation and the Yanaki Graveyard, 32 winds hang between (-531, 144, -368) and (-414, 175, -238), but two Potions of Standard Levitation from the ground below end 18 m under the lowest. Add each way to `pipeline/guides-full/islands/floating-islands.md` once it has worked.
+- [ ] Step again into the sparks that did nothing in 0.8.3.22: those for Mana, for Intellect in the Waterlogged Cavern at (2462, 13, 24), and for Levitation in the Asagyashu Arohari Ruins. Add those that work to `SPARKS` in `unexported.ts`.
+- [ ] Watch in a game with a window from how far enemies see a player with a torch at night, and say it in "Sight" on `/game-mechanics`. Without a window, a torch made the distance shorter, 8 to 9 m instead of 14 m, because its flame hid the head.
+- [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
 
 ## 7. Improve the weakest pages
 
 - [ ] Find better pictures for the items that still show a shared symbol. Recipes show what they make. The 16 quest items without a picture, such as the Vine of Chaos, show the sign of a quest, and only the picture of its step shows where it grows.
 - [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
-- [ ] Let VoiceOver in Safari read a page with thirty links that have hover cards.
+- [ ] Listen to hover cards with VoiceOver in Safari, on `/quests/between-the-lines`, which has thirty links in its text, 26 of them with a card. WebKit's accessibility tree shows that a link that gets the focus says only its name at first and has the whole card as its description a moment later, 27 words on average and 46 at most. It marks the description as one to read without being asked. Nobody has heard it yet, so listen for this:
+  - Go from link to link with Tab, and then with VO-Right Arrow. Does VoiceOver read the card each time, or only offer it under "More content" (VO-Command-Slash)? Does it cut itself off?
+  - Let it read the whole page with VO-A. Do cards open on the way and interrupt it?
+  - Does the next key stop a card at once, and does Escape close it without leaving the link?
+  - If the cards are too much, give screen readers only the first sentence.
 
 ## 8. Take pictures and films
 

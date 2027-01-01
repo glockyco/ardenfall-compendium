@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Gunozabyu Temple is in the southeast of Akaga.",
   "whereabouts": "In the southeast of Akaga",
   "about": [
@@ -81,6 +82,26 @@
           },
           "achievement": null,
           "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "At his statue you can donate 5 Diyuul every 12 hours, and each donation raises your reputation with Akaga by 5.",
+      "links": [
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": {
+            "name": "Akaga",
+            "address": "akaga"
+          },
           "version": null
         }
       ]
@@ -169,6 +190,7 @@
         "name": "Pilgrim Shihan",
         "address": "pilgrim-shihan"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -199,6 +221,7 @@
         "name": "Shrine Maiden Noriko",
         "address": "shrine-maiden-noriko"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -434,5 +457,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

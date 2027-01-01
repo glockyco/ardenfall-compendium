@@ -3,6 +3,16 @@
   "addition": null,
   "type": null,
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 4,
+      "to": 6
+    },
+    "most": {
+      "from": 4,
+      "to": 6
+    }
+  },
   "region": {
     "kind": "place",
     "name": "Invented Fens",
@@ -86,7 +96,78 @@
         "kind": "creature",
         "name": "Snorfblatt",
         "address": "snorfblatt"
-      }
+      },
+      "attacks": true
+    },
+    {
+      "name": "Snorfblatt",
+      "where": "Floating island south of Quaggy End",
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 4,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "forms": ["Level 2"],
+      "spots": [
+        {
+          "map": "world",
+          "x": -300,
+          "y": 150,
+          "z": -390
+        },
+        {
+          "map": "world",
+          "x": -280,
+          "y": 150,
+          "z": -390
+        }
+      ],
+      "conditions": [],
+      "page": {
+        "kind": "creature",
+        "name": "Snorfblatt",
+        "address": "snorfblatt"
+      },
+      "attacks": true
+    },
+    {
+      "name": "Snorfblatt",
+      "where": "Floating island east of Quaggy End",
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 4,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "forms": ["Level 2"],
+      "spots": [
+        {
+          "map": "world",
+          "x": -210,
+          "y": 150,
+          "z": -390
+        },
+        {
+          "map": "world",
+          "x": -190,
+          "y": 150,
+          "z": -390
+        }
+      ],
+      "conditions": [],
+      "page": {
+        "kind": "creature",
+        "name": "Snorfblatt",
+        "address": "snorfblatt"
+      },
+      "attacks": true
     }
   ],
   "quests": [],
@@ -210,10 +291,12 @@
       "conditions": []
     }
   ],
-  "nothing": null,
   "address": "quaggy-end",
   "name": "Quaggy End",
   "opening": "Quaggy End lies north of Zorbleton in Invented Fens.",
   "whereabouts": null,
-  "about": []
+  "about": [],
+  "vines": [],
+  "sparks": [],
+  "nothing": null
 }

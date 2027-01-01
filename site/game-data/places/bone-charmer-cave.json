@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 7,
+      "to": 7
+    },
+    "most": {
+      "from": 7,
+      "to": 7
+    }
+  },
   "opening": "The entrance is south of Ishgana.",
   "whereabouts": "Entrance south of Ishgana",
   "about": [
@@ -209,6 +219,7 @@
         "name": "Dirisa of Bawasi-Maro",
         "address": "dirisa-of-bawasi-maro"
       },
+      "attacks": false,
       "forms": [
         "Level 9"
       ]
@@ -257,6 +268,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 7"
       ]
@@ -293,6 +305,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 7"
       ]
@@ -329,6 +342,7 @@
         "name": "Snapper",
         "address": "snapper"
       },
+      "attacks": true,
       "forms": [
         "Level 7, 20 health"
       ]
@@ -359,6 +373,7 @@
         "name": "Windswept Ogobi",
         "address": "windswept-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 7"
       ]
@@ -736,5 +751,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

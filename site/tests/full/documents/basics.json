@@ -96,7 +96,8 @@
     "parrySeconds": 0.4,
     "parryStuns": 1.2,
     "above": 4,
-    "chance": 20
+    "chance": 20,
+    "club": 4
   },
   "stagger": {
     "health": 35,
@@ -132,7 +133,47 @@
         "heavy": 18,
         "block": 5
       },
-      "chargeSpeed": 70
+      "chargeSpeed": 70,
+      "speed": 100,
+      "seconds": 0.4
+    },
+    {
+      "name": "Katana",
+      "heavy": 1.3,
+      "critical": {
+        "chance": 15,
+        "times": 1.4
+      },
+      "stealth": 1.4,
+      "bleeds": 30,
+      "stuns": 0,
+      "stamina": {
+        "attack": 6,
+        "heavy": 18,
+        "block": 5
+      },
+      "chargeSpeed": 70,
+      "speed": 110,
+      "seconds": 0.5
+    },
+    {
+      "name": "Greatsword",
+      "heavy": 1.6,
+      "critical": {
+        "chance": 15,
+        "times": 1.4
+      },
+      "stealth": 1.4,
+      "bleeds": 0,
+      "stuns": 20,
+      "stamina": {
+        "attack": 6,
+        "heavy": 18,
+        "block": 5
+      },
+      "chargeSpeed": 70,
+      "speed": 120,
+      "seconds": 0.6
     },
     {
       "name": "Greataxe",
@@ -149,7 +190,28 @@
         "heavy": 18,
         "block": 5
       },
-      "chargeSpeed": 70
+      "chargeSpeed": 70,
+      "speed": 130,
+      "seconds": 0.7
+    },
+    {
+      "name": "Club",
+      "heavy": 1.6,
+      "critical": {
+        "chance": 0,
+        "times": 1.4
+      },
+      "stealth": 1.4,
+      "bleeds": 0,
+      "stuns": 0,
+      "stamina": {
+        "attack": 6,
+        "heavy": 18,
+        "block": 5
+      },
+      "chargeSpeed": 70,
+      "speed": 140,
+      "seconds": 0.8
     }
   ],
   "running": {
@@ -159,18 +221,25 @@
     "emptyPause": 5
   },
   "overburdened": 45,
-  "hearing": [
-    {
-      "isCrouched": false,
-      "stealth": 3,
-      "share": 100
-    },
-    {
-      "isCrouched": true,
-      "stealth": 3,
-      "share": 30
-    }
-  ],
+  "hearing": {
+    "steps": [
+      {
+        "stealth": 3,
+        "crouched": 7,
+        "usual": 21,
+        "running": 21
+      },
+      {
+        "stealth": 25,
+        "crouched": 0,
+        "usual": 13,
+        "running": 21
+      }
+    ],
+    "silentFrom": 14,
+    "inside": 70,
+    "hidden": 50
+  },
   "crime": {
     "refusal": 70,
     "attackAt": 4000,
@@ -262,5 +331,55 @@
       "most": 55
     },
     "theftForGood": 8
+  },
+  "heavyAttacks": {
+    "dash": {
+      "dagger": 3,
+      "katana": 5
+    },
+    "slam": {
+      "metres": 4,
+      "share": 50
+    }
+  },
+  "onStunned": {
+    "from": 3,
+    "to": 9
+  },
+  "shots": [
+    {
+      "name": "shortbow",
+      "stamina": 33
+    },
+    {
+      "name": "longbow",
+      "stamina": 44
+    }
+  ],
+  "sight": {
+    "day": 19,
+    "night": 11,
+    "angle": 55,
+    "near": {
+      "angle": 85,
+      "metres": 3
+    }
+  },
+  "night": {
+    "from": 20,
+    "to": 4,
+    "torch": {
+      "item": {
+        "name": "Tinpot Cleaver",
+        "address": "tinpot-cleaver"
+      },
+      "metres": 12
+    },
+    "eyes": [
+      {
+        "name": "Draught of Gloamlight",
+        "address": "draught-of-gloamlight"
+      }
+    ]
   }
 }

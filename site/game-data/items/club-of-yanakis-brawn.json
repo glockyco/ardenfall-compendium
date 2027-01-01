@@ -133,7 +133,8 @@
               "skill": "heavy_weapon",
               "minimum": 0
             },
-            "seconds": null
+            "seconds": null,
+            "isInRain": false
           }
         ],
         "applies": [],

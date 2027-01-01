@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 8
+    },
+    "most": {
+      "from": 8,
+      "to": 8
+    }
+  },
   "opening": "The Wisp Field is north of Ishgana in the Plains of Gan.",
   "whereabouts": "North of Ishgana, in the Plains of Gan",
   "about": [
@@ -226,6 +236,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 187 health, up to 11 damage",
         "Level 8, 187 health, up to 12 damage",
@@ -258,6 +269,7 @@
         "name": "Outlaw Leader",
         "address": "outlaw-leader"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -336,6 +348,7 @@
         "name": "Wisp Harvester",
         "address": "wisp-harvester"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -366,6 +379,7 @@
         "name": "Arakasha Guard Kata",
         "address": "arakasha-guard-kata"
       },
+      "attacks": false,
       "forms": [
         "Level 11"
       ]
@@ -398,6 +412,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 150 health"
       ]
@@ -428,6 +443,7 @@
         "name": "Kimashi",
         "address": "kimashi"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -464,6 +480,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 130 health"
       ]
@@ -494,6 +511,7 @@
         "name": "Scorched Arohari",
         "address": "scorched-arohari"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -1275,5 +1293,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

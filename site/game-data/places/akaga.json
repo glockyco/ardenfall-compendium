@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Settlement",
   "isDungeon": false,
+  "enemies": null,
   "opening": "Akaga is a settlement on the Suromi Southern Coast, east of Bisawa.",
   "whereabouts": "Settlement on the Suromi Southern Coast, east of Bisawa",
   "about": [
@@ -809,6 +810,7 @@
         "name": "Aia Moramoa",
         "address": "aia-moramoa"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -839,6 +841,7 @@
         "name": "Artisan Ayarva",
         "address": "artisan-ayarva"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -869,6 +872,7 @@
         "name": "Begari qul Begari",
         "address": "begari-qul-begari"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -899,6 +903,7 @@
         "name": "Ein Yoshihaida",
         "address": "ein-yoshihaida"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -929,6 +934,7 @@
         "name": "Eman qul Rasharut",
         "address": "eman-qul-rasharut"
       },
+      "attacks": false,
       "forms": [
         "Level 6"
       ]
@@ -959,6 +965,7 @@
         "name": "Enakashu Sako",
         "address": "enakashu-sako"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1001,6 +1008,7 @@
         "name": "Fisherman",
         "address": "fisherman"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1031,6 +1039,7 @@
         "name": "Fishmonger Payana",
         "address": "fishmonger-payana"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1061,6 +1070,7 @@
         "name": "Fishmonger Yungi",
         "address": "fishmonger-yungi"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1091,6 +1101,7 @@
         "name": "Fujimaru Moramoa",
         "address": "fujimaru-moramoa"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1121,6 +1132,7 @@
         "name": "Guro",
         "address": "guro"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1167,6 +1179,7 @@
         "name": "Jazemae Shuncho",
         "address": "jazemae-shuncho"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1197,6 +1210,7 @@
         "name": "Khosh qul Zesh",
         "address": "khosh-qul-zesh"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1245,6 +1259,7 @@
         "name": "Khosh qul Zesh",
         "address": "khosh-qul-zesh"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1293,6 +1308,7 @@
         "name": "Khosh qul Zesh",
         "address": "khosh-qul-zesh"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1323,6 +1339,7 @@
         "name": "Kiyasodan Osoga",
         "address": "kiyasodan-osoga"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1353,6 +1370,7 @@
         "name": "Kiyonori Takeo",
         "address": "kiyonori-takeo"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1383,6 +1401,7 @@
         "name": "Masetake Sako",
         "address": "masetake-sako"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1413,6 +1432,7 @@
         "name": "Metalsmith Sagyo",
         "address": "metalsmith-sagyo"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1443,6 +1463,7 @@
         "name": "Nanami Osoga",
         "address": "nanami-osoga"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1485,6 +1506,7 @@
         "name": "Nobleman",
         "address": "nobleman"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1515,6 +1537,7 @@
         "name": "Observer Arayim",
         "address": "observer-arayim"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1563,6 +1586,7 @@
         "name": "Sazziad Merchant",
         "address": "sazziad-merchant"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1593,6 +1617,7 @@
         "name": "Sazziad Port Guard",
         "address": "sazziad-port-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 15"
       ]
@@ -1647,6 +1672,7 @@
         "name": "Sazziad Worker",
         "address": "sazziad-worker"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1677,6 +1703,7 @@
         "name": "Starmapper Sinae",
         "address": "starmapper-sinae"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1707,6 +1734,7 @@
         "name": "Thorne Abazar",
         "address": "thorne-abazar"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1737,6 +1765,7 @@
         "name": "Toyoshi Seiesnsui",
         "address": "toyoshi-seiesnsui"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1767,6 +1796,7 @@
         "name": "Traveling Merchant",
         "address": "traveling-merchant"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1797,6 +1827,7 @@
         "name": "Tsubaki Blademaster Kenza",
         "address": "tsubaki-blademaster-kenza"
       },
+      "attacks": false,
       "forms": [
         "Level 20"
       ]
@@ -1827,6 +1858,7 @@
         "name": "Tsubaki Warhand Rosanjin",
         "address": "tsubaki-warhand-rosanjin"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1873,6 +1905,7 @@
         "name": "Yoichi Shuncho",
         "address": "yoichi-shuncho"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1903,6 +1936,7 @@
         "name": "Yugen the Silk",
         "address": "yugen-the-silk"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1941,6 +1975,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 3"
       ]
@@ -1971,6 +2006,7 @@
         "name": "Giant Creature",
         "address": "giant-creature"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -4722,5 +4758,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

@@ -3,7 +3,6 @@
   import type { RuleDrawings } from "../gamerules.server.ts";
   import Standings from "../Standings.svelte";
   import Table from "../Table.svelte";
-  import Bars from "./Bars.svelte";
   import Bounty from "./Bounty.svelte";
   import Controls from "./Controls.svelte";
   import Cures from "./Cures.svelte";
@@ -27,8 +26,8 @@
 {:else if id === "effects"}<Effects groups={data.effects} />
 {:else if id === "moving"}<Tables tables={data.moving} isShort />
 {:else if id === "sneaking"}
-  <p>How far away enemies hear your steps, compared with walking upright:</p>
-  <Bars bars={data.hearing} />
+  <p>How far away enemies can hear your steps outside:</p>
+  <Tables tables={[data.hearing]} isShort />
 {:else if id === "lockpicking"}<Locks data={data.locks} />
 {:else if id === "bounty"}<Bounty data={data.bounty} />
 {:else if id === "money"}<Prices />

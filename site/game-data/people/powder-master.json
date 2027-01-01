@@ -495,7 +495,7 @@
         "from": 0,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Tends the fire, examines things or warms up at a fire",
         "isAtHome": false,
         "place": {
           "kind": "place",

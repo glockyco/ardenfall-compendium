@@ -107,6 +107,13 @@ export class HiddenNames {
     return this.#quests.has(name);
   }
 
+  /** The longest name that begins with a word and goes on as a text does behind this place. */
+  #at(first: string, words: readonly string[], at: number) {
+    return this.#names
+      .get(first)
+      ?.find((one) => one.words.every((word, next) => next === 0 || words[at + next] === word));
+  }
+
   /**
    * The first name in a text that belongs to nothing on the site. A longer one covers those within it. A text
    * that someone wrote can call people by a part of their name.
@@ -114,9 +121,14 @@ export class HiddenNames {
   in(text: string, isWritten: boolean): string | null {
     const words = wordsOf(text);
     for (let at = 0; at < words.length; at++) {
-      const found = this.#names
-        .get(words[at] ?? "")
-        ?.find((one) => one.words.every((word, next) => words[at + next] === word));
+      const word = words[at]!;
+      // Several of a thing that the site has, such as `Potions of Speed`, cover what they are potions of.
+      const several = word.endsWith("s") ? this.#at(word.slice(0, -1), words, at) : undefined;
+      if (several !== undefined && this.#published.has(several.name)) {
+        at += several.words.length - 1;
+        continue;
+      }
+      const found = this.#at(word, words, at);
       if (found === undefined) continue;
       const isKnown = this.#published.has(found.name) || (isWritten && this.#short.has(found.name)); // prettier-ignore
       if (!isKnown) return found.name;

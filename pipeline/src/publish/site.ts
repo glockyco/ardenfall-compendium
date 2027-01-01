@@ -5,6 +5,7 @@ import type {
   AchievementsDocument,
   EnchantmentDocument,
   LoreDocument,
+  WrittenDocument,
   SpellDocument,
   WordDocument,
 } from "./document.ts";
@@ -32,6 +33,10 @@ export interface Published {
   readonly achievements: AchievementsDocument | null;
   /** The same. */
   readonly lore: LoreDocument | null;
+  /** The same. */
+  readonly start: WrittenDocument | null;
+  /** The ways up to the floating islands, each step with the name of one. The same. */
+  readonly islands: WrittenDocument | null;
 }
 
 export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wording): Published {
@@ -51,5 +56,7 @@ export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wordi
     enchantments: publishEnchantments(items),
     achievements: null,
     lore: null,
+    start: null,
+    islands: null,
   };
 }

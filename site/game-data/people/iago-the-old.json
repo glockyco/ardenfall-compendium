@@ -416,7 +416,7 @@
           "answers": [
             {
               "ask": "Are you supposed to be the elder of this village?",
-              "when": null,
+              "when": "If you have made the Giant Creature explode or broken the beam in the food store after asking Iago about the creature",
               "beats": [
                 {
                   "kind": "says",
@@ -536,7 +536,7 @@
         "from": 18,
         "to": 24,
         "act": "fire",
-        "doing": "Rests at the campfire on the beach",
+        "doing": "Eats or warms up at the campfire on the beach",
         "isAtHome": false,
         "place": {
           "kind": "place",

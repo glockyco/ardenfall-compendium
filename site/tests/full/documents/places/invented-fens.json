@@ -3,6 +3,16 @@
   "addition": null,
   "type": "Region",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 4,
+      "to": 9
+    },
+    "most": {
+      "from": 4,
+      "to": 6
+    }
+  },
   "region": null,
   "centre": {
     "map": "world",
@@ -33,10 +43,12 @@
   "finds": [],
   "plants": [],
   "containers": [],
-  "nothing": null,
   "address": "invented-fens",
   "name": "Invented Fens",
   "opening": "Invented Fens is a region north of Zorbleton.",
   "whereabouts": null,
-  "about": []
+  "about": [],
+  "vines": [],
+  "sparks": [],
+  "nothing": null
 }

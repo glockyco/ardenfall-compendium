@@ -113,11 +113,36 @@ export const kinds: readonly Kind[] = [
       "M2 7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v.5H9.500V6.500h-3v1H2zM2 9h4.500v1.500h3V9H14v4.500H2z",
   },
   {
+    id: "vines",
+    title: "Vines",
+    one: "Vines",
+    tone: "--tone-plant",
+    drawing:
+      "M4.500 1.500C8 4 1.500 6 5 8.500S2.500 12.500 5 14.500h2C4.500 12 8.500 10.500 6.500 8S9 4.500 6.500 1.500zM9.500 1.500C13 4 6.500 6 10 8.500s-2.500 4 0 6h2c-2.500-2.500 1.500-4 -.5-6.500s2.500-3.500 0-6.500z",
+  },
+  {
     id: "doors",
     title: "Doors",
     one: "Door",
     tone: "--tone-container",
     drawing: "M4 1.500h8V14.500H4zM9.5 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
+  },
+  {
+    id: "sparks",
+    title: "Sparks",
+    one: "Sparks",
+    tone: "--tone-flower",
+    drawing:
+      "M8 1.500l1.300 3.700L13 6.500 9.300 7.800 8 11.500 6.700 7.800 3 6.500l3.700-1.300zM12.500 10l.700 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7zM4 10.500l.5 1.500 1.500.5-1.500.5-.5 1.500-.5-1.500L2 12.500l1.500-.5z",
+  },
+  {
+    // Only on the world map.
+    id: "whirlpools",
+    title: "Whirlpools",
+    one: "Danger",
+    tone: "--tone-flower",
+    drawing:
+      "M8 1.800a6.200 6.200 0 1 1-6.200 6.200H4a4 4 0 1 0 4-4zM8 5.600a2.400 2.400 0 1 1-2.400 2.400H8z",
   },
 ];
 

@@ -33,6 +33,8 @@ export interface Shelf {
   /** The page of what the title names. */
   href?: string;
   picture?: Photo;
+  /** What holds for all of them, such as `Most enemies are of level 9`. */
+  line?: string;
   cards: Card[];
 }
 /** So many people make a place worth a heading of its own. */

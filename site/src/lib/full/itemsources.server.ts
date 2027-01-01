@@ -114,7 +114,7 @@ function entrancesOf({ place }: Source): Piece[] {
   if (ways.length === 0) return [];
   const named = ways.flatMap(({ place: name, address }, at) => [
     { text: `${at === 0 ? `The entrance${ways.length > 1 ? "s are" : " is"} ` : at === ways.length - 1 ? " and " : ", "}${splitPlace(name)[0]}` }, // prettier-ignore
-    { text: spotName(name), href: placePath({ address }) },
+    { text: spotName(name), href: placePath({ name, address }) },
   ]);
   return [...named, { text: "." }];
 }

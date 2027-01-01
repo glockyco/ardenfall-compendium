@@ -5,7 +5,9 @@ import { castUrl } from "./cast.server.ts";
 import { creation, itemAt, questUrlAt } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
+import { islandNames } from "./islandnames.server.ts";
 import { placePath } from "./placelinks.ts";
+import { spotName } from "./words.ts";
 import { itemUrl, versionUrl } from "./itemlinks.server.ts";
 
 const urlOf = ({
@@ -41,6 +43,14 @@ const traitsIn = (text: string) =>
     .map(({ name, address }) => ({ name: `${name} trait`, href: `/character#${address}` }))
     .filter(({ name }) => text.includes(name));
 
+const islandsIn = (text: string) =>
+  islandNames
+    .map((name) => ({
+      name: spotName(name).replace(/^the /, ""),
+      href: placePath({ name, address: "" }),
+    })) // prettier-ignore
+    .filter(({ name }) => text.includes(name));
+
 export function piecesOf({ text, links }: GuideText): Piece[] {
   return linked(text, [
     ...links.flatMap((link) => {
@@ -48,5 +58,6 @@ export function piecesOf({ text, links }: GuideText): Piece[] {
       return url ? [{ name: link.text, href: url }] : [];
     }),
     ...traitsIn(text),
+    ...islandsIn(text),
   ]);
 }

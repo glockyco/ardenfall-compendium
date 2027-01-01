@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 5,
+      "to": 6
+    },
+    "most": {
+      "from": 6,
+      "to": 6
+    }
+  },
   "opening": "The Pagitulo Aquafields are south of Ishgana in the Arawasi Crags.",
   "whereabouts": "South of Ishgana, in the Arawasi Crags",
   "about": [
@@ -128,6 +138,7 @@
         "name": "Karu Elf",
         "address": "karu-elf"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -158,6 +169,7 @@
         "name": "Ogobi Farmer",
         "address": "ogobi-farmer"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -208,6 +220,7 @@
         "name": "Ogobi",
         "address": "ogobi"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -238,6 +251,7 @@
         "name": "Niko",
         "address": "niko"
       },
+      "attacks": true,
       "forms": [
         "Level 5, attacks with shots, strikes and leaps, 85 health"
       ]
@@ -278,6 +292,7 @@
         "name": "Windswept Ogobi",
         "address": "windswept-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 6, 132 health"
       ]
@@ -327,6 +342,7 @@
         "name": "Windswept Ogobi",
         "address": "windswept-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 6, 150 health"
       ]
@@ -615,5 +631,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

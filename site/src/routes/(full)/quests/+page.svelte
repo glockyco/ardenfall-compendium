@@ -5,6 +5,7 @@
   import { useDone } from "#lib/full/done.svelte.ts";
   import { tieMap } from "#lib/full/maptie.svelte.ts";
   import Page from "#lib/full/Page.svelte";
+  import NewHere from "#lib/full/NewHere.svelte";
   import PlaceMap from "#lib/full/PlaceMap.svelte";
   import { viewOf } from "#lib/full/photos.ts";
   import ListRow from "#lib/full/ListRow.svelte";
@@ -62,6 +63,7 @@
 {#snippet above()}
   <div>
     <Title name="Quests" />
+    {#if data.start}<div class="left"><NewHere start={data.start} /></div>{/if}
     {#if data.lost.isMostly || data.lost.atRisk > 0}
       <p class="left" id="lost">
         {#if data.lost.isMostly}If a quest giver dies, you usually lose the quest.{/if}

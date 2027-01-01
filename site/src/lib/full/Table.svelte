@@ -490,6 +490,11 @@
     }
     .short:not(.turning):has(thead th:nth-child(6)) {
       margin-inline: calc(-1 * var(--space-2));
+      /* Where letters are a little wider, a finger moves the table and not the page. */
+      overflow-x: auto;
+    }
+    .short:not(.turning):has(thead th:nth-child(6)) .number {
+      font: var(--font-small);
     }
   }
   /* On a phone the names of the columns stand at the left, and each row becomes a column of numbers. */

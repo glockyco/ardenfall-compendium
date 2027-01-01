@@ -47,6 +47,8 @@
           },
           "damage": 20
         },
+        "attackSeconds": 1.3,
+        "hardlyHits": false,
         "heavyAttackDamage": 18,
         "scale": {
           "curve": "bow",

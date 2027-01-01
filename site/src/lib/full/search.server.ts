@@ -32,14 +32,27 @@ import { character } from "#lib/build.ts";
 import { rulesRoute } from "#lib/site.ts";
 import { title as rulesTitle } from "#lib/guide/topics.ts";
 import { type Piece, textOf } from "./links.ts";
+import { islandNames, islandsText } from "./islandnames.server.ts";
+import { islandId, islandsPath } from "./placelinks.ts";
 import { contentOf } from "./places.server.ts";
 import { regionOf } from "./regions.server.ts";
 import { atPlace, capitalized, lower, NO_WAY } from "./words.ts";
+import { listingOf } from "./lists.server.ts";
 import { lorePath, loreUrl, pictureFor, questions } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
+import { piecesOf } from "./guidetext.server.ts";
 import { figureOf, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
-import { HANDS, kindsWith, listUrl, slotUrl, typeUrl } from "./kinds.ts";
+import {
+  formOf,
+  HANDS,
+  kindOf,
+  kinds as itemKinds,
+  kindsWith,
+  listUrl,
+  slotUrl,
+  typeUrl,
+} from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { rulesPage } from "./gamerules.server.ts";
@@ -51,11 +64,13 @@ import {
   type SearchIndex,
   small,
   UNOBTAINABLE,
-  wordsOf,
 } from "./search.ts";
+import { wordsOf } from "./plainwords.ts";
 import {
   handWords,
   itemWords,
+  shortLists,
+  typeWords,
   lists,
   losable,
   openProblems,
@@ -67,6 +82,7 @@ import {
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
 import { easiest, easiestOf, idOf, rankOf, type Source } from "./sources.ts";
+import { startGuide, startLink } from "./start.server.ts";
 import { isTable } from "./track.ts";
 /** By which players look for someone whose name they don't know: what they wear, and that they trade. */
 const seenOn = ({ carries, sells }: PersonDocument) =>
@@ -225,6 +241,11 @@ export function searchIndex(): SearchIndex {
       checkedIn(({ place: where }) => where === address),
     ]);
   }
+  if (islandsText) {
+    const { name, guide } = islandsText;
+    const others = islandNames.map((island): Other => [island, islandId(island), name]);
+    entries.push([islandsPath, name, at(kinds, "Place"), -1, "", others, "", toldIn(inAll(guide.intro.map(piecesOf)))]); // prettier-ignore
+  }
   for (const someone of [...people.values(), ...creatures.values()]) {
     const { kind, address, name, places } = someone;
     const url = castUrl({ kind, address, name })!;
@@ -265,6 +286,8 @@ export function searchIndex(): SearchIndex {
       toldIn(about ?? "", ...(quest.guide?.intro.map(({ text }) => text) ?? [])),
     ]);
   }
+  if (startGuide && startLink)
+    entries.push([startLink.href, startLink.name, at(kinds, "Guide"), -1, "From the beach to Bisawa", questParts(startGuide), "", toldIn(inAll(startGuide.guide.intro.map(piecesOf)))]); // prettier-ignore
   for (const { name, line, href, icon, isSecret } of achievements) {
     if (isSecret) continue;
     const look: Look = { src: icon, isMedal: true };
@@ -317,15 +340,31 @@ export function searchIndex(): SearchIndex {
     ]);
   for (const kind of kindsWith(kinds)) {
     const words = itemWords[kind.id] ?? "";
-    entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], words]);
+    const near: Other[] = listingOf(kind).first.length > 0 ? [[`${kind.title} near the start`, "first", kind.title, "best starting beginner early"]] : []; // prettier-ignore
+    entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", near, words]);
     // The list can show one of these alone, such as heavy armor.
     if (!/^(?:weapons|armor|jewelry)$/.test(kind.id)) continue;
     for (const type of kind.types.filter((one) => [...items.values()].some((item) => item.type === one))) // prettier-ignore
-      entries.push([typeUrl(type), type, at(kinds, "List of items"), -1, kind.title, []]); // prettier-ignore
+      entries.push([typeUrl(type), type, at(kinds, "List of items"), -1, kind.title, [], typeWords[type] ?? ""]); // prettier-ignore
+  }
+  for (const { name, list, query, words } of shortLists) {
+    const kind = itemKinds.find(({ id }) => id === list)!;
+    const [[by, value]] = Object.entries(query) as [[string, string]];
+    const isIn = ({ name: own, type, versions }: ItemDocument) =>
+      kindOf(type) === kind &&
+      (by === "q"
+        ? own.toLowerCase().includes(value)
+        : by === "slot"
+          ? versions.some(({ facts }) => facts.slot === value)
+          : by === "type"
+            ? type === value
+            : formOf(type) === value);
+    if ([...items.values()].some((item) => item.obtainable && isIn(item)))
+      entries.push([`${listUrl(kind)}?${new URLSearchParams(query)}`, name, at(kinds, "List of items"), -1, kind.title, [], words]); // prettier-ignore
   }
   const slots = new Set([...items.values()].flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.slot ?? []))); // prettier-ignore
   for (const [slot, called] of Object.entries(HANDS))
-    if (slots.has(slot)) entries.push([slotUrl(slot), `${called} weapons`, at(kinds, "List of items"), -1, "Weapons", [], `${handWords[slot]} ${itemWords["weapons"]}`]); // prettier-ignore
+    if (slots.has(slot)) entries.push([slotUrl(slot), `${called} weapons`, at(kinds, "List of items"), -1, "Weapons", [], handWords[slot]!, `${itemWords["weapons"]} ${shortLists.flatMap(({ list, words }) => (list === "weapons" ? words : [])).join(" ")}`]); // prettier-ignore
   /** Whoever types the whole name of one that gives an ending away has it already or read of it. */
   const secrets = achievements.filter(({ isSecret }) => isSecret).map(({ name, address }): Other => [name, address, "", "", "", "outcome"]); // prettier-ignore
   /** Every enchantment by its name and by the word in the names of its items, with what it is for. */

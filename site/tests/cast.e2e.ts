@@ -89,7 +89,9 @@ for (const [folder, { address, name }] of [
 
 mapTest("the numbers and drops of a creature are those of the chosen place", async ({ page }) => {
   await page.goto(`/creatures/${common.address}`);
-  const [weak, strong] = [common.places[0]!, common.places.at(-1)!];
+  const weak = common.places[0]!;
+  // Islands have the creature too, but not each place has drops of its own.
+  const strong = common.places.findLast(({ place }) => common.dropsAt.some((own) => own.place.name === place.name))!; // prettier-ignore
   const healthAt = ({ level }: typeof weak) =>
     `${common.forms.find((form) => form.level === level.from)!.health}`;
   const health = page.getByRole("term").filter({ hasText: /^Health$/ }).locator("xpath=following-sibling::dd"); // prettier-ignore

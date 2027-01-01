@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The entrance is east of Bisawa. It is locked (Very Easy). The Food Store Key opens it too.",
   "whereabouts": "Entrance east of Bisawa",
   "about": [
@@ -224,6 +225,7 @@
         "name": "Giant Creature",
         "address": "giant-creature"
       },
+      "attacks": false,
       "forms": [
         "Level 12"
       ]
@@ -307,5 +309,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

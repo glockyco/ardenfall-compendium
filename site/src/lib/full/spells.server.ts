@@ -8,6 +8,7 @@ import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 import { items, obtainable, spells } from "./documents.server.ts";
 import { marked, merged, shared, shortly } from "./effects.ts";
 import type { VersionSources } from "./itemsources.ts";
+import { nearStart } from "./nearstart.ts";
 import { sourcesOf } from "./itemways.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { fixedText, spellText } from "./spelltext.ts";
@@ -362,6 +363,42 @@ export function spellTipOf(spell: SpellDocument) {
     }),
   };
 }
+
+/** Something that casts a spell and lies at one of the first places for whoever comes by. */
+export interface FirstSpell {
+  id: string;
+  name: string;
+  href: string;
+  look: Look | undefined;
+  /** How many of it lie there, such as 5 scrolls. */
+  count: number;
+  mana: number;
+  /** The skill without which nobody can cast it. */
+  needs: { skill: string; points: number } | null;
+  way: readonly Piece[];
+}
+export const firstSpells = (): FirstSpell[] =>
+  nearStart(
+    obtainable.items.flatMap((item) => item.versions.map((version) => ({ item, version }))),
+    ({ item, version }) =>
+      version.facts.manaCost !== null && castsOf(item.address, version.name) !== null,
+  )
+    .map(({ entry: { item, version }, source, order }) => {
+      const { manaCost, skill } = version.facts;
+      return {
+        order,
+        id: `first-${version.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`,
+        name: version.name,
+        href: itemUrl({ name: version.name, address: item.address }),
+        look: lookOf(item.address),
+        count: source.count * source.amount.from,
+        mana: manaCost!,
+        needs: skill?.isRequired ? { skill: skill.name, points: skill.minimum } : null,
+        way: wayBy([source], null, true),
+      };
+    })
+    .toSorted((a, b) => a.order - b.order || a.mana - b.mana || a.name.localeCompare(b.name, "en"))
+    .map(({ order: _, ...row }) => row);
 
 /** The spells of each kind of magic by name, with those that nobody can get at the end. */
 export function schools(): School[] {

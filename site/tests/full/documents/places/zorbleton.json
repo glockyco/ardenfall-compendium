@@ -3,6 +3,7 @@
   "addition": null,
   "type": "Settlement",
   "isDungeon": false,
+  "enemies": null,
   "region": {
     "kind": "place",
     "name": "Invented Fens",
@@ -130,7 +131,8 @@
         "kind": "person",
         "name": "Old Wimble",
         "address": "old-wimble"
-      }
+      },
+      "attacks": false
     },
     {
       "name": "Old Wimble",
@@ -174,7 +176,8 @@
         "kind": "person",
         "name": "Old Wimble",
         "address": "old-wimble"
-      }
+      },
+      "attacks": false
     },
     {
       "name": "Zorbleton Villager",
@@ -220,7 +223,8 @@
         "kind": "person",
         "name": "Zorbleton Villager",
         "address": "zorbleton-villager"
-      }
+      },
+      "attacks": false
     },
     {
       "name": "Merla Thistlewick",
@@ -248,7 +252,8 @@
         "kind": "person",
         "name": "Merla Thistlewick",
         "address": "merla-thistlewick"
-      }
+      },
+      "attacks": false
     },
     {
       "name": "Ferrywoman Plim",
@@ -262,7 +267,23 @@
           "z": -1100
         }
       ],
-      "conditions": [],
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Appears after you have talked to Old Wimble in the quest \"The Missing Teapot\".",
+          "short": "Quest: The Missing Teapot",
+          "items": [],
+          "factions": [],
+          "quests": ["The Missing Teapot"],
+          "people": ["Old Wimble"],
+          "moment": {
+            "relation": "until",
+            "clause": "you have talked to Old Wimble in the quest \"The Missing Teapot\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
       "most": 1,
       "level": {
         "from": 3,
@@ -276,7 +297,8 @@
         "kind": "person",
         "name": "Ferrywoman Plim",
         "address": "ferrywoman-plim"
-      }
+      },
+      "attacks": false
     }
   ],
   "creatures": [],
@@ -458,10 +480,12 @@
       ]
     }
   ],
-  "nothing": null,
   "address": "zorbleton",
   "name": "Zorbleton",
   "opening": "Zorbleton is a settlement in Invented Fens. You first get there through Zorbleton Cellar.",
   "whereabouts": null,
-  "about": []
+  "about": [],
+  "vines": [],
+  "sparks": [],
+  "nothing": null
 }

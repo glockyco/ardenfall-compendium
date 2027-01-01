@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 8,
+      "to": 8
+    },
+    "most": {
+      "from": 8,
+      "to": 8
+    }
+  },
   "opening": "Lost Vein is north of Ishgana in the Plains of Gan.",
   "whereabouts": "North of Ishgana, in the Plains of Gan",
   "about": [
@@ -46,6 +56,21 @@
     {
       "mark": null,
       "text": "None of the cult is here now, and the dome heals nobody else, so you can leave it and the skulls alone.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "A Bloodbound Heart floats in the ruins. With Alteration Magic 55, you can merge with it.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "You permanently gain 5 Alteration Magic and 20 health, and lose 2 Charisma. You can do this even if you have already merged with another heart.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "With Strength 11, you can destroy it instead.",
       "links": []
     }
   ],
@@ -92,6 +117,7 @@
         "name": "Yusuf Sherin",
         "address": "yusuf-sherin"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -134,6 +160,7 @@
         "name": "Armored Wazumo",
         "address": "armored-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -174,6 +201,7 @@
         "name": "Wazumo Larvae",
         "address": "wazumo-larvae"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -214,6 +242,7 @@
         "name": "Armored Wazumo",
         "address": "armored-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -254,6 +283,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 78 health"
       ]
@@ -284,6 +314,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 8"
       ]
@@ -324,6 +355,7 @@
         "name": "Wazumo Larvae",
         "address": "wazumo-larvae"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -820,5 +852,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

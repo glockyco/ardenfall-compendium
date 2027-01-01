@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 8,
+      "to": 9
+    },
+    "most": {
+      "from": 8,
+      "to": 9
+    }
+  },
   "opening": "The Haneyura Temple of the Flower is north of Ishgana in the Plains of Gan.",
   "whereabouts": "North of Ishgana, in the Plains of Gan",
   "about": [
@@ -171,6 +181,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 156 health, up to 10 damage",
         "Level 8, 156 health, up to 15 damage",
@@ -228,6 +239,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 150 health"
       ]
@@ -268,6 +280,7 @@
         "name": "Bunayu",
         "address": "bunayu"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -317,6 +330,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 130 health"
       ]
@@ -357,6 +371,7 @@
         "name": "Tanayu",
         "address": "tanayu"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -397,6 +412,7 @@
         "name": "Arohari",
         "address": "arohari"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 163 health"
       ]
@@ -446,6 +462,7 @@
         "name": "Scorched Arohari",
         "address": "scorched-arohari"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -486,6 +503,7 @@
         "name": "Tanayu",
         "address": "tanayu"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 130 health"
       ]
@@ -1642,5 +1660,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

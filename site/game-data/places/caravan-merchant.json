@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 5,
+      "to": 5
+    },
+    "most": {
+      "from": 5,
+      "to": 5
+    }
+  },
   "opening": "The Caravan Merchant is southeast of Ishgana in the Arawasi Crags.",
   "whereabouts": "Southeast of Ishgana, in the Arawasi Crags",
   "about": [
@@ -108,6 +118,7 @@
         "name": "Takiji",
         "address": "takiji"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -140,6 +151,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -180,6 +192,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 55 health"
       ]
@@ -284,5 +297,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

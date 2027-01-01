@@ -7,6 +7,7 @@
   import Groups from "./Groups.svelte";
   import LoreNotes from "./LoreNotes.svelte";
   import { tieMap } from "./maptie.svelte.ts";
+  import NewHere from "./NewHere.svelte";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -16,7 +17,7 @@
   import RowList from "./RowList.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
-  import { atPlace, lower } from "./words.ts";
+  import { atPlace, capitalized, splitPlace } from "./words.ts";
 
   const { data }: { data: NonNullable<PageData["listed"]> } = $props();
   const title = $derived(data.addition ? `${data.name} ${data.addition}` : data.name);
@@ -39,6 +40,7 @@
   ]);
 
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
+  const [before, around] = $derived(splitPlace(data.region?.name ?? ""));
   const everything = $derived(`More ${atPlace(data.name)}`);
   const parts = $derived([
     ...data.lists,
@@ -80,18 +82,23 @@
   {#if data.isSaid}<!-- The sentence below or the line after this says it. -->
   {:else if data.region}
     <span>
-      {data.type && data.type !== "Place" ? `${data.type} in` : "In"}
-      <a href={data.region.href}>{data.region.name}</a>
+      {data.type && data.type !== "Place" ? `${data.type} ${before}` : capitalized(before)}<a
+        href={data.region.href}
+      >
+        {around}
+      </a>
     </span>
   {:else if data.type}<span>{data.type}</span>{/if}
   {#if data.whereabouts.length > 0}<span><Pieces pieces={data.whereabouts} /></span>{/if}
-  {#if data.danger}<span>Enemies of {lower(data.danger)}</span>{/if}
+  {#if data.enemies}<span>{data.enemies}</span>{/if}
 {/snippet}
 {#snippet heading()}
   <Title
     name={data.name}
     addition={data.addition}
-    kind={data.danger || data.whereabouts.length > 0 || (!data.isSaid && (data.region ?? data.type))
+    kind={data.enemies ||
+    data.whereabouts.length > 0 ||
+    (!data.isSaid && (data.region ?? data.type))
       ? kind
       : undefined}
   />
@@ -126,7 +133,9 @@
 
 {#snippet opening()}
   <Opening pieces={data.opening}>
+    {#if data.islands.length > 0}<p><Pieces pieces={data.islands} /></p>{/if}
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
+    {#if data.start}<NewHere start={data.start} />{/if}
   </Opening>
 {/snippet}
 {#snippet above()}
@@ -162,7 +171,12 @@
 
 <Page
   {parts}
-  above={data.opening.length > 0 || data.closed.length > 0 || data.entrance ? above : undefined}
+  above={data.opening.length > 0 ||
+  data.islands.length > 0 ||
+  data.closed.length > 0 ||
+  data.entrance
+    ? above
+    : undefined}
   map={hasMap ? placeMap : undefined}
   isMapMain
   label="Map of {data.name}"

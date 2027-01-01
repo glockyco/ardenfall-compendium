@@ -21,6 +21,9 @@
       "light": 1.25
     }
   },
+  "gallery": {
+    "scene": { "from": "gallery/red-tree-in-lucentmere/scene", "part": [0.08, 0, 0.84, 0.86] }
+  },
   "guesses": {
     "scene": { "from": "guesses/s1x/scene", "part": [0, 0.08, 1, 0.72] }
   },

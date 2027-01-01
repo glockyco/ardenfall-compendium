@@ -121,7 +121,8 @@
               "skill": "alchemy",
               "minimum": 0
             },
-            "seconds": 60
+            "seconds": 60,
+            "isInRain": false
           }
         ],
         "applies": [
@@ -445,7 +446,8 @@
               "skill": "alchemy",
               "minimum": 0
             },
-            "seconds": 60
+            "seconds": 60,
+            "isInRain": false
           }
         ],
         "applies": [
@@ -769,7 +771,8 @@
               "skill": "alchemy",
               "minimum": 0
             },
-            "seconds": 60
+            "seconds": 60,
+            "isInRain": false
           }
         ],
         "applies": [
@@ -1093,7 +1096,8 @@
               "skill": "alchemy",
               "minimum": 0
             },
-            "seconds": 60
+            "seconds": 60,
+            "isInRain": false
           }
         ],
         "applies": [

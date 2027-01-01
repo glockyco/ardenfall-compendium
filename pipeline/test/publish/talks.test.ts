@@ -3,6 +3,7 @@ import type { Dialogue, Edge, Node } from "../../../contract/generated/snapshot.
 import type { QuestDocument } from "../../src/publish/document.ts";
 import { refusals } from "../../src/publish/refusals.ts";
 import { linesOf, talkOf } from "../../src/publish/talks.ts";
+import { Wording } from "../../src/publish/wording.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import { check, quest, snapshotOf } from "../snapshot/support.ts";
 import { action, part, person, publishedSite, reply, talk, village } from "./support.ts";
@@ -22,9 +23,9 @@ const to = (from: number, next: number, port: string | null = null): Edge => ({ 
 
 const cup = quest("cup", { name: "The Cup and the Mill" });
 const loaded = indexSnapshot(snapshotOf({ quests: [cup] }));
-const told = (dialogue: Dialogue) =>
+const told = (dialogue: Dialogue, wording = new Wording(new Map())) =>
   talkOf(
-    { loaded, questName: (one) => one?.name ?? null, itemLink: () => null },
+    { loaded, questName: (one) => one?.name ?? null, itemLink: () => null, wording },
     { name: "Ada", gender: "Female", group: null, level: 1 },
     dialogue,
   )!;
@@ -53,6 +54,77 @@ test("what someone says after a quest stays out, and the quest is named", () => 
   expect(later!.answers.map(({ ask }) => ask)).toEqual(["How is the cup?", "Why did you do it?"]);
   expect(later!.answers[0]?.when).toContain("complete the quest");
   expect(JSON.stringify(later!.answers[0])).toContain("You broke it.");
+});
+
+const IN = 'in the quest "The Cup and the Mill"';
+const did = (name: string, value = "True", negated = false) => check({ kind: "questVariable", name, value, negated, comparison: "EqualTo", questPart: part("cup") }); // prettier-ignore
+
+test("an answer that depends on a deed in a quest says which deed it is", () => {
+  const isOn = check({ kind: "questState", value: "started", questPart: part("cup") });
+  const wording = new Wording(
+    new Map(),
+    new Map([
+      [`Broke ${IN}`, "you have broken the cup"],
+      [`Sold ${IN}`, "you have sold the cup"],
+      [`Mended ${IN}`, "the cup is whole again"],
+      [`LitBefore or LitAfter ${IN}`, "you have lit the mill"],
+    ]),
+  );
+  const answers: [Node["condition"], string][] = [
+    [check({ kind: "any", checks: [did("Broke"), did("Sold")] }), "You are no friend."],
+    [check({ kind: "all", checks: [isOn, did("Mended"), did("Broke", "False")] }), "How kind."],
+    [check({ kind: "any", checks: [did("LitAfter"), did("LitBefore")] }), "Was that you?"],
+  ];
+  const nodes = answers.flatMap(([condition, line], at) => [
+    question(`Question ${at}`),
+    {
+      entry: false,
+      branches: [
+        { port: "yes", condition },
+        { port: "no", condition: null },
+      ],
+    },
+    says(line),
+    says(`Nothing ${at}.`),
+  ]);
+  const edges = answers.flatMap((_, at) => [
+    to(at * 4 + 1, at * 4 + 2, "out"),
+    to(at * 4 + 2, at * 4 + 3, "yes"),
+    to(at * 4 + 2, at * 4 + 4, "no"),
+  ]);
+  const [later] = told(talk("ada", nodes, edges), wording).quests;
+  expect(later!.answers.map(({ when }) => when)).toEqual([
+    "If you have broken the cup or sold the cup",
+    "While you're on the quest, if the cup is whole again",
+    "If you have lit the mill",
+  ]);
+  expect(wording.problems()).toEqual([]);
+});
+
+test("an answer that no deed can bring is left out", () => {
+  const dialogue = talk(
+    "ada",
+    [
+      question("How is the cup?"),
+      { entry: false, branches: [{ port: "a", condition: did("Broke") }, { port: "b", condition: did("Broke", "True", true) }, { port: "c", condition: null }] }, // prettier-ignore
+      says("You broke it."),
+      says("It stands on the shelf."),
+      says("Nobody ever hears this."),
+    ],
+    [to(1, 2, "out"), to(2, 3, "a"), to(2, 4, "b"), to(2, 5, "c")],
+  );
+  expect(JSON.stringify(told(dialogue))).toContain("You broke it.");
+  expect(JSON.stringify(told(dialogue))).not.toContain("Nobody ever hears this.");
+});
+
+test("a deed without words stops the publication, and so do words that no answer needs", () => {
+  const wording = new Wording(new Map(), new Map([[`Sold ${IN}`, "you have sold the cup"]]));
+  const dialogue = talk("ada", [question("How is the cup?", { condition: did("Broke") }), says("You broke it.")], [to(1, 2, "out")]); // prettier-ignore
+  told(dialogue, wording);
+  expect(wording.problems()).toEqual([
+    expect.stringContaining(`deed: Broke ${IN}`),
+    expect.stringContaining(`deed: Sold ${IN}`),
+  ]);
 });
 
 test("a question that an answer opens comes after it, and one that nothing opens is left out", () => {

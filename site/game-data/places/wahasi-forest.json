@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Region",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 10
+    },
+    "most": {
+      "from": 3,
+      "to": 6
+    }
+  },
   "opening": "The Wahasi Forest is northwest of Bisawa.",
   "whereabouts": "Region northwest of Bisawa",
   "about": [],
@@ -231,5 +241,7 @@
   "finds": [],
   "plants": [],
   "containers": [],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

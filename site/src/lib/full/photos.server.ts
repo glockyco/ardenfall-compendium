@@ -1,7 +1,7 @@
 import { lstatSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
-import { photosFolder } from "./documents.server.ts";
+import { gallery, photosFolder } from "./documents.server.ts";
 import { slots, type Clip, type Photo, type Photos, type Slot } from "./photos.ts";
 
 // The pictures lie beside the documents as `photos/<folder>/<address>/<slot>.png`, or as .jpg or .webp. A page
@@ -18,9 +18,13 @@ const folders = {
   kind: "kinds",
   menu: "menu",
   guess: "guesses",
+  gallery: "gallery",
 };
 export type PhotoKind = keyof typeof folders;
 
+/** The shape of a wallpaper for a tall phone, and the height below which it has too few pixels for one. */
+const PHONE = 9 / 19.5;
+const LEAST = 1600;
 const widths = [160, 320, 480, 640, 1120, 1920];
 /** A folder that isn't there has no pictures. One whose link leads nowhere has lost them, and reading it fails. */
 const under = (folder: string) =>
@@ -29,7 +33,13 @@ const under = (folder: string) =>
     : [];
 
 /** Each file of the site with its source, and the width of a picture. A clip has none. */
-export const photoFiles = new Map<string, { source: string; width?: number }>();
+export const photoFiles = new Map<string, PhotoFile>();
+interface PhotoFile {
+  source: string;
+  width?: number;
+  /** A file to keep, as every system reads it: all of the picture or an upright part of it, from so far left. */
+  keep?: { width: number; height: number; left: number };
+}
 const found = new Map<string, Photos>();
 const clips = new Map<string, Clip>();
 const veils = new Map<Photo, number>();
@@ -74,10 +84,11 @@ for (const folder of Object.values(folders))
         views.set(`${folder}/${address}/${slot}`, await read(source, `/photos/${folder}/${address}/${slot}`)); // prettier-ignore
         continue;
       }
-      if (!slots.includes(slot) || !/^(?:png|jpg|webp)$/.test(ending))
+      if (!slots.includes(slot) || !/^(?:png|jpg|webp|avif)$/.test(ending))
         throw new Error(`${source} fits no slot for a picture`);
       const photo = await read(source, `/photos/${folder}/${address}/${slot}`);
       own[slot] = photo;
+      if (folder === folders.gallery) keepable(address, source, photo);
       if (slot === "scene" && folder === folders.place)
         measured.push(skyOf(source).then((sky) => void (sky > 0 && (photo.sky = sky))));
       if (slot === "scene" && (folder === folders.creature || folder === folders.place))
@@ -169,6 +180,29 @@ async function skyOf(source: string): Promise<number> {
   let rows = 0;
   while (rows < height && isWhite(rows)) rows++;
   return Math.round((rows / height) * 100) / 100;
+}
+
+interface Wallpapers {
+  desktop: string;
+  /** Missing where the upright part would be too small. */
+  phone?: string;
+}
+/** Lets a reader take a picture of the gallery with them. */
+function keepable(address: string, source: string, { width, height }: Photo) {
+  const url = (name: string) => `/photos/gallery/${address}/${name}.jpg`;
+  photoFiles.set(url("desktop"), { source, keep: { width, height, left: 0 } });
+  const middle = gallery.find((one) => one.address === address)?.middle;
+  if (middle === undefined || height < LEAST) return;
+  const upright = Math.round(height * PHONE);
+  const left = Math.round(Math.min(width - upright, Math.max(0, middle * width - upright / 2)));
+  photoFiles.set(url("phone"), { source, keep: { width: upright, height, left } });
+}
+export function wallpapersOf(address: string): Wallpapers {
+  const phone = `/photos/gallery/${address}/phone.jpg`;
+  return {
+    desktop: `/photos/gallery/${address}/desktop.jpg`,
+    ...(photoFiles.has(phone) && { phone }),
+  };
 }
 
 /** What casting the spell looks like. */

@@ -1,7 +1,10 @@
 <script lang="ts">
   import { picture } from "#lib/pictures.ts";
+  import NewHere from "#lib/full/NewHere.svelte";
+  import type { StartLink } from "#lib/full/start.server.ts";
   import { siteName } from "#lib/site.ts";
 
+  const { start }: { start: StartLink | undefined } = $props();
   /** The harbor with the name of the site and its search. It leaves room for what follows in the first screen. */
   const wide = picture("harbor-wide");
   const tall = picture("harbor-tall");
@@ -31,13 +34,16 @@
       <h1>Ardenfall <span>Compendium</span></h1>
       <p>Fan-made wiki, guides, and map for the open-world RPG by Spellcast Studios</p>
     </div>
-    <!-- It opens the window of the search in the header, also before the scripts run. -->
-    <button type="button" class="search" command="show-modal" commandfor="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6" />
-      </svg>
-      Search for a quest, an item or a place
-    </button>
+    <div class="ways">
+      <!-- It opens the window of the search in the header, also before the scripts run. -->
+      <button type="button" class="search" command="show-modal" commandfor="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6" />
+        </svg>
+        Search for a quest, an item or a place
+      </button>
+      {#if start}<NewHere {start} />{/if}
+    </div>
   </div>
 </section>
 
@@ -77,18 +83,27 @@
   span {
     color: var(--paint-dawn);
   }
-  p {
+  h1 + p {
     /* It stands in one line in the middle of a wide window. */
     max-width: none;
     margin-top: var(--space-2);
     font: var(--font-lead);
     text-wrap: balance;
   }
-  .search {
+  /* Side by side they take no height from the picture, and the quests below begin in the first screen. */
+  .ways {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: var(--space-3);
     width: min(100%, 46rem);
+  }
+  .search {
+    display: flex;
+    flex: 1 0 min(100%, 28rem);
+    align-items: center;
+    gap: var(--space-3);
     min-height: 4rem;
     padding: 0 var(--space-4);
     border: 0;
@@ -133,9 +148,6 @@
     }
     h1 span {
       display: block;
-    }
-    p {
-      font: var(--font-lead);
     }
     .search {
       gap: var(--space-2);

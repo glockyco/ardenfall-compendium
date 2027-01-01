@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 3,
+      "to": 4
+    },
+    "most": {
+      "from": 3,
+      "to": 3
+    }
+  },
   "opening": "Sinang Hollow is north of Bisawa on the Suromi Southern Coast.",
   "whereabouts": "North of Bisawa, on the Suromi Southern Coast",
   "about": [
@@ -120,6 +130,47 @@
           "version": null
         }
       ]
+    },
+    {
+      "mark": null,
+      "text": "Next to the Vine of Chaos at the north end is a Small Gap, which needs Agility 8 or the Survivalist trait. A chest is about 10 m behind it.",
+      "links": [
+        {
+          "text": "Vine of Chaos",
+          "item": {
+            "name": "Vine of Chaos",
+            "address": "vine-of-chaos"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "A Heavy Board near the Bubbledew Cavern covers a chest, and you can move it with Strength 10.",
+      "links": [
+        {
+          "text": "Bubbledew Cavern",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
     }
   ],
   "region": {
@@ -211,6 +262,7 @@
         "name": "Gekki",
         "address": "gekki"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -241,6 +293,7 @@
         "name": "Hermit Yogek",
         "address": "hermit-yogek"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -277,6 +330,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 3, up to 7 damage"
       ]
@@ -315,6 +369,7 @@
         "name": "Coratiba",
         "address": "coratiba"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -345,6 +400,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -375,6 +431,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -405,6 +462,7 @@
         "name": "Kimashi",
         "address": "kimashi"
       },
+      "attacks": true,
       "forms": [
         "Level 4"
       ]
@@ -435,6 +493,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 65 health"
       ]
@@ -465,6 +524,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 78 health"
       ]
@@ -1657,5 +1717,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

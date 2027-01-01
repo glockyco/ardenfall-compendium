@@ -3,6 +3,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "region": {
     "kind": "place",
     "name": "Invented Fens",
@@ -26,10 +27,18 @@
   "finds": [],
   "plants": [],
   "containers": [],
-  "nothing": "No entries for this place.",
   "address": "sunken-gribble",
   "name": "Sunken Gribble",
   "opening": "Sunken Gribble lies northeast of Zorbleton in Invented Fens.",
   "whereabouts": "Northeast of Zorbleton, in Invented Fens",
-  "about": [{ "mark": null, "text": "Only the roof still sticks out of the mud.", "links": [] }]
+  "about": [
+    {
+      "mark": null,
+      "text": "Only the roof still sticks out of the mud.",
+      "links": []
+    }
+  ],
+  "vines": [],
+  "sparks": [],
+  "nothing": "No entries for this place."
 }

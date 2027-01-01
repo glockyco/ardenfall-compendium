@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 7,
+      "to": 10
+    },
+    "most": {
+      "from": 7,
+      "to": 7
+    }
+  },
   "opening": "The Yanaki Graveyard is northwest of Ishgana in the Plains of Gan.",
   "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
   "about": [
@@ -110,6 +120,7 @@
         "name": "Bone Charmer",
         "address": "bone-charmer"
       },
+      "attacks": false,
       "forms": [
         "Level 1, 187 health"
       ]
@@ -164,6 +175,7 @@
         "name": "Bone Charmer",
         "address": "bone-charmer"
       },
+      "attacks": true,
       "forms": [
         "Level 7, 156 health, up to 10 damage",
         "Level 7, 156 health, up to 9 damage",
@@ -213,6 +225,7 @@
         "name": "Hutsa",
         "address": "hutsa"
       },
+      "attacks": false,
       "forms": [
         "Level 7"
       ]
@@ -255,6 +268,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -295,6 +309,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 10, 60 health"
       ]
@@ -335,6 +350,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -365,6 +381,7 @@
         "name": "Tame Yanaki Baby",
         "address": "tame-yanaki-baby"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -412,6 +429,7 @@
         "name": "Gouging Itsaru",
         "address": "gouging-itsaru"
       },
+      "attacks": true,
       "forms": [
         "Level 7"
       ]
@@ -452,6 +470,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 7, without an effect, 102 health"
       ]
@@ -501,6 +520,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 7, Poisonous, 96 health"
       ]
@@ -541,6 +561,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 7, 65 health"
       ]
@@ -587,6 +608,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 7, 78 health"
       ]
@@ -634,6 +656,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 7, 65 health"
       ]
@@ -681,6 +704,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 7"
       ]
@@ -741,6 +765,7 @@
         "name": "Skyleech",
         "address": "skyleech"
       },
+      "attacks": true,
       "forms": [
         "Level 7"
       ]
@@ -1346,5 +1371,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

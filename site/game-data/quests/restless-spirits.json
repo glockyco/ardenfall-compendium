@@ -811,7 +811,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "Kill the Master of the Herd, Katsura Shuko-Yan and the 2 Yan Herders, then tell the Bone Charmers.",
+                    "text": "Kill the Master of the Herd, Katsura Shuko-Yan and the 2 Yan Herders, then tell the Bone Charmers. Talk to the Bone Charmer at the graveyard before you do that.",
                     "links": [
                       {
                         "text": "Katsura Shuko-Yan",
@@ -847,6 +847,37 @@
       }
     ],
     "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You killed the herders before you went to the graveyard",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [
+          "the-bone-charmers-go",
+          "the-bone-charmers-stay"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The quest fails.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
       {
         "id": null,
         "alt": null,

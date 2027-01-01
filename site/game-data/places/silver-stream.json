@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Silver Stream is in the northwest of Ishgana.",
   "whereabouts": "In the northwest of Ishgana",
   "about": [
@@ -216,5 +217,7 @@
     }
   ],
   "containers": [],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

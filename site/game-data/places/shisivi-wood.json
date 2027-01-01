@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Region",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 10
+    },
+    "most": {
+      "from": 9,
+      "to": 9
+    }
+  },
   "opening": "Shisivi Wood is northeast of Ishgana.",
   "whereabouts": "Region northeast of Ishgana",
   "about": [
@@ -75,5 +85,7 @@
   "finds": [],
   "plants": [],
   "containers": [],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

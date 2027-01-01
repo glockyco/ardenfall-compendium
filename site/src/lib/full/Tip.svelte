@@ -2,14 +2,23 @@
   import Icon from "./Icon.svelte";
   import { recall } from "./character/learned.svelte.ts";
   import type { TipData } from "./tips.ts";
+  import { wordsOf } from "./plainwords.ts";
   import { tipFor } from "./tiptext.ts";
   import { kept } from "./words.ts";
 
   /** The card beside a link. It holds no links, because nobody could reach them with the keyboard. */
-  const { data }: { data: TipData } = $props();
+  const {
+    data,
+    link,
+  }: {
+    data: TipData;
+    /** What the link says. Its card is its description, which doesn't say the same name again to a screen reader. */
+    link: string;
+  } = $props();
   // The numbers of a page without them still follow the character that the reader has set elsewhere.
   recall();
   const tip = $derived(tipFor(data));
+  const isSaid = $derived(wordsOf(link).join(" ").includes(wordsOf(tip.name).join(" ")));
 </script>
 
 {#if tip.scene}
@@ -26,7 +35,7 @@
   <div class="head">
     {#if tip.look}<Icon look={tip.look} size={36} />{/if}
     <div>
-      <p class="name">{tip.name}</p>
+      <p class="name" aria-hidden={isSaid}>{tip.name}</p>
       <p class="soft">{tip.kind}</p>
     </div>
   </div>

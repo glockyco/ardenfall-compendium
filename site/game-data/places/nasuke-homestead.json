@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 3,
+      "to": 3
+    },
+    "most": {
+      "from": 3,
+      "to": 3
+    }
+  },
   "opening": "The Nasuke Homestead is north of Akaga in Yakuvaru.",
   "whereabouts": "North of Akaga, in Yakuvaru",
   "about": [
@@ -361,6 +371,7 @@
         "name": "Buwanag",
         "address": "buwanag"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -391,6 +402,7 @@
         "name": "Kioko Nasuke",
         "address": "kioko-nasuke"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -421,6 +433,7 @@
         "name": "Shojiro Nasuke",
         "address": "shojiro-nasuke"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -471,6 +484,7 @@
         "name": "Eman qul Rasharut",
         "address": "eman-qul-rasharut"
       },
+      "attacks": false,
       "forms": [
         "Level 6"
       ]
@@ -501,6 +515,7 @@
         "name": "Magic Fence Kai-eja",
         "address": "magic-fence-kai-eja"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -531,6 +546,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": false,
       "forms": [
         "Level 1, without an effect, 125 health, up to 12 damage"
       ]
@@ -561,6 +577,7 @@
         "name": "Outlaw Guard Acantzi",
         "address": "outlaw-guard-acantzi"
       },
+      "attacks": false,
       "forms": [
         "Level 7"
       ]
@@ -591,6 +608,7 @@
         "name": "Outlaw Guard Yorish",
         "address": "outlaw-guard-yorish"
       },
+      "attacks": false,
       "forms": [
         "Level 7"
       ]
@@ -621,6 +639,7 @@
         "name": "Outlaw Scout",
         "address": "outlaw-scout"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -668,6 +687,7 @@
         "name": "Pilgrim",
         "address": "pilgrim"
       },
+      "attacks": false,
       "forms": [
         "Level 3"
       ]
@@ -715,6 +735,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 3, up to 12 damage",
         "Level 3, up to 16 damage"
@@ -780,6 +801,7 @@
         "name": "Sazziad Guard",
         "address": "sazziad-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 3, up to 16 damage"
       ]
@@ -844,6 +866,7 @@
         "name": "Sazziad Nobleman",
         "address": "sazziad-nobleman"
       },
+      "attacks": false,
       "forms": [
         "Level 3"
       ]
@@ -887,6 +910,7 @@
         "any": 0.1667
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -928,6 +952,7 @@
         "any": 0.1667
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -956,6 +981,7 @@
         "name": "Teika",
         "address": "teika"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1006,6 +1032,7 @@
         "name": "Teika",
         "address": "teika"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -1053,6 +1080,7 @@
         "name": "War Hand",
         "address": "war-hand"
       },
+      "attacks": false,
       "forms": [
         "Level 3"
       ]
@@ -1103,6 +1131,7 @@
         "name": "Itsaru",
         "address": "itsaru"
       },
+      "attacks": false,
       "forms": [
         "Level 3"
       ]
@@ -1169,6 +1198,7 @@
         "name": "Snapper",
         "address": "snapper"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1217,6 +1247,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 3"
       ]
@@ -1257,6 +1288,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 3, attacks with strikes, leaps and bursts"
       ]
@@ -1297,6 +1329,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 3, attacks with strikes, leaps and bursts"
       ]
@@ -1337,6 +1370,7 @@
         "name": "Coratiba",
         "address": "coratiba"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1382,6 +1416,7 @@
         "name": "Coratiba Planula",
         "address": "coratiba-planula"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1422,6 +1457,7 @@
         "name": "Duno",
         "address": "duno"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1462,6 +1498,7 @@
         "name": "Duno",
         "address": "duno"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1502,6 +1539,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1542,6 +1580,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1572,6 +1611,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1612,6 +1652,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1652,6 +1693,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1692,6 +1734,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1722,6 +1765,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 3, without an effect, 96 health"
       ]
@@ -1768,6 +1812,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1814,6 +1859,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1854,6 +1900,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1894,6 +1941,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 70 health"
       ]
@@ -1934,6 +1982,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 70 health"
       ]
@@ -1974,6 +2023,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 65 health"
       ]
@@ -2004,6 +2054,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 98 health"
       ]
@@ -2044,6 +2095,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 98 health"
       ]
@@ -2091,6 +2143,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 3"
       ]
@@ -4041,5 +4094,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

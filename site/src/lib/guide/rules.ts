@@ -1,6 +1,8 @@
 // The page "Game Mechanics". rules-sources.md beside this file names the evidence. Every number and
 // every name of a person or an item comes in through `RuleFacts`, so new documents change the page without a change here.
 import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
+import { REACHLESS, WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
+import { and, atPlace } from "../full/words.ts";
 import type { TopicText } from "./topics.ts";
 
 /** What the documents of single things say, beside the numbers of the rules. Lists of names are in words already. */
@@ -27,6 +29,10 @@ export interface RuleFacts extends RulesDocument {
   lock: { shown: number; real: number };
   /** The worst step of a reputation. */
   refusedAt: string;
+  /** Where a torch lies for sure, and how many. */
+  torches: { name: string; count: number; place: string };
+  /** What lets a player see in the dark, and the place whose chest has it. */
+  eyes: { name: string; place: string };
   /** How many times the damage an unnoticed attack does. */
   hidden: { melee: string; bow: string };
 }
@@ -113,6 +119,16 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     moving.fall.least + (meters - moving.fall.free) * moving.fall.eachMeter;
   const [strength, agility, endurance, intelligence, charisma, perception] = ["strength", "agility", "endurance", "intelligence", "charisma", "perception"].map(n.stat) as [string, string, string, string, string, string]; // prettier-ignore
   const [stealth, thievery, speech, alchemy, athletics] = ["stealth", "thievery", "speech", "alchemy", "athletics"].map(n.stat) as [string, string, string, string, string]; // prettier-ignore
+  const [dagger, katana, greatsword] = ["Dagger", "Katana", "Greatsword"].map((kind) => {
+    const weapon = n.weapons.find(({ name }) => name === kind);
+    if (!weapon) throw new Error(`the documents have no kind of weapon called ${kind}`);
+    return weapon.stamina.block;
+  }) as [number, number, number];
+  const greataxe = n.weapons.find(({ name }) => name === "Greataxe")!.stamina.block;
+  if (dagger !== katana || greatsword !== greataxe)
+    throw new Error("the page gives these kinds one cost of a block, and they differ");
+  const { heavyAttacks, sight, hearing, night } = n;
+  const shot = and(n.shots.map(({ name, stamina }, at) => `${stamina}${at === 0 ? " Stamina" : ""} with a ${name}`)); // prettier-ignore
   const known = n.brewing.known.map(({ item }) => item.name);
   return [
     {
@@ -183,7 +199,12 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "night",
           title: "Light at night",
-          text: "To hold a torch, put it on a quickslot and then use that quickslot. It never burns out, but you can't hold a weapon at the same time. Enemies see you better in the light.",
+          text: `It is dark outside from about ${night.from}:00 to ${night.to}:00. To hold a torch, put it on a quickslot and then use that quickslot. It lights the area within ${night.torch.metres} m of you and never burns out, but you can't hold a weapon at the same time. You can find ${n.torches.count} torches ${atPlace(n.torches.place)}.`,
+        },
+        {
+          id: "night-eye",
+          title: n.eyes.name,
+          text: `Wear the ${n.eyes.name} to see better in the dark without having to hold a torch. It is in a chest under water ${atPlace(n.eyes.place)}.`,
         },
         {
           id: "moon",
@@ -231,7 +252,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "enemy-levels",
           title: "Levels of enemies",
-          text: "Enemies don't level up with you. Their level depends on the place where they live.",
+          text: "Creatures and people don't get stronger when you gain a level. Their level depends on the place, so the same kind can be stronger somewhere else.",
         },
         {
           id: "replies",
@@ -250,7 +271,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "blocking",
           title: "Blocking and parrying",
-          text: `With a melee weapon, hold the right mouse button or, on a controller, LT to block ${100 - blocking.damage}% of the damage of a hit. If you start to block less than ${blocking.parrySeconds} seconds before the hit, you parry it. You then take no damage and stun the attacker for ${blocking.parryStuns} seconds. If the attacker is ${blocking.above} or more levels above you, only ${blocking.chance}% of your parries work.`,
+          text: `With a melee weapon, hold the right mouse button or, on a controller, LT to block ${100 - blocking.damage}% of the damage of a hit. If you start to block less than ${blocking.parrySeconds} seconds before the hit, you parry it. You then take no damage and stun the attacker for ${blocking.parryStuns} seconds. If the attacker is ${blocking.above} or more levels above you, only ${blocking.chance}% of your parries work. A hit that you block costs ${dagger} Stamina with a dagger or katana, ${blocking.club} with a club and ${greatsword} with a greatsword or greataxe. A parry costs none. You can't block with a bow, a stave or your bare hands.`,
         },
         {
           id: "dodging",
@@ -284,12 +305,32 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       title: "Weapon kinds",
       short: "Weapons",
       advice: "While you hold the button for a heavy attack, most weapons slow you down.",
-      lead: `Daggers and katanas follow ${agility}, greatswords and greataxes follow ${strength}, and everything that you shoot or throw follows ${perception}. Melee weapons only cause bleeding or a stun with a heavy attack.`,
+      lead: `Daggers and katanas follow ${agility}, greatswords, greataxes and clubs follow ${strength}, and everything that you shoot or throw follows ${perception}. Melee weapons only cause bleeding or a stun with a heavy attack.`,
       notes: [
+        {
+          id: "heavy-attacks",
+          title: "Heavy attacks",
+          text: `You dash about ${heavyAttacks.dash.dagger} m forward when you make a heavy attack with a dagger, and about ${heavyAttacks.dash.katana} m with a katana. The dash ends in front of the first person or creature in your way. A heavy attack with a greataxe also hits everyone within ${heavyAttacks.slam.metres} m of where the axe comes down. If the blade itself misses them, they take ${heavyAttacks.slam.share === 50 ? "half" : `${heavyAttacks.slam.share}% of`} the damage.`,
+        },
+        {
+          id: "attack-speed",
+          title: "Attack speed",
+          text: "Compare attack speed only between weapons of the same kind. At the same attack speed, an attack still takes longer with some kinds than with others. To compare weapons of different kinds, use the damage per second in the list of weapons. The times of the attacks are for a game that runs at 60 frames per second, and they differ a little at other frame rates.",
+        },
+        {
+          id: "clubs-miss",
+          title: "Clubs",
+          text: `In version ${REACHLESS.version}, quick attacks with a club almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the club. From up close, heavy attacks hit anyway.`,
+        },
+        {
+          id: "daggers-stun",
+          title: "Daggers",
+          text: `Most daggers deal extra damage to a stunned enemy, from about ${n.onStunned.from} points for a new character to about ${n.onStunned.to} with the highest ${n.stat("light_weapon")} and ${agility}. To stun an enemy, you can parry its attack.`,
+        },
         {
           id: "bows",
           title: "Bows",
-          text: `You need arrows, and their damage is added to that of the bow. Shortbows are faster to aim, and longbows deal more damage. An arrow in the head deals ${n.headshot} times the damage. Most bows do nothing beyond their range, which their pages show.`,
+          text: `You need arrows, and their damage is added to that of the bow. Shooting an arrow takes as long with a shortbow as with a longbow. An arrow in the head deals ${n.headshot} times the damage. Most bows do nothing beyond their range, which their pages show. A shot costs ${shot}.`,
         },
         {
           id: "throwing",
@@ -371,6 +412,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           text: `You can stay under water for ${many(moving.breath.seconds, "second")}, and ${many(moving.breath.eachEndurance, "second")} longer for each point in ${endurance}. After that, you lose ${moving.breath.damage} health per second. Your breath is full again as soon as you come up.`,
         },
         {
+          id: "whirlpools",
+          title: "Whirlpools",
+          text: `There are ${WHIRLPOOLS.at.length} whirlpools in the sea around Bisawa. A whirlpool takes ${WHIRLPOOLS.damage} health with each hit and throws you back. They only appear when you are within ${WHIRLPOOLS.within} m, so look at the map of the whirlpools before you swim.`,
+        },
+        {
           id: "weight",
           title: "Carry weight",
           text: `${strength} and your level decide how much you can carry. With more than that, you are Overburdened and move at ${n.overburdened}% of your speed.`,
@@ -385,9 +431,8 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "sneaking",
       title: "Sneaking",
-      advice:
-        "Crouch and come up from behind. Enemies can't see you there, but they can still hear your steps.",
-      lead: `They also notice you later in the dark and with more ${stealth}.`,
+      advice: "Crouch and approach enemies from behind, where they can't see you.",
+      lead: `They can still hear your steps, but more ${stealth} makes those quieter.`,
       notes: [
         {
           id: "unnoticed",
@@ -397,7 +442,12 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "noise",
           title: "Noise",
-          text: "Running is louder than walking, and you make no sound while you stand still. Enemies hear you much less through walls and rocks.",
+          text: `You make no sound while you stand still. The distances in the table are ${100 - hearing.inside}% shorter inside caves and houses. If there is a wall or rock between you and an enemy, it hears you from at most ${hearing.hidden === 50 ? "half the distance" : `${hearing.hidden}% of the distance`}. From ${stealth} ${hearing.silentFrom} on, nobody hears you while you crouch.`,
+        },
+        {
+          id: "sight",
+          title: "How far enemies see",
+          text: `Most enemies can see you from about ${sight.day} m away by day and about ${sight.night} m at night. They see ${sight.angle} degrees to each side, and ${sight.near.angle} degrees when you are within ${sight.near.metres} m. Crouching and ${stealth} shorten these distances by less than 1 m.`,
         },
       ],
     },
@@ -450,6 +500,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           id: "selling",
           title: "Selling",
           text: `Merchants can't pay you more Diyuul than they have. They have new money after ${many(n.merchants.money, "day")}.`,
+        },
+        {
+          id: "part-of-stack",
+          title: "Part of a stack",
+          text: 'To trade part of a stack, click it, choose the number with the slider and click "Transfer". You can also do this at a chest or when you drop items.',
         },
         {
           id: "stock",
@@ -567,6 +622,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           id: "quickslots",
           title: "Quickslots",
           text: "Hover over an item in your inventory and press a number to put it on that quickslot. With a controller, select the item and hold Y.",
+        },
+        {
+          id: "steam-deck",
+          title: "Steam Deck",
+          text: "Spellcast Studios plans to officially support the Steam Deck in Early Access. The Demo already runs on it, but some of the text is small.",
         },
       ],
     },

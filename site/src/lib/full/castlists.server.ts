@@ -80,8 +80,8 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
 }
 
 /**
- * The first thing that a player gets from someone, by the address of their page. On the page of a place, someone who
- * shares a name with others starts only the quests that start there.
+ * The first thing that a player gets from someone, by the address of their page. On the page of a place, they start only
+ * the quests that start there. Someone who waits there later in a quest only appears in it.
  */
 export function lineFor(href: string, place?: PlaceDocument): string | undefined {
   const { purpose, line } = firstFor(href, place) ?? {};
@@ -89,13 +89,17 @@ export function lineFor(href: string, place?: PlaceDocument): string | undefined
   if (purpose === "quests") return `Starts "${line}"`;
   return purpose === "part" ? `Appears in "${line}"` : line;
 }
+const isGiven = (name: string, { quests }: PlaceDocument) =>
+  quests.some(({ quest }) => quest === name);
 function firstFor(href: string, place?: PlaceDocument) {
   const person = people.get(href.replace("/people/", ""));
   const [purpose] = person ? purposesOf(person) : [];
   if (!person || !purpose || purpose === "other") return undefined;
   const line = lineOf(person, purpose);
-  const isHere = place === undefined || countOf(person) === 1 || place.quests.some(({ quest }) => quest === line); // prettier-ignore
-  return purpose === "quests" && !isHere ? undefined : { person, purpose, line };
+  if (purpose !== "quests" || place === undefined || isGiven(line, place)) return { person, purpose, line }; // prettier-ignore
+  if (countOf(person) > 1) return undefined;
+  const isElsewhere = [...placeDocuments.values()].some((other) => other.type !== "Region" && isGiven(line, other)); // prettier-ignore
+  return { person, purpose: isElsewhere ? ("part" as const) : purpose, line };
 }
 
 /** Whether the first thing that a player gets from someone is their goods. */

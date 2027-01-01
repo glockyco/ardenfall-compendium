@@ -37,9 +37,13 @@ const words: Readonly<Record<string, string>> = {
   stamina: "stamina tired empty refill",
   weapons:
     "weapon type types crit critical sword knife spear mace hammer dagger katana greatsword greataxe",
+  "heavy-attacks": "dash lunge slam area aoe sweep charged power attack",
+  "daggers-stun": "dagger stun stunned",
   bows: "bow aim arrow arrows ammo archery headshot longbow shortbow range",
   throwing: "throw star knife headshot",
   armor: "armour defense defence threshold reduction protection rating shield",
+  "clubs-miss": "club mace miss misses hit bug broken",
+  "attack-speed": "fast faster dps damage per second swing rate percent",
   "armor-kinds": "light heavy mage speed slow",
   durability:
     "repair broken break breaks wear worn fix blacksmith smith repairing degrade maintenance",
@@ -48,13 +52,15 @@ const words: Readonly<Record<string, string>> = {
   mana: "mana refill regen regenerate regeneration restore",
   effects: "status effect effects debuff debuffs buff buffs icon icons condition",
   moving: "move movement run sprint walk speed jump swim swimming climb",
-  falling: "fall damage height drop levitation fly flying flight",
+  falling: "fall height drop levitation fly flying flight",
   breath: "drown drowning underwater water oxygen air dive diving swim",
+  whirlpools: "whirlpool vortex swirl maelstrom sea ocean water swim",
   weight: "encumbered overweight carry capacity inventory heavy limit",
   storage: "storage stash bank chest home container store",
   sneaking: "sneak stealth crouch hide hidden detected detection noticed",
   unnoticed: "backstab assassinate surprise stealth sneak attack multiplier",
   noise: "footsteps sound loud hear hearing muffle",
+  sight: "see seen vision view distance detected light dark torch",
   lockpicking: "lock locked lockpick lockpicks pick door chest key open unlock chance",
   "owned-locks": "key",
   bounty:
@@ -64,6 +70,7 @@ const words: Readonly<Record<string, string>> = {
   "crime-reputation": "faction standing",
   money:
     "money rich earn make trade trading price prices buy sell selling merchant merchants gold coin coins haggle vendor shop",
+  "part-of-stack": "split stack half some amount number quantity slider",
   selling: "sell merchant gold broke no",
   stock: "restock stock inventory refresh goods",
   brewing:
@@ -79,11 +86,12 @@ const words: Readonly<Record<string, string>> = {
   travel: "fast travel boat ferry ride mount horse carriage transport map caravan stranger",
   "mark-recall": "teleport teleportation fast travel portal",
   controls:
-    "control keybind keybinds key keys binding bindings keyboard mouse controller gamepad button xbox steam deck",
+    "control keybind keybinds key keys binding bindings keyboard mouse controller gamepad button xbox",
   "third-person": "camera view",
   "map-markers": "marker markers mark pin waypoint note",
   "field-of-view": "fov brightness bright gamma dark settings options",
   quickslots: "quickslot quick slot hotbar hotkey assign equip",
+  "steam-deck": "steamdeck handheld portable linux proton controller small text",
   overburdened: "slow heavy encumbered",
   exhausted: "slow tired",
   dirty: "dirt clean wash soap",

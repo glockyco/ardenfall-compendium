@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Region",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 9
+    },
+    "most": {
+      "from": 5,
+      "to": 7
+    }
+  },
   "opening": "The Arawasi Crags are southeast of Ishgana.",
   "whereabouts": "Region southeast of Ishgana",
   "about": [
@@ -115,5 +125,7 @@
   "finds": [],
   "plants": [],
   "containers": [],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

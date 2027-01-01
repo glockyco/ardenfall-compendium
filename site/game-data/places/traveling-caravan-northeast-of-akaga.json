@@ -5,6 +5,7 @@
   "addition": "northeast of Akaga",
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Traveling Caravan is in the northeast of Akaga.",
   "whereabouts": "In the northeast of Akaga",
   "about": [
@@ -239,6 +240,7 @@
         "name": "Kijuro Tetsune",
         "address": "kijuro-tetsune"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -271,6 +273,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 3"
       ]
@@ -338,5 +341,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

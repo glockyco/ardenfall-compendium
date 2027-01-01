@@ -3,6 +3,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 4,
+      "to": 9
+    },
+    "most": {
+      "from": 4,
+      "to": 9
+    }
+  },
   "region": {
     "kind": "place",
     "name": "Invented Fens",
@@ -252,7 +262,8 @@
           },
           "during": null
         }
-      ]
+      ],
+      "attacks": true
     },
     {
       "name": "Snorfblatt",
@@ -280,7 +291,8 @@
           "z": 17
         }
       ],
-      "conditions": []
+      "conditions": [],
+      "attacks": true
     },
     {
       "name": "Snorfblatt",
@@ -320,7 +332,8 @@
           "z": 19
         }
       ],
-      "conditions": []
+      "conditions": [],
+      "attacks": true
     }
   ],
   "quests": [],
@@ -556,7 +569,6 @@
       "conditions": []
     }
   ],
-  "nothing": null,
   "address": "zorbleton-cellar",
   "name": "Zorbleton Cellar",
   "opening": "The entrance is in Zorbleton. It is locked and opens with Gloamgate Key or a lockpick (Easy).",
@@ -570,7 +582,11 @@
           "text": "Old Wimble",
           "item": null,
           "place": null,
-          "cast": { "kind": "person", "name": "Old Wimble", "address": "old-wimble" },
+          "cast": {
+            "kind": "person",
+            "name": "Old Wimble",
+            "address": "old-wimble"
+          },
           "spell": null,
           "quest": null,
           "achievement": null,
@@ -579,5 +595,21 @@
         }
       ]
     }
-  ]
+  ],
+  "vines": [
+    {
+      "name": "Vines",
+      "text": "They block the way. Cut them with a weapon for 15 XP.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 4,
+          "y": 20,
+          "z": 4
+        }
+      ]
+    }
+  ],
+  "sparks": [],
+  "nothing": null
 }

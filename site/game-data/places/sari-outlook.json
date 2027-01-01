@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "Sari Outlook is in the southwest of Akaga.",
   "whereabouts": "In the southwest of Akaga",
   "about": [
@@ -109,5 +110,7 @@
   "finds": [],
   "plants": [],
   "containers": [],
+  "vines": [],
+  "sparks": [],
   "nothing": "No entries for this place."
 }

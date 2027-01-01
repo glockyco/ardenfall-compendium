@@ -11,14 +11,20 @@ export const entries = () =>
   [
     // Some results show an icon of the game, which is no photo.
     ...searchIndex().icons.flatMap((icon) => typeof icon !== "string" && photoFiles.has(icon.src) ? [icon.src] : []), // prettier-ignore
-    ...[...photoFiles].flatMap(([url, { width }]) =>
-      width === undefined || url.startsWith("/photos/guesses/") ? [url] : [],
+    ...[...photoFiles].flatMap(([url, { width, keep }]) =>
+      (width === undefined && !keep) || url.startsWith("/photos/guesses/") ? [url] : [],
     ),
   ].map((url) => ({ file: url.replace("/photos/", "") }));
 
 export async function GET({ params: { file } }: { params: { file: string } }) {
   const known = photoFiles.get(`/photos/${file}`);
   if (!known) throw new Error(`there is no picture ${file}`);
+  if (known.keep) {
+    const { width, height, left } = known.keep;
+    const part = sharp(known.source).extract({ left, top: 0, width, height });
+    const data = await part.jpeg({ quality: 85, mozjpeg: true }).toBuffer();
+    return new Response(new Uint8Array(data), { headers: { "Content-Type": "image/jpeg" } });
+  }
   if (known.width === undefined)
     return new Response(new Uint8Array(await readFile(known.source)), {
       headers: { "Content-Type": `video/${file.split(".").at(-1)}` },

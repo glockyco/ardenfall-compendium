@@ -111,6 +111,23 @@ test("a weapon and a piece of armor have the number of a character without the s
   }
 });
 
+test("the list of weapons goes by the damage in the same time, so a quick weapon can beat a strong one", () => {
+  const list = built.get("/items/kinds/weapons")!;
+  const equal = items
+    .filter(({ obtainable, versions }) => obtainable && versions.length === 1)
+    .flatMap(({ address, versions: [version] }) => {
+      const { damage, attackSeconds, scale } = version!.facts;
+      return damage && attackSeconds && scale?.skill === "light_weapon" && scale.minimum === 0
+        ? [{ address, damage, rate: damage / attackSeconds }]
+        : [];
+    });
+  const names = (by: "damage" | "rate") =>
+    equal.toSorted((a, b) => b[by] - a[by]).map(({ address }) => address);
+  expect(names("rate")).not.toEqual(names("damage"));
+  const at = (address: string) => list.lastIndexOf(`href="/items/${address}"`);
+  expect(names("rate").toSorted((a, b) => at(a) - at(b))).toEqual(names("rate"));
+});
+
 test("a recipe says how many of each ingredient it takes", () => {
   const recipes = items.flatMap(
     ({ address, versions }) =>
@@ -490,6 +507,24 @@ test("a place says what someone wrote about it, also where a list names its entr
   }
 });
 
+test("someone who comes in the middle of a quest isn't said to come after it", () => {
+  const place = saidIn(built.get("/places/zorbleton")!);
+  expect(place).toContain('Only once you have started "The Missing Teapot"');
+  expect(place).toContain('Only after "The Missing Teapot"');
+});
+test("the name of a floating island leads to how a player gets up, or to that nobody knows it", () => {
+  const island = "/places/floating-islands";
+  const [named, page] = [built.get("/creatures/snorfblatt")!, built.get(island)!];
+  const ids = [...named.matchAll(/href="\/places\/floating-islands#([^"]+)"/g)].map(
+    ([, id]) => id!,
+  );
+  const [south, east] = ["south", "east"].map((side) => ids.find((id) => id.startsWith(side))!);
+  expect(saidIn(partOf(page, south!))).toContain("Whistle three times");
+  const others = saidIn(partOf(page, "others"));
+  expect(others).toContain("We don't know yet how to get up");
+  expect(partOf(page, "others")).toContain(`id="${east}"`);
+  expect(others).not.toContain("Whistle three times");
+});
 test("a place that nobody gets to is found by its name, and the search and the pages say so", async () => {
   const closed = await single<ClosedPlaceDocument[]>("closed");
   const { entries } = await search();

@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 8,
+      "to": 9
+    },
+    "most": {
+      "from": 8,
+      "to": 9
+    }
+  },
   "opening": "The Falanas-Maro Settlement is northeast of Ishgana in the Plains of Gan.",
   "whereabouts": "Northeast of Ishgana, in the Plains of Gan",
   "about": [],
@@ -78,6 +88,7 @@
         "name": "Bone Charmer",
         "address": "bone-charmer"
       },
+      "attacks": false,
       "forms": [
         "Level 9, 187 health, up to 9 damage",
         "Level 9, 203 health, up to 10 damage"
@@ -139,6 +150,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 156 health, up to 10 damage",
         "Level 9, 156 health, up to 11 damage"
@@ -188,6 +200,7 @@
         "name": "Bunayu",
         "address": "bunayu"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 203 health"
       ]
@@ -228,6 +241,7 @@
         "name": "Dusk Arohari",
         "address": "dusk-arohari"
       },
+      "attacks": true,
       "forms": [
         "Level 9"
       ]
@@ -274,6 +288,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 65 health",
         "Level 9"
@@ -321,6 +336,7 @@
         "name": "Tanayu",
         "address": "tanayu"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 150 health"
       ]
@@ -704,5 +720,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

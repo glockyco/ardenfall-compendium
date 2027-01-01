@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 8,
+      "to": 8
+    },
+    "most": {
+      "from": 8,
+      "to": 8
+    }
+  },
   "opening": "The Merchant Camp is north of Ishgana in the Plains of Gan.",
   "whereabouts": "North of Ishgana, in the Plains of Gan",
   "about": [
@@ -138,6 +148,7 @@
         "name": "Sadegh qul Abaza",
         "address": "sadegh-qul-abaza"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -164,6 +175,7 @@
         "kind": "certain"
       },
       "page": null,
+      "attacks": false,
       "forms": []
     },
     {
@@ -192,6 +204,7 @@
         "name": "Tai Abaza",
         "address": "tai-abaza"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -246,6 +259,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 125 health, up to 7 damage",
         "Level 8, 156 health, up to 10 damage",
@@ -299,6 +313,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 150 health"
       ]
@@ -339,6 +354,7 @@
         "name": "Bunayu",
         "address": "bunayu"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 172 health"
       ]
@@ -379,6 +395,7 @@
         "name": "Bunayu",
         "address": "bunayu"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 203 health"
       ]
@@ -419,6 +436,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 8, Poisonous, 102 health",
         "Level 8, Swift, 102 health"
@@ -466,6 +484,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 65 health"
       ]
@@ -515,6 +534,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 130 health"
       ]
@@ -551,6 +571,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 8"
       ]
@@ -591,6 +612,7 @@
         "name": "Tanayu",
         "address": "tanayu"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 150 health"
       ]
@@ -895,5 +917,7 @@
       ]
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

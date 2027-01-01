@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 3,
+      "to": 3
+    },
+    "most": {
+      "from": 3,
+      "to": 3
+    }
+  },
   "opening": "The entrance is northwest of the Nasuke Homestead.",
   "whereabouts": "Entrance northwest of the Nasuke Homestead",
   "about": [
@@ -67,6 +77,59 @@
       "mark": null,
       "text": "Between the eggs in their nests you find Diyuul, lockpicks and rings that the birds have collected.",
       "links": []
+    },
+    {
+      "mark": null,
+      "text": "The Loose Ground in one of the passages gives way under you.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "To cross it, carry less than 101 weight, cast Fling or Levitation, drink a Potion of Levitation or have the Brute trait.",
+      "links": [
+        {
+          "text": "Fling",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": {
+            "name": "Fling",
+            "address": "fling"
+          },
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Levitation",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": {
+            "name": "Levitation",
+            "address": "levitation"
+          },
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Potion of Levitation",
+          "item": {
+            "name": "Potion of Levitation",
+            "address": "potion-of-levitation"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
     }
   ],
   "region": {
@@ -138,6 +201,7 @@
         "name": "Elder Itsaru",
         "address": "elder-itsaru"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -168,6 +232,7 @@
         "name": "Gouging Itsaru",
         "address": "gouging-itsaru"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 78 health"
       ]
@@ -198,6 +263,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 3, without an effect, 60 health"
       ]
@@ -407,5 +473,44 @@
       ]
     }
   ],
+  "vines": [
+    {
+      "name": "Vines",
+      "text": "They block the way. Cut them with a weapon for 20 XP.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2733.3,
+          "y": 76,
+          "z": 3983.2
+        }
+      ]
+    },
+    {
+      "name": "Vines weak to Fire",
+      "text": "They block the way. You can only break them with Fire, such as a Fireball.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2746.4,
+          "y": 74.8,
+          "z": 3959.9
+        }
+      ]
+    },
+    {
+      "name": "Vines weak to Frost",
+      "text": "They block the way. You can only break them with Frost, such as an Ice Spike.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2723.4,
+          "y": 74.6,
+          "z": 3938.3
+        }
+      ]
+    }
+  ],
+  "sparks": [],
   "nothing": null
 }

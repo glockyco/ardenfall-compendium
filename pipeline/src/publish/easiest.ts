@@ -19,7 +19,7 @@ import { isSeveralThings, pluralOf } from "./plural.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
 import { atPlace, isFloating } from "./at-place.ts";
-import { theOwn } from "./roles.ts";
+import { isRole, theOwn } from "./roles.ts";
 import { capitalized, listed, uncapitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
@@ -53,6 +53,8 @@ const WAITING: ReadonlySet<ConditionKind> = new Set([
  * 7. one that needs nothing first, such as a key, a quest or an hour
  * 8. a free one before a bought one, and that before a recipe, which needs ingredients
  * 9. the one nearest to where a new character starts
+ *
+ * One thing stands outside of this order, see `isFreeToTake`.
  */
 function effortOf(
   { kind, chance, conditions, price, place, spots }: Source,
@@ -89,10 +91,26 @@ function compare(a: readonly number[], b: readonly number[]): number {
   return 0;
 }
 
+/** Whether a player first has to find the recipe. */
+const isToLearn = ({ conditions }: Source): boolean =>
+  conditions.some((one) => one.kind === "learn" && one.how !== null);
+/**
+ * Whether it surely lies there for everyone, if only on an island in the sky. It comes before a recipe that a player has
+ * to find, although the recipe comes before a theft, and a theft on the ground before the island.
+ */
+const isFreeToTake = ({ kind, chance, conditions, price }: Source): boolean =>
+  (kind === "container" || kind === "lying" || kind === "body") &&
+  chance.kind === "certain" &&
+  price === null &&
+  !conditions.some(
+    (one) =>
+      WAITING.has(one.kind) || one.kind === "theft" || one.kind === "itself" || isBreakIn(one),
+  );
+
 /** All of some sources by the rule above, so that the first one is the easiest wherever only one is shown. */
 export function byEffort(sources: readonly Source[], world: World): Source[] {
   const nameOf = ({ place, from }: Source) => `${place?.name ?? ""} ${from ?? ""}`;
-  return sources
+  const sorted = sources
     .map((source) => ({ source, effort: effortOf(source, world) }))
     .sort(
       (a, b) =>
@@ -101,14 +119,17 @@ export function byEffort(sources: readonly Source[], world: World): Source[] {
         nameOf(a.source).localeCompare(nameOf(b.source), "en"),
     )
     .map(({ source }) => source);
+  const free = sorted[0] && isToLearn(sorted[0]) ? sorted.find(isFreeToTake) : undefined;
+  return free ? [free, ...sorted.filter((source) => source !== free)] : sorted;
 }
 
 /** The easiest of some sources, by the rule above. */
 export function easiestSource(sources: readonly Source[], world: World): Source | null {
   const [first, ...others] = sources.map((source) => ({ source, effort: effortOf(source, world) }));
   if (first === undefined) return null;
-  return others.reduce((best, one) => (compare(one.effort, best.effort) < 0 ? one : best), first)
-    .source;
+  const easier = (best: typeof first, one: typeof first) => (compare(one.effort, best.effort) < 0 ? one : best); // prettier-ignore
+  const { source } = others.reduce(easier, first);
+  return isToLearn(source) ? (byEffort(sources, world)[0] ?? source) : source;
 }
 
 /** What a first sentence is made from. */
@@ -401,7 +422,10 @@ function onBody(
   const { count, from } = source;
   const odds = oddsOf(source.chance);
   const whose = from === null ? null : whoseBody(from);
-  const one = whose === null ? noun(from ?? "body").name : `body of ${called ?? whose}`;
+  const one =
+    whose === null
+      ? noun(from ?? "body").name
+      : `body of ${called ?? (isRole(whose) ? withArticle(whose) : whose)}`;
   const many =
     whose === null ? `${count} ${pluralOf(one)}` : `bodies of ${count} ${pluralOf(whose)}`;
   if (odds !== null) {

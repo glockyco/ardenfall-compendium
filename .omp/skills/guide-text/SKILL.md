@@ -47,6 +47,14 @@ People in this game contradict each other on purpose. Before you state something
 - Open the picture of the place before you describe how it looks, and compare the direction of a thing with the spots in the export.
 - What only the Demo or nobody has shown goes into `TASKS.md` with its spot and the question, so that the next session in the game answers it.
 
+## Write about the first hour
+
+`start/first-hour.md` leads a new player from the beach to Bisawa, in the form of a walkthrough without endings. The places that its introduction names link to it. It names what is worth taking and where, and leaves the quests to their own walkthroughs.
+
+## Write about the floating islands
+
+`islands/floating-islands.md` says how to get up to the islands in the sky. Its first paragraph opens the page, and the others stand below "The way down". Each step has the name of one island, such as "Floating island south of Westford", and `at:` the spot where the way begins. Add a step only once somebody has taken that way in the full game, because the page lists every other island below "We don't know yet how to get up to these islands."
+
 ## Sort the words and the enchantments
 
 The game puts neither into groups, so `words/list.md` and `enchantments/list.md` in the guides of the full game do. A point with others below it is the heading of a group, and `<!-- id: loud -->` gives it an address of its own. The publication stops when the game has a word or an enchantment that stands in no group, or the list one that the game lost.
@@ -70,6 +78,8 @@ Each file in `lore` asks one question that several people or books of the game a
 ## Word the steps of quests elsewhere
 
 Merchants, people and things come once a player has done something in a quest. Pages say what has happened in the world, such as "once you have repaired the Beacon", because nobody remembers the names in the journal. `moments/list.md` has these words. A point's bold text is what a player says, in a form that fits behind "once", and each `<!-- moment: ... -->` is a clause of the journal for which it stands. The pages add the name of the quest. The publication stops for a clause without words and for one that no page needs anymore. Name no ending and nobody whom the quest hides.
+
+People also answer by what a player has done in a quest. The game keeps that under a name such as `FreedGoose`, and `<!-- deed: FreedGoose in the quest "Lost Goose" -->` gives it the words of a point, in a form that fits behind "if" too. These answers wait below "During and after quests", so the words may name what an ending brings. Two names that a reader can't tell apart get one point with both, as in `LitBefore or LitAfter`. Follow the name to the step that sets it before you word it. The publication stops for a deed without words as well.
 
 ## Write about an achievement
 

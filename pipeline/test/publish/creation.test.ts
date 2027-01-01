@@ -7,9 +7,11 @@ import type { GameRules } from "../../src/rules/game.ts";
 import { character, check, item, itemRef, quest } from "../snapshot/support.ts";
 import {
   action,
+  applied,
   at,
   cell,
   COIN,
+  effect,
   person,
   placed,
   PLAYER,
@@ -137,6 +139,27 @@ describe("what the points of an attribute or a skill open", () => {
     const own = speakers.map((speaker, index) => ({ ...well, id: `well ${index}`, speakers: [speaker] })); // prettier-ignore
     expect(openingsOf({ dialogues: own })).toMatchObject([
       { points: 10, rewards: [{ kind: "object", places: [{ name: "Westford" }, { name: "Old Hut" }] }] }, // prettier-ignore
+    ]);
+  });
+
+  test("the same XP from two things without a name are no two ways to one of them", () => {
+    const hides = (id: string, skill: string, position: ReturnType<typeof at>) =>
+      talk(
+        id,
+        [
+          { replies: [reply("touch", { check: asks(skill, 5) }), reply("leave")] },
+          { actions: [action("giveExperience", { who: PLAYER, amount: 50 })] },
+        ],
+        [edge(1, 2, "touch")],
+        { speakers: [{ objectId: id, objectName: null, position, presentAtStart: true }] },
+      );
+    const openings = openingsOf({
+      dialogues: [hides("rock", "marksman", at()), hides("body", "intelligence", at(0, 0, "hut"))],
+      cells: [cell("field", "outside", null), cell("hut", "inside", "Old Hut")],
+    });
+    expect(openings).toMatchObject([
+      { stat: "intelligence", rewards: [{ places: [{ name: "Old Hut" }], instead: [] }] },
+      { stat: "marksman", rewards: [{ places: [{ name: "Westford" }], instead: [] }] },
     ]);
   });
 
@@ -407,4 +430,56 @@ test("a requirement names a race as the character creation does, with the name t
   expect(openings).toMatchObject([
     { rewards: [{ instead: [{ text: expect.stringContaining("Reed Elf (Marsh Elf)") }] }] },
   ]);
+});
+
+describe("what a reply adds for good", () => {
+  const change = (gameId: string, perLevel: number) => ({
+    stat: { kind: "stat" as const, id: `stat ${gameId}` },
+    isFactor: false,
+    amount: { slot: 0, base: 0, perLevel, rounded: false },
+  });
+  const drinking = (lifetime: number, ...changes: ReturnType<typeof change>[]) => {
+    const check = { ...asks("marksman", 0), value: "Medium" };
+    const well = talk(
+      "well",
+      [
+        { replies: [reply("drink", { text: "[Drink]", check }), reply("leave")] },
+        {
+          actions: [
+            action("applyEffect", { who: PLAYER, effect: applied("brew", 2, lifetime) as never }),
+          ],
+        },
+      ],
+      [edge(1, 2, "drink")],
+      {
+        speakers: [at(), at(0, 0, "hut")].map((position, index) => ({ objectId: `well ${index}`, objectName: "Dry Well", position, presentAtStart: true })), // prettier-ignore
+      },
+    );
+    const cells = [cell("field", "outside", null), { ...cell("hut", "inside", "Old Hut"), level: 20 }]; // prettier-ignore
+    const effects = [{ ...effect("brew"), statChanges: changes }];
+    return publishCreation(publishedSite({ items: [COIN], dialogues: [well], cells, effects }))
+      .lasting;
+  };
+
+  test("says where the thing stands, what it asks for there and what it takes", () => {
+    expect(drinking(-1, change("intelligence", 3), change("marksman", -1))).toEqual([
+      {
+        stat: "intelligence",
+        points: 6,
+        quest: null,
+        from: "Dry Well",
+        reply: "[Drink]",
+        places: [
+          { place: expect.objectContaining({ name: "Westford" }), needs: { stat: "marksman", points: 10 } }, // prettier-ignore
+          { place: expect.objectContaining({ name: "Old Hut" }), needs: { stat: "marksman", points: 60 } }, // prettier-ignore
+        ],
+        also: "You also lose 2 Aim.",
+      },
+    ]);
+  });
+
+  test("leaves out what ends, and what takes as much as it gives", () => {
+    expect(drinking(20, change("intelligence", 3))).toEqual([]);
+    expect(drinking(-1, change("intelligence", 1), change("marksman", -1))).toEqual([]);
+  });
 });

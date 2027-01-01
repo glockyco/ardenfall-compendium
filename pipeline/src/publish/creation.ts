@@ -1,5 +1,6 @@
 import type { CreationDocument, Reward } from "./document.ts";
 import { ORDER, rewardsOf } from "./rewards.ts";
+import { lastingIn } from "./lasting.ts";
 import { risesOf, turnsOf } from "../rules/levels.ts";
 import { otherNamesOf } from "./races.ts";
 import type { Published } from "./site.ts";
@@ -61,6 +62,7 @@ export function publishCreation(site: Published): CreationDocument {
       most: isAttribute ? null : risesOf(snapshot.balance),
     })),
     openings: rewards.openings,
+    lasting: lastingIn(site.items.context),
   };
 }
 const ended = (said: string) => (/[.!?]$/.test(said) ? said : `${said}.`);

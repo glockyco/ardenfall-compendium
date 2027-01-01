@@ -97,6 +97,10 @@ export interface Facts {
    * the bow before skill and attribute count. Null for everything but bows.
    */
   readonly shot: { readonly arrow: Link; readonly damage: number } | null;
+  /** The seconds that a quick attack or a shot takes for someone who attacks without a pause and hits. */
+  readonly attackSeconds: number | null;
+  /** Whether a fault of the game makes its quick attacks miss almost always. */
+  readonly hardlyHits: boolean;
   readonly heavyAttackDamage: number | null;
   /** How the damage or the physical armor follows the character. The numbers beside it are those of the tooltip. */
   readonly scale: Scale | null;
@@ -166,6 +170,8 @@ export interface Bonus {
   readonly scale: Scale | null;
   /** Null for what lasts as long as one wears it, and for a time that only the text says. */
   readonly seconds: number | null;
+  /** Whether it only works while it rains. */
+  readonly isInRain: boolean;
 }
 
 export interface Applied {
@@ -454,6 +460,27 @@ export interface PlacesDocument {
   }[];
 }
 
+/** A picture of the gallery. */
+export interface GalleryDocument {
+  readonly address: string;
+  /** What it shows, in the words of the person who chose it. */
+  readonly title: string;
+  /** The address of the region in which it was taken. */
+  readonly region: string;
+  /** What it is mostly about. A cave is an interior. */
+  readonly kind: "places" | "interiors" | "creatures" | "people";
+  /** The pages of what it shows, such as `people/mirk`. The first one matters most. */
+  readonly shows: readonly string[];
+  /** The time in the game, from 0 to 24. */
+  readonly hour: number;
+  /** Where the camera stood, and where it looked in degrees from north through east. Null in an interior. */
+  readonly camera: { readonly x: number; readonly y: number; readonly heading: number } | null;
+  /** Where an upright cut has its middle, from 0 at the left to 1. */
+  readonly middle: number;
+  /** The one at the top of the page. */
+  readonly isOpening: boolean;
+}
+
 /** A picture of the guessing game and where it was taken. */
 export interface GuessDocument {
   /** Letters that don't tell the place, because the address of the picture shows while a player guesses. */
@@ -535,6 +562,11 @@ export interface PlaceDocument {
   readonly type: "Region" | "Settlement" | "Place" | "Interior" | null;
   /** An interior where someone fights a player. Others, such as a cellar, are only interiors. */
   readonly isDungeon: boolean;
+  /**
+   * The levels of those who attack a player there on sight, in a region with those at its places. It leaves out who
+   * comes only with a quest or stands on a floating island. `most` holds most of them. Null where nobody attacks.
+   */
+  readonly enemies: { readonly all: Range; readonly most: Range } | null;
   /** The first sentence of the page: where it is, by its region and the nearest town. */
   readonly opening: string | null;
   /** The same as a line below the title, such as `North of Westford, in the Old Fens`. It names no lock and no passage. */
@@ -562,9 +594,21 @@ export interface PlaceDocument {
   readonly plants: readonly PlaceFind[];
   /** Chests, crates and bodies. */
   readonly containers: readonly PlaceRow[];
+  readonly vines: readonly PlaceVines[];
+  readonly sparks: readonly PlaceSparks[];
   /** Said when all the lists above are empty. */
   readonly nothing: string | null;
 }
+
+/** Vines that block a way until a player breaks them. */
+export interface PlaceVines {
+  readonly name: string;
+  /** What breaks them. */
+  readonly text: string;
+  readonly spots: readonly Spot[];
+}
+/** Glowing sparks that help whoever steps into them. */
+export type PlaceSparks = PlaceVines;
 
 /** A passage to another area, or between two parts of the place. */
 export interface Way {
@@ -613,6 +657,8 @@ export interface PlaceRow {
 
 export interface Resident extends PlaceRow {
   readonly page: CastLink | null;
+  /** Whether any of them attacks a player on sight. */
+  readonly attacks: boolean;
   /** `count` is the least number, or the least that come together when they may be away. This is the most. */
   readonly most: number;
   readonly level: Range;
@@ -878,7 +924,8 @@ export interface TalkLater {
   readonly answers: readonly {
     /** The question that gets another answer. Null for a greeting. */
     readonly ask: string | null;
-    readonly when: string | null;
+    /** Such as `If you have freed the goose`. */
+    readonly when: string;
     readonly beats: readonly Beat[];
   }[];
 }
@@ -1125,6 +1172,8 @@ export interface CreationDocument {
   readonly levelPoints: readonly LevelPoints[];
   /** What each attribute and each skill opens, from the lowest points on. */
   readonly openings: readonly StatOpening[];
+  /** What a reply adds to an attribute or a skill for good. */
+  readonly lasting: readonly LastingBonus[];
 }
 export interface LevelPoints {
   readonly isAttribute: boolean;
@@ -1135,6 +1184,23 @@ export interface LevelPoints {
   readonly points: number;
   /** How many of them one skill takes, and one that the player made a major skill. Null for attributes. */
   readonly most: { readonly skill: number; readonly major: number } | null;
+}
+export interface LastingBonus {
+  readonly stat: string;
+  readonly points: number;
+  /** Null for something in the world. */
+  readonly quest: string | null;
+  /** The thing in the world. Null in a quest. */
+  readonly from: string | null;
+  /** In the words of the game. */
+  readonly reply: string;
+  /** Where the thing stands, and the points that it asks for there. Empty in a quest. */
+  readonly places: readonly {
+    readonly place: PlaceLink;
+    readonly needs: { readonly stat: string; readonly points: number } | null;
+  }[];
+  /** What else the reply does to the player, such as `You also gain 20 health and lose 2 Charisma.` */
+  readonly also: string | null;
 }
 /** What a player gets into with this many points, such as a reply or a gap. Locks stand in `Locks`. */
 export interface StatOpening {
@@ -1435,6 +1501,11 @@ export interface AchievementGroup {
   /** What holds for all of them. */
   readonly texts: readonly GuideText[];
 }
+/** A written text that belongs to no quest: the walkthrough of the start of the game, or the ways up to the floating islands. */
+export interface WrittenDocument {
+  readonly name: string;
+  readonly guide: QuestGuide;
+}
 export interface AchievementsDocument {
   readonly groups: readonly AchievementGroup[];
   /** In the order of the list. */
@@ -1485,6 +1556,8 @@ export type NoteFact =
       readonly whose: readonly string[];
       readonly way: "rise" | "fall";
     }
+  /** What goes on, although another way to the same end takes it away. */
+  | { readonly kind: "kept"; readonly services: readonly ServiceFact[] }
   /** They attack a player who talks to them. */
   | { readonly kind: "fight"; readonly who: string }
   /** They don't talk to a player any more. */
@@ -1896,6 +1969,8 @@ export interface RulesDocument {
     /** So many levels above the player, an attacker is parried only with this chance. */
     readonly above: number;
     readonly chance: number;
+    /** The Stamina that a blocked hit costs with the rarest kind, a club. `weapons` has the others. */
+    readonly club: number;
   };
   readonly stagger: {
     /** The share of the health of an enemy that hits have to take. */
@@ -1912,6 +1987,10 @@ export interface RulesDocument {
   /** The kinds of melee weapons. Multiples of the damage stand as they are, such as 1.5. */
   readonly weapons: readonly {
     readonly name: string;
+    /** In percent of its own animation, so only weapons of one kind compare by it. */
+    readonly speed: number;
+    /** What a quick attack takes that hits. */
+    readonly seconds: number;
     readonly heavy: number;
     readonly critical: { readonly chance: number; readonly times: number };
     readonly stealth: number;
@@ -1931,12 +2010,46 @@ export interface RulesDocument {
   };
   /** The speed of someone who carries too much. */
   readonly overburdened: number;
-  /** How far steps can be heard, compared with those of someone upright without Stealth. */
-  readonly hearing: readonly {
-    readonly isCrouched: boolean;
-    readonly stealth: number;
-    readonly share: number;
-  }[];
+  /** What a heavy attack does besides its damage. Distances are in metres. */
+  readonly heavyAttacks: {
+    readonly dash: { readonly dagger: number; readonly katana: number };
+    /** The radius around the blow of a greataxe, and the share of its damage that others take in there. */
+    readonly slam: { readonly metres: number; readonly share: number };
+  };
+  /** The points of damage that daggers add against someone stunned: the weakest for a new character, and the strongest with the highest skill. */
+  readonly onStunned: Range;
+  /** The Stamina that a shot costs, by the kind of bow. */
+  readonly shots: readonly { readonly name: string; readonly stamina: number }[];
+  /** From how many metres enemies outdoors hear steps. */
+  readonly hearing: {
+    /** 0 when nobody hears them at all. */
+    readonly steps: readonly {
+      readonly stealth: number;
+      readonly crouched: number;
+      readonly usual: number;
+      readonly running: number;
+    }[];
+    /** With so much Stealth, nobody hears a crouched player. */
+    readonly silentFrom: number;
+    /** What is left of the distances inside, and through a wall. In percent. */
+    readonly inside: number;
+    readonly hidden: number;
+  };
+  /** From how many metres most enemies see a player, and how many degrees to each side. */
+  readonly sight: {
+    readonly day: number;
+    readonly night: number;
+    readonly angle: number;
+    readonly near: { readonly angle: number; readonly metres: number };
+  };
+  readonly night: {
+    /** The hours in which it is dark outside. */
+    readonly from: number;
+    readonly to: number;
+    readonly torch: { readonly item: Link; readonly metres: number };
+    /** Everything that lets its bearer see in the dark. */
+    readonly eyes: readonly Link[];
+  };
   readonly crime: {
     /** What refusing to go to jail adds to the bounty. */
     readonly refusal: number;

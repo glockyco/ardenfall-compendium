@@ -1,5 +1,6 @@
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { character } from "#lib/build.ts";
+import { START_SPOT } from "../../../../pipeline/src/publish/at-place.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
@@ -22,6 +23,7 @@ import {
   whoOf,
 } from "./cast.server.ts";
 import { isHelpful, isTrader, lineFor, namesFor } from "./castlists.server.ts";
+import { enemiesLine, withLevels } from "./danger.ts";
 import {
   interiorMaps,
   isSettlement,
@@ -37,6 +39,7 @@ import {
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
+import { islandId, placePath } from "./placelinks.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { servicesIn } from "./services.server.ts";
@@ -89,17 +92,21 @@ export const withPlaces = (
   // prettier-ignore
   linked(text, [...onlyPlaces.filter(({ href }) => href !== placeUrl(own)), ...others]);
 
-/** A place as a card. Its line says what tells it apart: its namesakes or what kind of place it is. */
+/**
+ * A place as a card. Its line says what tells it apart, its namesakes or what kind of place it is, and how strong its
+ * enemies are.
+ */
 export function tileOf(place: PlaceDocument) {
   const { address, name, addition, type } = place;
   const { scene } = photosOf("place", address);
+  // Most are just outdoors.
+  const what = addition ?? (type === "Place" ? null : typeOf(place));
   return {
     href: placeUrl(address),
     name,
     kind: type === "Interior" ? "interiors" : "places",
     ...(scene ? { picture: scene } : {}),
-    // Most are just outdoors.
-    line: addition ?? (type === "Place" ? "" : (typeOf(place) ?? "")),
+    line: what ? withLevels(what, place) : (enemiesLine(place) ?? ""),
   };
 }
 /** Settlements come first, because most of what a player looks for is there. */
@@ -343,7 +350,7 @@ function wayRows({ address, name, ways, type }: PlaceDocument): Draft[] {
       const [{ to, oneWay }] = same;
       return {
         ...row("interiors", placeTitle(to), same, {
-          href: placeUrl(to.address),
+          href: placePath(to),
           // The entrances of an interior are spots on the map, and several can lead to one place.
           ...(isInside ? {} : viewIn(to.address)),
           brief: linked(
@@ -591,6 +598,7 @@ function partsOf(place: PlaceDocument): Part[] {
   const creatures = part("creatures", "Creatures", "creatures", someone("creatures", animals, levels)); // prettier-ignore
   const plants = part("plants", "Plants", "plants", plantRows(place));
   const containers = part("containers", "Containers", "containers", objects("containers", boxes)); // prettier-ignore
+  const [vines, sparks] = (["vines", "sparks"] as const).map((kind) => part(kind, capitalized(kind), kind, place[kind].map(({ name, text, spots }) => row(kind, name, [{ where: null, spots, conditions: [] }], { lines: [textOf(text)] })))) as [Part, Part]; // prettier-ignore
   const doors = part("doors", "Locked doors", "doors", doorRows(place));
   // In a region a player looks for its places, and in a cave for what is there to take and to fight.
   const order =
@@ -606,10 +614,24 @@ function partsOf(place: PlaceDocument): Part[] {
           creatures,
           plants,
           containers,
+          vines,
+          sparks,
           doors,
         ]
       : isInside
-        ? [quests, shops, ...finds, creatures, people, plants, containers, doors, ways]
+        ? [
+            quests,
+            shops,
+            ...finds,
+            creatures,
+            people,
+            plants,
+            containers,
+            vines,
+            sparks,
+            doors,
+            ways,
+          ]
         : [
             quests,
             shops,
@@ -620,6 +642,8 @@ function partsOf(place: PlaceDocument): Part[] {
             creatures,
             plants,
             containers,
+            vines,
+            sparks,
             doors,
             within,
           ];
@@ -658,6 +682,39 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
     lines: [textOf(place.addition === null ? direction : place.addition.endsWith(` of ${placeInText(name)}`) ? capitalized(place.addition) : `${direction}, ${place.addition}`)], // prettier-ignore
     spots: allOf([at]).map((spot) => ({ ...spot, name: titleOf(place) })),
   }));
+}
+
+/** What is on a floating island, which the documents tell with the place below it. */
+export function rowsOnIsland(place: PlaceDocument, name: string): Row[] {
+  const here = <T extends { readonly where: string | null }>(rows: readonly T[]) =>
+    rows.filter(({ where }) => where === name).map((each) => ({ ...each, where: null }));
+  const parts = partsOf({
+    ...place,
+    quests: here(place.quests),
+    shops: here(place.shops),
+    finds: here(place.finds),
+    people: here(place.people),
+    creatures: here(place.creatures),
+    plants: here(place.plants),
+    containers: here(place.containers),
+    places: [],
+    ways: [],
+    rides: [],
+    doors: [],
+    vines: [],
+    sparks: [],
+  });
+  const shown = new Set<string>();
+  return parts.flatMap(({ rows }) =>
+    rows.flatMap((each) => {
+      // A quest that only leads to the place below has no spot here, and a merchant stands among the people too.
+      const key = each.href ?? each.id;
+      if (each.spots.length === 0 || shown.has(key)) return [];
+      shown.add(key);
+      const { picture: _, isCutout: __, brief: ___, way: ____, ...kept } = each;
+      return [{ ...kept, id: `${islandId(name)}-${each.id}` }];
+    }),
+  );
 }
 
 /** The height in pixels that the text beside the map may have, so that both fit into the window of a laptop. */
@@ -720,6 +777,8 @@ export function contentOf(place: PlaceDocument): {
     ...(place.type === "Interior"
       ? list("entrances", "Entrances", isOnlyWay ? [] : entrances)
       : list("ways", "Caves and dungeons", rowsOf("ways"))),
+    ...list("vines", "Vines", rowsOf("vines")),
+    ...list("sparks", "Sparks", rowsOf("sparks")),
     // Whoever has a page stands among the people.
     ...list(
       "travel",
@@ -886,8 +945,14 @@ const saleOf = ({ brief }: Row) => `Sells ${lower(plainOf(brief))}`;
 function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
   const found = new Map<string, { row: Row; does: string[] }>();
   const serving = new Set<string | undefined>();
+  // The beach on which the game starts belongs to the town behind the cave, but nobody there is one of its people.
+  const isHere = ({ page }: PlaceDocument["people"][number], href: string) => page !== null && castUrl(page) === href; // prettier-ignore
+  const isAtStart = (href: string) => {
+    const own = place.people.filter((one) => isHere(one, href));
+    return own.length > 0 && own.every(({ where }) => where === START_SPOT);
+  };
   const add = (row: Row, does: string) => {
-    if (!row.href) return;
+    if (!row.href || isAtStart(row.href)) return;
     const known = found.get(row.href);
     if (!known) found.set(row.href, { row, does: does ? [does] : [] });
     else if (does && !known.does.includes(does)) known.does.push(does);
@@ -949,8 +1014,10 @@ function briefly(condition: Condition): string {
     if (during !== null) return `Only during "${during}"`;
     if (moment?.relation === "sale") return text.replace(/\.$/, "");
     if (moment?.clause === null) return "Not at the start of the game";
+    // Many of these moments are in the middle of a quest, and a merchant who comes then can be gone at its end.
+    const isOver = moment !== null && /^the quest ".+" is over$/.test(moment.clause!);
     return quests.length > 0
-      ? `Only after ${and(
+      ? `Only ${isOver ? "after" : "once you have started"} ${and(
           quests.map((name) => `"${name}"`),
           "or",
         )}`
@@ -979,7 +1046,7 @@ export function entrancesOf(place: PlaceDocument): Row[] {
   const hasMap = interiorMaps.has(place.address);
   return wayRows(place).map((each, at) => {
     const own = place.ways
-      .filter(({ to }) => placeUrl(to.address) === each.href && placeTitle(to) === each.name)
+      .filter(({ to }) => placePath(to) === each.href && placeTitle(to) === each.name)
       .map(({ here }) => ({ ...here, inside: place.address }));
     return { ...each, id: `way-${at}`, spots: hasMap ? own : each.spots };
   });

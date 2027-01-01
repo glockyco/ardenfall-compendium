@@ -1,0 +1,1362 @@
+{
+  "name": "Your first hour",
+  "guide": {
+    "banner": "places/katsowa-coastal-cavern",
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "From the beach where you start, the Katsowa Coastal Cavern leads through the cliffs to Bisawa, the first village.",
+        "links": [
+          {
+            "text": "Katsowa Coastal Cavern",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Katsowa Coastal Cavern",
+              "address": "katsowa-coastal-cavern"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "Nothing that you find before Bisawa counts as stolen, not even what is in Gekki's Cache.",
+        "links": [
+          {
+            "text": "Gekki",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Gekki",
+              "address": "gekki"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [],
+    "endings": [],
+    "shared": [],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Gekki at the campfire",
+          "links": [
+            {
+              "text": "Gekki",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Gekki",
+                "address": "gekki"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He tells you where the cave is.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "After you talk to him, he moves to Sinang Hollow, the forest behind Bisawa, and sells lockpicks there.",
+            "links": [
+              {
+                "text": "Sinang Hollow",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sinang Hollow",
+                  "address": "sinang-hollow"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "North of the campfire, Gekki's Cache is next to a grey rock. It holds a Potion of Lesser Restore Health, a Scroll of Charming and 15 Diyuul, the money of the game.",
+            "links": [
+              {
+                "text": "Potion of Lesser Restore Health",
+                "item": {
+                  "name": "Potion of Restore Health",
+                  "address": "potion-of-restore-health"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Lesser"
+              },
+              {
+                "text": "Scroll of Charming",
+                "item": {
+                  "name": "Scroll of Charming",
+                  "address": "scroll-of-charming"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -394.9,
+            "y": 30.6,
+            "z": -1128.5
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Swim into the cave with the Shell Katana",
+          "links": [
+            {
+              "text": "Shell Katana",
+              "item": {
+                "name": "Shell Katana",
+                "address": "shell-katana"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": true,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "About 150 m southwest of the campfire, there is a narrow opening at the bottom of a small trench in the sea, 28 m below the surface.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You need Athletics 10 or the Survivalist trait to get through.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Inside, the Shell Katana is beside a Pirate's Chest.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -527,
+            "y": 2,
+            "z": -1210
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": "A round stone gate is closed by thick vines with glowing red edges",
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Cut the vines in front of the cave",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Walk east from the campfire and then north up the hill.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Gekki left a Rusted Katana in the vines. Take it and hit the vines until they break.",
+            "links": [
+              {
+                "text": "Gekki",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Gekki",
+                  "address": "gekki"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Rusted Katana",
+                "item": {
+                  "name": "Rusted Katana",
+                  "address": "rusted-katana"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "quests/first-hour/vines",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -372.3,
+            "y": 37.6,
+            "z": -1098.7
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": "The stave stands on a grey rock in shallow water, beside a white skull with horns",
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Take the stave just inside the cave",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The Ragged Stave of Icicle shoots ice, and you need no skill to use it.",
+            "links": [
+              {
+                "text": "Ragged Stave of Icicle",
+                "item": {
+                  "name": "Ragged Stave of Icicle",
+                  "address": "ragged-stave-of-icicle"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "You can also take the four torches around it.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "A Rusted Greatsword is a few steps south of the stave.",
+            "links": [
+              {
+                "text": "Rusted Greatsword",
+                "item": {
+                  "name": "Rusted Greatsword",
+                  "address": "rusted-greatsword"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "quests/first-hour/stave",
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2615,
+            "y": 34,
+            "z": -728.2
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Look behind the two doors near the stave",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The rooms hold six Potions of Lesser Restore Health, five for Mana and three for Stamina.",
+            "links": [
+              {
+                "text": "Potions of Lesser Restore Health",
+                "item": {
+                  "name": "Potion of Restore Health",
+                  "address": "potion-of-restore-health"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Lesser"
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2607,
+            "y": 33.1,
+            "z": -721.3
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Pick up the shortbow in the west of the cave",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Beside the Old Shortbow are 20 Shell Arrows.",
+            "links": [
+              {
+                "text": "Old Shortbow",
+                "item": {
+                  "name": "Old Shortbow",
+                  "address": "old-shortbow"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Shell Arrows",
+                "item": {
+                  "name": "Shell Arrow",
+                  "address": "shell-arrow"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "On the way there, you meet a Javak and a Laiken.",
+            "links": [
+              {
+                "text": "Javak",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Javak",
+                  "address": "javak"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Laiken",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Laiken",
+                  "address": "laiken"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The red sparks about 10 m east of the bow heal you by about 50 health when you step into them.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2593,
+            "y": 34.1,
+            "z": -778.1
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Open the chest south of the Wounded Looter",
+          "links": [
+            {
+              "text": "Wounded Looter",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Wounded Looter",
+                "address": "wounded-looter"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The Wounded Looter is a bandit, and he is already Weakened.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "The chest is locked (Very Easy), and four lockpicks are beside it.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "A Slate of Lesser Summon Javak is there, too.",
+            "links": [
+              {
+                "text": "Slate of Lesser Summon Javak",
+                "item": {
+                  "name": "Slate of Summon Javak",
+                  "address": "slate-of-summon-javak"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Lesser"
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "With Conjuring Magic 5, you can use it to summon a Javak that fights for you.",
+            "links": [
+              {
+                "text": "Javak",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Javak",
+                  "address": "javak"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2612.8,
+            "y": 33.2,
+            "z": -822.4
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": "Vines with glowing blue edges fill a round passage",
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Break the blue vines in the southwest",
+          "links": []
+        },
+        "isOptional": true,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can only break them with Frost Damage, which the stave deals.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Five Scrolls of Standard Ice Spike are beside them.",
+            "links": [
+              {
+                "text": "Scrolls of Standard Ice Spike",
+                "item": {
+                  "name": "Scroll of Ice Spike",
+                  "address": "scroll-of-ice-spike"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Behind the vines are a Slate of Lesser Fireball and a dead body with Suromi Robes.",
+            "links": [
+              {
+                "text": "Slate of Lesser Fireball",
+                "item": {
+                  "name": "Slate of Fireball",
+                  "address": "slate-of-fireball"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Lesser"
+              },
+              {
+                "text": "Suromi Robes",
+                "item": {
+                  "name": "Suromi Robes",
+                  "address": "suromi-robes"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "quests/first-hour/blue-vines",
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2578.1,
+            "y": 37.5,
+            "z": -884.3
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Search the Dead Looter in the southeast",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He carries a Reinforced Hood, Reinforced Greaves and three Potions of Lesser Restore Health.",
+            "links": [
+              {
+                "text": "Reinforced Hood",
+                "item": {
+                  "name": "Reinforced Hood",
+                  "address": "reinforced-hood"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Reinforced Greaves",
+                "item": {
+                  "name": "Reinforced Greaves",
+                  "address": "reinforced-greaves"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Potions of Lesser Restore Health",
+                "item": {
+                  "name": "Potion of Restore Health",
+                  "address": "potion-of-restore-health"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Lesser"
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Beside him are six Scrolls of Standard Lightning Spirit, which make lightning orbs circle around you.",
+            "links": [
+              {
+                "text": "Scrolls of Standard Lightning Spirit",
+                "item": {
+                  "name": "Scroll of Lightning Spirit",
+                  "address": "scroll-of-lightning-spirit"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2646.2,
+            "y": 30.4,
+            "z": -878.7
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Dive for the Raider's Cache",
+          "links": []
+        },
+        "isOptional": true,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "It is under water, west of the Dead Looter.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Its contents are random.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2617.9,
+            "y": 22.3,
+            "z": -870.9
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Kill the Treasured Ogobi on the way to the exit",
+          "links": [
+            {
+              "text": "Treasured Ogobi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Treasured Ogobi",
+                "address": "treasured-ogobi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "What looks like a chest there is a creature.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "It drops four Potions of Supreme Speed and four Potions of Standard Levitation.",
+            "links": [
+              {
+                "text": "Potions of Supreme Speed",
+                "item": {
+                  "name": "Potion of Speed",
+                  "address": "potion-of-speed"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Supreme"
+              },
+              {
+                "text": "Potions of Standard Levitation",
+                "item": {
+                  "name": "Potion of Levitation",
+                  "address": "potion-of-levitation"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2672.2,
+            "y": 34,
+            "z": -892.8
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Leave through the exit in the east",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Beside it is a Rusted Greataxe, which deals more damage per hit than the Rusted Katana and the Rusted Greatsword.",
+            "links": [
+              {
+                "text": "Rusted Greataxe",
+                "item": {
+                  "name": "Rusted Greataxe",
+                  "address": "rusted-greataxe"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Rusted Katana",
+                "item": {
+                  "name": "Rusted Katana",
+                  "address": "rusted-katana"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Rusted Greatsword",
+                "item": {
+                  "name": "Rusted Greatsword",
+                  "address": "rusted-greatsword"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The barrel below it holds two more Potions of Lesser Restore Health.",
+            "links": [
+              {
+                "text": "Potions of Lesser Restore Health",
+                "item": {
+                  "name": "Potion of Restore Health",
+                  "address": "potion-of-restore-health"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Lesser"
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2705.7,
+            "y": 43.5,
+            "z": -893.2
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Heal and trade in Bisawa",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Zoa heals you completely for 10 Diyuul.",
+            "links": [
+              {
+                "text": "Zoa",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Zoa",
+                  "address": "zoa"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Hiamo buys your loot and always sells Potions of Lesser Restore Health.",
+            "links": [
+              {
+                "text": "Hiamo",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Hiamo",
+                  "address": "hiamo"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Potions of Lesser Restore Health",
+                "item": {
+                  "name": "Potion of Restore Health",
+                  "address": "potion-of-restore-health"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Lesser"
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Her shop is open from 6:00 to 18:00.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can store items in the Public Storage Chest near her shop.",
+            "links": []
+          }
+        ],
+        "picture": "places/bisawa",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -217.6,
+            "y": 35.3,
+            "z": -1122.1
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Iago the Old",
+          "links": [
+            {
+              "text": "Iago the Old",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "A Giant Creature is stuck in the pass and blocks the only road out of Bisawa.",
+            "links": [
+              {
+                "text": "Giant Creature",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Giant Creature",
+                  "address": "giant-creature"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Ask Iago about it to start the quest \"Between a rock and a hard place\".",
+            "links": [
+              {
+                "text": "Between a rock and a hard place",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Between a rock and a hard place",
+                  "address": "between-a-rock-and-a-hard-place"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "He is in front of his house from 6:00 to 12:00, and from 18:00 to midnight he sits at the campfire on the beach.",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": "people/iago-the-old",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Chasa",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": true,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She starts the quest \"A Lantern for the Sea\", for which you need a glowing jellyfish from the Bubbledew Cavern in Sinang Hollow.",
+            "links": [
+              {
+                "text": "A Lantern for the Sea",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "A Lantern for the Sea",
+                  "address": "a-lantern-for-the-sea"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Bubbledew Cavern",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bubbledew Cavern",
+                  "address": "bubbledew-cavern"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Sinang Hollow",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sinang Hollow",
+                  "address": "sinang-hollow"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": "people/chasa",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": []
+  }
+}

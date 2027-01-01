@@ -2,7 +2,15 @@
 // map. Each row is one meaning, and `search.ts` lets a whole name win against them. What a page itself says needs no
 // word here, because `search.server.ts` takes that from the page.
 
-import { aboutPath, guessName, guessPath, rulesRoute } from "#lib/site.ts";
+import {
+  aboutPath,
+  firstHourPath,
+  galleryName,
+  galleryPath,
+  guessName,
+  guessPath,
+  rulesRoute,
+} from "#lib/site.ts";
 import { ruleWords } from "../guide/rulewords.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 
@@ -89,17 +97,112 @@ export const lists: readonly Listed[] = [
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
   { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement trophy trophies" }, // prettier-ignore
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore
+  { name: galleryName, href: galleryPath, kind: "Gallery", words: "gallery picture image photo screenshot screenshots wallpaper wallpapers background art" }, // prettier-ignore
   { name: guessName, href: guessPath, kind: "Game", words: "guess guessing game minigame quiz geoguessr picture pictures screenshot where is this play" }, // prettier-ignore
   { name: "Version of the game", href: `${aboutPath}#game`, kind: "About this site", words: "version patch notes update updates changelog changes changed new build date current data full game" }, // prettier-ignore
 ];
 /** The quests that a reply or a death ends. */
 export const losable: Listed = { name: "Quests that you can lose", href: "/quests#lost", kind: "List of quests", words: "missable miss missed lose losing lost fail failed" }; // prettier-ignore
+/**
+ * Lists with only one kind of thing, by the words of players for it. "axe" means the greataxes, and the list of all
+ * weapons would hide them. `query` is what the address of the list asks for.
+ */
+export const shortLists: readonly {
+  name: string;
+  list: string;
+  query:
+    | { readonly q: string }
+    | { readonly slot: string }
+    | { readonly type: string }
+    | { readonly form: string };
+  words: string;
+}[] = [
+  {
+    name: "Greataxes",
+    list: "weapons",
+    query: { q: "greataxe" },
+    words: "axe battleaxe hatchet halberd",
+  },
+  {
+    name: "Greatswords",
+    list: "weapons",
+    query: { q: "greatsword" },
+    words: "sword longsword broadsword claymore",
+  },
+  { name: "Katanas", list: "weapons", query: { q: "katana" }, words: "sword saber sabre" },
+  { name: "Daggers", list: "weapons", query: { q: "dagger" }, words: "knife knives" },
+  { name: "Clubs", list: "weapons", query: { q: "club" }, words: "mace hammer warhammer blunt" },
+  {
+    name: "Helmets, hoods and hats",
+    list: "armor",
+    query: { slot: "Head" },
+    words: "helmet helm hood hat headgear",
+  },
+  {
+    name: "Chest armor",
+    list: "armor",
+    query: { slot: "Chest" },
+    words: "chestplate cuirass breastplate chest",
+  },
+  { name: "Robes", list: "armor", query: { q: "robes" }, words: "robe" },
+  {
+    name: "Gloves",
+    list: "armor",
+    query: { slot: "Hands" },
+    words: "glove gloves gauntlet gauntlets",
+  },
+  {
+    name: "Leg armor",
+    list: "armor",
+    query: { slot: "Legs" },
+    words: "greaves pants leggings trousers leg",
+  },
+  {
+    name: "Boots and shoes",
+    list: "armor",
+    query: { slot: "Feet" },
+    words: "boot boots shoe shoes sandals footwear feet",
+  },
+  {
+    name: "Backpacks",
+    list: "clothes",
+    query: { type: "Backpack" },
+    words: "bag backpack rucksack",
+  },
+  {
+    name: "Throwing potions",
+    list: "potions",
+    query: { type: "Throwing potion" },
+    words: "bomb grenade throwable",
+  },
+  {
+    name: "Alcohol",
+    list: "food",
+    query: { type: "Alcohol" },
+    words: "beer wine sake booze drunk liquor",
+  },
+  { name: "Tea", list: "food", query: { type: "Tea" }, words: "tea" },
+  { name: "Slates", list: "magic", query: { form: "Slate" }, words: "slate spellbook tome" },
+  { name: "Scrolls", list: "magic", query: { form: "Scroll" }, words: "scroll" },
+  { name: "Staves", list: "magic", query: { form: "Stave" }, words: "stave" },
+  { name: "Notes", list: "books", query: { type: "Note" }, words: "note letter letters" },
+];
+/** By the type of a list that shows only this one. */
+export const typeWords: Readonly<Record<string, string>> = {
+  Shortbow: "bow bows archery",
+  Longbow: "bow bows archery",
+  Arrow: "ammo ammunition quiver",
+  "Throwing Star": "shuriken",
+  "Throwing weapon": "throwable",
+  Amulet: "necklace pendant",
+};
+
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
-  weapons: "weapon knife dagger sword axe blade bow critical crit strongest best",
-  armor: "armour defense helmet shield",
-  clothes: "bag clothes cloth outfit mask pouch",
-  jewelry: "jewel ring amulet necklace earring",
+  weapons: "weapon blade gear critical crit strongest best dps",
+  armor: "armour defense defence shield gear strongest best",
+  clothes: "clothes cloth clothing outfit",
+  jewelry: "jewel jewels jewellery",
   potions: "potion poison perfume",
   food: "drink eat eating hungry hunger meal tea alcohol cook cooking",
   magic: "slate scroll stave staff wand tablet",
@@ -161,6 +264,9 @@ export const openProblems: ReadonlySet<string> = new Set([
 /** By the address of a page or of a part of it. */
 export const pageWords: Readonly<Record<string, string>> = {
   ...ruleWords,
+  [firstHourPath]:
+    "start starting beginning beginner beginners first steps new player newbie tutorial guide walkthrough shipwreck",
+  "/places/floating-islands": "fly flying sky island bubble vent up down get reach",
   "/places/akaga": "harbor harbour port dock docks",
   "/people/kiyasodan-osoga": "buy player house home housing",
   [`${rulesRoute}#inventory-numbers`]:
@@ -169,7 +275,7 @@ export const pageWords: Readonly<Record<string, string>> = {
     "get down floating flying sky islands",
   "/quests/between-a-rock-and-a-hard-place#yogek-is-dead": "hermit alchemist died",
   "/quests/between-a-rock-and-a-hard-place":
-    "guide walkthrough start beginning beginner first leave unlock different ending endings crushing serene violent chaotic mysterious end",
+    "guide walkthrough leave unlock different ending endings crushing serene violent chaotic mysterious end",
   "/quests/a-lantern-for-the-sea": "jellyfish boat",
   "/places/katsowa-coastal-cavern": "start starting beginning beginner tutorial first cave",
   "/items/potion-of-restore-health": "heal healing",

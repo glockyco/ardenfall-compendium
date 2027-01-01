@@ -810,11 +810,11 @@
       ],
       "quests": [
         {
-          "quest": "A Lantern for the Sea",
+          "quest": "Between a rock and a hard place",
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "If you have dealt with the Giant Creature",
               "beats": [
                 {
                   "kind": "says",
@@ -823,20 +823,7 @@
                       "speaker": null,
                       "parts": [
                         {
-                          "text": "You. Outsider. Chasa told me about your aid.",
-                          "isAct": false
-                        }
-                      ]
-                    },
-                    {
-                      "speaker": null,
-                      "parts": [
-                        {
-                          "text": "She nods slightly.",
-                          "isAct": true
-                        },
-                        {
-                          "text": "Her life has been difficult. She needed cheering up, and quite frankly I lack the ability to help much. But your actions helped her more than you know. I thank you.",
+                          "text": "You. Outsider. I heard of what you did to that beast.",
                           "isAct": false
                         }
                       ]
@@ -844,15 +831,10 @@
                   ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "quest": "Between a rock and a hard place",
-          "answers": [
+            },
             {
               "ask": "Aren't you a bit... seasoned to be guarding this village?",
-              "when": "If your reputation with Bisawa is Accepted and you're old",
+              "when": "If you have freed the Giant Creature, your reputation with Bisawa is Accepted and you're old",
               "beats": [
                 {
                   "kind": "says",
@@ -919,6 +901,44 @@
                         },
                         {
                           "text": "Do not let this idle talk fool you into thinking we are friends. I still do not trust outsiders such as you.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quest": "A Lantern for the Sea",
+          "answers": [
+            {
+              "ask": null,
+              "when": "If you have sent out your boat with a wish",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You. Outsider. Chasa told me about your aid.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "She nods slightly.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Her life has been difficult. She needed cheering up, and quite frankly I lack the ability to help much. But your actions helped her more than you know. I thank you.",
                           "isAct": false
                         }
                       ]
@@ -1025,7 +1045,7 @@
         "from": 18,
         "to": 24,
         "act": "fire",
-        "doing": "Rests at the campfire on the beach",
+        "doing": "Eats or warms up at the campfire on the beach",
         "isAtHome": false,
         "place": {
           "kind": "place",

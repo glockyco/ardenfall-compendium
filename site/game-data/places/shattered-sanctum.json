@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 6
+    },
+    "most": {
+      "from": 1,
+      "to": 3
+    }
+  },
   "opening": "The Shattered Sanctum is northwest of Bisawa in the Wahasi Forest.",
   "whereabouts": "Northwest of Bisawa, in the Wahasi Forest",
   "about": [
@@ -53,6 +63,26 @@
           "version": null
         }
       ]
+    },
+    {
+      "mark": null,
+      "text": "A Bloodbound Heart floats in the ruins.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "With Alteration Magic 25, you can merge with it. You permanently gain 5 Alteration Magic and 20 health, and lose 2 Charisma.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "With Strength 10, you can destroy it instead, and the red dome disappears.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "To squeeze through the Small Gaps on the west side, you need Agility 8 or the Survivalist trait.",
+      "links": []
     }
   ],
   "region": {
@@ -98,6 +128,7 @@
         "name": "Crimson Serpent Invoker",
         "address": "crimson-serpent-invoker"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -128,6 +159,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 1, without an effect, 125 health, up to 7 damage"
       ]
@@ -164,6 +196,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 3, up to 6 damage",
         "Level 3, up to 7 damage"
@@ -212,6 +245,7 @@
         "name": "Duno",
         "address": "duno"
       },
+      "attacks": true,
       "forms": [
         "Level 6"
       ]
@@ -252,6 +286,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 6, without an effect"
       ]
@@ -1318,5 +1353,7 @@
       "conditions": []
     }
   ],
+  "vines": [],
+  "sparks": [],
   "nothing": null
 }

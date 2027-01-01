@@ -28,6 +28,8 @@
     tags?: readonly { text: string; isCrime?: boolean }[];
     /** The item that the row is about. An empty one keeps its room, so that all names stand in one line. */
     look?: Look | undefined;
+    /** Whether the face is large enough to recognize someone by it, where readers look for people. */
+    isFace?: boolean;
     /** For a row with several lines of its own, a heading that screen readers can jump to. */
     heading?: "h3" | "h4" | undefined;
     /** The ids of its marks, where a map has several for one row. */
@@ -54,6 +56,7 @@
     lines = [],
     tags = [],
     look,
+    isFace = false,
     heading,
     marks = id === undefined ? [] : [id],
     called = name,
@@ -62,6 +65,8 @@
     children,
     below,
   }: Props = $props();
+  /** The symbol in a round of 68 px. */
+  const FACE = 68 / 1.5;
   const value = $derived(asks ? askedText(asks) : given);
   /** Only then may the unit stand below its value, after the name has taken all the lines it can. */
   const isChance = $derived(unit?.startsWith("chance"));
@@ -76,6 +81,7 @@
   class:chosen={tie?.chosen !== undefined && marks.includes(tie.chosen)}
   class:pointed={tie?.isPointed(marks)}
   class:led={isLed}
+  class:face={isFace}
   class:rich={children}
   class:pictured={look !== undefined && mark}
   class:placed={spot}
@@ -83,7 +89,7 @@
 >
   {#if isLed}
     <div class="lead">
-      {#if look !== undefined}<Icon {look} size={29} />{/if}
+      {#if look !== undefined}<Icon {look} size={isFace ? FACE : 29} hasShoulders={isFace} />{/if}
       {@render mark?.()}
     </div>
   {/if}
@@ -154,6 +160,11 @@
     /* Every picture, face and mark has the same room, so that all names of a page stand in one line. */
     grid-template-columns: 2.75rem minmax(0, 1fr);
     column-gap: var(--space-2);
+  }
+  .face {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+    padding-block: var(--space-1);
   }
   /* The mark lies in the corner of its picture and ends with it, so it can't reach the text beside it. */
   .pictured > .lead > :global(*) {

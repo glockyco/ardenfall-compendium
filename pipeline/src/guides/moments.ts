@@ -15,13 +15,13 @@ export async function wordingOf(folder: string): Promise<Wording> {
 /** Each point has the words of a player and, as its source, every clause for which they stand. */
 export function wordingIn(at: string, text: string): Wording {
   const items = parseGuide(at, text).list?.items ?? [];
-  return new Wording(
+  const wordsFor = (kind: string) =>
     new Map(
       items.flatMap(({ title, facts }) =>
         facts.flatMap(({ where, value }) =>
-          where === "moment" && title !== null ? [[value, title] as const] : [],
+          where === kind && title !== null ? [[value, title] as const] : [],
         ),
       ),
-    ),
-  );
+    );
+  return new Wording(wordsFor("moment"), wordsFor("deed"));
 }

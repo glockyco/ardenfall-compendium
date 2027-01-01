@@ -1,6 +1,6 @@
 # Addresses that only the site of the Demo had, and the closest page here. Our Steam guide links to /demo-guide.
 # Temporary ones, because a browser keeps a permanent one for good. `scripts/redirects.ts` checks each of them.
-/demo-guide /quests 302
+/demo-guide /first-hour 302
 /achievements/island-hopper /achievements 302
 /achievements/rule-breaker /achievements 302
 /achievements/thief /achievements 302
@@ -27,8 +27,7 @@
 /items/greaves /items/greaves-clothing 302
 /items/hood /items/hood-clothing 302
 /items/lowland-tattered-hat /items/tattered-hat 302
-/places/floating-islands /places 302
-/places/strange-cavern /places 302
+/places/strange-cavern /places/suromi-southern-coast 302
 /items/meat /items/kinds/food 302
 /items/paper /items/kinds/other 302
 /items/dunokuno-drop /items/kinds/ingredients 302

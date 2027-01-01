@@ -2,6 +2,7 @@
 // has, and then only looks up how well they fit. That takes a few milliseconds and needs no library.
 
 import type { Look } from "./photos.ts";
+import { wordsOf } from "./plainwords.ts";
 import { isWeaponOf, sameWords } from "./searchlists.ts";
 
 /** A name that leads to a part of a page. */
@@ -108,17 +109,8 @@ interface Name {
   icon: number;
 }
 
-/** Small letters without accents and apostrophes, split into words. */
-export const wordsOf = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f'\u2019]/g, "")
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
-
 /** Words that a reader leaves out or mixes up without meaning anything by it. */
-export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for", "as", "with"]); // prettier-ignore
+export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "at", "from", "and", "for", "as", "with"]); // prettier-ignore
 /** What a reader writes around the word that counts, as in "how do I heal". A name can hold them too. */
 export const asking: ReadonlySet<string> = new Set(["how", "where", "what", "which", "who", "when", "why", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some", "all", "best", "better", "good", "fast", "list", "too", "something"]); // prettier-ignore
 /** Words that stand in every text. Nobody looks for what a page says by one of them. */

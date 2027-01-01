@@ -1,5 +1,7 @@
+import { growthBy } from "../../../../../pipeline/src/rules/scaling.ts";
 import { itemUrl, rowUrl, versionUrl } from "../itemlinks.server.ts";
 import type {
+  Bonus,
   CharacterStat,
   ItemDocument,
   Version,
@@ -12,14 +14,18 @@ import type {
 } from "../../../../../pipeline/src/rules/scaling.ts";
 import { character } from "#lib/build.ts";
 import { lookOf } from "../cast.server.ts";
-import { basics, people, obtainable } from "../documents.server.ts";
+import { basics, creation, people, obtainable, questUrl, sure } from "../documents.server.ts";
+import { photosOf } from "../photos.server.ts";
+import { viewOf } from "../photos.ts";
+import { placePath } from "../placelinks.ts";
+import { questLook } from "../questlinks.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
 import { isCrime, rankOf, type Source } from "../sources.ts";
-import type { Piece } from "../links.ts";
-import { bowNote, wayBy } from "../named.server.ts";
+import { behind, linked, type Piece } from "../links.ts";
+import { bowNote, placeNamed, wayBy } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
-import { and, lower } from "../words.ts";
+import { and, atPlace, capitalized, lower } from "../words.ts";
 import { movementOf } from "./changes.ts";
 import { isSure } from "./next.ts";
 import { startingWith } from "./starts.ts";
@@ -184,6 +190,8 @@ function followerOf(item: ItemDocument, version: Version, stat: CharacterStat): 
   if (!scale) return null;
   const { physicalArmor, skill } = version.facts;
   const damage = damageOf(version.facts);
+  // The game has a knife that hurts nobody.
+  if (damage === 0) return null;
   return {
     address: item.address,
     href: rowUrl(item, version),
@@ -260,6 +268,46 @@ function alsoOf(followers: readonly Follower[]): string[] {
   return [`${and(groups.map(([by, own], at) => `more ${by} ${at === 0 ? "also helps " : ""}with ${and([...new Set(own.map(({ kind }) => kind))])}`)).replace(/^m/, "M")}.`]; // prettier-ignore
 }
 
+/** When a bonus works. What one wears works always. */
+function timeOf({ seconds, isInRain }: Bonus): string {
+  const time = seconds === null || seconds < 0 ? "" : `for ${seconds} seconds`;
+  return capitalized([time, isInRain ? "in the rain" : ""].filter(Boolean).join(" "));
+}
+
+/** What a reply adds for good. Which one it is would give the end of a quest away. */
+function lastingOf({ id }: CharacterStat): Raising[] {
+  return creation.lasting
+    .filter(({ stat }) => stat === id)
+    .map(({ quest, from, points, reply, places, also }): Raising => {
+      const row = { points: growthBy([points]), scale: null, time: "Permanent" };
+      if (quest !== null)
+        return {
+          ...row,
+          href: sure(questUrl(quest), `the page of ${quest}`),
+          name: quest,
+          look: questLook(quest),
+          way: [behind("Show the reply", [{ text: reply }])],
+        };
+      const [first] = places;
+      const thing = sure(from, `what gives ${nameOf(id)}`);
+      const { address } = sure(first, `where the ${thing} is`).place;
+      const where = places.map(({ place, needs }, at) => `${atPlace(place.name)}${needs === null ? "" : ` (needs ${at === 0 ? `${nameOf(needs.stat)} ` : ""}${needs.points})`}`); // prettier-ignore
+      const text = [`${capitalized(and(where, "or"))}.`, ...(also === null ? [] : [also])].join(
+        " ",
+      );
+      return {
+        ...row,
+        href: placePath({ address }),
+        name: thing,
+        look: viewOf(photosOf("place", address).scene),
+        way: linked(
+          text,
+          places.flatMap(({ place }) => placeNamed(place)),
+        ),
+      };
+    });
+}
+
 function raisesOf(stat: CharacterStat): Raising[] {
   const found = obtainable.items.flatMap((item): (Raising & { share: number })[] =>
     item.versions.flatMap((version) => {
@@ -272,7 +320,7 @@ function raisesOf(stat: CharacterStat): Raising[] {
         look: lookOf(item.address),
         points: found.points,
         scale: found.scale,
-        time: found.seconds === null || found.seconds < 0 ? "" : `For ${found.seconds} seconds`,
+        time: timeOf(found),
         way: wayBy(ways),
         share: shareIn(ways),
       };
@@ -339,7 +387,7 @@ export function statViewOf(stat: CharacterStat): StatView {
     opening: openingOf(stat, followers),
     bows: followers.some(({ scale, number }) => scale.curve === "bow" && number !== null) ? bowNote : null, // prettier-ignore
     followers,
-    raises: raisesOf(stat),
+    raises: [...lastingOf(stat), ...raisesOf(stat)],
     trainers: [...people.values()].flatMap(({ address, name, teaches }) =>
       teaches
         .filter(({ skill }) => skill === stat.name)

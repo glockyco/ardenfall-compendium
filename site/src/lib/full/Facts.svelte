@@ -101,6 +101,12 @@
       --across: var(--tablet);
     }
   }
+  /* Beside a map, a line of four leaves too little room for a long word such as "Administrative". */
+  @container (max-width: 40rem) {
+    .wide {
+      --across: var(--tablet);
+    }
+  }
   @media (max-width: 40rem) {
     dl:not(.column) {
       grid-template-columns: minmax(0, 1fr);

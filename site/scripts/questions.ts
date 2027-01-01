@@ -4,25 +4,67 @@
 //
 //   bun run --cwd site questions <build>
 import { join } from "node:path";
-import { searcher, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
+import { wordsOf } from "../src/lib/full/plainwords.ts";
+import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { openProblems, pageWords } from "../src/lib/full/searchlists.ts";
-import { guessPath } from "../src/lib/site.ts";
+import { galleryPath, guessPath } from "../src/lib/site.ts";
 
 const firstQuest = "/quests/between-a-rock-and-a-hard-place";
 const stuck = `${firstQuest}#you-are-stuck-on-the-island-above-bisawa`;
 /** Each has to stand among the first four results. */
 const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["how do i heal", "/people/zoa"],
+  ["gallery", galleryPath],
+  ["screenshots", galleryPath],
+  ["wallpaper", galleryPath],
   ["guess", guessPath],
   ["game", guessPath],
   ["quiz", guessPath],
+  ["best weapon", "/items/kinds/weapons"],
+  ["strongest weapon", "/items/kinds/weapons"],
+  ["best armor", "/items/kinds/armor"],
+  ["axe", "/items/kinds/weapons?q=greataxe"],
+  ["axes", "/items/kinds/weapons?q=greataxe"],
+  ["sword", "/items/kinds/weapons?q=greatsword"],
+  ["good sword", "/items/kinds/weapons?q=greatsword"],
+  ["katanas", "/items/kinds/weapons?q=katana"],
+  ["knife", "/items/kinds/weapons?q=dagger"],
+  ["daggers", "/items/kinds/weapons?q=dagger"],
+  ["mace", "/items/kinds/weapons?q=club"],
+  ["hammer", "/items/kinds/weapons?q=club"],
+  ["bow", "/items/kinds/weapons?type=Longbow"],
+  ["ammo", "/items/kinds/weapons?type=Arrow"],
+  ["shuriken", "/items/kinds/weapons?type=Throwing%20Star"],
+  ["helmet", "/items/kinds/armor?slot=Head"],
+  ["hat", "/items/kinds/armor?slot=Head"],
+  ["gloves", "/items/kinds/armor?slot=Hands"],
+  ["boots", "/items/kinds/armor?slot=Feet"],
+  ["pants", "/items/kinds/armor?slot=Legs"],
+  ["chestplate", "/items/kinds/armor?slot=Chest"],
+  ["robes", "/items/kinds/armor?q=robes"],
+  ["necklace", "/items/kinds/jewelry?type=Amulet"],
+  ["ring", "/items/kinds/jewelry?type=Ring"],
+  ["bag", "/items/kinds/clothes?type=Backpack"],
+  ["grenade", "/items/kinds/potions?type=Throwing+potion"],
+  ["beer", "/items/kinds/food?type=Alcohol"],
+  ["staff", "/items/kinds/magic?form=Stave"],
+  ["wand", "/items/kinds/magic?form=Stave"],
+  ["scroll", "/items/kinds/magic?form=Scroll"],
+  ["letter", "/items/kinds/books?type=Note"],
   ["too dark", "/game-mechanics#night"],
   ["first spell", "/spells"],
-  ["what to do first", firstQuest],
-  ["beginner guide", firstQuest],
+  ["best weapon at the start", "/items/kinds/weapons#first"],
+  ["best starting weapon", "/items/kinds/weapons#first"],
+  ["what to do first", "/first-hour"],
+  ["beginner guide", "/first-hour"],
+  ["beginner", "/first-hour"],
+  ["start", "/first-hour"],
+  ["first steps", "/first-hour"],
+  ["new player", "/first-hour"],
   ["how do i get down", stuck],
   ["stuck on island", stuck],
-  ["floating island", stuck],
+  ["floating island", "/places/floating-islands"],
+  ["fly to island", "/places/floating-islands"],
   ["the hermit is dead", `${firstQuest}#yogek-is-dead`],
   ["serene end", `${firstQuest}#serene-end`],
   ["first cave", "/places/katsowa-coastal-cavern"],
@@ -48,6 +90,9 @@ const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["human", "/character#race"],
   ["changelog", "/about#game"],
   ["inventory damage", "/game-mechanics#inventory-numbers"],
+  ["damage", "/game-mechanics#fighting"],
+  ["fall damage", "/game-mechanics#falling"],
+  ["whirlpool damage", "/game-mechanics#whirlpools"],
   ["tooltip", "/game-mechanics#inventory-numbers"],
   ["fog", "/lore/where-does-the-fog-come-from"],
 ];

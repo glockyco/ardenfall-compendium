@@ -66,6 +66,7 @@
       <span>
         {#if data.whereabouts.length > 0}<Pieces pieces={data.whereabouts} />{:else}Region{/if}
       </span>
+      {#if data.enemies}<span>{data.enemies}</span>{/if}
     {/snippet}
   </Title>
 </Scene>

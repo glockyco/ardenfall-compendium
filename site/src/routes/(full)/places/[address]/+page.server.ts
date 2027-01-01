@@ -4,6 +4,7 @@ import { insideOf } from "#lib/full/insides.server.ts";
 import { regionOf } from "#lib/full/regions.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
 import { piecesOf } from "#lib/full/guidetext.server.ts";
+import { islandsNear } from "#lib/full/islands.server.ts";
 import { joined, textOf } from "#lib/full/links.ts";
 import { entranceOf, photosOf } from "#lib/full/photos.server.ts";
 import {
@@ -15,7 +16,8 @@ import {
   restOf,
   withPlaces,
 } from "#lib/full/places.server.ts";
-import { dangerOf } from "#lib/full/danger.server.ts";
+import { enemiesInFull } from "#lib/full/danger.ts";
+import { startAt } from "#lib/full/start.server.ts";
 import { loreOf } from "#lib/full/lore.server.ts";
 
 export const entries = () => [...placeDocuments.keys()].map((address) => ({ address }));
@@ -55,15 +57,17 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     isSaid: namesRegion || (line.length > 0 && type !== "Interior"),
     whereabouts: line,
     region: region && { name: region.name, href: placeUrl(region.address) },
-    danger: dangerOf(place),
+    enemies: enemiesInFull(place),
     centre,
     opening: joined([isListed || line.length > 0 ? [] : sentence, ...texts]),
     /** Search engines cut off anything longer. */
     description: textOf(joined([sentence, ...texts.slice(0, 1)])),
     /** The places behind invisible walls that a player sees from here. */
     closed: closedBeside(address),
+    islands: islandsNear(address),
     faction: factionNamed(name),
     lore: loreOf(`/places/${address}`),
+    start: startAt(address),
     picture: photosOf("place", address).scene,
     entrance: entranceOf(address),
     ...content,

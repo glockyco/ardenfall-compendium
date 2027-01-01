@@ -47,12 +47,9 @@
     {@render heading("During and after quests", who)}
     <p class="soft">Contains quest spoilers.</p>
     <ul>
-      {#each quests as { name, isUnclear, answers } (name)}
+      {#each quests as { name, answers } (name)}
         <FoldRow>
           {#snippet label()}{name}{/snippet}
-          {#if isUnclear}
-            <p class="soft">Some answers depend on what you did in the quest.</p>
-          {/if}
           {#each answers as { ask, cases }, at (at)}
             <div class="greeting">
               <p class="ask">{ask ?? "Greeting"}</p>

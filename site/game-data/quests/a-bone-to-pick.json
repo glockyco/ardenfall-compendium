@@ -619,7 +619,12 @@
         "texts": [
           {
             "mark": null,
-            "text": "Tell him that both camps agreed to pay. If people died at both camps, he fires you, and the quest fails.",
+            "text": "Tell him that both camps agreed to pay.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If people died at both camps, he fires you, and the quest fails.",
             "links": []
           }
         ],
