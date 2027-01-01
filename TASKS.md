@@ -73,7 +73,11 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 
 - [ ] Find better pictures for the items that still show a shared symbol. Recipes show what they make. The 16 quest items without a picture, such as the Vine of Chaos, show the sign of a quest, and only the picture of its step shows where it grows.
 - [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
-- [ ] Let VoiceOver in Safari read a page with thirty links that have hover cards.
+- [ ] Listen to hover cards with VoiceOver in Safari, on `/quests/between-the-lines`, which has thirty links in its text, 26 of them with a card. WebKit's accessibility tree shows that a link that gets the focus says only its name at first and has the whole card as its description a moment later, 27 words on average and 46 at most. It marks the description as one to read without being asked. Nobody has heard it yet, so listen for this:
+  - Go from link to link with Tab, and then with VO-Right Arrow. Does VoiceOver read the card each time, or only offer it under "More content" (VO-Command-Slash)? Does it cut itself off or say the name twice, because the card begins with it?
+  - Let it read the whole page with VO-A. Do cards open on the way and interrupt it?
+  - Does the next key stop a card at once, and does Escape close it without leaving the link?
+  - If the cards are too much, leave the name out of the description or give screen readers only its first sentence.
 
 ## 8. Take pictures and films
 
