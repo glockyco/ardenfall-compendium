@@ -8,6 +8,7 @@
   import { choices, ON_MAP } from "./gallery.ts";
   import type { GalleryPageData } from "./gallery.server.ts";
   import { tieMap } from "./maptie.svelte.ts";
+  import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import { viewOf } from "./photos.ts";
@@ -35,7 +36,7 @@
       count: all.filter(({ kind }) => kind === id).length,
       isCurrent: id === show,
     })),
-    { href: `?show=${ON_MAP}`, title: "On the map", isCurrent: isMap },
+    { href: `?show=${ON_MAP}`, title: "Show on a map", isCurrent: isMap },
   ]);
 
   const pick = (href: string) => {
@@ -61,6 +62,11 @@
   <Title name={galleryName} />
 </Scene>
 {#snippet above()}
+  {#if !chosen && !isMap}
+    <Opening>
+      <p>Screenshots from the game. Each one leads to its place and is there as a wallpaper.</p>
+    </Opening>
+  {/if}
   <div class:for-scripts={!isReady}><Chips label="Show" {chips} onPick={pick} /></div>
 {/snippet}
 {#snippet game_()}
@@ -80,6 +86,7 @@
       names={data.names}
       whole="Show all pictures"
       worldMap={null}
+      legend="Each mark stands where the camera stood. For a cave, it is the entrance."
     />
   {/snippet}
   <Page {above} {map} isMapKept label="Where the pictures were taken">

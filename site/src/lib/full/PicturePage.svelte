@@ -133,6 +133,7 @@
     names={data.names}
     whole="Show where it was taken"
     worldMap={null}
+    legend={data.isOutside ? "The dotted shape shows where the camera looked." : undefined}
   />
 {/snippet}
 {#snippet close()}
@@ -146,10 +147,12 @@
 >
   <Facts facts={data.facts} isWide />
   <div class="take">
-    <a href={data.wallpapers.desktop} download="ardenfall-{data.address}.jpg">Desktop wallpaper</a>
+    <a href={data.wallpapers.desktop} download="ardenfall-{data.address}.jpg">
+      Save desktop wallpaper
+    </a>
     {#if data.wallpapers.phone}
       <a href={data.wallpapers.phone} download="ardenfall-{data.address}-phone.jpg">
-        Phone wallpaper
+        Save phone wallpaper
       </a>
     {/if}
     <button type="button" class:for-scripts={!isReady} onclick={() => void copy()}>

@@ -136,6 +136,8 @@ export function pictureAt(address: string) {
     title: one.title,
     facts: factsOf(one),
     picture: card.picture,
+    /** Whether the map can show where the camera looked. */
+    isOutside: one.camera !== null,
     wallpapers: wallpapersOf(address),
     row: card.spots.length > 0 ? { ...card, label: place ? `Entrance of ${titleOf(place)}` : one.title } : null, // prettier-ignore
     names,

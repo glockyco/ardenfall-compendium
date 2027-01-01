@@ -36,9 +36,9 @@ test("a wallpaper comes in all of its pixels, and upright only where it has enou
     }, fullUrl + href!);
   };
   await page.goto(`${fullUrl}${galleryPath}/snorfblatt-in-the-reeds`);
-  expect(await sizeOf("Desktop wallpaper")).toEqual([2880, 1620]);
-  expect(await sizeOf("Phone wallpaper")).toEqual([748, 1620]);
+  expect(await sizeOf("Save desktop wallpaper")).toEqual([2880, 1620]);
+  expect(await sizeOf("Save phone wallpaper")).toEqual([748, 1620]);
   await page.goto(`${fullUrl}${galleryPath}/old-wimble-alone`);
-  await expect(page.getByRole("link", { name: "Desktop wallpaper" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Phone wallpaper" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Save desktop wallpaper" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Save phone wallpaper" })).toHaveCount(0);
 });
