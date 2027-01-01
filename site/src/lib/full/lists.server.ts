@@ -1,7 +1,7 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { character } from "#lib/build.ts";
 import type { Scale } from "../../../../pipeline/src/rules/scaling.ts";
-import { damageOf, strengthsOf } from "./shots.ts";
+import { damageOf, perSecondOf, strengthsOf } from "./shots.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
 import { scaleIn } from "./character/steps.ts";
@@ -9,7 +9,7 @@ import { lookOf } from "./cast.server.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { isSettlement, items, placeDocuments, spells } from "./documents.server.ts";
 import { effectsIn, isPlainWhen } from "./effects.ts";
-import { SPEED } from "./facts.ts";
+import { PER_SECOND } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import {
   type Asked,
@@ -26,6 +26,7 @@ import {
 import { leftOut, range, rankOf, type Source, ways, waysOf as waysTo } from "./sources.ts";
 import { placeNamed, questNamed, wayBy } from "./named.server.ts";
 import { isSameForAll } from "./needs.ts";
+import { nearStart } from "./nearstart.ts";
 import { offerOf } from "./selling.server.ts";
 import { castsOf, lineOf } from "./spells.server.ts";
 import { interiorAt, openedBy } from "./uses.server.ts";
@@ -47,6 +48,8 @@ interface Plan {
   sort: Listing["sort"];
   /** Filters besides the type and the way to get it. */
   filters?: { id: string; label: string; of: (entry: Entry) => string[] }[];
+  /** What a new player looks for. Where some lies near the start of the game, it stands above the list. */
+  isNeeded?: (entry: Entry) => boolean;
   /** Whether each version has a row of its own, because versions differ in what they do. */
   byVersion?: boolean;
 }
@@ -141,14 +144,15 @@ const mana: ColumnOf = {
   cell: ({ version: { facts } }) => cellOf(facts.manaCost),
 };
 
-/** How fast a weapon is, in percent of the game's own measure. */
-const speed: ColumnOf = {
-  id: "speed",
-  label: SPEED,
+/** What a player deals with quick attacks or shots that hit. Nothing for what a player throws beside another weapon. */
+const perSecond: ColumnOf = {
+  id: "per-second",
+  label: PER_SECOND,
+  isStrength: true,
   isPartial: true,
-  cell: ({ version }) => {
-    const found = version.facts.details.find(({ label }) => label === SPEED);
-    return cellOf(found && Number.parseFloat(found.value), "%");
+  cell: ({ version: { facts } }) => {
+    const number = perSecondOf(facts);
+    return { grows: number === null ? null : { number, scale: facts.scale } };
   },
 };
 
@@ -163,8 +167,9 @@ const worn = ({ item, version }: Entry) =>
 const plans: Record<string, Plan> = {
   weapons: {
     line: worn,
-    columns: [growing("damage", "Damage", damageOf), speed, skill, weight, buys, sells],
-    sort: { by: "damage", down: true },
+    columns: [perSecond, growing("damage", "Damage", damageOf), skill, weight, buys, sells],
+    sort: { by: "per-second", down: true },
+    isNeeded: ({ version }) => damageOf(version.facts) !== null && !version.facts.addsToBow,
     filters: [slotFilter],
   },
   armor: {
@@ -386,5 +391,10 @@ export function listingOf(kind: Kind): Listing {
   /** Things to buy, unless a player only finds most of them. */
   const isBought = (at: number) => rows.filter(({ source, cells }) => source && isUsed(cells[at]!)).length * 2 >= rows.filter(({ source }) => source).length; // prettier-ignore
   const main = columns.find(({ id, isText }, at) => !isText && id !== "weight" && (id !== "buys" || isBought(at)))?.id ?? null; // prettier-ignore
-  return { columns, main, filters, sort, rows };
+  const near = plan.isNeeded ? nearStart(entries, plan.isNeeded) : [];
+  const first = near.map(({ entry, source }): Row => {
+    const row = rows[entries.indexOf(entry)]!;
+    return { ...row, source: wayWithin([source]), danger: null, more: null };
+  });
+  return { columns, main, filters, sort, rows, first };
 }

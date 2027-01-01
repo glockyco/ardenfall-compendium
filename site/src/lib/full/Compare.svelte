@@ -3,7 +3,7 @@
   import { lackOf, ownSkill, shareFor } from "./character/learned.svelte.ts";
   import type { Rival, Rivals } from "./compare.server.ts";
   import More from "./More.svelte";
-  import { SPEED } from "./facts.ts";
+  import { PER_SECOND } from "./facts.ts";
   import { strengthFor } from "./shots.ts";
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
@@ -24,21 +24,24 @@
       ...versions.reduce((best, each) => (exact(each) > exact(best) ? each : best)),
     })),
   );
+  const worth = ({ perSecond, numbers: [first] }: Shown) =>
+    isTimed ? strengthFor([{ number: perSecond!, scale: first!.scale }], shareFor) : 0;
   /** The skill that all of them ask for. */
   const shared = $derived(
     shown.every(({ skill }) => skill === shown[0]!.skill) ? shown[0]!.skill : null,
   );
-  const hasSpeed = $derived(new Set(shown.map(({ speed }) => speed)).size > 1);
+  /** What the best one is, as in the list of all weapons. */
+  const isTimed = $derived(shown.every(({ perSecond }) => perSecond !== null));
   const columns = $derived([
+    ...(isTimed ? [{ label: PER_SECOND }] : []),
     ...rivals.columns.map((label) => ({ label })),
-    ...(hasSpeed ? [{ label: SPEED }] : []),
     { label: "Needs" },
     { label: "Where to get it", isText: true },
   ]);
   const neededOf = ({ skill, minimum }: Shown) =>
     minimum <= 1 ? "No skill" : shared ? `${minimum}` : `${skill} ${minimum}`;
   const rowOf = (rival: Shown): TableRow => {
-    const { address: at, name, href, look, slot, numbers, speed, way, more } = rival;
+    const { address: at, name, href, look, slot, numbers, perSecond, way, more } = rival;
     const [first] = numbers;
     const isLack = Boolean(first?.scale && lackOf(first.scale));
     // What the skill is worth stands beside it, or a reader takes a weak number for the last word.
@@ -50,6 +53,7 @@
       look: look ?? "",
       href: at === address ? undefined : href,
       cells: [
+        ...(isTimed ? [reached(perSecond!, first!.scale, shareFor)] : []),
         ...rivals.columns.map((_, index) => ({
           text: numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "None", // prettier-ignore
           note:
@@ -57,14 +61,15 @@
               ? `${learned} with skill ${first!.scale!.minimum}`
               : null,
         })),
-        ...(hasSpeed ? [speed ?? ""] : []),
         { text: neededOf(rival), isLack, note: isLack ? ownSkill(first!.scale!) : null },
         { text: way, note: more },
       ],
     };
   };
   const sorted = $derived(
-    shown.toSorted((a, b) => exact(b) - exact(a) || a.name.localeCompare(b.name, "en")),
+    shown.toSorted(
+      (a, b) => worth(b) - worth(a) || exact(b) - exact(a) || a.name.localeCompare(b.name, "en"),
+    ),
   );
   const first = $derived(sorted.filter((each, at) => each.address === address || at < FEW));
   const rest = $derived(sorted.filter((each) => !first.includes(each)));

@@ -97,6 +97,8 @@ export interface Facts {
    * the bow before skill and attribute count. Null for everything but bows.
    */
   readonly shot: { readonly arrow: Link; readonly damage: number } | null;
+  /** The seconds that a quick attack or a shot takes for someone who attacks without a pause and hits. */
+  readonly attackSeconds: number | null;
   readonly heavyAttackDamage: number | null;
   /** How the damage or the physical armor follows the character. The numbers beside it are those of the tooltip. */
   readonly scale: Scale | null;
@@ -1983,6 +1985,10 @@ export interface RulesDocument {
   /** The kinds of melee weapons. Multiples of the damage stand as they are, such as 1.5. */
   readonly weapons: readonly {
     readonly name: string;
+    /** In percent of its own animation, so only weapons of one kind compare by it. */
+    readonly speed: number;
+    /** What a quick attack takes that hits. */
+    readonly seconds: number;
     readonly heavy: number;
     readonly critical: { readonly chance: number; readonly times: number };
     readonly stealth: number;

@@ -32,7 +32,7 @@ export interface Fact {
 }
 /** What an item asks for. */
 export const NEEDS = "Needs";
-export const SPEED = "Attack speed";
+export const PER_SECOND = "Damage per second";
 /** One number of an item. Those that hardly anyone asks for are minor. */
 interface Numbered extends Fact {
   isMinor?: boolean;

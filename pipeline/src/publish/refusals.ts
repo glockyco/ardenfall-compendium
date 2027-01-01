@@ -122,6 +122,11 @@ export function refusals(
         problems.add(
           `${address}: the page and its version ${name} don't agree on whether a player can get it`,
         );
+      const isSwung = facts.shot !== null || facts.heavyAttackDamage !== null;
+      if (obtainable && isSwung && facts.attackSeconds === null)
+        problems.add(
+          `${address}: nobody has read how long an attack with ${name} takes, for SWINGS in unexported.ts`,
+        );
       if (facts.teaches !== null && facts.teaches.products.length === 0)
         problems.add(`${address}: the recipe makes nothing`);
     }

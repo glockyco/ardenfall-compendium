@@ -113,6 +113,8 @@ export interface Listing {
   filters: Filter[];
   sort: Sort;
   rows: Row[];
+  /** What a new character gets near the start, with the way there. Empty for most lists. */
+  first: Row[];
 }
 
 /** What the first number of a row becomes, as `72 with skill 10`. Null for who has the skill, and without a number. */

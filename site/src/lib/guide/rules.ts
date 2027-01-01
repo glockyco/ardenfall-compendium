@@ -313,6 +313,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           text: `You dash about ${heavyAttacks.dash.dagger} m forward when you make a heavy attack with a dagger, and about ${heavyAttacks.dash.katana} m with a katana. The dash ends in front of the first person or creature in your way. A heavy attack with a greataxe also hits everyone within ${heavyAttacks.slam.metres} m of where the axe comes down. If the blade itself misses them, they take ${heavyAttacks.slam.share === 50 ? "half" : `${heavyAttacks.slam.share}% of`} the damage.`,
         },
         {
+          id: "attack-speed",
+          title: "Attack speed",
+          text: "Only compare the attack speed of weapons of the same kind, because the kinds have different swings. In the list of weapons, damage per second compares all of them.",
+        },
+        {
           id: "daggers-stun",
           title: "Daggers",
           text: `Most daggers deal extra damage to a stunned enemy, from about ${n.onStunned.from} points for a new character to about ${n.onStunned.to} with the highest ${n.stat("light_weapon")} and ${agility}. To stun an enemy, you can parry its attack.`,

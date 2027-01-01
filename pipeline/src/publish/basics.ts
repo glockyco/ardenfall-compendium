@@ -9,7 +9,7 @@ import { balanceNumber } from "../rules/checks.ts";
 import { newCharacter } from "../rules/prices.ts";
 import { FULL, type Learned, shareOf as shareAt, skillForFull } from "../rules/scaling.ts";
 import { FAILED_CHECK } from "../rules/standings.ts";
-import { DARK, DASHES, NIGHT_EYE, ON_STUNNED, SEEN, SHOTS, SLAM, TORCH } from "../rules/unexported.ts"; // prettier-ignore
+import { DARK, DASHES, NIGHT_EYE, ON_STUNNED, SEEN, secondsFor, SHOTS, SLAM, TORCH } from "../rules/unexported.ts"; // prettier-ignore
 import type { Link, RulesDocument } from "./document.ts";
 import type { Published } from "./site.ts";
 import { shownText, unique } from "./text.ts";
@@ -37,6 +37,7 @@ const OVERBURDENED = "df51e587cf5149a47b8a6f93314a8c3c.11400000";
 
 const whole = (share: number) => Math.round(share * 100);
 const tenths = (value: number) => Math.round(value * 10) / 10;
+const hundredths = (value: number) => Math.round(value * 100) / 100;
 const DAY = 24 * 60 * 60;
 
 function given<T>(value: T | null | undefined, what: string): T {
@@ -316,6 +317,8 @@ export function publishRules({ items }: Published): RulesDocument {
       const of = (value: number | null) => given(value, `every number of a ${kind}`);
       return {
         name,
+        speed: whole(of(weapon.speedMultiplier)),
+        seconds: hundredths(given(secondsFor(id, weapon.speedMultiplier), `how long an attack with a ${kind} takes`)), // prettier-ignore
         heavy: tenths(of(weapon.heavyAttackMultiplier)),
         critical: {
           chance: whole(of(weapon.criticalChance)),

@@ -11,6 +11,37 @@ export const SHOTS: readonly {
   { name: "longbow", id: "908c43a8dc7cb8d4b85c393ec1a5f27b.11400000", times: 0.5 },
 ];
 
+/**
+ * How long quick attacks take in first person for someone who attacks again at once, by the item from which a weapon
+ * derives. The times are those of the events in the animations of `MeleeHandStateHandler` and `AimingHandStateHandler`:
+ * `combo` ends each attack but the last one of `maxCombos`, which goes on until `attackcomplete`. `attackSpeed` of the
+ * item divides them. A hit stops the animation for `hitStopTime`, whatever the speed.
+ */
+export const SWINGS: Readonly<
+  Record<string, { readonly attacks: readonly number[]; readonly pause: number }>
+> = {
+  // Dagger
+  "881c2d82a6a69c94cbfdfd9511a1c649.11400000": { attacks: [0.45, 0.407, 0.45, 0.85], pause: 0 },
+  // Katana
+  "aa6d0f3ffd50ae2439bbf38619d3b548.11400000": { attacks: [0.518, 0.503, 1.033], pause: 0 },
+  // Greatsword
+  "0921d365b43aac34cb396121ae56c7a7.11400000": { attacks: [0.873, 0.937], pause: 0.1 },
+  // Greataxe
+  "c1ce3ed3f09f1b543aef923d28e8cb21.11400000": { attacks: [1.114, 1.239], pause: 0.15 },
+  // Club, with the animations of the greatsword
+  "1ff928684cab44544b7c51a1d7076fc3.11400000": { attacks: [0.873, 0.937], pause: 0 },
+  // Shortbow and longbow: aiming until the arrow can fly, and the shot. Their speed never counts.
+  "81bdd08b48e4af64697e2771d68e0632.11400000": { attacks: [0.761 + 0.538], pause: 0 },
+  "908c43a8dc7cb8d4b85c393ec1a5f27b.11400000": { attacks: [0.761 + 0.538], pause: 0 },
+};
+/** The seconds that one attack takes with a weapon that hits. `speed` is null for a bow. */
+export function secondsFor(base: string, speed: number | null): number | null {
+  const swing = SWINGS[base];
+  if (swing === undefined) return null;
+  const { attacks, pause } = swing;
+  return attacks.reduce((sum, one) => sum + one, 0) / attacks.length / (speed || 1) + pause;
+}
+
 /** `KatanaAttackEnchantmentEffect`: how far a heavy attack carries its bearer, in metres for each of the enchantments. */
 export const DASHES = {
   /** 10 m per second for 0.2 seconds. */

@@ -41,6 +41,7 @@
         "weight": 12,
         "damage": null,
         "shot": null,
+        "attackSeconds": null,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "armor",
@@ -143,6 +144,7 @@
         "weight": 12,
         "damage": null,
         "shot": null,
+        "attackSeconds": null,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "armor",

@@ -133,7 +133,9 @@
         "heavy": 18,
         "block": 5
       },
-      "chargeSpeed": 70
+      "chargeSpeed": 70,
+      "speed": 100,
+      "seconds": 0.4
     },
     {
       "name": "Katana",
@@ -150,7 +152,9 @@
         "heavy": 18,
         "block": 5
       },
-      "chargeSpeed": 70
+      "chargeSpeed": 70,
+      "speed": 110,
+      "seconds": 0.5
     },
     {
       "name": "Greatsword",
@@ -167,7 +171,9 @@
         "heavy": 18,
         "block": 5
       },
-      "chargeSpeed": 70
+      "chargeSpeed": 70,
+      "speed": 120,
+      "seconds": 0.6
     },
     {
       "name": "Greataxe",
@@ -184,7 +190,9 @@
         "heavy": 18,
         "block": 5
       },
-      "chargeSpeed": 70
+      "chargeSpeed": 70,
+      "speed": 130,
+      "seconds": 0.7
     },
     {
       "name": "Club",
@@ -201,7 +209,9 @@
         "heavy": 18,
         "block": 5
       },
-      "chargeSpeed": 70
+      "chargeSpeed": 70,
+      "speed": 140,
+      "seconds": 0.8
     }
   ],
   "running": {
