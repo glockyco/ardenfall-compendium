@@ -8,6 +8,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import type { Act, Day, DayPart, Household, Reach } from "./document.ts";
 import { homeOf } from "./homes.ts";
+import { listed, uncapitalized } from "./text.ts";
 import type { World } from "./world.ts";
 
 const HOURS = 24;
@@ -31,33 +32,56 @@ const WITH: Readonly<Record<string, readonly [Act, string]>> = {
   tag_idle: ["stand", "Stands around"],
 };
 
+const BEGS = "Begs";
 /**
  * What an object shows someone doing, by its name in the files of the game. The authors' names are all that says it, so
- * a name that isn't here leaves the words of the tag, which are true of it as well.
+ * a name that isn't here leaves the words of the tag, which are true of it as well. Someone with several objects to
+ * choose from does these in this order.
  */
 const AT: Readonly<Record<string, readonly [Act, string]>> = {
   "play-drum": ["music", "Plays the drum"],
   "play-erhu": ["music", "Plays the erhu"],
-  "lean-against-wall": ["rest", "Leans against a wall"],
-  "lean-against-wall-smoke": ["rest", "Leans against a wall and smokes"],
-  "lean-counter": ["rest", "Leans on a counter"],
-  "sit-kneel": ["rest", "Sits on the ground"],
-  eat_kneel: ["rest", "Sits and eats"],
-  "sit-floor-table-eat": ["rest", "Sits and eats"],
-  "warm-fire": ["fire", "Warms up at a fire"],
-  "shrine-pray_kneel": ["rest", "Prays"],
+  stand_guard: ["guard", "Stands guard"],
+  "melee-combat": ["work", "Trains with a weapon"],
+  "ranged-combat": ["work", "Trains with a weapon"],
   "fish-sit": ["fish", "Fishes"],
   "fish-stand": ["fish", "Fishes"],
-  "work-field": ["work", "Works in the field"],
+  "blacksmith-hammer": ["work", "Works at the forge"],
+  "blacksmith-feed-fire": ["work", "Tends the fire"],
+  "woodsmith-saw": ["work", "Saws wood"],
+  "woodsmith-hammer-forward": ["work", "Hammers"],
+  "woodsmith-hammer-down": ["work", "Hammers"],
   "chop-wood": ["work", "Chops wood"],
-  sweep: ["work", "Sweeps"],
+  "work-field": ["work", "Works in the field"],
+  "mortar-and-pestle": ["work", "Grinds ingredients"],
+  "stir-soup": ["work", "Cooks"],
   dig: ["work", "Digs"],
   shovel: ["work", "Shovels"],
-  "stir-soup": ["work", "Cooks"],
-  "blacksmith-hammer": ["work", "Works at the forge"],
-  "blacksmith-feed-fire": ["work", "Works at the forge"],
-  "melee-combat": ["work", "Trains with a weapon"],
+  "shrine-clean": ["work", "Cleans the shrine"],
+  "shrine-clean_short": ["work", "Cleans the shrine"],
+  sweep: ["work", "Sweeps"],
+  examine: ["work", "Examines things"],
+  "examine-table": ["work", "Examines things"],
+  "examine-shuffle": ["work", "Examines things"],
+  "stand_shrine-dance": ["rest", "Dances for the spirits"],
+  stand_meditate: ["rest", "Meditates"],
+  "shrine-pray_kneel": ["rest", "Prays"],
+  "beg-sit": ["rest", BEGS],
+  beg_kneel: ["rest", BEGS],
+  eat_kneel: ["rest", "Eats"],
+  "sit-floor-table-eat": ["rest", "Eats"],
+  "sit-kneel": ["rest", "Sits on the ground"],
+  "pre_eng_chair-core": ["rest", "Sits on a chair"],
+  "lean-counter": ["rest", "Leans on a counter"],
+  "lean-against-wall": ["rest", "Leans against a wall"],
+  "lean-against-wall-smoke": ["rest", "Leans against a wall and smokes"],
+  "warm-fire": ["fire", "Warms up at a fire"],
 };
+const ORDER = Object.keys(AT);
+/** Whoever does more different things than this only works or rests. */
+const MOST = 4;
+/** What the routine itself says better than the object, such as whom a shop belongs to. */
+const KEPT: ReadonlySet<string> = new Set(["tag_shopkeeper", "tag_purchase"]);
 
 /** What someone finds in the area of a routine to do it with. */
 function seatsOf({ gameClass, uses, place }: Routine, objects: readonly UsableObject[]) {
@@ -305,16 +329,34 @@ function doingOf(
   const named = gameClass === "ObjectInteractionPackage" ? WITH[uses[0] ?? ""] : WITHOUT[gameClass];
   const known = named ?? (activity === "Working" ? (["work", "Works"] as const) : undefined);
   if (known === undefined) throw new Error(`What does someone do with the routine ${assetName}?`);
-  // Several objects of one kind have a number at the end. A shop stays a shop, wherever its keeper leans.
+  const [act, doing] = (KEPT.has(uses[0] ?? "") ? undefined : seenAt(seats)) ?? known;
+  // The home of a beggar is the corner where they beg.
+  if (isAtHome) return { act, doing: doing === BEGS ? doing : `${doing} at home`, isAtHome };
+  const meeting = MEETING.find((spot) => isAt(spot, routine));
+  if (meeting === undefined) return { act, doing, isAtHome };
+  // The campfire is the fire at which they warm up.
+  const there = `${doing.replace(/ at a fire$/, "")} ${meeting.where}`;
+  return { act: act === "rest" ? "fire" : act, doing: there, isAtHome };
+}
+
+/** What the objects in an area show, of which someone takes any. Undefined when nobody knows what one of them means. */
+function seenAt(seats: readonly UsableObject[]): readonly [Act, string] | undefined {
+  // Several objects of one kind have a number at the end.
   const names = new Set(
     seats.map(({ objectName }) => objectName.replace(/^pre_aiobject_utility_|_\d+$/g, "")),
   );
-  const seen = names.size === 1 && known[0] !== "shop" ? AT[[...names][0]!] : undefined;
-  const [act, doing] = seen ?? known;
-  if (isAtHome) return { act, doing: `${doing} at home`, isAtHome };
-  const meeting = MEETING.find((spot) => isAt(spot, routine));
-  if (meeting === undefined) return { act, doing, isAtHome };
-  return { act: act === "rest" ? "fire" : act, doing: `${doing} ${meeting.where}`, isAtHome };
+  // Whoever smokes at one wall and not at another leans against one.
+  if (names.has("lean-against-wall")) names.delete("lean-against-wall-smoke");
+  const sorted = [...names].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const words = new Map<string, Act>();
+  for (const name of sorted) {
+    const own = AT[name];
+    if (own === undefined) return undefined;
+    words.set(own[1], own[0]);
+  }
+  const [first, ...others] = [...words.keys()];
+  if (first === undefined || words.size > MOST) return undefined;
+  return [words.get(first)!, listed([first, ...others.map(uncapitalized)], "or")];
 }
 
 const isSame = (a: Omit<DayPart, "from" | "to">, b: Omit<DayPart, "from" | "to">) =>
