@@ -5,6 +5,8 @@
   import { character, game, titled } from "#lib/build.ts";
   import { derivedAt } from "../../../../../pipeline/src/rules/scaling.ts";
   import { slug } from "../marks.ts";
+  import { openFold } from "../folds.ts";
+  import More from "../More.svelte";
   import Page from "../Page.svelte";
   import Part from "../Part.svelte";
   import Title from "../Title.svelte";
@@ -31,10 +33,8 @@
   import { endOf } from "../held.svelte.ts";
   import { gainsOf, gearIn, nextOf } from "./next.ts";
   import { linked, type Piece } from "../links.ts";
-  import ListRow from "../ListRow.svelte";
   import { iconUrl } from "../pictures.ts";
   import Pieces from "../Pieces.svelte";
-  import Rows from "../Rows.svelte";
   import NumberField from "./NumberField.svelte";
   import Pick from "./Pick.svelte";
   import Races from "./Races.svelte";
@@ -56,6 +56,8 @@
       parts.findLast((id) => document.getElementById(id)!.getBoundingClientRect().top <= line);
   }
   onMount(follow);
+  const unfold = () => openFold(location.hash.slice(1));
+  onMount(unfold);
   type View = PageData["views"][number];
   const ids = character.stats.map(({ id }) => id);
   const attributes = $derived(data.views.filter(({ stat }) => stat.isAttribute));
@@ -68,8 +70,8 @@
       .filter(({ views }) => views.length > 0),
   );
   const parts = $derived([
-    { id: "effects", title: "Attributes and skills" },
     { id: "plan", title: "Plan your character" },
+    { id: "effects", title: "Attributes and skills" },
     { id: "race", title: "Race" },
     { id: "attributes", title: "Attributes" },
     ...groups.map(({ title }) => ({ id: slug(title), title })),
@@ -110,7 +112,7 @@
   path="/character"
 />
 
-<svelte:window onscroll={follow} onresize={follow} />
+<svelte:window onscroll={follow} onresize={follow} onhashchange={unfold} />
 
 {#snippet part(id: string, name: string)}
   <dt><a href="#{id}" aria-current={current === id ? "true" : undefined}>{name}</a></dt>
@@ -121,39 +123,57 @@
   {#snippet above()}
     <Title name="Character" />
   {/snippet}
-  <Part id="effects" title="Attributes and skills">
-    <div class="overview">
-      {#each [{ title: "Attributes", views: attributes }, ...groups] as { title, views } (title)}
-        <Part level="h3" {title}>
-          <Rows>
-            {#each views as { stat } (stat.id)}
-              <ListRow
-                name={stat.name}
-                href="/character/{stat.address}"
-                look={stat.icon ? iconUrl(stat.icon) : ""}
-              />
-            {/each}
-          </Rows>
-        </Part>
-      {/each}
+  <!-- Who wants to read about one skill finds it beside the planner, or in a fold where that would cut the planner in two. -->
+  <div class="start">
+    <div>
+      <Part id="plan" title="Plan your character">
+        <p>
+          Choose your race, attributes, skills and traits here. The pages of items, spells and
+          merchants then show the damage and the prices for your character. The hints only name
+          weapons and armor that you always get without a crime.
+        </p>
+        <p class="level">
+          <label for="level">Your level</label>
+          <span>
+            <NumberField
+              id="level"
+              most={character.most.level}
+              value={levelOf()}
+              onSet={setLevel}
+            />
+          </span>
+          <button type="button" disabled={!isMoved(ids) && !isCreated()} onclick={startAnew}>
+            Reset
+          </button>
+        </p>
+      </Part>
     </div>
-  </Part>
-  <Part id="plan" title="Plan your character">
-    <p>
-      Choose your race, attributes, skills and traits here. The pages of items, spells and merchants
-      then show the damage and the prices for your character. The hints only name weapons and armor
-      that you always get without a crime.
-    </p>
-    <p class="level">
-      <label for="level">Your level</label>
-      <span>
-        <NumberField id="level" most={character.most.level} value={levelOf()} onSet={setLevel} />
-      </span>
-      <button type="button" disabled={!isMoved(ids) && !isCreated()} onclick={startAnew}>
-        Reset
-      </button>
-    </p>
-  </Part>
+    <div id="effects" class="fold">
+      <Part title="Attributes and skills">
+        <More title="Look up an attribute or skill">
+          <dl class="overview">
+            {#each [{ title: "Attributes", views: attributes }, ...groups] as { title, views } (title)}
+              <div>
+                <dt>{title}</dt>
+                {#each views as { stat } (stat.id)}
+                  <dd>
+                    <a href="/character/{stat.address}">
+                      {#if stat.icon}<img
+                          src={iconUrl(stat.icon)}
+                          alt=""
+                          width="24"
+                          height="24"
+                        />{/if}{stat.name}
+                    </a>
+                  </dd>
+                {/each}
+              </div>
+            {/each}
+          </dl>
+        </More>
+      </Part>
+    </div>
+  </div>
   <!-- What the choices below change stays in view. -->
   <dl class="bar" bind:this={bar}>
     {#each values as { name, value } (name)}
@@ -290,24 +310,54 @@
     display: grid;
     gap: var(--space-4) var(--space-5);
   }
+  .start {
+    display: grid;
+    gap: var(--space-2) var(--space-5);
+    margin-bottom: var(--space-4);
+  }
   /* Names alone, because the page of each says what it does. */
   .overview {
-    --columns: 4;
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
   }
-  @media (max-width: 62rem) {
-    .overview {
-      --columns: 3;
-    }
+  .overview > div {
+    display: grid;
+    grid-template-columns: 6rem repeat(3, minmax(0, 1fr));
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+  .overview dt {
+    grid-column: 1;
+  }
+  /* The second line of a group begins below the first name. */
+  .overview dd:nth-of-type(3n + 1) {
+    grid-column: 2;
   }
   @media (max-width: 40rem) {
-    .overview {
-      --columns: 2;
+    .overview > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-3);
+    }
+    .overview dt {
+      flex: 0 0 100%;
     }
   }
-  /* "Perception" is a word too long for half of the smallest window. */
-  @media (max-width: 22rem) {
-    .overview {
-      --columns: 1;
+  .overview a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 1.75rem;
+  }
+  @media (max-width: 62rem) {
+    /* The fold says what its heading would. */
+    .fold :global(h2) {
+      display: none;
+    }
+    /* High enough for a finger. */
+    .overview a {
+      min-height: 2.75rem;
     }
   }
   .level {
@@ -383,6 +433,35 @@
     }
   }
   @media (min-width: 62.01rem) {
+    .start {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .start > div {
+      grid-column: span 7;
+    }
+    .start > .fold {
+      grid-column: span 5;
+    }
+    .overview > div {
+      grid-template-columns: 6rem repeat(2, minmax(0, 1fr));
+    }
+    .overview dd:nth-of-type(n) {
+      grid-column: auto;
+    }
+    .overview dd:nth-of-type(odd) {
+      grid-column: 2;
+    }
+    /* A browser that can't hold a fold open keeps it, and its line to press. */
+    @supports selector(::details-content) {
+      .fold :global(summary) {
+        display: none;
+      }
+      .fold :global(details::details-content) {
+        height: auto;
+        opacity: 1;
+        content-visibility: visible;
+      }
+    }
     .stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -390,6 +469,18 @@
       display: flex;
       align-items: baseline;
       gap: var(--space-2);
+    }
+  }
+  /* The names of the groups stand above them where the narrow column has no room beside them. */
+  @media (min-width: 62.01rem) and (max-width: 78rem) {
+    .overview > div {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .overview dt {
+      grid-column: 1 / -1;
+    }
+    .overview dd:nth-of-type(odd) {
+      grid-column: 1;
     }
   }
 </style>
