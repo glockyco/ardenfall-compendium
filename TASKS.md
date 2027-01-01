@@ -48,7 +48,6 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
   - Katsowa Coastal Cavern: is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
   - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
   - Korsa Niru Temple Ruins: see the black ball at (-452, 79, 73) shoot. With the outlaws below it dead, a character lost about 21 health every 3 seconds there and got the effect Shock, but nobody saw where that came from.
-  - Waterlogged Cavern: dive for the Fallen Star at (2462, 13, 25) and take it. A character who stayed in that pool for about 30 seconds fell from 127 to 1 health. Was that only the lack of air?
   - Sharabyu Ruins: where is the way down to the captives at (142, 67, -231)?
   - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
   - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
