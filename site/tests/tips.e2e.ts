@@ -164,3 +164,23 @@ test("the arrow keys show the card of a result, and typing takes it away", async
   await expect(card(page)).toBeHidden();
   await expect(field).toHaveValue("gloam");
 });
+
+test("a card tells a screen reader its name only when the link has not just said it", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto(path);
+  const seen = new Set<boolean>();
+  for (const link of await links(page).all()) {
+    await rest(link);
+    const name = await card(page).locator(".name").innerText();
+    const isSaid = (await link.innerText()).includes(name);
+    if (seen.has(isSaid)) continue;
+    seen.add(isSaid);
+    const kind = await card(page).locator(".soft").first().innerText();
+    const begin = RegExp.escape(isSaid ? kind : name);
+    await expect(link).toHaveAccessibleDescription(new RegExp(`^${begin}`));
+    if (seen.size === 2) break;
+  }
+  expect(seen.size).toBe(2);
+});

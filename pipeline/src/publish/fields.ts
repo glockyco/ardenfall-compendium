@@ -378,6 +378,8 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         weight: value,
         damage: value,
         shot: fields({ arrow: itemLink("concerns"), damage: value } as const),
+        attackSeconds: value,
+        hardlyHits: value,
         heavyAttackDamage: value,
         scale,
         magicScale: scale,
@@ -1330,6 +1332,8 @@ export const RULES_FIELDS: FieldsOf<RulesDocument> = {
   weapons: list(
     fields({
       name: term,
+      speed: value,
+      seconds: value,
       heavy: value,
       critical: fields({ chance: value, times: value } as const),
       stealth: value,

@@ -48,7 +48,6 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
   - Katsowa Coastal Cavern: is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
   - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
   - Korsa Niru Temple Ruins: see the black ball at (-452, 79, 73) shoot. With the outlaws below it dead, a character lost about 21 health every 3 seconds there and got the effect Shock, but nobody saw where that came from.
-  - Waterlogged Cavern: dive for the Fallen Star at (2462, 13, 25) and take it. A character who stayed in that pool for about 30 seconds fell from 127 to 1 health. Was that only the lack of air?
   - Sharabyu Ruins: where is the way down to the captives at (142, 67, -231)?
   - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
   - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
@@ -70,10 +69,10 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Find better pictures for the items that still show a shared symbol. Recipes show what they make. The 16 quest items without a picture, such as the Vine of Chaos, show the sign of a quest, and only the picture of its step shows where it grows.
 - [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
 - [ ] Listen to hover cards with VoiceOver in Safari, on `/quests/between-the-lines`, which has thirty links in its text, 26 of them with a card. WebKit's accessibility tree shows that a link that gets the focus says only its name at first and has the whole card as its description a moment later, 27 words on average and 46 at most. It marks the description as one to read without being asked. Nobody has heard it yet, so listen for this:
-  - Go from link to link with Tab, and then with VO-Right Arrow. Does VoiceOver read the card each time, or only offer it under "More content" (VO-Command-Slash)? Does it cut itself off or say the name twice, because the card begins with it?
+  - Go from link to link with Tab, and then with VO-Right Arrow. Does VoiceOver read the card each time, or only offer it under "More content" (VO-Command-Slash)? Does it cut itself off?
   - Let it read the whole page with VO-A. Do cards open on the way and interrupt it?
   - Does the next key stop a card at once, and does Escape close it without leaving the link?
-  - If the cards are too much, leave the name out of the description or give screen readers only its first sentence.
+  - If the cards are too much, give screen readers only the first sentence.
 
 ## 8. Take pictures and films
 

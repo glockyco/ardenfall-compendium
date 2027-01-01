@@ -4,7 +4,8 @@
 //
 //   bun run --cwd site questions <build>
 import { join } from "node:path";
-import { searcher, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
+import { wordsOf } from "../src/lib/full/plainwords.ts";
+import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { openProblems, pageWords } from "../src/lib/full/searchlists.ts";
 import { galleryPath, guessPath } from "../src/lib/site.ts";
 
@@ -22,8 +23,6 @@ const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["best weapon", "/items/kinds/weapons"],
   ["strongest weapon", "/items/kinds/weapons"],
   ["best armor", "/items/kinds/armor"],
-  ["best weapon at the start", "/items/rusted-katana"],
-  ["best starting weapon", "/first-hour"],
   ["axe", "/items/kinds/weapons?q=greataxe"],
   ["axes", "/items/kinds/weapons?q=greataxe"],
   ["sword", "/items/kinds/weapons?q=greatsword"],
@@ -54,6 +53,8 @@ const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["letter", "/items/kinds/books?type=Note"],
   ["too dark", "/game-mechanics#night"],
   ["first spell", "/spells"],
+  ["best weapon at the start", "/items/kinds/weapons#first"],
+  ["best starting weapon", "/items/kinds/weapons#first"],
   ["what to do first", "/first-hour"],
   ["beginner guide", "/first-hour"],
   ["beginner", "/first-hour"],
@@ -89,6 +90,9 @@ const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["human", "/character#race"],
   ["changelog", "/about#game"],
   ["inventory damage", "/game-mechanics#inventory-numbers"],
+  ["damage", "/game-mechanics#fighting"],
+  ["fall damage", "/game-mechanics#falling"],
+  ["whirlpool damage", "/game-mechanics#whirlpools"],
   ["tooltip", "/game-mechanics#inventory-numbers"],
   ["fog", "/lore/where-does-the-fog-come-from"],
 ];

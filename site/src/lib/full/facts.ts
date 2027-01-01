@@ -11,7 +11,7 @@ import {
 } from "./effects.ts";
 import { shortText, whenText } from "./effecttext.ts";
 import { isSameForAll } from "./needs.ts";
-import { damageOf, shotWith } from "./shots.ts";
+import { damageOf, perSecondOf, shotWith } from "./shots.ts";
 import type { Piece } from "./links.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import type { Offer } from "./selling.server.ts";
@@ -32,7 +32,7 @@ export interface Fact {
 }
 /** What an item asks for. */
 export const NEEDS = "Needs";
-export const SPEED = "Attack speed";
+export const PER_SECOND = "Damage per second";
 /** One number of an item. Those that hardly anyone asks for are minor. */
 interface Numbered extends Fact {
   isMinor?: boolean;
@@ -86,6 +86,8 @@ function numbersOf(
         : (shot ?? undefined),
       ...(shot ? { remark: [[{ text: "Damage " }, ...shot, { text: "." }]] } : {}),
     });
+    const perSecond = perSecondOf(facts);
+    if (perSecond !== null) add(PER_SECOND, own(perSecond), `${Number(facts.attackSeconds!.toFixed(2))} s for each ${facts.shot ? "shot" : "quick attack"}`); // prettier-ignore
     if (heavy !== null) add("Heavy attack", own(heavy));
   }
   if (facts.physicalArmor) add("Physical armor", own(facts.physicalArmor));

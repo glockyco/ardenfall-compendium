@@ -330,6 +330,7 @@
 >
   <div class="does">
     {#if item.unobtainable}<Unobtainable text={item.unobtainable} />{/if}
+    {#if item.warning}<Unobtainable text={item.warning} />{/if}
     {#each about.lines as { when, text }, index (index)}
       <p>
         {#if when}<b>{when}:</b>{/if}
