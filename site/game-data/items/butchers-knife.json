@@ -57,6 +57,8 @@
         "weight": 3,
         "damage": 0,
         "shot": null,
+        "attackSeconds": 0.45,
+        "hardlyHits": false,
         "heavyAttackDamage": 0,
         "scale": {
           "curve": "melee",
@@ -325,6 +327,8 @@
         "weight": 3,
         "damage": 24,
         "shot": null,
+        "attackSeconds": 0.45,
+        "hardlyHits": false,
         "heavyAttackDamage": 28.8,
         "scale": {
           "curve": "melee",
@@ -558,6 +562,8 @@
         "weight": 3,
         "damage": 24,
         "shot": null,
+        "attackSeconds": 0.45,
+        "hardlyHits": false,
         "heavyAttackDamage": 28.8,
         "scale": {
           "curve": "melee",
