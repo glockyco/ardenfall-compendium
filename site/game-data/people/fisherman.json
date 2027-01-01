@@ -280,6 +280,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -643,6 +644,482 @@
     }
   ],
   "day": null,
+  "days": [
+    {
+      "who": "Man in Akaga",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 54,
+              "y": 39,
+              "z": -1048.1
+            },
+            "ground": {
+              "x": 54,
+              "z": -1048.1,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 59.4,
+                  "z": -1052.2
+                },
+                {
+                  "x": 59.8,
+                  "z": -1044.6
+                },
+                {
+                  "x": 48.7,
+                  "z": -1044.1
+                },
+                {
+                  "x": 48.3,
+                  "z": -1051.7
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 18,
+            "act": "walk",
+            "doing": "Walks a fixed route",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 65.4,
+              "y": 44.7,
+              "z": -973.7
+            },
+            "ground": null,
+            "round": [
+              {
+                "map": "world",
+                "x": 65.4,
+                "y": 44.7,
+                "z": -973.7
+              },
+              {
+                "map": "world",
+                "x": 14,
+                "y": 32.3,
+                "z": -1078.1
+              }
+            ]
+          },
+          {
+            "from": 18,
+            "to": 24,
+            "act": "rest",
+            "doing": "Eats or leans against a wall",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": -2.2,
+              "y": 33.9,
+              "z": -1113.4
+            },
+            "ground": {
+              "x": -2.2,
+              "z": -1113.4,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 3.6,
+                  "z": -1104.3
+                },
+                {
+                  "x": -7.9,
+                  "z": -1104.2
+                },
+                {
+                  "x": -8.1,
+                  "z": -1122.5
+                },
+                {
+                  "x": 3.4,
+                  "z": -1122.6
+                }
+              ]
+            },
+            "round": []
+          }
+        ]
+      }
+    },
+    {
+      "who": "Old woman in Akaga",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": -5.9,
+              "y": 36.2,
+              "z": -1074.2
+            },
+            "ground": {
+              "x": -5.9,
+              "z": -1074.2,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -0.4,
+                  "z": -1070.3
+                },
+                {
+                  "x": -7.5,
+                  "z": -1067.7
+                },
+                {
+                  "x": -11.4,
+                  "z": -1078.1
+                },
+                {
+                  "x": -4.3,
+                  "z": -1080.7
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 12,
+            "act": "fish",
+            "doing": "Fishes, works in the field, cooks or sweeps",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 6.6,
+              "y": 28.4,
+              "z": -1113.1
+            },
+            "ground": {
+              "x": 6.6,
+              "z": -1113.1,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -9.9,
+                  "z": -1138
+                },
+                {
+                  "x": 23.1,
+                  "z": -1138
+                },
+                {
+                  "x": 23.1,
+                  "z": -1088.3
+                },
+                {
+                  "x": -9.9,
+                  "z": -1088.3
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 12,
+            "to": 18,
+            "act": "rest",
+            "doing": "Prays",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Gunozabyu Temple",
+              "address": "gunozabyu-temple"
+            },
+            "spot": {
+              "map": "world",
+              "x": 75.4,
+              "y": 44,
+              "z": -1020.7
+            },
+            "ground": {
+              "x": 75.4,
+              "z": -1020.7,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 53.9,
+                  "z": -1036.2
+                },
+                {
+                  "x": 101.8,
+                  "z": -1023
+                },
+                {
+                  "x": 97,
+                  "z": -1005.3
+                },
+                {
+                  "x": 49,
+                  "z": -1018.5
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 18,
+            "to": 24,
+            "act": "rest",
+            "doing": "Eats or leans against a wall",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": -2.2,
+              "y": 33.9,
+              "z": -1113.4
+            },
+            "ground": {
+              "x": -2.2,
+              "z": -1113.4,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 3.6,
+                  "z": -1104.3
+                },
+                {
+                  "x": -7.9,
+                  "z": -1104.2
+                },
+                {
+                  "x": -8.1,
+                  "z": -1122.5
+                },
+                {
+                  "x": 3.4,
+                  "z": -1122.6
+                }
+              ]
+            },
+            "round": []
+          }
+        ]
+      }
+    },
+    {
+      "who": "Woman in Akaga",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 21.5,
+              "y": 36.3,
+              "z": -1069
+            },
+            "ground": {
+              "x": 21.5,
+              "z": -1069,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 14.9,
+                  "z": -1070.5
+                },
+                {
+                  "x": 20.5,
+                  "z": -1075.6
+                },
+                {
+                  "x": 28,
+                  "z": -1067.5
+                },
+                {
+                  "x": 22.4,
+                  "z": -1062.4
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 12,
+            "act": "fish",
+            "doing": "Fishes",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": 61.1,
+              "y": 46.2,
+              "z": -981.6
+            },
+            "ground": {
+              "x": 61.1,
+              "z": -981.6,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 59.4,
+                  "z": -983.7
+                },
+                {
+                  "x": 63.7,
+                  "z": -982.3
+                },
+                {
+                  "x": 62.8,
+                  "z": -979.4
+                },
+                {
+                  "x": 58.5,
+                  "z": -980.9
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 12,
+            "to": 18,
+            "act": "rest",
+            "doing": "Prays",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Gunozabyu Temple",
+              "address": "gunozabyu-temple"
+            },
+            "spot": {
+              "map": "world",
+              "x": 75.4,
+              "y": 44,
+              "z": -1020.7
+            },
+            "ground": {
+              "x": 75.4,
+              "z": -1020.7,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 53.9,
+                  "z": -1036.2
+                },
+                {
+                  "x": 101.8,
+                  "z": -1023
+                },
+                {
+                  "x": 97,
+                  "z": -1005.3
+                },
+                {
+                  "x": 49,
+                  "z": -1018.5
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 18,
+            "to": 24,
+            "act": "rest",
+            "doing": "Eats or leans against a wall",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "spot": {
+              "map": "world",
+              "x": -2.2,
+              "y": 33.9,
+              "z": -1113.4
+            },
+            "ground": {
+              "x": -2.2,
+              "z": -1113.4,
+              "radius": null,
+              "corners": [
+                {
+                  "x": 3.6,
+                  "z": -1104.3
+                },
+                {
+                  "x": -7.9,
+                  "z": -1104.2
+                },
+                {
+                  "x": -8.1,
+                  "z": -1122.5
+                },
+                {
+                  "x": 3.4,
+                  "z": -1122.6
+                }
+              ]
+            },
+            "round": []
+          }
+        ]
+      }
+    }
+  ],
   "home": null,
   "closed": [
     {

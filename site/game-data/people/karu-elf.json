@@ -117,6 +117,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -947,6 +948,82 @@
     }
   ],
   "day": null,
+  "days": [
+    {
+      "who": "Old man in the Pagitulo Aquafields",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Pagitulo Aquafields",
+              "address": "pagitulo-aquafields"
+            },
+            "spot": {
+              "map": "world",
+              "x": -286.7,
+              "y": 40,
+              "z": -637.8
+            },
+            "ground": {
+              "x": -286.7,
+              "z": -637.8,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -281.3,
+                  "z": -641.8
+                },
+                {
+                  "x": -281,
+                  "z": -634.3
+                },
+                {
+                  "x": -292.1,
+                  "z": -633.8
+                },
+                {
+                  "x": -292.4,
+                  "z": -641.4
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks around",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Pagitulo Aquafields",
+              "address": "pagitulo-aquafields"
+            },
+            "spot": {
+              "map": "world",
+              "x": -288.6,
+              "y": 36.4,
+              "z": -643.7
+            },
+            "ground": {
+              "x": -288.6,
+              "z": -643.7,
+              "radius": 5,
+              "corners": []
+            },
+            "round": []
+          }
+        ]
+      }
+    }
+  ],
   "home": null,
   "closed": []
 }

@@ -603,6 +603,42 @@
           },
           {
             "mark": null,
+            "text": "Expect a fight with a Laiken and an Alpha Laiken in the last room before the pool.",
+            "links": [
+              {
+                "text": "Laiken",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Laiken",
+                  "address": "laiken"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Alpha Laiken",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Alpha Laiken",
+                  "address": "alpha-laiken"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
             "text": "The jellyfish floats on the water. Swim to it and choose \"Grab a jellyfish\".",
             "links": []
           }
@@ -693,6 +729,11 @@
         "texts": [
           {
             "mark": null,
+            "text": "Save your game first, because you can only choose once.",
+            "links": []
+          },
+          {
+            "mark": null,
             "text": "Choose \"Push it out to sea\", then decide what happens to the offering.",
             "links": []
           }
@@ -728,7 +769,12 @@
             "texts": [
               {
                 "mark": null,
-                "text": "You can wish for wealth, power or wisdom.",
+                "text": "You can make one wish: for wealth, power or wisdom.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "It raises one skill by 10 for good. Wealth raises Thievery, power raises Athletics and wisdom raises Alteration Magic.",
                 "links": []
               }
             ],

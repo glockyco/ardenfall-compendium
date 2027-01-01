@@ -1584,6 +1584,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -3046,6 +3047,7 @@
       }
     ]
   },
+  "days": [],
   "home": null,
   "closed": []
 }

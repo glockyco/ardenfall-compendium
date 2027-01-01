@@ -285,6 +285,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": true,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -2455,6 +2456,190 @@
   "voice": null,
   "talks": [],
   "day": null,
+  "days": [
+    {
+      "who": "Man in the Tsubaki Hold of Administrative Enforcement",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 12,
+            "act": "guard",
+            "doing": "Stands guard",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Tsubaki Hold of Administrative Enforcement",
+              "address": "tsubaki-hold-of-administrative-enforcement"
+            },
+            "spot": {
+              "map": "world",
+              "x": -142.9,
+              "y": 47,
+              "z": -712.2
+            },
+            "ground": {
+              "x": -142.9,
+              "z": -712.2,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -172.2,
+                  "z": -729.7
+                },
+                {
+                  "x": -113.6,
+                  "z": -729.7
+                },
+                {
+                  "x": -113.6,
+                  "z": -694.7
+                },
+                {
+                  "x": -172.2,
+                  "z": -694.7
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 12,
+            "to": 24,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Tsubaki Hold of Administrative Enforcement",
+              "address": "tsubaki-hold-of-administrative-enforcement"
+            },
+            "spot": {
+              "map": "world",
+              "x": -168.7,
+              "y": 54.3,
+              "z": -718.6
+            },
+            "ground": {
+              "x": -168.7,
+              "z": -718.6,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -178.3,
+                  "z": -709
+                },
+                {
+                  "x": -177.6,
+                  "z": -728.9
+                },
+                {
+                  "x": -159.2,
+                  "z": -728.3
+                },
+                {
+                  "x": -159.9,
+                  "z": -708.4
+                }
+              ]
+            },
+            "round": []
+          }
+        ]
+      }
+    },
+    {
+      "who": "Another man in the Tsubaki Hold of Administrative Enforcement",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 12,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Tsubaki Hold of Administrative Enforcement",
+              "address": "tsubaki-hold-of-administrative-enforcement"
+            },
+            "spot": {
+              "map": "world",
+              "x": -168.7,
+              "y": 54.3,
+              "z": -718.6
+            },
+            "ground": {
+              "x": -168.7,
+              "z": -718.6,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -178.3,
+                  "z": -709
+                },
+                {
+                  "x": -177.6,
+                  "z": -728.9
+                },
+                {
+                  "x": -159.2,
+                  "z": -728.3
+                },
+                {
+                  "x": -159.9,
+                  "z": -708.4
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 12,
+            "to": 24,
+            "act": "guard",
+            "doing": "Stands guard",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Tsubaki Hold of Administrative Enforcement",
+              "address": "tsubaki-hold-of-administrative-enforcement"
+            },
+            "spot": {
+              "map": "world",
+              "x": -142.9,
+              "y": 47,
+              "z": -712.2
+            },
+            "ground": {
+              "x": -142.9,
+              "z": -712.2,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -172.2,
+                  "z": -729.7
+                },
+                {
+                  "x": -113.6,
+                  "z": -729.7
+                },
+                {
+                  "x": -113.6,
+                  "z": -694.7
+                },
+                {
+                  "x": -172.2,
+                  "z": -694.7
+                }
+              ]
+            },
+            "round": []
+          }
+        ]
+      }
+    }
+  ],
   "home": null,
   "closed": []
 }

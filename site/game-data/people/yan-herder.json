@@ -194,6 +194,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -822,6 +823,156 @@
     }
   ],
   "day": null,
+  "days": [
+    {
+      "who": "Woman in Ishgana",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "spot": {
+              "map": "world",
+              "x": -407.9,
+              "y": 49.6,
+              "z": -532.3
+            },
+            "ground": {
+              "x": -407.9,
+              "z": -532.3,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -415.8,
+                  "z": -532.9
+                },
+                {
+                  "x": -407.4,
+                  "z": -540.1
+                },
+                {
+                  "x": -400.1,
+                  "z": -531.7
+                },
+                {
+                  "x": -408.4,
+                  "z": -524.4
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks around",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "spot": {
+              "map": "world",
+              "x": -409.3,
+              "y": 45.8,
+              "z": -543.5
+            },
+            "ground": {
+              "x": -409.3,
+              "z": -543.5,
+              "radius": 12,
+              "corners": []
+            },
+            "round": []
+          }
+        ]
+      }
+    },
+    {
+      "who": "Another woman in Ishgana",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "spot": {
+              "map": "world",
+              "x": -407.9,
+              "y": 49.6,
+              "z": -532.3
+            },
+            "ground": {
+              "x": -407.9,
+              "z": -532.3,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -415.8,
+                  "z": -532.9
+                },
+                {
+                  "x": -407.4,
+                  "z": -540.1
+                },
+                {
+                  "x": -400.1,
+                  "z": -531.7
+                },
+                {
+                  "x": -408.4,
+                  "z": -524.4
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 24,
+            "act": "walk",
+            "doing": "Walks around",
+            "isAtHome": false,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "spot": {
+              "map": "world",
+              "x": -411.1,
+              "y": 45.9,
+              "z": -543.4
+            },
+            "ground": {
+              "x": -411.1,
+              "z": -543.4,
+              "radius": 12,
+              "corners": []
+            },
+            "round": []
+          }
+        ]
+      }
+    }
+  ],
   "home": null,
   "closed": []
 }

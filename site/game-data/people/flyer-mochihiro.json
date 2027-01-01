@@ -171,6 +171,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [
     {
       "to": {
@@ -694,6 +695,7 @@
       }
     ]
   },
+  "days": [],
   "home": {
     "ground": {
       "x": -236.7,

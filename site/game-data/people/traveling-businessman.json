@@ -633,6 +633,7 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "takesBounty": false,
   "rides": [],
   "quests": [],
   "fight": null,
@@ -961,6 +962,190 @@
     }
   ],
   "day": null,
+  "days": [
+    {
+      "who": "Woman in the Tsubaki Hold of Administrative Enforcement",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Tsubaki Hold of Administrative Enforcement",
+              "address": "tsubaki-hold-of-administrative-enforcement"
+            },
+            "spot": {
+              "map": "world",
+              "x": -142.5,
+              "y": 47,
+              "z": -703.6
+            },
+            "ground": {
+              "x": -142.5,
+              "z": -703.6,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -153.8,
+                  "z": -715
+                },
+                {
+                  "x": -131.2,
+                  "z": -715
+                },
+                {
+                  "x": -131.2,
+                  "z": -692.1
+                },
+                {
+                  "x": -153.8,
+                  "z": -692.1
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 24,
+            "act": "rest",
+            "doing": "Sits on a chair, leans against a wall and smokes or warms up at a fire at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Tsubaki Hold of Administrative Enforcement",
+              "address": "tsubaki-hold-of-administrative-enforcement"
+            },
+            "spot": {
+              "map": "world",
+              "x": -142.5,
+              "y": 47,
+              "z": -703.6
+            },
+            "ground": {
+              "x": -142.5,
+              "z": -703.6,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -153.8,
+                  "z": -715
+                },
+                {
+                  "x": -131.2,
+                  "z": -715
+                },
+                {
+                  "x": -131.2,
+                  "z": -692.1
+                },
+                {
+                  "x": -153.8,
+                  "z": -692.1
+                }
+              ]
+            },
+            "round": []
+          }
+        ]
+      }
+    },
+    {
+      "who": "Man in the Tsubaki Hold of Administrative Enforcement",
+      "day": {
+        "parts": [
+          {
+            "from": 0,
+            "to": 6,
+            "act": "sleep",
+            "doing": "Sleeps at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Tsubaki Hold of Administrative Enforcement",
+              "address": "tsubaki-hold-of-administrative-enforcement"
+            },
+            "spot": {
+              "map": "world",
+              "x": -142.5,
+              "y": 47,
+              "z": -703.6
+            },
+            "ground": {
+              "x": -142.5,
+              "z": -703.6,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -153.8,
+                  "z": -715
+                },
+                {
+                  "x": -131.2,
+                  "z": -715
+                },
+                {
+                  "x": -131.2,
+                  "z": -692.1
+                },
+                {
+                  "x": -153.8,
+                  "z": -692.1
+                }
+              ]
+            },
+            "round": []
+          },
+          {
+            "from": 6,
+            "to": 24,
+            "act": "rest",
+            "doing": "Sits on a chair, leans against a wall and smokes or warms up at a fire at home",
+            "isAtHome": true,
+            "place": {
+              "kind": "place",
+              "name": "Tsubaki Hold of Administrative Enforcement",
+              "address": "tsubaki-hold-of-administrative-enforcement"
+            },
+            "spot": {
+              "map": "world",
+              "x": -142.5,
+              "y": 47,
+              "z": -703.6
+            },
+            "ground": {
+              "x": -142.5,
+              "z": -703.6,
+              "radius": null,
+              "corners": [
+                {
+                  "x": -153.8,
+                  "z": -715
+                },
+                {
+                  "x": -131.2,
+                  "z": -715
+                },
+                {
+                  "x": -131.2,
+                  "z": -692.1
+                },
+                {
+                  "x": -153.8,
+                  "z": -692.1
+                }
+              ]
+            },
+            "round": []
+          }
+        ]
+      }
+    }
+  ],
   "home": null,
   "closed": []
 }

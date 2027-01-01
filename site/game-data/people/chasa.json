@@ -118,6 +118,7 @@
       "upTo": null
     }
   ],
+  "takesBounty": false,
   "rides": [],
   "quests": [
     {
@@ -860,6 +861,7 @@
       }
     ]
   },
+  "days": [],
   "home": {
     "ground": {
       "x": -146.6,

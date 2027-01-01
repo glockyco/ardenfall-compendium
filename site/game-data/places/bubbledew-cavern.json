@@ -55,13 +55,29 @@
     },
     {
       "mark": null,
-      "text": "Dive there for the chest at the bottom, too.",
+      "text": "There is also a chest at the bottom of the pool.",
       "links": []
     },
     {
       "mark": null,
-      "text": "North of the pool, there is a narrow gap with another chest behind it, and you need Agility 8 or the Survivalist trait to squeeze through.",
-      "links": []
+      "text": "North of the pool, you can squeeze through a narrow gap with Agility 8 or the Survivalist trait. Behind it, four Hollow Horns guard another chest.",
+      "links": [
+        {
+          "text": "Hollow Horns",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Hollow Horn",
+            "address": "hollow-horn"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
     },
     {
       "mark": null,
