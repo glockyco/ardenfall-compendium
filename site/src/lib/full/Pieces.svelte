@@ -24,8 +24,15 @@
   );
 </script>
 
-{#each shown as { text, href, secret }, index (index)}{#if secret}{#if index > 0}{space}{/if}<Secret
+{#each shown as { text, href, secret, isCrime }, index (index)}{#if secret}{#if index > 0}{space}{/if}<Secret
       {...secret}
     />{:else if href && href !== page.url.pathname}<a {href}>
       {text}
-    </a>{:else}{text}{/if}{/each}
+    </a>{:else if isCrime}<b>{text}</b>{:else}{text}{/if}{/each}
+
+<style>
+  b {
+    color: var(--tone-crime);
+    white-space: nowrap;
+  }
+</style>

@@ -10,15 +10,20 @@
     character.locks.levels
       .filter(({ name }) => data.levels.includes(name))
       .map((level) => {
-        const { real } = lockChance(character.locks, level, valueOf(skill), valueOf(attribute));
-        return { name: level.name, from: level.from.skill, chance: real };
+        const { real, shown } = lockChance(
+          character.locks,
+          level,
+          valueOf(skill),
+          valueOf(attribute),
+        );
+        return { name: level.name, from: level.from.skill, chance: real, shown };
       }),
   );
 </script>
 
 <YourCharacter stats={[skill, attribute]} />
 <ul>
-  {#each rows as { name, from, chance } (name)}
+  {#each rows as { name, from, chance, shown } (name)}
     {@const opened = Math.round(chance * 10)}
     <li>
       <p class="name">{name}</p>
@@ -28,7 +33,9 @@
         {/each}
       </div>
       <p class="value">
-        {#if chance > 0}{Math.round(chance * 100)}%{:else}<small>Needs Thievery {from}</small>{/if}
+        {#if chance > 0}
+          {Math.round(chance * 100)}%<small>The game shows {Math.round(shown * 100)}%</small>
+        {:else}<small>Needs Thievery {from}</small>{/if}
       </p>
     </li>
   {/each}
@@ -73,6 +80,7 @@
     text-align: right;
   }
   small {
+    display: block;
     color: var(--ink-soft);
     font: var(--font-small);
   }

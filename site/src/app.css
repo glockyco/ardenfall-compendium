@@ -74,6 +74,8 @@
   --tone-blossom: #ffb03f;
   --tone-flower: #6cbcff;
   --tone-vine: #cf97ff;
+  /* Small words that the game writes in red, because they are a crime. */
+  --tone-crime: #ee7a70;
   --tone-door: #f0dcc0;
   /* The other kinds of marks on the world map. */
   --tone-person: #ffd9c2;

@@ -25,8 +25,8 @@ export interface RuleFacts extends RulesDocument {
   trade: { asks: number; pays: number; opinion: { perCharisma: number; neutral: number } };
   /** Whoever always has them and asks the least. */
   lockpicks: { seller: string; price: number };
-  /** The chance that a lock shows a new character, and the real one, in percent. */
-  lock: { shown: number; real: number };
+  /** By how many percentage points the chance at a lock is higher than the one that the game shows. */
+  lockHides: number;
   /** The worst step of a reputation. */
   refusedAt: string;
   /** Where a torch lies for sure, and how many. */
@@ -242,6 +242,12 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           id: "skills",
           title: "Items above your skill",
           text: `You can use weapons and armor even if your skill is too low for them, but they only have ${n.belowSkill.item}% of their damage or armor and ${n.belowSkill.enchantments}% of the strength of their enchantments. You can't cast a slate if your skill is too low for it.`,
+          sign: {
+            kind: "symbol",
+            symbol: "unmet-skill",
+            alt: "SK with a red arrow that points down",
+            text: "Your inventory marks such an item with this symbol.",
+          },
         },
         ...(n.trainers.length > 0
           ? [
@@ -260,7 +266,22 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "replies",
           title: "Checks in conversations",
-          text: "You get XP the first time you pass a check. If you fail one, the person likes you less, so save first.",
+          text: "A reply that begins with a symbol and brackets is a check of what stands in them. You get XP the first time you pass a check. If you fail one, the person likes you less, so save first.",
+          sign: {
+            kind: "replies",
+            replies: [
+              {
+                of: "speech",
+                check: speech,
+                says: "These people are at my beck and call, easily swayed by my tongue of silver.",
+              },
+              {
+                of: "reputation-neutral",
+                check: "Akaga Reputation",
+                says: "Not well enough to matter.",
+              },
+            ],
+          },
         },
       ],
     },
@@ -304,7 +325,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "inventory-numbers",
           title: "Damage and armor in the inventory",
-          text: "Your inventory shows the same damage and armor of an item to every character. What a hit really deals and how much armor you really have depend on your skills, so the numbers on this site can differ from those in the game. The page of each weapon and armor shows both.",
+          text: "Your inventory shows the same damage and armor of an item to every character. What a hit really deals and how much armor you really have depend on your skills. That is why the numbers on this site can differ from those in the game. The page of each weapon and armor shows both.",
         },
         {
           id: "stamina",
@@ -470,7 +491,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       title: "Lockpicking",
       advice:
         "You need a lockpick in your inventory to try a locked door or chest. Every failed attempt breaks one.",
-      lead: `${n.lockpicks.seller} sells them for ${count(n.lockpicks.price)} Diyuul each. ${thievery} and ${perception} improve your chance. The game shows it ${n.lock.real - n.lock.shown} percentage points too low, for example ${n.lock.shown}% instead of ${n.lock.real}%.`,
+      lead: `${n.lockpicks.seller} sells them for ${count(n.lockpicks.price)} Diyuul each. ${thievery} and ${perception} improve your chance. The game shows it ${n.lockHides} percentage points too low.`,
       notes: [
         {
           id: "owned-locks",
@@ -484,7 +505,8 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       title: "Crime and bounty",
       short: "Crime",
       advice:
-        "An action is a crime if its text is red. If someone sees you commit a crime, you get a bounty.",
+        'An action is a crime if its text is red, such as "Pick Hard Lock". If someone sees you commit a crime, you get a bounty.',
+      crime: "Pick Hard Lock",
       lead: "Without a witness, you don't get one, and it disappears if everyone who saw the crime dies. Each region has a bounty of its own.",
       notes: [
         {
@@ -589,7 +611,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "first-impression",
           title: "First impressions",
-          text: `People like you ${n.trade.opinion.perCharisma} points more for each point of ${charisma} above ${n.trade.opinion.neutral}, and ${n.trade.opinion.perCharisma} points less for each point below. Some clothes also change how much they like you.`,
+          text: `People like you ${n.trade.opinion.perCharisma} points more for each point of ${charisma} above ${n.trade.opinion.neutral}, and ${n.trade.opinion.perCharisma} points less for each point below. Some clothes also change how much they like you. In a conversation, the face beside the name shows how much someone likes you.`,
         },
         {
           id: "bad-opinion",

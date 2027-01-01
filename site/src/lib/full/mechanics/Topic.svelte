@@ -4,6 +4,7 @@
   import BugNote from "../BugNote.svelte";
   import Part from "../Part.svelte";
   import Pieces from "../Pieces.svelte";
+  import GameSign from "./GameSign.svelte";
 
   interface Props {
     topic: ShownTopic;
@@ -23,10 +24,11 @@
     <div class="drawing">{@render drawing(id)}</div>
     {#if notes.length > 0}
       <ul class="notes" style:--notes={Math.min(notes.length, 3)}>
-        {#each notes as { id: noteId, title: name, pieces, bugs } (noteId)}
+        {#each notes as { id: noteId, title: name, pieces, sign, bugs } (noteId)}
           <li>
             <Part id={noteId} title={name} level="h3">
               {#if pieces.length > 0}<p><Pieces {pieces} /></p>{/if}
+              {#if sign}<div class="sign"><GameSign {sign} /></div>{/if}
               {#each bugs as { href, text, lastSeen } (href)}<BugNote
                   {href}
                   pieces={[{ text }]}
@@ -41,6 +43,9 @@
 </Part>
 
 <style>
+  .sign {
+    margin-top: var(--space-2);
+  }
   .lead {
     max-width: var(--reading);
     font: var(--font-lead);
