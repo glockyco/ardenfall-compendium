@@ -37,7 +37,7 @@
 <Scene
   picture={data.scene}
   position="50% 68%"
-  alt="Someone blocks the hit of a feathered creature with a glowing sword"
+  alt="A stave stands in a rock between burning torches in a cave"
   isLow
 >
   <Title name={title} />
