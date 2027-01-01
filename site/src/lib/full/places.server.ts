@@ -38,6 +38,7 @@ import {
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
+import { islandId } from "./placelinks.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { servicesIn } from "./services.server.ts";
@@ -596,7 +597,7 @@ function partsOf(place: PlaceDocument): Part[] {
   const creatures = part("creatures", "Creatures", "creatures", someone("creatures", animals, levels)); // prettier-ignore
   const plants = part("plants", "Plants", "plants", plantRows(place));
   const containers = part("containers", "Containers", "containers", objects("containers", boxes)); // prettier-ignore
-  const vines = part("vines", "Vines", "vines", place.vines.map(({ name, text, spots }) => row("vines", name, [{ where: null, spots, conditions: [] }], { lines: [textOf(text)] }))); // prettier-ignore
+  const [vines, sparks] = (["vines", "sparks"] as const).map((kind) => part(kind, capitalized(kind), kind, place[kind].map(({ name, text, spots }) => row(kind, name, [{ where: null, spots, conditions: [] }], { lines: [textOf(text)] })))) as [Part, Part]; // prettier-ignore
   const doors = part("doors", "Locked doors", "doors", doorRows(place));
   // In a region a player looks for its places, and in a cave for what is there to take and to fight.
   const order =
@@ -613,10 +614,23 @@ function partsOf(place: PlaceDocument): Part[] {
           plants,
           containers,
           vines,
+          sparks,
           doors,
         ]
       : isInside
-        ? [quests, shops, ...finds, creatures, people, plants, containers, vines, doors, ways]
+        ? [
+            quests,
+            shops,
+            ...finds,
+            creatures,
+            people,
+            plants,
+            containers,
+            vines,
+            sparks,
+            doors,
+            ways,
+          ]
         : [
             quests,
             shops,
@@ -628,6 +642,7 @@ function partsOf(place: PlaceDocument): Part[] {
             plants,
             containers,
             vines,
+            sparks,
             doors,
             within,
           ];
@@ -666,6 +681,39 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
     lines: [textOf(place.addition === null ? direction : place.addition.endsWith(` of ${placeInText(name)}`) ? capitalized(place.addition) : `${direction}, ${place.addition}`)], // prettier-ignore
     spots: allOf([at]).map((spot) => ({ ...spot, name: titleOf(place) })),
   }));
+}
+
+/** What is on a floating island, which the documents tell with the place below it. */
+export function rowsOnIsland(place: PlaceDocument, name: string): Row[] {
+  const here = <T extends { readonly where: string | null }>(rows: readonly T[]) =>
+    rows.filter(({ where }) => where === name).map((each) => ({ ...each, where: null }));
+  const parts = partsOf({
+    ...place,
+    quests: here(place.quests),
+    shops: here(place.shops),
+    finds: here(place.finds),
+    people: here(place.people),
+    creatures: here(place.creatures),
+    plants: here(place.plants),
+    containers: here(place.containers),
+    places: [],
+    ways: [],
+    rides: [],
+    doors: [],
+    vines: [],
+    sparks: [],
+  });
+  const shown = new Set<string>();
+  return parts.flatMap(({ rows }) =>
+    rows.flatMap((each) => {
+      // A quest that only leads to the place below has no spot here, and a merchant stands among the people too.
+      const key = each.href ?? each.id;
+      if (each.spots.length === 0 || shown.has(key)) return [];
+      shown.add(key);
+      const { picture: _, isCutout: __, brief: ___, way: ____, ...kept } = each;
+      return [{ ...kept, id: `${islandId(name)}-${each.id}` }];
+    }),
+  );
 }
 
 /** The height in pixels that the text beside the map may have, so that both fit into the window of a laptop. */
@@ -729,6 +777,7 @@ export function contentOf(place: PlaceDocument): {
       ? list("entrances", "Entrances", isOnlyWay ? [] : entrances)
       : list("ways", "Caves and dungeons", rowsOf("ways"))),
     ...list("vines", "Vines", rowsOf("vines")),
+    ...list("sparks", "Sparks", rowsOf("sparks")),
     // Whoever has a page stands among the people.
     ...list(
       "travel",

@@ -172,6 +172,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   ...ruleWords,
   [firstHourPath]:
     "start starting beginning beginner beginners first steps new player newbie tutorial guide walkthrough shipwreck",
+  "/places/floating-islands": "fly flying sky island bubble vent up down get reach",
   "/places/akaga": "harbor harbour port dock docks",
   "/people/kiyasodan-osoga": "buy player house home housing",
   [`${rulesRoute}#inventory-numbers`]:

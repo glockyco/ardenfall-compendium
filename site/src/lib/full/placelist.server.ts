@@ -2,10 +2,19 @@ import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts
 import type { Card, Shelf } from "./castlist.ts";
 import { enemiesLine } from "./danger.ts";
 import { placeDocuments } from "./documents.server.ts";
+import { islandsText } from "./islandnames.server.ts";
+import { islandsPage } from "./islands.server.ts";
+import { islandsPath } from "./placelinks.ts";
 import { placeUrl, sorted, tileOf } from "./places.server.ts";
 import { placesIn, regionsInOrder } from "./regionorder.server.ts";
 
 const cardOf = (place: PlaceDocument): Card => ({ ...tileOf(place), places: [] });
+
+function islandsCard(): Card[] {
+  if (!islandsText) return [];
+  const { name, picture } = islandsPage();
+  return [{ href: islandsPath, name, kind: "places", ...(picture ? { picture } : {}), line: "", places: [] }]; // prettier-ignore
+}
 
 /** Every place, by the region that it lies in, from the start of the game outward. */
 export function placeShelves(): Shelf[] {
@@ -18,7 +27,7 @@ export function placeShelves(): Shelf[] {
   }));
   const shown = new Set(regions.flatMap(({ id, cards }) => [placeUrl(id), ...cards.map(({ href }) => href)])); // prettier-ignore
   const elsewhere = sorted([...placeDocuments.values()].filter(({ address }) => !shown.has(placeUrl(address)))); // prettier-ignore
-  return elsewhere.length > 0
-    ? [...regions, { id: "elsewhere", title: "Other places", cards: elsewhere.map(cardOf) }]
-    : regions;
+  // The islands float above several regions.
+  const cards = [...islandsCard(), ...elsewhere.map(cardOf)];
+  return cards.length > 0 ? [...regions, { id: "elsewhere", title: "Other places", cards }] : regions; // prettier-ignore
 }

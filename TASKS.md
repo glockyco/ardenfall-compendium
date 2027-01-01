@@ -66,8 +66,9 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 ## 6. Answer the questions that readers have
 
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
-- [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this. The 32 winds between (-531, 144, -368) and (-414, 175, -238) near the Kawasi Plantation may be a way up there. Find out where they begin and whether they hurt.
-- [ ] Show the glowing sparks in caves, which the game's files say heal you, make you faster or let you jump higher. The red ones were seen to heal in 0.8.3.22, in the Katsowa Coastal Cavern and the Wazumo Ruin. Those for Mana had no visible effect, and nobody has tried the others. Read their strength from the files, because the export lacks it. The pages show the vines already.
+- [ ] Find a way up to the six floating islands that `/places/floating-islands` lists without one. The ways to try stand in `spikes/session/plays-plan.md`, such as the 32 winds between (-531, 144, -368) and (-414, 175, -238) near the Kawasi Plantation. Add each to `pipeline/guides-full/islands/floating-islands.md` once it has worked.
+- [ ] Show the sparks in caves that, by the game's files, let you levitate or add Intellect or Strength, once somebody has seen them work. Those for Mana had no visible effect in 0.8.3.22. Add each that works to `SPARKS` in `unexported.ts`.
+- [ ] Watch in a game with a window from how far enemies see a player with a torch at night, and say it in "Sight" on `/game-mechanics`. Without a window, a torch made the distance shorter, 8 to 9 m instead of 14 m, because its flame hid the head.
 - [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
 
 ## 7. Improve the weakest pages

@@ -591,6 +591,7 @@ export interface PlaceDocument {
   /** Chests, crates and bodies. */
   readonly containers: readonly PlaceRow[];
   readonly vines: readonly PlaceVines[];
+  readonly sparks: readonly PlaceSparks[];
   /** Said when all the lists above are empty. */
   readonly nothing: string | null;
 }
@@ -602,6 +603,8 @@ export interface PlaceVines {
   readonly text: string;
   readonly spots: readonly Spot[];
 }
+/** Glowing sparks that help whoever steps into them. */
+export type PlaceSparks = PlaceVines;
 
 /** A passage to another area, or between two parts of the place. */
 export interface Way {
@@ -1494,8 +1497,8 @@ export interface AchievementGroup {
   /** What holds for all of them. */
   readonly texts: readonly GuideText[];
 }
-/** The walkthrough of the start of the game. */
-export interface StartDocument {
+/** A written text that belongs to no quest: the walkthrough of the start of the game, or the ways up to the floating islands. */
+export interface WrittenDocument {
   readonly name: string;
   readonly guide: QuestGuide;
 }
@@ -2028,7 +2031,6 @@ export interface RulesDocument {
   readonly sight: {
     readonly day: number;
     readonly night: number;
-    readonly torch: number;
     readonly angle: number;
     readonly near: { readonly angle: number; readonly metres: number };
   };

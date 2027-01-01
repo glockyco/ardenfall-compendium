@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { SPARKS } from "../../src/rules/unexported.ts";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import {
   character,
@@ -34,6 +35,7 @@ import {
   startedQuest,
   stat,
   village,
+  effect,
 } from "./support.ts";
 
 const through = (id: string) => ({ portal: { kind: "portal" as const, id } });
@@ -598,6 +600,43 @@ test("what a player finds first says so, and what is on an island in the sky nam
     ["Chest", "Floating island east of Westford"],
     ["Crate", START_SPOT],
     ["Urn", "East of Westford"],
+  ]);
+});
+
+test("sparks say what they do, and no page names those that nobody has seen work", () => {
+  const sparks = (id: string, x: number, effect: string) => ({
+    id,
+    hasSavedId: false,
+    gameClass: "DamageTrigger",
+    position: at(x),
+    presentAtStart: true,
+    shapes: [],
+    graph: null,
+    node: null,
+    effects: [
+      {
+        kind: "appliesEffect" as const,
+        on: "enter" as const,
+        when: null,
+        after: null,
+        targets: [],
+        subjects: [{ kind: "effect" as const, id: effect }],
+        text: null,
+        node: null,
+        gameClass: "DamageTrigger",
+      },
+    ],
+  });
+  const [known] = Object.keys(SPARKS) as [string];
+  const { sparks: shown } = placePage(
+    {
+      effects: [effect(known), effect("another")],
+      entryAreas: [sparks("red", 1, known), sparks("unseen", 3, "another")],
+    },
+    "westford",
+  );
+  expect(shown.map(({ text, spots }) => [text, spots.map(({ x }) => x)])).toEqual([
+    [expect.stringContaining(SPARKS[known]!.does), [1]],
   ]);
 });
 

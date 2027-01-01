@@ -51,7 +51,7 @@ import { versionName } from "./version-name.ts";
 import type { PlacePage, World } from "./world.ts";
 import type { Crossing } from "../reach/evidence.ts";
 import { reasonsFor } from "./worthwhile.ts";
-import { vinesIn } from "./vines.ts";
+import { sparksIn, vinesIn } from "./vines.ts";
 import type { Evidence } from "../reach/evidence.ts";
 import { UNNAMED } from "./unnamed.ts";
 
@@ -92,7 +92,8 @@ type Section =
   | "finds"
   | "plants"
   | "containers"
-  | "vines";
+  | "vines"
+  | "sparks";
 type Sections = { -readonly [S in Section]: PlaceDocument[S][number][] };
 
 /** One spot of a row, before equal ones in a place become one. */
@@ -142,6 +143,7 @@ class PlacePublisher {
         plants: [],
         containers: [],
         vines: [],
+        sparks: [],
       });
     }
   }
@@ -157,7 +159,8 @@ class PlacePublisher {
     this.#rides();
     this.#finds();
     this.#containers();
-    this.#vines();
+    this.#things("vines", vinesIn(this.context, this.evidence));
+    this.#things("sparks", sparksIn(this.context, this.evidence));
     this.#named();
     const totals: Record<CountedKind, number> = {
       places: snapshot.places.length,
@@ -245,6 +248,7 @@ class PlacePublisher {
         (a, b) => inside(a) - inside(b) || byName(a, b) || b.count - a.count,
       ),
       vines: sections.vines.sort(byName),
+      sparks: sections.sparks.sort(byName),
       nothing: isEmpty && places.length === 0 ? "No entries for this place." : null,
     };
   }
@@ -630,13 +634,11 @@ class PlacePublisher {
     this.#addRows("containers", seen);
   }
 
-  #vines(): void {
+  #things(section: "vines" | "sparks", seen: ReturnType<typeof vinesIn>): void {
     // A part of the world without a page has no row for them.
-    const placed = vinesIn(this.context, this.evidence).filter(({ position }) =>
-      this.#sections.has(this.#link(position).address),
-    );
+    const placed = seen.filter(({ position }) => this.#sections.has(this.#link(position).address));
     for (const [place, same] of this.#grouped(placed, ({ row }) => row))
-      this.#of(place.address).vines.push({ ...same[0]!.row, spots: this.#spots(same) });
+      this.#of(place.address)[section].push({ ...same[0]!.row, spots: this.#spots(same) });
   }
 
   #addRows(section: "doors" | "containers", seen: readonly Seen[]): void {

@@ -14,8 +14,10 @@ import {
 import { enchantmentsPath } from "./enchantments.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { wordsPath } from "./glossary.server.ts";
+import { islandNames } from "./islandnames.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { lorePath, loreUrl, questions } from "./lore.server.ts";
+import { islandsPath } from "./placelinks.ts";
 import { startLink } from "./start.server.ts";
 
 /** Every page that search engines may index, for the sitemap. The complete lists behind a page aren't in it. */
@@ -32,6 +34,7 @@ export const indexed: string[] = [
   ...[...items.keys()].map((address) => `/items/${address}`),
   "/places",
   ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
+  ...(islandNames.length > 0 ? [islandsPath] : []),
   galleryPath,
   ...gallery.map(({ address }) => `${galleryPath}/${address}`),
   guessPath,
