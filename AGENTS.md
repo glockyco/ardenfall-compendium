@@ -25,7 +25,7 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 - Run checks, builds and local previews without asking. Ask before anything that touches the game installation, a save or a live site: installing BepInEx, deploying the mod, starting the game, a probe that changes state, a push or a deployment.
 - Base a claim about the game on the running game or a recording of the same build. Decompiled code shows how something works, not which values the game holds. `skill://live-extraction` covers exports and probes.
 - Export from the accepted build of the game, `ACCEPTED_BUILD` in [`identity.ts`](pipeline/src/snapshot/identity.ts). The controller and `bun run snapshot:check` refuse everything else. Another name of the game after its release changes only that constant.
-- The repository is private until the release of the game and becomes public then, with its history. It may hold facts, texts and names from the beta and the Alpha, because the studio lifted the NDA on 10 December 2026. Keep them off the public site and out of public posts and `glockyco/ardenfall-compendium-feedback` until the release, because the studio asks testers to avoid spoilers. Reports and scratch work go to `spikes/`, which Git ignores.
+- The repository is public, with its history and everything about the full game. Everybody can read each file, branch, commit message and log of a check, so never commit a private note, a message to somebody or a password. The studio asks testers to avoid spoilers until the release, so keep the full game off the public site and out of public posts and `glockyco/ardenfall-compendium-feedback` until then. Reports and scratch work go to `spikes/`, which Git ignores.
 
 ## Tests
 

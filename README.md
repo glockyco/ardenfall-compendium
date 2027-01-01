@@ -64,7 +64,7 @@ bun run snapshot:check <snapshot folder> --previous <last accepted folder>
 
 Use `--first` instead of `--previous` when there is no accepted snapshot yet. The command refuses another build of the game and fails on every finding that has no recorded reason. The [procedure for a new snapshot](.omp/skills/snapshot-update/SKILL.md) explains what to do with a finding.
 
-Keep game assemblies, snapshots and extracted images out of Git.
+Keep game assemblies and snapshots out of Git. The pictures that the website shows are in `site/game-data`, and `take` puts them there.
 
 ## Publish the website
 

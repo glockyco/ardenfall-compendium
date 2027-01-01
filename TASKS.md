@@ -6,7 +6,6 @@ When the studio publishes its next large update, section 7 comes first.
 
 ## 1. Make sure that nothing can get lost
 
-- [ ] Wait until the first backup of the projects to Google Drive has finished, and then restore one picture from it as a test. Until then, the pictures and exports of the full game exist only on one Mac.
 - [ ] Move the scripts for exports, pictures and films that we need for every update from the ignored folder `spikes/` into the repository.
 
 ## 2. Prepare the switch to the full game
@@ -80,10 +79,9 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Read all new sentences, and look at every kind of page on a phone, a tablet and a desktop, in Chrome, Firefox and Safari.
 - [ ] Repeat the test with new simulated readers.
 - [ ] Ask Google to index the main pages, and hand in the new list of addresses.
-- [ ] Once Johann is happy with the site, or Josh brings it up, ask Josh when it may go public.
 - [ ] Post a short update for players, without spoilers.
-- [ ] Remove old branches and worktrees, and take private notes out of this list.
-- [ ] Ask for permission, then replace the Demo's site, make the repository public, protect `main`, and update the Steam guide and the Discord posts.
+- [ ] Remove old branches and worktrees.
+- [ ] Ask for permission, then replace the Demo's site, protect `main`, and update the Steam guide and the Discord posts.
 
 ## Not planned
 

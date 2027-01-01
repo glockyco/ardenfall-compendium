@@ -22,7 +22,7 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 
 ## Before the release on 25 January 2027
 
-Until the game is released, ardenfall.compendiums.org only covers the Demo, because the studio asked testers not to spoil the full game. That site lives on the branch `demo` and only gets corrections. `main` only covers the full game. When the full site is ready, we ask Josh Stein whether it may go public before the release.
+Until the game is released, ardenfall.compendiums.org only covers the Demo, because the studio asked testers not to spoil the full game. That site lives on the branch `demo` and only gets corrections. `main` only covers the full game. The full site stays behind a password until the release.
 
 [The task list](TASKS.md) has everything that is left to do, in order. We play all quests before we add new kinds of pages, because a wrong step in a walkthrough harms players more than a missing page.
 
