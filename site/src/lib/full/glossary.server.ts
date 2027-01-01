@@ -31,12 +31,12 @@ interface WordView {
   id: string;
   name: string;
   /** The page of what bears the name. */
-  href?: string | undefined;
+  href?: string;
   language: Language | null;
   meaning: string;
   /** A view of the place, or the emblem of the faction. */
   scene?: Photo;
-  emblem?: string | undefined;
+  emblem?: string;
   quotes: Quote[];
   lore: LoreLink[];
 }
@@ -47,6 +47,8 @@ export interface Greeting {
   figure?: Photo;
   /** Where a player meets them. */
   scene?: Photo;
+  /** Them, where they are. */
+  view?: Photo;
 }
 
 /** The page of a place or a faction with this name. A place comes before the people who live there. */
@@ -133,6 +135,7 @@ function greetingOf(): Greeting | undefined {
     const by = sayer(quote);
     if (known.length < 2 || !isWhole || !by?.address) continue;
     const scenes = (people.get(by.address)?.places ?? []).flatMap(({ place }) => photosOf("place", place.address).scene ?? []); // prettier-ignore
+    const view = photosOf("person", by.address).scene;
     return {
       words: pieces.map(({ text, href }) => ({
         text,
@@ -141,6 +144,7 @@ function greetingOf(): Greeting | undefined {
       })),
       by: { name: by.name, href: by.href },
       ...(by.face ? { figure: by.face } : {}),
+      ...(view ? { view } : {}),
       ...(scenes[0] ? { scene: scenes[0] } : {}),
     };
   }

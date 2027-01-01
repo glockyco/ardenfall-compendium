@@ -9,13 +9,12 @@
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
+  import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
 
   /** A small dictionary: each word with what it means and a line in which someone says it. */
   const { data }: { data: Glossary } = $props();
   const { greeting, groups } = $derived(data);
-  type Word = Glossary["groups"][number]["words"][number];
-  const isSaid = ({ quotes, lore }: Word) => quotes.length + lore.length > 0;
 </script>
 
 <Head
@@ -25,40 +24,29 @@
 />
 
 {#snippet kind()}<span>Part of the <a href="/lore">lore of Ardenfall</a></span>{/snippet}
-{#snippet above()}
-  <div class="top">
-    <div>
-      <Title name="Language" {kind} />
-      <Opening>
-        <p>Hover over a colored word in a conversation to see what it means.</p>
-      </Opening>
-    </div>
-    {#if greeting}<Greeting {greeting} />{/if}
+<Scene picture={greeting?.view} position="50% 45%" alt={greeting?.by.name ?? ""}>
+  <div class="header">
+    <div><Title name="Language" {kind} /></div>
+    {#if greeting}<Greeting {greeting} isOnPicture />{/if}
   </div>
-{/snippet}
+</Scene>
 
-{#snippet word({
-  name,
-  href,
-  language,
-  emblem,
-}: Pick<Word, "name" | "href" | "language" | "emblem">)}
-  <span class="word">
-    {#if emblem}<img class="emblem" src={emblem} alt="" />{/if}
-    {#if href}<a {href}>{name}</a>{:else}{name}{/if}
-    {#if language}<small style:color="var({language.tone})">{language.name}</small>{/if}
-  </span>
+{#snippet above()}
+  <Opening><p>Hover over a colored word in a conversation to see what it means.</p></Opening>
 {/snippet}
 
 <Page {above} parts={groups}>
   {#each groups as { id, title, words } (id)}
-    {@const unsaid = words.filter((word) => !isSaid(word))}
     <Part {id} {title}>
       <dl>
-        {#each words.filter(isSaid) as { id: own, name, href, language, meaning, scene, emblem, quotes, lore } (own)}
+        {#each words as { id: own, name, href, language, meaning, scene, emblem, quotes, lore } (own)}
           <div id={own}>
             <dt>
-              {@render word({ name, href, language, emblem })}
+              <span class="word">
+                {#if emblem}<img class="emblem" src={emblem} alt="" />{/if}
+                {#if href}<a {href}>{name}</a>{:else}{name}{/if}
+                {#if language}<small style:color="var({language.tone})">{language.name}</small>{/if}
+              </span>
               {#if scene}
                 <img
                   class="scene"
@@ -72,43 +60,34 @@
               {/if}
             </dt>
             <dd class="meaning">{meaning}</dd>
-            <dd class="said">
-              {#each quotes as { text, by, face } (by.href)}
-                <blockquote>
-                  {#if face}<Face picture={face} />{/if}
-                  <p>
-                    "<Pieces pieces={text} />" <cite><a href={by.href}>{by.name}</a></cite>
-                  </p>
-                </blockquote>
-              {/each}
-              {#each lore as one (one.href)}<LoreNote {...one} />{/each}
-            </dd>
+            {#if quotes.length + lore.length > 0}<dd class="said">
+                {#each quotes as { text, by, face } (by.href)}
+                  <blockquote>
+                    {#if face}<Face picture={face} />{/if}
+                    <p>
+                      "<Pieces pieces={text} />" <cite><a href={by.href}>{by.name}</a></cite>
+                    </p>
+                  </blockquote>
+                {/each}
+                {#each lore as one (one.href)}<LoreNote {...one} />{/each}
+              </dd>{/if}
           </div>
         {/each}
       </dl>
-      {#if unsaid.length > 0}
-        <dl class="brief">
-          {#each unsaid as { id: own, meaning, ...one } (own)}
-            <div id={own}>
-              <dt>{@render word(one)}</dt>
-              <dd class="meaning">{meaning}</dd>
-            </div>
-          {/each}
-        </dl>
-      {/if}
     </Part>
   {/each}
 </Page>
 
 <style>
-  .top {
+  .header {
     display: grid;
-    gap: var(--space-4) var(--space-5);
+    gap: var(--space-3) var(--space-5);
   }
-  @media (min-width: 62.01rem) {
-    .top {
-      grid-template-columns: 5fr 7fr;
-      align-items: start;
+  @media (min-width: 40.01rem) {
+    .header {
+      grid-template-columns: auto auto;
+      align-items: end;
+      justify-content: space-between;
     }
   }
   dl {
@@ -125,20 +104,6 @@
     dl > div {
       grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
       align-items: start;
-    }
-  }
-  /* Words that nobody says have no third column, so they share a line in the same columns. */
-  @media (min-width: 40.01rem) {
-    .brief {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
-      column-gap: var(--space-5);
-      border-top: 1px solid var(--line);
-    }
-    .brief > div {
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-      border-top: 0;
     }
   }
   .word {
