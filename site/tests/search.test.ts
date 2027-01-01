@@ -43,7 +43,7 @@ test.each([
   ["respec", `${rulesRoute}#respec`],
   ["damage formula", `${rulesRoute}#fighting`],
   ["locked chest", `${rulesRoute}#lockpicking`],
-  ["steam deck", `${rulesRoute}#controls`],
+  ["steam deck", `${rulesRoute}#steam-deck`],
   ["fast travel", `${rulesRoute}#travel`],
 ])("%s leads to %s", (query, address) => {
   expect(find(query, 4).map(({ url }) => url)).toContain(address);

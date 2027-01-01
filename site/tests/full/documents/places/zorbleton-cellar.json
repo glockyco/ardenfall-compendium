@@ -3,6 +3,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 4,
+      "to": 9
+    },
+    "most": {
+      "from": 4,
+      "to": 9
+    }
+  },
   "region": {
     "kind": "place",
     "name": "Invented Fens",
@@ -252,7 +262,8 @@
           },
           "during": null
         }
-      ]
+      ],
+      "attacks": true
     },
     {
       "name": "Snorfblatt",
@@ -280,7 +291,8 @@
           "z": 17
         }
       ],
-      "conditions": []
+      "conditions": [],
+      "attacks": true
     },
     {
       "name": "Snorfblatt",
@@ -320,7 +332,8 @@
           "z": 19
         }
       ],
-      "conditions": []
+      "conditions": [],
+      "attacks": true
     }
   ],
   "quests": [],

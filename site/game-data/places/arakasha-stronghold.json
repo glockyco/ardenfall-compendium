@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The entrance is at the Utsu-Ara Watchtower.",
   "whereabouts": "Entrance at the Utsu-Ara Watchtower",
   "about": [
@@ -153,5 +154,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

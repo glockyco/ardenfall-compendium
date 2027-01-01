@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 10,
+      "to": 10
+    },
+    "most": {
+      "from": 10,
+      "to": 10
+    }
+  },
   "opening": "The entrance is in Lucentmere.",
   "whereabouts": "Entrance in Lucentmere",
   "about": [
@@ -137,6 +147,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 10, 55 health"
       ]
@@ -173,6 +184,7 @@
         "name": "Kawamoku",
         "address": "kawamoku"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -203,6 +215,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 10, 120 health"
       ]
@@ -233,6 +246,7 @@
         "name": "Snapper",
         "address": "snapper"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -607,5 +621,6 @@
     }
   ],
   "containers": [],
+  "vines": [],
   "nothing": null
 }

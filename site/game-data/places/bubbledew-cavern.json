@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 4,
+      "to": 4
+    },
+    "most": {
+      "from": 4,
+      "to": 4
+    }
+  },
   "opening": "The entrance is in Sinang Hollow.",
   "whereabouts": "Entrance in Sinang Hollow",
   "about": [
@@ -164,6 +174,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 4"
       ]
@@ -207,6 +218,7 @@
         "name": "Coratiba",
         "address": "coratiba"
       },
+      "attacks": true,
       "forms": [
         "Level 4"
       ]
@@ -243,6 +255,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 4, 60 health",
         "Level 4, 85 health"
@@ -316,6 +329,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 4"
       ]
@@ -358,6 +372,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 4"
       ]
@@ -388,6 +403,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 4"
       ]
@@ -430,6 +446,7 @@
         "name": "Niko",
         "address": "niko"
       },
+      "attacks": true,
       "forms": [
         "Level 4"
       ]
@@ -460,6 +477,7 @@
         "name": "Treasured Ogobi",
         "address": "treasured-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 4"
       ]
@@ -1227,6 +1245,20 @@
         }
       ],
       "conditions": []
+    }
+  ],
+  "vines": [
+    {
+      "name": "Vines",
+      "text": "They block the way. Cut them with a weapon for 20 XP.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3211.1,
+          "y": 24.7,
+          "z": 3748.1
+        }
+      ]
     }
   ],
   "nothing": null

@@ -173,11 +173,7 @@ export const decided: readonly Decided[] = [
   },
   {
     things: [["JumpPad"], ["DamageTrigger"]],
-    why: "Winds that throw a player up, each with a zone at the same spot. Nobody has tried one in the full game yet.",
-  },
-  {
-    things: [["SpawningWhirlpool"]],
-    why: "Nobody has measured a whirlpool in the full game yet. TASKS.md has it.",
+    why: "Winds that throw a player up, each with a zone at the same spot. Nobody has tried one in the full game yet. TASKS.md has them.",
   },
   {
     things: [
@@ -203,7 +199,7 @@ export const decided: readonly Decided[] = [
       ["Restore Mana", -351.4, -843.5],
       ["Speed", 2612.6, -875.5],
     ],
-    why: "Sparks. Nobody has seen one work in the full game yet. TASKS.md has them.",
+    why: "Sparks, which wait for somebody to read their strength from the files. TASKS.md has them.",
   },
 ];
 

@@ -17,7 +17,7 @@
   import RowList from "./RowList.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
-  import { atPlace, lower } from "./words.ts";
+  import { atPlace } from "./words.ts";
 
   const { data }: { data: NonNullable<PageData["listed"]> } = $props();
   const title = $derived(data.addition ? `${data.name} ${data.addition}` : data.name);
@@ -86,13 +86,15 @@
     </span>
   {:else if data.type}<span>{data.type}</span>{/if}
   {#if data.whereabouts.length > 0}<span><Pieces pieces={data.whereabouts} /></span>{/if}
-  {#if data.danger}<span>Enemies of {lower(data.danger)}</span>{/if}
+  {#if data.enemies}<span>{data.enemies}</span>{/if}
 {/snippet}
 {#snippet heading()}
   <Title
     name={data.name}
     addition={data.addition}
-    kind={data.danger || data.whereabouts.length > 0 || (!data.isSaid && (data.region ?? data.type))
+    kind={data.enemies ||
+    data.whereabouts.length > 0 ||
+    (!data.isSaid && (data.region ?? data.type))
       ? kind
       : undefined}
   />

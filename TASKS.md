@@ -27,7 +27,6 @@ At the moment, `main` can publish the preview but not the real site.
 
 ## 4. Correct what is wrong
 
-- [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Tell nobody to open a lock for a quest when the quest can't notice it. The cage in "An Unlikely Unlocking" stays without effect, because the quest's link to its door is deleted in the game. The export has such links without an object and a position.
 - [x] Name the game's version on every page.
 
@@ -67,12 +66,9 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 ## 6. Answer the questions that readers have
 
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
-- [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
-- [ ] Say how strong the creatures of each region and place are.
-- [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
-- [ ] Show the glowing sparks in caves, which the game's files say heal you, make you faster or let you jump higher. Nobody has seen one work in 0.8.3.22. Once somebody has, read their strength from the files, because the export lacks it. The pages show the vines already.
+- [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this. The 32 winds between (-531, 144, -368) and (-414, 175, -238) near the Kawasi Plantation may be a way up there. Find out where they begin and whether they hurt.
+- [ ] Show the glowing sparks in caves, which the game's files say heal you, make you faster or let you jump higher. The red ones were seen to heal in 0.8.3.22, in the Katsowa Coastal Cavern and the Wazumo Ruin. Those for Mana had no visible effect, and nobody has tried the others. Read their strength from the files, because the export lacks it. The pages show the vines already.
 - [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
-- [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".
 
 ## 7. Improve the weakest pages
 

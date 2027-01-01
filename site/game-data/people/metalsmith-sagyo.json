@@ -2129,7 +2129,7 @@
           "answers": [
             {
               "ask": "What do you have for sale?",
-              "when": null,
+              "when": "If the Beacon has exploded",
               "beats": [
                 {
                   "kind": "says",
@@ -2149,7 +2149,7 @@
             },
             {
               "ask": "What do you have for sale?",
-              "when": null,
+              "when": "If you have repaired the Beacon",
               "beats": [
                 {
                   "kind": "says",
@@ -2238,7 +2238,7 @@
         "from": 6,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Works at the forge or tends the fire",
         "isAtHome": false,
         "place": {
           "kind": "place",

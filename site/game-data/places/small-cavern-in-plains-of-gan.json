@@ -5,6 +5,7 @@
   "addition": "in the Plains of Gan",
   "type": "Interior",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The entrance is southwest of Ishgana.",
   "whereabouts": "Entrance southwest of Ishgana",
   "about": [],
@@ -72,6 +73,7 @@
         "kind": "certain"
       },
       "page": null,
+      "attacks": false,
       "forms": []
     }
   ],
@@ -81,5 +83,6 @@
   "finds": [],
   "plants": [],
   "containers": [],
+  "vines": [],
   "nothing": null
 }

@@ -75,7 +75,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": 15
+            "seconds": 15,
+            "isInRain": false
           },
           {
             "stat": "charisma",
@@ -90,7 +91,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": 60
+            "seconds": 60,
+            "isInRain": false
           }
         ],
         "applies": [

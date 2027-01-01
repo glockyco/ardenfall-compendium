@@ -848,7 +848,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "The Wazumo is in the southernmost pit, which is marked with a red lantern. Choose \"Feed the creature the Acidic Wisp\".",
+            "text": "The Wazumo is in the southernmost pit. Hakiya says that a red lantern marks it, but the lanterns at the footbridge over it are white.",
             "links": [
               {
                 "text": "Wazumo",
@@ -865,6 +865,27 @@
                 "faction": null,
                 "version": null
               },
+              {
+                "text": "Hakiya",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Worm Warden Hakiya",
+                  "address": "worm-warden-hakiya"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Choose \"Feed the creature the Acidic Wisp\".",
+            "links": [
               {
                 "text": "Acidic Wisp",
                 "item": {

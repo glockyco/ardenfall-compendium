@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 3
+    },
+    "most": {
+      "from": 1,
+      "to": 1
+    }
+  },
   "opening": "There are entrances in Bisawa and near the start of the game.",
   "whereabouts": "Entrances in Bisawa and near the start of the game",
   "about": [
@@ -179,6 +189,7 @@
         "name": "Wounded Looter",
         "address": "wounded-looter"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -211,6 +222,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -247,6 +259,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 1, Weakened"
       ]
@@ -277,6 +290,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -307,6 +321,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -337,6 +352,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 1, Weakened"
       ]
@@ -367,6 +383,7 @@
         "name": "Treasured Ogobi",
         "address": "treasured-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -1493,6 +1510,38 @@
           "is": "below",
           "from": 7,
           "to": 7
+        }
+      ]
+    }
+  ],
+  "vines": [
+    {
+      "name": "Vines",
+      "text": "They block the way. Cut them with a weapon for 20 XP.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2613.3,
+          "y": 40.8,
+          "z": -762.6
+        },
+        {
+          "map": "interior",
+          "x": 2580.6,
+          "y": 38.2,
+          "z": -860.4
+        }
+      ]
+    },
+    {
+      "name": "Vines weak to Frost",
+      "text": "They block the way. You can only break them with Frost, such as an Ice Spike.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2580.5,
+          "y": 41,
+          "z": -885.6
         }
       ]
     }

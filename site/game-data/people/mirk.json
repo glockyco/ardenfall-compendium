@@ -663,7 +663,7 @@
         "from": 18,
         "to": 24,
         "act": "fire",
-        "doing": "Rests at the campfire on the beach",
+        "doing": "Eats or warms up at the campfire on the beach",
         "isAtHome": false,
         "place": {
           "kind": "place",

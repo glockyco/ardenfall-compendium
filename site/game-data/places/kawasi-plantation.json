@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 8,
+      "to": 10
+    },
+    "most": {
+      "from": 8,
+      "to": 10
+    }
+  },
   "opening": "The Kawasi Plantation is northwest of Ishgana in the Plains of Gan.",
   "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
   "about": [],
@@ -72,6 +82,7 @@
         "name": "Ami Kawasi",
         "address": "ami-kawasi"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -120,6 +131,7 @@
         "name": "Bone Charmer Bondservant",
         "address": "bone-charmer-bondservant"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -150,6 +162,7 @@
         "name": "Ore Kawasi",
         "address": "ore-kawasi"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -192,6 +205,7 @@
         "name": "Arohari",
         "address": "arohari"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 130 health"
       ]
@@ -232,6 +246,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 10, 60 health"
       ]
@@ -272,6 +287,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 8, without an effect, 102 health"
       ]
@@ -321,6 +337,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 8, Poisonous, 96 health"
       ]
@@ -361,6 +378,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -457,6 +475,7 @@
         "name": "Skyleech",
         "address": "skyleech"
       },
+      "attacks": true,
       "forms": [
         "Level 10",
         "Level 8"
@@ -498,6 +517,7 @@
         "name": "Wazumo",
         "address": "wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -538,6 +558,7 @@
         "name": "Wazumo Larvae",
         "address": "wazumo-larvae"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -1292,5 +1313,6 @@
       ]
     }
   ],
+  "vines": [],
   "nothing": null
 }

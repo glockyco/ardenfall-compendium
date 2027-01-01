@@ -1,6 +1,7 @@
 // The page "Game Mechanics". rules-sources.md beside this file names the evidence. Every number and
 // every name of a person or an item comes in through `RuleFacts`, so new documents change the page without a change here.
 import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
+import { WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
 import { and, atPlace } from "../full/words.ts";
 import type { TopicText } from "./topics.ts";
 
@@ -401,6 +402,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           text: `You can stay under water for ${many(moving.breath.seconds, "second")}, and ${many(moving.breath.eachEndurance, "second")} longer for each point in ${endurance}. After that, you lose ${moving.breath.damage} health per second. Your breath is full again as soon as you come up.`,
         },
         {
+          id: "whirlpools",
+          title: "Whirlpools",
+          text: `There are ${WHIRLPOOLS.at.length} whirlpools in the sea around Bisawa. A whirlpool takes ${WHIRLPOOLS.damage} health with each hit and throws you back. They only appear when you are within ${WHIRLPOOLS.within} m, so look at the map of the whirlpools before you swim.`,
+        },
+        {
           id: "weight",
           title: "Carry weight",
           text: `${strength} and your level decide how much you can carry. With more than that, you are Overburdened and move at ${n.overburdened}% of your speed.`,
@@ -606,6 +612,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           id: "quickslots",
           title: "Quickslots",
           text: "Hover over an item in your inventory and press a number to put it on that quickslot. With a controller, select the item and hold Y.",
+        },
+        {
+          id: "steam-deck",
+          title: "Steam Deck",
+          text: "Spellcast Studios plans to officially support the Steam Deck in Early Access. The Demo already runs on it, but some of the text is small.",
         },
       ],
     },

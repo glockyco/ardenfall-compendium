@@ -603,7 +603,7 @@
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "If Renhai has turned you away",
               "beats": [
                 {
                   "kind": "says",
@@ -623,7 +623,7 @@
             },
             {
               "ask": "How did you become chief?",
-              "when": null,
+              "when": "If you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -661,7 +661,7 @@
             },
             {
               "ask": "What is the Ori Tree?",
-              "when": null,
+              "when": "If you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -690,7 +690,7 @@
             },
             {
               "ask": "What are the Wind Wizards?",
-              "when": null,
+              "when": "If you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -728,7 +728,7 @@
             },
             {
               "ask": "What laws does Ishgana follow?",
-              "when": null,
+              "when": "If you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -812,28 +812,8 @@
               ]
             },
             {
-              "ask": "Tell me about Ishgana.",
-              "when": "While you're on the quest",
-              "beats": [
-                {
-                  "kind": "says",
-                  "lines": [
-                    {
-                      "speaker": null,
-                      "parts": [
-                        {
-                          "text": "Ishgana is not a curiosity for wandering strangers. It is our home, our blood, and our law. That is all you need understand.",
-                          "isAct": false
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
               "ask": "What is the black book you grip so tightly?",
-              "when": null,
+              "when": "If you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -922,7 +902,7 @@
         "from": 6,
         "to": 12,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Eats, leans against a wall or warms up at a fire",
         "isAtHome": false,
         "place": {
           "kind": "place",

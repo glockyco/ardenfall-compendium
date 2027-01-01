@@ -785,7 +785,7 @@
             },
             {
               "ask": "What are the duties of a shrinemaiden?",
-              "when": "After you complete the quest",
+              "when": "After you complete the quest, if you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -898,7 +898,7 @@
         "from": 18,
         "to": 24,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Eats, leans against a wall or warms up at a fire",
         "isAtHome": false,
         "place": {
           "kind": "place",

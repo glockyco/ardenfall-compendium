@@ -93,7 +93,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": 20
+            "seconds": 20,
+            "isInRain": false
           }
         ],
         "applies": [

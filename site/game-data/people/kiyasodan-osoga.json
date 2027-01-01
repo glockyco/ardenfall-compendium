@@ -810,7 +810,7 @@
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "If you have repaired the Beacon",
               "beats": [
                 {
                   "kind": "says",

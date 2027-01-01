@@ -537,7 +537,7 @@
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "If you have repaired the Beacon",
               "beats": [
                 {
                   "kind": "says",
@@ -570,7 +570,7 @@
             },
             {
               "ask": null,
-              "when": null,
+              "when": "If the Beacon has exploded",
               "beats": [
                 {
                   "kind": "says",
@@ -654,7 +654,7 @@
         "from": 6,
         "to": 12,
         "act": "fish",
-        "doing": "Fishes",
+        "doing": "Fishes or works in the field",
         "isAtHome": false,
         "place": {
           "kind": "place",
@@ -738,7 +738,7 @@
         "from": 18,
         "to": 24,
         "act": "work",
-        "doing": "Works",
+        "doing": "Cooks or sweeps",
         "isAtHome": false,
         "place": {
           "kind": "place",

@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 5,
+      "to": 5
+    },
+    "most": {
+      "from": 5,
+      "to": 5
+    }
+  },
   "opening": "The Wind Beast Remains are southeast of Ishgana in the Arawasi Crags.",
   "whereabouts": "Southeast of Ishgana, in the Arawasi Crags",
   "about": [
@@ -113,6 +123,7 @@
         "name": "House of Wisdom Antiquarian",
         "address": "house-of-wisdom-antiquarian"
       },
+      "attacks": false,
       "forms": [
         "Level 10"
       ]
@@ -155,6 +166,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 5, without an effect, 96 health"
       ]
@@ -204,6 +216,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 5, Poisonous, 96 health"
       ]
@@ -630,5 +643,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

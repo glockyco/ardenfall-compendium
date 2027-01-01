@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 1
+    },
+    "most": {
+      "from": 1,
+      "to": 1
+    }
+  },
   "opening": "The entrance is west of Ishgana.",
   "whereabouts": "Entrance west of Ishgana",
   "about": [
@@ -165,6 +175,7 @@
         "name": "Armored Wazumo",
         "address": "armored-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 1"
       ]
@@ -225,6 +236,7 @@
         "name": "Wazumo",
         "address": "wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 1, Mystic Fortified, attacks with teleports, strikes and shots",
         "Level 1, without an effect, attacks with a blow when it wakes, teleports, strikes and shots",
@@ -359,6 +371,7 @@
         "name": "Wazumo Larvae",
         "address": "wazumo-larvae"
       },
+      "attacks": true,
       "forms": [
         "Level 1, 45 health",
         "Level 1, 50 health"
@@ -762,5 +775,6 @@
       ]
     }
   ],
+  "vines": [],
   "nothing": null
 }
