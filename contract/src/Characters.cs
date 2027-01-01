@@ -30,8 +30,8 @@ public sealed record Character
 }
 
 /// <summary>
-/// An item that someone has when the game creates it, worn, wielded or in the bag. Its fists and its gold are
-/// left out, because nobody can take them. Quests and dialogues can give or take items later, and the owner
+/// An item that someone has when the game creates it, worn, wielded or in the bag. The weapon in
+/// `CharacterFacts.Fists` comes on top. Its gold is left out, because nobody can take it. Quests and dialogues can give or take items later, and the owner
 /// can use up potions and arrows and wear its equipment down in a fight.
 /// </summary>
 public sealed record CarriedItem
@@ -218,7 +218,7 @@ public sealed record CharacterFacts
     /// <summary>What happens around the character when it wakes. Null for one that does not sleep or wakes quietly.</summary>
     public required WakingBlow? WakingBlow { get; init; }
 
-    /// <summary>The weapon the character fights with while it holds no other.</summary>
+    /// <summary>The weapon the character fights with while it holds no other. It lies in its inventory too.</summary>
     public required Ref? Fists { get; init; }
 
     public required IReadOnlyList<AppliedEffect> Effects { get; init; }

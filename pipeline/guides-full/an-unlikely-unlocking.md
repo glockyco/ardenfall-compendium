@@ -16,7 +16,7 @@ Three would-be adventurers have locked up a Black Moth agent because he won't te
   - Needs: Strength 10 <!-- talk 9009 #32: Strength 10 -->
   - You get: 300 Diyuul and 50 XP, and the quest fails <!-- G: played in 0.8.3.22 --> <!-- page: 300 Diyuul --> <!-- page: 50 XP -->
 - **You kill him**
-  - You get: no reward, and the quest fails <!-- talk 9009 #45: kill Cowled Elf player --> <!-- page: Cowled Elf dies. --> <!-- page: The quest fails. -->
+  - You get: 10 XP for the kill, and the quest fails <!-- G: played in 0.8.3.22 --> <!-- talk 9009 #45: kill Cowled Elf player --> <!-- page: Cowled Elf dies. --> <!-- page: The quest fails. -->
 
 After the quest, the agent is gone for good, no matter how it ends. <!-- page: Cowled Elf is gone for good. -->
 
