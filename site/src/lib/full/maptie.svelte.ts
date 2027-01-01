@@ -69,8 +69,8 @@ export class MapTie<T extends Tied> {
     const { row } = this;
     if (row) void toMap().then(() => this.map?.go(row));
   };
-  /** The reader has chosen a mark, or pressed beside all of them. */
-  pick(id: string | undefined): void {
+  /** The reader has chosen a mark. */
+  pick(id: string): void {
     this.chosen = id;
     void toRow(id);
   }
