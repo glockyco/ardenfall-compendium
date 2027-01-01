@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { spanOf } from "../../../../../pipeline/src/publish/numbers.ts";
   import ListRow from "../ListRow.svelte";
   import Rows from "../Rows.svelte";
   import type { RewardRow } from "./creation.server.ts";
@@ -14,7 +15,7 @@
       {href}
       {look}
       {lines}
-      value={experience ? `+${experience}` : null}
+      value={experience && `+${spanOf(experience)}`}
       unit={experience ? "XP" : undefined}
     />
   {/each}

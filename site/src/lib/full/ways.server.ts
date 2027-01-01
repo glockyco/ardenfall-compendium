@@ -1,31 +1,10 @@
 import { itemUrl } from "./itemlinks.server.ts";
 import type { Condition, Link, Source } from "../../../../pipeline/src/publish/document.ts";
-import { isDemo } from "#lib/build.ts";
-import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
-import { islandFlight } from "#lib/guide/items.ts";
-import { guidePath } from "#lib/site.ts";
-import { items, obtainable } from "./documents.server.ts";
+import { items } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { isKilling, isSteady } from "./sources.ts";
 import { atPlace, span } from "./words.ts";
 import { placePath } from "./placelinks.ts";
-
-/** What the quest guide shows with pictures, by the words of a record in `pipeline/plays`. */
-const shown = isDemo
-  ? [
-      { name: "the vent in Bisawa", href: `${guidePath}#vent` },
-      { name: "the northeast island", href: `${islandsPath}#northeast` },
-      { name: "the narrow opening", href: cavernPath },
-    ]
-  : [];
-/** The name that a new player has for a place, before they know its real one. */
-const known = new Map([["katsowa-coastal-cavern", "the first cave"]]);
-
-/** Where something lies, by the name that a new player has for the place. */
-export const whereFirst = ({ name, address }: { name: string; address: string }) => {
-  const usual = known.get(address);
-  return usual ? `in ${usual}` : atPlace(name);
-};
 
 /** What the text of a condition names and has a page. */
 export const linksOf = (some: Condition["items"]) =>
@@ -45,7 +24,7 @@ function droppersOf({ name, address }: Link): Source[] {
   );
 }
 
-/** The creature that has everything the way asks for, such as `The Lantern Crab in the first cave drops 4 of each.` */
+/** The creature that has everything the way asks for, such as `The Lantern Crab at Old Pond drops 4 of each.` */
 function giverOf(needed: Condition["items"]): Piece[] {
   const [first, ...others] = needed.map(droppersOf);
   for (const source of first ?? []) {
@@ -56,13 +35,12 @@ function giverOf(needed: Condition["items"]): Piece[] {
       other.amount.from === amount.from &&
       other.amount.to === amount.to;
     if (!from || !page || !place || !others.every((some) => some.some(isSame))) continue;
-    const usual = known.get(place.address);
     const count = span(amount.from, amount.to);
     return [
       { text: " The " },
       { text: from, href: `/creatures/${page.address}` },
-      { text: usual ? " in " : " " },
-      { text: usual ?? atPlace(place.name), href: placePath(place) },
+      { text: " " },
+      { text: atPlace(place.name), href: placePath(place) },
       { text: ` drops ${count}${needed.length > 1 ? " of each" : ""}.` },
     ];
   }
@@ -77,32 +55,5 @@ export function wayOf(conditions: readonly Condition[]): Piece[] | undefined {
     link,
     { ...link, name: link.name.replace(/^Potion /, "Potions ") },
   ]);
-  return [...linked(way.text, [...needed, ...shown]), ...giverOf(way.items)];
-}
-
-/** The texts of the flights to the islands, which take something. A bubble goes to the nearest one. */
-const flights = new Set(
-  obtainable.items.flatMap(({ versions }) =>
-    versions.flatMap(({ sources }) =>
-      sources.flatMap(({ place, conditions }) =>
-        place && placePath(place).startsWith(`${islandsPath}#`)
-          ? conditions.flatMap(({ kind, items: needed, text }) =>
-              kind === "way" && needed.length > 0 ? [text] : [],
-            )
-          : [],
-      ),
-    ),
-  ),
-);
-export const isFlight = ({ kind, text }: Condition) => kind === "way" && flights.has(text);
-/** What a row says instead of the flight. The page of the islands shows it step by step. */
-export const toFly: Piece[] = [
-  { text: "You have to " },
-  { text: "fly there", href: `${islandsPath}#up` },
-  { text: "." },
-];
-/** The flight, for a list in which some row only says that a player has to fly. */
-export function flightFor(sources: readonly Pick<Source, "conditions">[]): Piece[] | undefined {
-  const flight = sources.flatMap(({ conditions }) => conditions).find(isFlight);
-  return flight && wayOf([{ ...flight, text: islandFlight }]);
+  return [...linked(way.text, needed), ...giverOf(way.items)];
 }

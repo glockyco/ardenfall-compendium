@@ -61,7 +61,7 @@ function shown(written: string, action: Partial<SpellAction>, levels = [10, 4]) 
   const unknown: string[] = [];
   const text = castText(loaded, scale, cast, written, (number) => unknown.push(number));
   /** Half of the strength, and twice as much. */
-  const grown = [0.5, 2].map((times) => textAt(text, () => ({ times, plus: 0 })));
+  const grown = [0.5, 2].map((share) => textAt(text, () => share));
   return { grown, text, unknown };
 }
 
@@ -134,6 +134,6 @@ describe("the numbers of a spell", () => {
       "Summons a Level 2 Old Heron for 120 seconds",
     ]);
     const [level] = text.grows?.numbers ?? [];
-    expect(grownTo(level!, { times: 0.1, plus: 0 })).toBe(1);
+    expect(grownTo(level!, 0.1)).toBe(1);
   });
 });

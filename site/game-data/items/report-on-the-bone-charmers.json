@@ -1,0 +1,70 @@
+{
+  "kind": "item",
+  "address": "report-on-the-bone-charmers",
+  "name": "Report on the Bone Charmers",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Note",
+  "icon": {
+    "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Report on the Bone Charmers",
+      "label": null,
+      "icon": {
+        "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 2,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Report on the State of Bone Charmer Encampments\nCompiled under Direct Order of Lord Jigya Arakasha",
+            "After months of close observation and contact with the Bone Charmers, I have come to the conclusion that their rites, while strange and unusual, do not violate any laws of Arakasha, neither past nor present.\n\nThey live predominantly in small communities far from roads and settlements, preferring the isolation of forest and mountain. Their domiciles are of semi-permanent construction, usually consisting of fortified tents that can be packed up and moved should they be struck by the desire to change location. In recent years, however, they have become more sedentary as legal policy towards them has relaxed. The largest camps I visited had well-trodden footpaths leading towards them. Trade is busy there, and daily visitors number in the dozens.\n\nEvery camp of Bone Charmers trades the charms they are named after in exchange for ganura, meat, or milk. The quality of charms differs depending on their manufacturer: some camps are home to skilled bone carvers while others are only capable of carving crude, rudimentary charms that barely provide what they promise. I have, however, not encountered any camps that sell fake charms. Every enchanted trinket I tried did what its seller promised, even if the effect was weak.\n\nThese charms can be carved of any bone, be it animal or elf. Shrine maidens from several temples brought forth complaints against the practice, claiming it violates the sanctity of our remains. Yet all elf-bone charms I was offered had been carved from their own ancestors, in accordance with Bone Charmer tradition. They do not plunder Karu graves, nor do they ask outsiders to provide bones for them, although I met a woman from Norakoji who brought a finger bone of her recently deceased father to be made into a personalized charm.\n\nBone Charmers are quite content to live amongst their own and follow their traditions without intruding upon the rich culture of our own heartland. Neither Norakoji nor the villages and farms that surround it are in any danger of subversion through Bone Charmer influence, nor is there any risk of our graves being plundered by their ilk.\n\nWhile the quality of bone charms varies, the pricing offered by most Bone Charmers corresponds to the level of expected quality. Experienced charmers operating in their largest settlements charge more, yet provide reliable charms with high quality enchantments. Even so, the pricing remains lower than what enchanters in Norakoji charge for their services. This makes bone charms an attractive alternative for those of lesser means. Of course, even the most well-crafted bone charms do not compare to a properly enchanted magic item of civilized make. The impact to our local economy is therefore negligible.\n\nIn conclusion, the increased presence of Bone Charmers in Arakasha territory carries no ill consequence economically or societally. Our relaxed laws that permit their practices as long as they are performed outside of civilized city limits should therefore be maintained. Indeed, their sale of charms encourages our populace to trade locally and most charms – particularly those of higher qualities – offer protection and prosperity to those who purchase them.\n\nCare must be taken, however, to keep their communities out of our cities and villages to prevent their odd habits from corrupting our own. I would also advise to ban any Karu below twenty years of age from dealing with bone charmers, to keep our easily impressionable youth from being influenced by their way of life. These are mere cautionary measures to protect our culture and society from outside influence. As long as the Bone Charmers remain in their own territory and conduct business from there, no measures should be taken against them. This should, however, not give them the right to enter Arakasha settlements and intermingle with our people.\n\nAs for the religious complaints, shrine maiden Iseshi Yori of Arsha-hasi is already working on reconciling Bone Charmer traditions with official temple doctrine. The bones of our ancestors are to be revered and treated with sacred gravity; Bone Charmers do not violate this principle, for they simply have a different way of honoring their ancestral remains. Any unauthorized meddling with Karu remains not their own shall, of course, be punished with utmost severity according to temple law.\n\nThus signed and verified,\nCultural Officer Hirojai Marshasi"
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

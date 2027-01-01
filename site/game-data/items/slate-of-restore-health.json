@@ -1,0 +1,376 @@
+{
+  "kind": "item",
+  "address": "slate-of-restore-health",
+  "name": "Slate of Restore Health",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Lesser Restore Health",
+    "Slate of Standard Restore Health",
+    "Slate of Greater Restore Health",
+    "Slate of Supreme Restore Health"
+  ],
+  "type": "Alteration Magic Slate",
+  "icon": {
+    "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+    "tint": "#ff7979ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Lesser Restore Health",
+      "label": "Lesser",
+      "icon": {
+        "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Restores 30 Health over 14 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    21
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Restore Health",
+            "address": "restore-health"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Standard Restore Health",
+      "label": "Standard",
+      "icon": {
+        "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 100,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 15,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Restores 62 Health over 14 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    41
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    9
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Restore Health",
+            "address": "restore-health"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Greater Restore Health",
+      "label": "Greater",
+      "icon": {
+        "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 80,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 150,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 40,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Restores 105 Health over 12 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    61
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    7
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Restore Health",
+            "address": "restore-health"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Supreme Restore Health",
+      "label": "Supreme",
+      "icon": {
+        "sha256": "e2866119c5a1754829a7e3c1218662d97aea38759ebe3878b5c23af820dbca8f",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 120,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 200,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 75,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Restores 162 Health over 10 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 75
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    81
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    5
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Restore Health",
+            "address": "restore-health"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -1,0 +1,171 @@
+{
+  "kind": "item",
+  "address": "prepared-itsaru-meat-recipe",
+  "name": "Prepared Itsaru Meat Recipe",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Recipe",
+  "icon": {
+    "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Prepared Itsaru Meat Recipe",
+      "label": null,
+      "icon": {
+        "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "You can learn this recipe, adding it to your recipe book.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 100,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "from": null,
+            "text": "Restores 60 Health over 10 seconds. Adds 100% Bleed Damage Resistance over 10 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": {
+          "name": "Prepared Itsaru Meat",
+          "craft": "Cooking",
+          "skill": "Alchemy",
+          "products": [
+            {
+              "item": {
+                "name": "Prepared Itsaru Meat",
+                "address": "prepared-itsaru-meat"
+              },
+              "skill": null
+            }
+          ],
+          "ingredients": [
+            {
+              "count": 1,
+              "name": "Meat",
+              "items": [
+                {
+                  "name": "Common Cooked Meat",
+                  "address": "cooked-meat"
+                },
+                {
+                  "name": "Common Raw Meat",
+                  "address": "raw-meat"
+                },
+                {
+                  "name": "Quality Cooked Meat",
+                  "address": "cooked-meat"
+                },
+                {
+                  "name": "Quality Raw Meat",
+                  "address": "raw-meat"
+                },
+                {
+                  "name": "Superior Raw Meat",
+                  "address": "raw-meat"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "name": "Itsaru",
+              "items": [
+                {
+                  "name": "Golden Tear",
+                  "address": "golden-tear"
+                },
+                {
+                  "name": "Itsaru Foot",
+                  "address": "itsaru-foot"
+                },
+                {
+                  "name": "Wild Itsaru Egg",
+                  "address": "wild-itsaru-egg"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "name": "Swift",
+              "items": [
+                {
+                  "name": "Coral Venuki High",
+                  "address": "coral-venuki"
+                },
+                {
+                  "name": "Coral Venuki Low",
+                  "address": "coral-venuki"
+                },
+                {
+                  "name": "Golden Tear",
+                  "address": "golden-tear"
+                },
+                {
+                  "name": "Itsaru Foot",
+                  "address": "itsaru-foot"
+                },
+                {
+                  "name": "Itsaru Frill",
+                  "address": "itsaru-frill"
+                },
+                {
+                  "name": "Laiken Claws",
+                  "address": "laiken-claws"
+                },
+                {
+                  "name": "Sapling Jaws",
+                  "address": "sapling-jaws"
+                },
+                {
+                  "name": "Venuki Jaw",
+                  "address": "venuki-jaw"
+                },
+                {
+                  "name": "Venuki Leaf",
+                  "address": "venuki-leaf"
+                }
+              ]
+            }
+          ]
+        },
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

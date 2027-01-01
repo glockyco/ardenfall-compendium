@@ -1,0 +1,303 @@
+{
+  "kind": "faction",
+  "address": "ishgana-wind-wizards",
+  "name": "Ishgana Wind Wizards",
+  "icon": {
+    "sha256": "d27b0164fc20c4d705e1ba80c595e373ed973d06d7cba88b65c8625396facb37",
+    "tint": null
+  },
+  "about": [
+    {
+      "text": {
+        "mark": null,
+        "text": "The heirs of the wizard Ishgana, after whom their village is named. They read the wind and tend the sacred Ori Tree.",
+        "links": [
+          {
+            "text": "Ishgana",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Chief Renhai",
+          "address": "chief-renhai"
+        }
+      ],
+      "books": [],
+      "isWord": true
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "They want to keep the peace of Ishgana. Their laws forbid needless bloodshed, and power for vanity, conquest or hunger.",
+        "links": []
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Chief Renhai",
+          "address": "chief-renhai"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    }
+  ],
+  "home": {
+    "kind": "place",
+    "name": "Ishgana",
+    "address": "ishgana"
+  },
+  "gains": [
+    {
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "item": null,
+      "quests": [],
+      "brief": null,
+      "text": "Flyer Mochihiro answers your question \"What problems has Ishgana been experiencing?\"",
+      "only": "Flyer Mochihiro only answers your question \"What problems has Ishgana been experiencing?\"",
+      "without": "Flyer Mochihiro doesn't answer your question \"What problems has Ishgana been experiencing?\"",
+      "step": "Accepted",
+      "isPersonal": false
+    },
+    {
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "item": null,
+      "quests": [
+        "Where the Wind Blows"
+      ],
+      "brief": null,
+      "text": "Chief Renhai gives you another option in the quest \"Where the Wind Blows\".",
+      "without": "Chief Renhai gives you another option in the quest \"Where the Wind Blows\".",
+      "only": "Chief Renhai only gives you another option in the quest \"Where the Wind Blows\"",
+      "step": "Accepted",
+      "isPersonal": false
+    }
+  ],
+  "losses": [],
+  "raises": [
+    {
+      "quest": "Where the Wind Blows",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        50,
+        30
+      ]
+    },
+    {
+      "quest": "Cleaned Up",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    },
+    {
+      "quest": "Spirited Away",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    },
+    {
+      "quest": "To The Slaughter",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30,
+        10
+      ]
+    },
+    {
+      "quest": "Snooping Around",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        10
+      ]
+    }
+  ],
+  "lowers": [
+    {
+      "quest": "Where the Wind Blows",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        -1000,
+        -300,
+        -2
+      ]
+    },
+    {
+      "quest": null,
+      "page": {
+        "kind": "person",
+        "name": "Flamemaker Hidari",
+        "address": "flamemaker-hidari"
+      },
+      "reply": "I do whatever I please. Certainly not what a tree tells me to do.",
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        -30
+      ]
+    }
+  ],
+  "worn": [],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Alchemist Kazuki",
+      "address": "alchemist-kazuki"
+    },
+    {
+      "kind": "person",
+      "name": "Chief Renhai",
+      "address": "chief-renhai"
+    },
+    {
+      "kind": "person",
+      "name": "Clayformer Eri",
+      "address": "clayformer-eri"
+    },
+    {
+      "kind": "person",
+      "name": "Enchanter Kinji",
+      "address": "enchanter-kinji"
+    },
+    {
+      "kind": "person",
+      "name": "Flamemaker Hidari",
+      "address": "flamemaker-hidari"
+    },
+    {
+      "kind": "person",
+      "name": "Flyer Mochihiro",
+      "address": "flyer-mochihiro"
+    },
+    {
+      "kind": "person",
+      "name": "Hunter Ninsei",
+      "address": "hunter-ninsei"
+    },
+    {
+      "kind": "person",
+      "name": "Mechanist Shunisa",
+      "address": "mechanist-shunisa"
+    },
+    {
+      "kind": "person",
+      "name": "Shrinemaiden Tama",
+      "address": "shrinemaiden-tama"
+    },
+    {
+      "kind": "person",
+      "name": "Tillmaster Motoshi",
+      "address": "tillmaster-motoshi"
+    },
+    {
+      "kind": "person",
+      "name": "Trader Shono",
+      "address": "trader-shono"
+    },
+    {
+      "kind": "person",
+      "name": "Treefeller Narihari",
+      "address": "treefeller-narihari"
+    },
+    {
+      "kind": "person",
+      "name": "Watcher Keitaro",
+      "address": "watcher-keitaro"
+    },
+    {
+      "kind": "person",
+      "name": "Watcher Tetsuya",
+      "address": "watcher-tetsuya"
+    },
+    {
+      "kind": "person",
+      "name": "Weaver Ume",
+      "address": "weaver-ume"
+    },
+    {
+      "kind": "person",
+      "name": "Wind Wizard",
+      "address": "wind-wizard"
+    },
+    {
+      "kind": "person",
+      "name": "Yurtkeeper Nori",
+      "address": "yurtkeeper-nori"
+    }
+  ],
+  "traders": [
+    {
+      "kind": "person",
+      "name": "Alchemist Kazuki",
+      "address": "alchemist-kazuki"
+    },
+    {
+      "kind": "person",
+      "name": "Enchanter Kinji",
+      "address": "enchanter-kinji"
+    },
+    {
+      "kind": "person",
+      "name": "Hunter Ninsei",
+      "address": "hunter-ninsei"
+    },
+    {
+      "kind": "person",
+      "name": "Trader Shono",
+      "address": "trader-shono"
+    },
+    {
+      "kind": "person",
+      "name": "Yurtkeeper Nori",
+      "address": "yurtkeeper-nori"
+    }
+  ]
+}

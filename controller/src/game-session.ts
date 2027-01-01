@@ -59,7 +59,7 @@ function call(client: ControllerClient, name: string): Promise<CommandResult> {
   return client.call(name, {}, { timeoutMs: CONTROLLER_TIMEOUTS.commandMs });
 }
 
-/** Fails unless the accepted build of the right game runs the plugin that was deployed last. */
+/** Fails unless the accepted build runs the plugin that was deployed last. */
 async function assertIdentity(
   preflight: Record<string, unknown>,
   options: WaitOptions,

@@ -1,0 +1,240 @@
+{
+  "kind": "spell",
+  "address": "frost-shield",
+  "name": "Frost Shield",
+  "addition": null,
+  "icon": {
+    "sha256": "ab01d092250e0e928081db170b978098c500cb3fc15726e6f5f1815d2fefe561",
+    "tint": "#72cfffff"
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Standard Frost Shield",
+        "address": "scroll-of-frost-shield"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Frost Shield.",
+          "grows": null
+        },
+        {
+          "text": "+28% Frost Resistance over 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Frost Shield",
+        "address": "slate-of-frost-shield"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Frost Shield.",
+          "grows": null
+        },
+        {
+          "text": "+29% Frost Resistance over 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Frost Shield",
+        "address": "scroll-of-frost-shield"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Frost Shield.",
+          "grows": null
+        },
+        {
+          "text": "+57% Frost Resistance over 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  40
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Frost Shield",
+        "address": "slate-of-frost-shield"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Frost Shield.",
+          "grows": null
+        },
+        {
+          "text": "+61% Frost Resistance over 46 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  40
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

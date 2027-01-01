@@ -1,0 +1,1220 @@
+{
+  "kind": "creature",
+  "address": "kimashi",
+  "name": "Kimashi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island southwest of Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -259.7,
+          "y": 98,
+          "z": -1195.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, 120 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -393.2,
+          "y": 50.5,
+          "z": -941.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, 125 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -243.6,
+          "y": 51.7,
+          "z": -940
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "forms": [
+        "Level 4"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of the Wisp Field",
+        "address": "wisp-field"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -329.9,
+          "y": 42.8,
+          "z": 107
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 110.9,
+          "y": 19.9,
+          "z": -1027.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 141.1,
+          "y": 61.8,
+          "z": -68.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of Twisted Hollow",
+        "address": "twisted-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -55.5,
+          "y": 38.5,
+          "z": -105.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 11,
+        "to": 11
+      },
+      "forms": [
+        "Level 11"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Twisted Hollow",
+        "address": "twisted-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -57.7,
+          "y": 38.6,
+          "z": -112.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 11,
+        "to": 11
+      },
+      "forms": [
+        "Level 11"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3, 120 health",
+      "name": "Kimashi",
+      "level": 3,
+      "health": 120,
+      "physicalArmor": 9,
+      "magicArmor": 13,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Fire",
+          "share": 0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 3, 125 health",
+      "name": "Kimashi",
+      "level": 3,
+      "health": 125,
+      "physicalArmor": 11,
+      "magicArmor": 14,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Fire",
+          "share": 0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 4",
+      "name": "Kimashi",
+      "level": 4,
+      "health": 120,
+      "physicalArmor": 9,
+      "magicArmor": 13,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Fire",
+          "share": 0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 8",
+      "name": "Kimashi",
+      "level": 8,
+      "health": 135,
+      "physicalArmor": 23,
+      "magicArmor": 25,
+      "experience": 60,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Fire",
+          "share": 0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 9",
+      "name": "Kimashi",
+      "level": 9,
+      "health": 135,
+      "physicalArmor": 23,
+      "magicArmor": 25,
+      "experience": 60,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Fire",
+          "share": 0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 11",
+      "name": "Kimashi",
+      "level": 11,
+      "health": 135,
+      "physicalArmor": 23,
+      "magicArmor": 25,
+      "experience": 60,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 30,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Fire",
+          "share": 0.5
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Kimashi lives southwest of Lucentmere, in Sinang Hollow and in 6 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 9 to 23 damage or a spell of 13 to 25 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 3, 120 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 13 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 3, 125 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 11 damage or a spell of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 4"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 13 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 23 damage or a spell of 25 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 23 damage or a spell of 25 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 11"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 23 damage or a spell of 25 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Kimashi Heart",
+        "address": "kimashi-heart"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 8
+    },
+    {
+      "item": {
+        "name": "Kimashi Strips",
+        "address": "kimashi-strips"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 35,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 8
+    },
+    {
+      "item": {
+        "name": "Merchant's key",
+        "address": "merchants-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lucentmere",
+        "address": "lucentmere"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Kimashi Heart",
+            "address": "kimashi-heart"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 200,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Kimashi Strips",
+            "address": "kimashi-strips"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 35,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of the Wisp Field",
+        "address": "wisp-field"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Kimashi Heart",
+            "address": "kimashi-heart"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 200,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Kimashi Strips",
+            "address": "kimashi-strips"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 35,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island southwest of Bisawa",
+        "address": "bisawa"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Kimashi Heart",
+            "address": "kimashi-heart"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 200,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Kimashi Strips",
+            "address": "kimashi-strips"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 35,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Kimashi Heart",
+            "address": "kimashi-heart"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 200,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Kimashi Strips",
+            "address": "kimashi-strips"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 35,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Twisted Hollow",
+        "address": "twisted-hollow"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Kimashi Heart",
+            "address": "kimashi-heart"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 200,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Kimashi Strips",
+            "address": "kimashi-strips"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 35,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of Twisted Hollow",
+        "address": "twisted-hollow"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Kimashi Heart",
+            "address": "kimashi-heart"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 200,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Kimashi Strips",
+            "address": "kimashi-strips"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 35,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Kimashi Heart",
+            "address": "kimashi-heart"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 200,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Kimashi Strips",
+            "address": "kimashi-strips"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 35,
+          "amount": {
+            "from": 2,
+            "to": 2
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Kimashi Heart",
+            "address": "kimashi-heart"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 200,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Kimashi Strips",
+            "address": "kimashi-strips"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 35,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Merchant's key",
+            "address": "merchants-key"
+          },
+          "version": null,
+          "type": "Key",
+          "value": 0,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

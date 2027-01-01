@@ -1,0 +1,5461 @@
+{
+  "picks": 2,
+  "majorSkills": 3,
+  "attributeBase": 1,
+  "attributePoints": 28,
+  "traits": [
+    {
+      "name": "Aristocrat",
+      "address": "aristocrat",
+      "description": "Trained since childhood in etiquette, the arts, and the subtle art of manipulation, you command any room with elegance and poise.",
+      "icon": {
+        "sha256": "b5ed68eda30c7b6bf25daebb759ad2ee9e77ff6b1af82bd0a19b2860b4af5bc1",
+        "tint": "#a8c8ffff"
+      },
+      "needs": {
+        "stat": "charisma",
+        "points": 5
+      },
+      "rewards": [
+        {
+          "kind": "money",
+          "text": "500 Diyuul",
+          "item": null,
+          "from": "Yugen the Silk",
+          "reply": "(Aristocrat) \"Well. A cotton of this quality could sell for hundreds of Diyuul a spool. At 400, you'll make your money back soon enough.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [
+            {
+              "text": "Akagian Fabric",
+              "stats": []
+            }
+          ],
+          "instead": [
+            {
+              "text": "the Capitalist trait",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "item",
+          "text": "Carved Figurine",
+          "item": {
+            "name": "Carved Figurine",
+            "address": "carved-figurine"
+          },
+          "from": "Alchemist Kazuki",
+          "reply": "(Aristocrat) \"I know what it is to be drawn to a craft. Your secret is safe with me.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reputation",
+          "text": "+50 reputation with Alchemist Kazuki",
+          "item": null,
+          "from": "Alchemist Kazuki",
+          "reply": "(Aristocrat) \"I know what it is to be drawn to a craft. Your secret is safe with me.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Alchemist Kazuki",
+          "reply": "(Aristocrat) \"I know what it is to be drawn to a craft. Your secret is safe with me.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Scholar trait",
+              "stats": []
+            },
+            {
+              "text": "Stealth 10",
+              "stats": [
+                {
+                  "words": "Stealth 10",
+                  "stat": "stealth"
+                }
+              ]
+            },
+            {
+              "text": "the Brute trait",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "22 XP",
+          "item": null,
+          "from": "Iago the Old",
+          "reply": "(Aristocrat) \"Naturally, and yet here you are, providing thanks. Let's settle this honorably.\"",
+          "experience": {
+            "from": 22,
+            "to": 22
+          },
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "places": [],
+          "quest": "Between a rock and a hard place",
+          "spot": null,
+          "also": [
+            {
+              "text": "the Capitalist trait",
+              "stats": []
+            }
+          ],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Worm Maiden Hakiya",
+          "reply": "(Aristocrat) \"True nobility can't be bought. No matter how rich you are, if you weren't born into it, you're not an aristocrat.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Worm Maiden Hakiya",
+            "address": "worm-maiden-hakiya"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Aristocrat) \"Fine company, you say? Which House claims you, Gekki?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Watcher Tetsuya",
+          "reply": "(Aristocrat) \"I prefer to solve problems with wit, not brawn.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Watcher Tetsuya",
+            "address": "watcher-tetsuya"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Mechanist Shunisa",
+          "reply": "(Aristocrat) \"Machines are just machines. Give me an artist's work any day.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Mechanist Shunisa",
+            "address": "mechanist-shunisa"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Karu Elf",
+          "reply": "(Aristocrat) \"In my experience, servants are better motivated by gentle encouragement than brute force.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Karu Elf",
+            "address": "karu-elf"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Alchemist Kazuki",
+          "reply": "(Aristocrat) \"As one artist to another, I cannot approve of this. If he thinks the spirits mend every flaw, he'll never learn from his own hand.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Metalsmith Sagyo",
+          "reply": "(Aristocrat) \"I'm right beside you - lower your voice if you wish to speak with me.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "places": [],
+          "quest": "Dying Light",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Capitalist",
+      "address": "capitalist",
+      "description": "You see the world as a marketplace, every soul and moment a potential deal. Wealth, power, and opportunity are your truest companions.",
+      "icon": {
+        "sha256": "1764a7d94b1234e9768d59aae9021cd1645e39527bd9a9f35cd57a285cd788d2",
+        "tint": "#fff38dff"
+      },
+      "needs": {
+        "stat": "charisma",
+        "points": 4
+      },
+      "rewards": [
+        {
+          "kind": "money",
+          "text": "500 Diyuul",
+          "item": null,
+          "from": "Yugen the Silk",
+          "reply": "(Capitalist) \"This rare and precious commodity is yours for just 400 Diyuul.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [
+            {
+              "text": "Akagian Fabric",
+              "stats": []
+            }
+          ],
+          "instead": [
+            {
+              "text": "the Aristocrat trait",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "money",
+          "text": "100 Diyuul",
+          "item": null,
+          "from": "Iago the Old",
+          "reply": "(Capitalist) \"Now that I've saved your village, I believe payment is necessary.\", then \"The merchant's road has been unblocked, allowing trade to flourish. Is that not worth a few coins?\"",
+          "experience": {
+            "from": 22,
+            "to": 22
+          },
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "places": [],
+          "quest": "Between a rock and a hard place",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reputation",
+          "text": "+50 reputation with Gekki",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Capitalist) \"That's a very expensive robe you have - you must be quite wealthy.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Teika",
+          "reply": null,
+          "experience": null,
+          "page": {
+            "kind": "person",
+            "name": "Teika",
+            "address": "teika"
+          },
+          "places": [],
+          "quest": "The Perch and the Pendant",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Takiji",
+          "reply": "(Capitalist) \"Narrow wheels cause more wear on the road, which means it has to be repaired more frequently, which costs House Tsubaki a not insignificant amount of money. They can either charge a fine for violating the wheel-width regulations, or raise taxes. Would you think it fair if a handful of people put additional costs on everyone?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Takiji",
+            "address": "takiji"
+          },
+          "places": [],
+          "quest": "Cart before the Yanaki",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Vagabond trait",
+              "stats": []
+            },
+            {
+              "text": "Intellect 1",
+              "stats": [
+                {
+                  "words": "Intellect 1",
+                  "stat": "intelligence"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Shojiro Nasuke",
+          "reply": "(Capitalist) \"You keep seventy percent. Your wife keeps her name on every stitch. The risk is his, not yours.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Shojiro Nasuke",
+            "address": "shojiro-nasuke"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Teika",
+          "reply": "(Capitalist) \"All right, all right.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Teika",
+            "address": "teika"
+          },
+          "places": [],
+          "quest": "The Perch and the Pendant",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Capitalist) \"I travel the land making deals.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Worm Warden Hakiya",
+          "reply": "(Capitalist) \"I can't help but notice that your use of unskilled labor keeps your business from reaching its full potential.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Worm Warden Hakiya",
+            "address": "worm-warden-hakiya"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Watcher Keitaro",
+          "reply": "(Capitalist) \"Wasted opportunity. You should attract more travelers to visit Ishgana. More coin and appreciation for your tribe can't hurt.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Watcher Keitaro",
+            "address": "watcher-keitaro"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Vagabond",
+      "address": "vagabond",
+      "description": "You’ve walked countless roads and crossed too many lines to count. Resourceful and cunning, you thrive where laws and morals fade away.",
+      "icon": {
+        "sha256": "f91a3350863c94f0c56f931a30acb350984a1453ddaea3ff66d1a674f62d8466",
+        "tint": "#a8ffdcff"
+      },
+      "needs": {
+        "stat": "perception",
+        "points": 3
+      },
+      "rewards": [
+        {
+          "kind": "money",
+          "text": "200 Diyuul",
+          "item": null,
+          "from": "Takiji",
+          "reply": "(Vagabond) \"Alright, how about this: you give me half the fee and I'll change a few numbers so the authorities think your wheels are within regulation. Deal?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Takiji",
+            "address": "takiji"
+          },
+          "places": [],
+          "quest": "Cart before the Yanaki",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "item",
+          "text": "Pearl Lichen Robes",
+          "item": {
+            "name": "Pearl Lichen Robes",
+            "address": "pearl-lichen-robes"
+          },
+          "from": "Gekki",
+          "reply": "(Vagabond) \"Very nice outfit you have on. Looks... expensive. Pearl Lichen, is it?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [
+            {
+              "text": "a female character or Strength 6",
+              "stats": [
+                {
+                  "words": "Strength 6",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ],
+          "instead": []
+        },
+        {
+          "kind": "item",
+          "text": "Pearl Lichen Shoes",
+          "item": {
+            "name": "Pearl Lichen Shoes",
+            "address": "pearl-lichen-shoes"
+          },
+          "from": "Gekki",
+          "reply": "(Vagabond) \"Very nice outfit you have on. Looks... expensive. Pearl Lichen, is it?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [
+            {
+              "text": "a female character or Strength 6",
+              "stats": [
+                {
+                  "words": "Strength 6",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Takiji",
+          "reply": "(Vagabond) \"Alright, how about this: you give me half the fee and I'll change a few numbers so the authorities think your wheels are within regulation. Deal?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Takiji",
+            "address": "takiji"
+          },
+          "places": [],
+          "quest": "Cart before the Yanaki",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Capitalist trait",
+              "stats": []
+            },
+            {
+              "text": "Intellect 1",
+              "stats": [
+                {
+                  "words": "Intellect 1",
+                  "stat": "intelligence"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "30 XP",
+          "item": null,
+          "from": null,
+          "reply": "(Vagabond) \"If you do not return, I will burn down the Ori Tree, leaving nothing but ash.\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Korsa Niru Temple Ruins",
+              "address": "korsa-niru-temple-ruins"
+            }
+          ],
+          "quest": "Spirited Away",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "30 XP",
+          "item": null,
+          "from": null,
+          "reply": "(Vagabond) \"I understand the solace of loneliness. But you have people who care about you. Return, little one.\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            }
+          ],
+          "quest": "Spirited Away",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "22 XP",
+          "item": null,
+          "from": "Delver Nisa",
+          "reply": "(Vagabond) \"Do not worry, I would ensure you are dead before you saw anything at all.\"",
+          "experience": {
+            "from": 22,
+            "to": 22
+          },
+          "page": {
+            "kind": "person",
+            "name": "Delver Nisa",
+            "address": "delver-nisa"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Officer Ajashi",
+          "reply": "(Vagabond) \"Wouldn't they suspect Arakasha involvement when a document like that goes missing?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Officer Ajashi",
+            "address": "officer-ajashi"
+          },
+          "places": [],
+          "quest": "Between The Lines",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Vagabond) \"Fine company, I'll warrant. Most men clad in Pearl Lichen have others lay their fires for them. You know these shores, then?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Yugen the Silk",
+          "reply": "(Vagabond) \"Drop the 'hypothetically.' You want me to steal it. This can be done.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Teika",
+          "reply": "(Vagabond) [Run]",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Teika",
+            "address": "teika"
+          },
+          "places": [],
+          "quest": "The Perch and the Pendant",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Utashgu",
+          "reply": "(Vagabond) \"You've clearly ventured far from your village. What are you doing out here?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Utashgu",
+            "address": "utashgu"
+          },
+          "places": [],
+          "quest": "An Unlikely Unlocking",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Vagabond) \"I don't really do anything specific, honestly.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Watcher Keitaro",
+          "reply": "(Vagabond) \"I see easy targets. There are gaps in your walls and everyone's homes are wide open.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Watcher Keitaro",
+            "address": "watcher-keitaro"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Scholar",
+      "address": "scholar",
+      "description": "Your mind is a labyrinth of knowledge, theories, and ancient truths.",
+      "icon": {
+        "sha256": "607c5288265230b685210ac1ba041b2db3f04d9bdb5ec28522b85d03a5f486e5",
+        "tint": "#9de3f3ff"
+      },
+      "needs": {
+        "stat": "intelligence",
+        "points": 2
+      },
+      "rewards": [
+        {
+          "kind": "item",
+          "text": "Mushroom Arani",
+          "item": {
+            "name": "Mushroom Arani",
+            "address": "mushroom-arani"
+          },
+          "from": "Ein Yoshihaida",
+          "reply": "(Scholar) \"Of course not. That would scare what little fish must be left in the harbor.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Ein Yoshihaida",
+            "address": "ein-yoshihaida"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "standing",
+          "text": "+5 reputation with Akaga Laborers",
+          "item": null,
+          "from": "Ein Yoshihaida",
+          "reply": "(Scholar) \"Of course not. That would scare what little fish must be left in the harbor.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Ein Yoshihaida",
+            "address": "ein-yoshihaida"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reputation",
+          "text": "+50 reputation with Ein Yoshihaida",
+          "item": null,
+          "from": "Ein Yoshihaida",
+          "reply": "(Scholar) \"Of course not. That would scare what little fish must be left in the harbor.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Ein Yoshihaida",
+            "address": "ein-yoshihaida"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reputation",
+          "text": "+5 reputation with Alchemist Kazuki",
+          "item": null,
+          "from": "Alchemist Kazuki",
+          "reply": "(Scholar) \"The Ori Tree gave you a purpose. For how much longer do you want to defy its will?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Alchemist Kazuki",
+          "reply": "(Scholar) \"The Ori Tree gave you a purpose. For how much longer do you want to defy its will?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Aristocrat trait",
+              "stats": []
+            },
+            {
+              "text": "Stealth 10",
+              "stats": [
+                {
+                  "words": "Stealth 10",
+                  "stat": "stealth"
+                }
+              ]
+            },
+            {
+              "text": "the Brute trait",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "38 XP",
+          "item": null,
+          "from": "Cult Leader Hebichi",
+          "reply": "(Scholar) \"Children of the Crimson Serpent? Strange. I've never heard of you.\"",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": {
+            "kind": "person",
+            "name": "Cult Leader Hebichi",
+            "address": "cult-leader-hebichi"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "38 XP",
+          "item": null,
+          "from": "Cult Leader Hebichi",
+          "reply": "(Scholar) \"I've peered upon dusty tomes that tell of forbidden blood magic. That's what you're doing here, isn't it?\"",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": {
+            "kind": "person",
+            "name": "Cult Leader Hebichi",
+            "address": "cult-leader-hebichi"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "30 XP",
+          "item": null,
+          "from": null,
+          "reply": "(Scholar) \"The Ori Tree is weakening. Ishgana needs you - your presence would restore some of the lost energy.\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Utsu-Ara Watchtower",
+              "address": "utsu-ara-watchtower"
+            }
+          ],
+          "quest": "Spirited Away",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "30 XP",
+          "item": null,
+          "from": null,
+          "reply": "(Scholar) \"Raise an eyebrow You fear the open plains? Not much of a spirit, are you?\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Korsa Niru Temple Ruins",
+              "address": "korsa-niru-temple-ruins"
+            }
+          ],
+          "quest": "Spirited Away",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "30 XP",
+          "item": null,
+          "from": null,
+          "reply": "(Scholar) \"Pray tell, good spirit, what saddens you so?\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            }
+          ],
+          "quest": "Spirited Away",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Scholar) \"Your green robes are those of the Tsubaki Clan, who rules this region.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Teika",
+          "reply": "(Scholar) \"Where on the Suromi Coast. Everyone has a shell necklace.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Teika",
+            "address": "teika"
+          },
+          "places": [],
+          "quest": "The Perch and the Pendant",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Bahkini",
+          "reply": "(Scholar) \"You're no adventurer. You're dressed like a yanaki herder.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Bahkini",
+            "address": "bahkini"
+          },
+          "places": [],
+          "quest": "An Unlikely Unlocking",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Scholar) \"I'm a student of the world. I travel and gather information.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Watcher Keitaro",
+          "reply": "(Scholar) \"If I recall correctly, the Ori Tree ordained professions to each Ishgana family, so I assume you've replaced a sibling or parent?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Watcher Keitaro",
+            "address": "watcher-keitaro"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Yoichi Shuncho",
+          "reply": "(Scholar) \"What about scrap steel? I could assemble a new mechanism if I had the material.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Yoichi Shuncho",
+            "address": "yoichi-shuncho"
+          },
+          "places": [],
+          "quest": "Beneath the Beacon's Glow",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Survivalist",
+      "address": "survivalist",
+      "description": "You know how to endure when others fall, mastering the rhythms of nature and the hunt. The wild is both your home and your teacher.",
+      "icon": {
+        "sha256": "1b54ce8634df25c65bc5d47e77b4d7fce930bff48c8cff3d5d2bde4ae6a868da",
+        "tint": "#ffa9a8ff"
+      },
+      "needs": {
+        "stat": "endurance",
+        "points": 3
+      },
+      "rewards": [
+        {
+          "kind": "shortcut",
+          "text": "Shortcut",
+          "item": null,
+          "from": "Small Gap",
+          "reply": "(Survivalist) \"Breath in deeply and squeeze through.\"",
+          "experience": {
+            "from": 15,
+            "to": 38
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Shattered Sanctum",
+              "address": "shattered-sanctum"
+            },
+            {
+              "kind": "place",
+              "name": "Sinang Hollow",
+              "address": "sinang-hollow"
+            },
+            {
+              "kind": "place",
+              "name": "Small Cavern",
+              "address": "small-cavern-in-arawasi-crags"
+            },
+            {
+              "kind": "place",
+              "name": "Bubbledew Cavern",
+              "address": "bubbledew-cavern"
+            },
+            {
+              "kind": "place",
+              "name": "Chasm",
+              "address": "chasm"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Agility 9",
+              "stats": [
+                {
+                  "words": "Agility 9",
+                  "stat": "agility"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "shortcut",
+          "text": "Shortcut",
+          "item": null,
+          "from": "Strange Cavern",
+          "reply": "(Survivalist) \"Hold your breath and conserve air as you calmly feel your way through the small tunnel.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Suromi Southern Coast",
+              "address": "suromi-southern-coast"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Athletics 10",
+              "stats": [
+                {
+                  "words": "Athletics 10",
+                  "stat": "athletics"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reputation",
+          "text": "+10 reputation with Tillmaster Motoshi",
+          "item": null,
+          "from": "Tillmaster Motoshi",
+          "reply": "(Survivalist) \"Must be growing season right now, then. No need to be in the fields unless it's planting or harvesting season.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Tillmaster Motoshi",
+            "address": "tillmaster-motoshi"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Gorash",
+          "reply": "(Survivalist) \"Lower your voice and hum a soft tune. Yanaki tend to be calmed by deep, gentle sounds.\", then \"Send the animal home.\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": {
+            "kind": "creature",
+            "name": "Gorash",
+            "address": "gorash"
+          },
+          "places": [],
+          "quest": "To The Slaughter",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "38 XP",
+          "item": null,
+          "from": "Cowled Elf",
+          "reply": "(Survivalist) \"Surely for someone of your talent there'd be at least 10 ways to break out of here.\"",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": {
+            "kind": "person",
+            "name": "Cowled Elf",
+            "address": "cowled-elf"
+          },
+          "places": [],
+          "quest": "An Unlikely Unlocking",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "38 XP",
+          "item": null,
+          "from": "Dirisa of Bawasi-Maro",
+          "reply": "(Survivalist) \"This cavern seems quite dangerous. Why are you here?\"",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": {
+            "kind": "person",
+            "name": "Dirisa of Bawasi-Maro",
+            "address": "dirisa-of-bawasi-maro"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "15 XP",
+          "item": null,
+          "from": "Strange Bag",
+          "reply": "(Survivalist) [Investigate the bag's contents]",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Survivalist) \"Judging by the birds flocking overhead, there must be civilization nearby. Do you know where we are?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Survivalist) \"I'm impressed you managed to make such a camp in your condition.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Bone Charmer",
+          "reply": "(Survivalist) \"Relax. If you pay the tax, you gain the protection of House Tsubaki. They wouldn't want anything to happen to a profitable business partner.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "places": [],
+          "quest": "A Bone to Pick",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Chief Renhai",
+          "reply": "(Survivalist) \"You let me into camp, and I could have ended all of your lives. And yet you live. Think about it.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Hermit Yogek",
+          "reply": "(Survivalist) \"The Vine of Chaos grows in corrupted lands? That sounds like Kimashi spores to me.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Hermit Yogek",
+            "address": "hermit-yogek"
+          },
+          "places": [],
+          "quest": "Between a rock and a hard place",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Shojiro Nasuke",
+          "reply": "(Survivalist) \"Ogobi? I've killed more of those than I can count. Easily done.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Shojiro Nasuke",
+            "address": "shojiro-nasuke"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Mystic",
+      "address": "mystic",
+      "description": "You are attuned to unseen energies and can read the emotions and auras of those around you.",
+      "icon": {
+        "sha256": "a7b972c97801cb5c5a03628297ed4bcb5f8880ee56296660a49d57678254c50c",
+        "tint": "#bf8fecff"
+      },
+      "needs": {
+        "stat": "intelligence",
+        "points": 5
+      },
+      "rewards": [
+        {
+          "kind": "experience",
+          "text": "50 XP",
+          "item": null,
+          "from": null,
+          "reply": "(Mystic) \"Something seems odd about this corpse, a strange aura emanating from its core. [Try to feel it.]\"",
+          "experience": {
+            "from": 22,
+            "to": 22
+          },
+          "page": null,
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [
+            {
+              "text": "Conjuring Magic 25",
+              "stats": [
+                {
+                  "words": "Conjuring Magic 25",
+                  "stat": "conjuring_magic"
+                }
+              ]
+            }
+          ],
+          "instead": [
+            {
+              "text": "Strength 10",
+              "stats": [
+                {
+                  "words": "Strength 10",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Kioko Nasuke",
+          "reply": "(Mystic) \"With the Beacon destroyed, Akaga will fall into poverty. They will no longer be able to enjoy your fabrics.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Kioko Nasuke",
+            "address": "kioko-nasuke"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Guro",
+          "reply": "(Mystic) \"Are you sure? The shrine's offerings keep disappearing.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Guro",
+            "address": "guro"
+          },
+          "places": [],
+          "quest": "Plates Left Bare",
+          "spot": null,
+          "also": [
+            {
+              "text": "the Mystic trait",
+              "stats": []
+            }
+          ],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Mystic) \"Your aura is ragged, and yet seems calmed by our surroundings. You must know where we are.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Mystic) \"We shouldn't linger. I fear the dead have claimed this bay as their own.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Keeper of Wazishi",
+          "reply": "(Mystic) \"I sense you care deeply of Wazumo. Please, even if this beast is owned by an evil man, can you not help this creature?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Keeper of Wazishi",
+            "address": "keeper-of-wazishi"
+          },
+          "places": [],
+          "quest": "Cure the Wazumo",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Keeper of Wazishi",
+          "reply": "(Mystic) \"The Wazumo did seem frantic, stuck in those pits.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Keeper of Wazishi",
+            "address": "keeper-of-wazishi"
+          },
+          "places": [],
+          "quest": "Cure the Wazumo",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Chief Renhai",
+          "reply": "(Mystic) \"The fog weighing upon us has lifted ever so slightly, has it not?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Shojiro Nasuke",
+          "reply": "(Mystic) \"The man clothed in emerald is desperate. You will not get a better deal than this. When he leaves, the opportunity will be gone for eternity.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Shojiro Nasuke",
+            "address": "shojiro-nasuke"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Chief Renhai",
+          "reply": "(Mystic) \"I believe that if I bring your Wind Wizards home, the tree in the center of your village will bloom again. I feel it has a deep spiritual tie to this place.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Mystic) \"I search for the deeper mysteries. Commune with the unseen realms.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Chasa",
+          "reply": "(Mystic) \"You've carried that sorrow a long while. Whom do you mourn?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chasa",
+            "address": "chasa"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Apothecary",
+      "address": "apothecary",
+      "description": "You understand the delicate balance between life and death through herbs, potions, and remedies.",
+      "icon": {
+        "sha256": "0f85464c9c7b1ce6c0ab728611c551532ed10ec8e42c2b705d882e64df3beebf",
+        "tint": "#a186caff"
+      },
+      "needs": {
+        "stat": "intelligence",
+        "points": 3
+      },
+      "rewards": [
+        {
+          "kind": "reputation",
+          "text": "+30 reputation with the Giant Creature",
+          "item": null,
+          "from": "Giant Creature",
+          "reply": "(Apothecary) [Pet the creature]",
+          "experience": {
+            "from": 38,
+            "to": 45
+          },
+          "page": {
+            "kind": "creature",
+            "name": "Giant Creature",
+            "address": "giant-creature"
+          },
+          "places": [],
+          "quest": "Between a rock and a hard place",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Cult Leader Hebichi",
+          "reply": "(Apothecary) [Attack] You're using forbidden magics. Blood rituals for power ... fools ... all of you.",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": {
+            "kind": "person",
+            "name": "Cult Leader Hebichi",
+            "address": "cult-leader-hebichi"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Apothecary) \"You seem surprisingly well off, judging by the journey we just had.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Worm Warden Hakiya",
+          "reply": "(Apothecary) \"If it refuses to eat, the cause might be a blocked digestive tract. Feeding it something acidic might resolve it.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Worm Warden Hakiya",
+            "address": "worm-warden-hakiya"
+          },
+          "places": [],
+          "quest": "Cure the Wazumo",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Chief Renhai",
+          "reply": "(Apothecary) \"All I did was pull a weed from a beautiful garden. Do you weep for the Azishi that suckles your leg?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Kioko Nasuke",
+          "reply": "(Apothecary) \"The cotton hardens with little use, damaging the machine. I think you need more purchasers...\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Kioko Nasuke",
+            "address": "kioko-nasuke"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Apothecary) \"I fancy myself an alchemist.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Apothecary) [Discern firework reagents] Are you adding in Kimashi parts?!",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Alchemist Kazuki",
+          "reply": "(Apothecary) \"If someone prepared your potions while you slept, would that make you a better alchemist - or only hide the flaws in your hand?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Ogobi Farmer",
+          "reply": "(Apothecary) \"Don't Ogobi rely on the salt of the sea and travel to the ocean every spring?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Ogobi Farmer",
+            "address": "ogobi-farmer"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Mercenary",
+      "address": "mercenary",
+      "description": "You live by the contract and the code of honor that binds your blade.",
+      "icon": {
+        "sha256": "381bd9f821af9db1f539f11c96757ab3dfed6ca380f476427019534c68da1e9e",
+        "tint": "#ffa8a8ff"
+      },
+      "needs": {
+        "stat": "strength",
+        "points": 2
+      },
+      "rewards": [
+        {
+          "kind": "reputation",
+          "text": "+50 reputation with Flamemaker Hidari",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Mercenary) \"I live by blade.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Charisma 7",
+              "stats": [
+                {
+                  "words": "Charisma 7",
+                  "stat": "charisma"
+                }
+              ]
+            },
+            {
+              "text": "the Occultist trait",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "reputation",
+          "text": "+30 reputation with Watcher Keitaro",
+          "item": null,
+          "from": "Watcher Keitaro",
+          "reply": "(Mercenary) \"Your vigilance does you credit. I'll keep to your laws.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Watcher Keitaro",
+            "address": "watcher-keitaro"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Shrine Maiden Noriko",
+          "reply": "(Mercenary) \"He committed a crime. The reasons do not matter. He should pay for his actions.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Shrine Maiden Noriko",
+            "address": "shrine-maiden-noriko"
+          },
+          "places": [],
+          "quest": "Plates Left Bare",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Speech 10",
+              "stats": [
+                {
+                  "words": "Speech 10",
+                  "stat": "speech"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "38 XP",
+          "item": null,
+          "from": "Dirisa of Bawasi-Maro",
+          "reply": "(Mercenary) [Attack] Your charm will bring good money.",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": {
+            "kind": "person",
+            "name": "Dirisa of Bawasi-Maro",
+            "address": "dirisa-of-bawasi-maro"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Clayformer Eri",
+          "reply": "(Mercenary) \"I'm a lawman of sorts. Perhaps I can help locate these missing wizards?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Clayformer Eri",
+            "address": "clayformer-eri"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Mercenary) \"I march through pain, regardless of rain, frigid waters, or strange magic.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Keeper of Wazishi",
+          "reply": "(Mercenary) [Attack] My contract is simple - my blade through your hearts.",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Keeper of Wazishi",
+            "address": "keeper-of-wazishi"
+          },
+          "places": [],
+          "quest": "Cure the Wazumo",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Watcher Tetsuya",
+          "reply": "(Mercenary) \"In my line of work, violence is inevitable. It is the way of the world.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Watcher Tetsuya",
+            "address": "watcher-tetsuya"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Watcher Tetsuya",
+          "reply": "(Mercenary) \"If the coin is right, then someone's gonna bleed.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Watcher Tetsuya",
+            "address": "watcher-tetsuya"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Chief Renhai",
+          "reply": "(Mercenary) \"I'm efficient and experienced, and I want none of your land or your autonomy - just Diyuul.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Mercenary) \"I solve mysteries and hunt down criminals. Just like I'm going to hunt down whatever took your village's wizards.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Metalsmith Sagyo",
+          "reply": "(Mercenary) \"Ah. I know this kind of talk all too well - you have someone you need dealt with.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "places": [],
+          "quest": "Dying Light",
+          "spot": null,
+          "also": [
+            {
+              "text": "a Nayyar Elf (Sand Elf) character",
+              "stats": []
+            }
+          ],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Occultist",
+      "address": "occultist",
+      "description": "You have been maddened when delving too deep into the secrets of the arcane.",
+      "icon": {
+        "sha256": "0384c9d1164ad2a3791e91966f0637e53bc9e7372b0dd5944daa4e00af72514d",
+        "tint": "#f98affff"
+      },
+      "needs": {
+        "stat": "intelligence",
+        "points": 5
+      },
+      "rewards": [
+        {
+          "kind": "reputation",
+          "text": "+50 reputation with Flamemaker Hidari",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "(Occultist) \"Magic. You open your fist quickly, creating a momentary, but bright flash of fire from your palm.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Mercenary trait",
+              "stats": []
+            },
+            {
+              "text": "Charisma 7",
+              "stats": [
+                {
+                  "words": "Charisma 7",
+                  "stat": "charisma"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "38 XP",
+          "item": null,
+          "from": "Cult Leader Hebichi",
+          "reply": "(Occultist) \"Studying death and its effects, a dark goal that no one succeeds in.\"",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": {
+            "kind": "person",
+            "name": "Cult Leader Hebichi",
+            "address": "cult-leader-hebichi"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Occultist) \"I do not fear the horrors of the deep - for I have seen far worse things.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Chief Renhai",
+          "reply": "(Occultist) \"I sense it in the air. Life's very essence feels... fuller now.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Brute",
+      "address": "brute",
+      "description": "You prefer fists and force over words and schemes. When problems arise, you break them until they stop being problems.",
+      "icon": {
+        "sha256": "b8bcf2daf139d74ae2aa43421f8abba0a7d27f0978b4ef9b8289bfce40c626f7",
+        "tint": "#d9ffa8ff"
+      },
+      "needs": {
+        "stat": "strength",
+        "points": 5
+      },
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Alchemist Kazuki",
+          "reply": "(Brute) \"If reason won't get to you, perhaps my fist will. Stop this, and never come back, or you'll carve the next figurine from your teeth.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Scholar trait",
+              "stats": []
+            },
+            {
+              "text": "the Aristocrat trait",
+              "stats": []
+            },
+            {
+              "text": "Stealth 10",
+              "stats": [
+                {
+                  "words": "Stealth 10",
+                  "stat": "stealth"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "38 XP",
+          "item": null,
+          "from": "Dirisa of Bawasi-Maro",
+          "reply": "(Brute) \"You will pay in diyuul or you will pay in blood. Either way, your dues will be paid.\"",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": {
+            "kind": "person",
+            "name": "Dirisa of Bawasi-Maro",
+            "address": "dirisa-of-bawasi-maro"
+          },
+          "places": [],
+          "quest": "A Bone to Pick",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "22 XP",
+          "item": null,
+          "from": "Iago the Old",
+          "reply": "(Brute) \"I'll break your neck if I do not see gold in my hands!\"",
+          "experience": {
+            "from": 22,
+            "to": 22
+          },
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "places": [],
+          "quest": "Between a rock and a hard place",
+          "spot": null,
+          "also": [
+            {
+              "text": "the Capitalist trait",
+              "stats": []
+            }
+          ],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "15 XP",
+          "item": null,
+          "from": "Loose Ground",
+          "reply": "(Brute) \"Traverse the gap using the large root hanging from the passage.\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Itsaru Burrow",
+              "address": "itsaru-burrow"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Officer Ajashi",
+          "reply": "(Brute) \"Look at me. You think I'm the type to lie about destroying something... or the type who destroys?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Officer Ajashi",
+            "address": "officer-ajashi"
+          },
+          "places": [],
+          "quest": "Between The Lines",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Brute) [Punch him in the face]",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Gekki",
+          "reply": "(Brute) \"Hah! Weakling. I'm surprised you crawled out alive.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Worm Warden Hakiya",
+          "reply": "(Brute) \"I'll kill them all!\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Worm Warden Hakiya",
+            "address": "worm-warden-hakiya"
+          },
+          "places": [],
+          "quest": "Cure the Wazumo",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Chief Renhai",
+          "reply": "(Brute) \"You let me into camp, and I could have ended all of your lives. And yet you live. Think about it.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Kioko Nasuke",
+          "reply": "(Brute) \"I'll knock your head in!\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Kioko Nasuke",
+            "address": "kioko-nasuke"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Karu Elf",
+          "reply": "(Brute) \"Sounds fun! I'll give her a good beating for you, just you watch.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Karu Elf",
+            "address": "karu-elf"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    }
+  ],
+  "races": [
+    {
+      "name": "Karu Elf",
+      "called": [],
+      "address": "karu-elf",
+      "description": "Karu Elves are native to Aruden, and are quite agile and stealthy.",
+      "skills": [
+        {
+          "stat": "thievery",
+          "points": 2
+        },
+        {
+          "stat": "light_weapon",
+          "points": 2
+        },
+        {
+          "stat": "stealth",
+          "points": 2
+        },
+        {
+          "stat": "light_armor",
+          "points": 1
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "30 XP",
+          "item": null,
+          "from": null,
+          "reply": "(Karu Elf) \"Bow deeply Oh, spirit of dancing clouds, weaver of storms! The people of Ishgana miss your unbridled vigor!\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Utsu-Ara Watchtower",
+              "address": "utsu-ara-watchtower"
+            }
+          ],
+          "quest": "Spirited Away",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Nayyar Elf",
+      "called": [
+        "Sand Elf"
+      ],
+      "address": "nayyar-elf",
+      "description": "Nayyar are native to the eastern lands of Kabahlan, and are adept at many forms of magic.",
+      "skills": [
+        {
+          "stat": "elemental_magic",
+          "points": 2
+        },
+        {
+          "stat": "alteration_magic",
+          "points": 2
+        },
+        {
+          "stat": "psychic_magic",
+          "points": 2
+        },
+        {
+          "stat": "speech",
+          "points": 1
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Metalsmith Sagyo",
+          "reply": "(Sand Elf) [Lie] We served together in the Sazziad Naval Force.",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "places": [],
+          "quest": "Dying Light",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Speech 10",
+              "stats": [
+                {
+                  "words": "Speech 10",
+                  "stat": "speech"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "15 XP",
+          "item": null,
+          "from": "Sazziad Water Cactus",
+          "reply": "(Sand Elf) [Expertly tap the flowers.]",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Sazziad Lighthouse",
+              "address": "sazziad-lighthouse"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Officer Ajashi",
+          "reply": "(Sand Elf) \"A document signed by a priestess is protected by divine grace. I will have no part in this.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Officer Ajashi",
+            "address": "officer-ajashi"
+          },
+          "places": [],
+          "quest": "Between The Lines",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Shrine Maiden Noriko",
+          "reply": "(Sand Elf) \"Only a Karu would spit on a helping hand. You're all the same.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Shrine Maiden Noriko",
+            "address": "shrine-maiden-noriko"
+          },
+          "places": [],
+          "quest": "Plates Left Bare",
+          "spot": null,
+          "also": [
+            {
+              "text": "a Nayyar Elf (Sand Elf) character",
+              "stats": []
+            }
+          ],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Toyoshi Seiesnsui",
+          "reply": "(Sand Elf) \"Why would my being a Sand Elf affect your communal standing?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Toyoshi Seiesnsui",
+            "address": "toyoshi-seiesnsui"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Karu Elf",
+          "reply": "(Sand Elf) \"It's refreshing to meet someone who appreciates our culture. Everyone else in these lands seems to despise it.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Karu Elf",
+            "address": "karu-elf"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Takiji",
+          "reply": "(Sand Elf) \"Tsubaki law is covered by imperial Sazziad authority - which incidentally also allows me to add additional fines for non-compliance, of any sum I find appropriate. So, will you comply or not?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Takiji",
+            "address": "takiji"
+          },
+          "places": [],
+          "quest": "Cart before the Yanaki",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "name": "Obsidian Dwarf",
+      "called": [],
+      "address": "obsidian-dwarf",
+      "description": "Obsidian Dwarves are native to the far west lands of Mekuatl. They are known to be incredibly strong.",
+      "skills": [
+        {
+          "stat": "heavy_armor",
+          "points": 2
+        },
+        {
+          "stat": "heavy_weapon",
+          "points": 2
+        },
+        {
+          "stat": "marksman",
+          "points": 2
+        },
+        {
+          "stat": "light_weapon",
+          "points": 1
+        }
+      ],
+      "rewards": []
+    }
+  ],
+  "levelPoints": [
+    {
+      "isAttribute": false,
+      "first": 2,
+      "each": 1,
+      "points": 10,
+      "most": {
+        "skill": 5,
+        "major": 7
+      }
+    },
+    {
+      "isAttribute": true,
+      "first": 3,
+      "each": 2,
+      "points": 1,
+      "most": null
+    }
+  ],
+  "openings": [
+    {
+      "stat": "strength",
+      "points": 6,
+      "rewards": [
+        {
+          "kind": "item",
+          "text": "Pearl Lichen Robes",
+          "item": {
+            "name": "Pearl Lichen Robes",
+            "address": "pearl-lichen-robes"
+          },
+          "from": "Gekki",
+          "reply": "\"I think it might look better on me.\"",
+          "experience": {
+            "from": 9,
+            "to": 9
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [
+            {
+              "text": "the Vagabond trait",
+              "stats": []
+            }
+          ],
+          "instead": [
+            {
+              "text": "a female character",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "item",
+          "text": "Pearl Lichen Shoes",
+          "item": {
+            "name": "Pearl Lichen Shoes",
+            "address": "pearl-lichen-shoes"
+          },
+          "from": "Gekki",
+          "reply": "\"I think it might look better on me.\"",
+          "experience": {
+            "from": 9,
+            "to": 9
+          },
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [
+            {
+              "text": "the Vagabond trait",
+              "stats": []
+            }
+          ],
+          "instead": [
+            {
+              "text": "a female character",
+              "stats": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "strength",
+      "points": 7,
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Bone Charmer",
+          "reply": "\"The Yan herders claim this as their sacred place. You can leave, or I can make you leave. Your choice.\"",
+          "experience": {
+            "from": 7,
+            "to": 7
+          },
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "places": [],
+          "quest": "Restless Spirits",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "7 XP",
+          "item": null,
+          "from": "Bone Charmer",
+          "reply": "\"Cracks knuckles. I can shatter your bones into pieces so tiny, not even the best carver could turn them into charms. Still think it's a good idea to threaten me?\"",
+          "experience": {
+            "from": 7,
+            "to": 7
+          },
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "places": [],
+          "quest": "A Bone to Pick",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "7 XP",
+          "item": null,
+          "from": "Watcher Tetsuya",
+          "reply": "[Gauge him] Stare back at the old man.",
+          "experience": {
+            "from": 7,
+            "to": 7
+          },
+          "page": {
+            "kind": "person",
+            "name": "Watcher Tetsuya",
+            "address": "watcher-tetsuya"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "strength",
+      "points": 9,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Reinforced Chest",
+          "item": null,
+          "from": "Reinforced Chest",
+          "reply": "[Tear off the hinges with immediate force]",
+          "experience": {
+            "from": 9,
+            "to": 9
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Merchant Camp",
+              "address": "merchant-camp"
+            },
+            {
+              "kind": "place",
+              "name": "Falanas-Maro Settlement",
+              "address": "falanas-maro-settlement"
+            },
+            {
+              "kind": "place",
+              "name": "Wazumo Ruin",
+              "address": "wazumo-ruin"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -231.8,
+            "y": 45.4,
+            "z": 100.5
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Athletics 45",
+              "stats": [
+                {
+                  "words": "Athletics 45",
+                  "stat": "athletics"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "9 XP",
+          "item": null,
+          "from": "Kijuro Tetsune",
+          "reply": "\"Do not worry - I can protect both of us on the journey.\"",
+          "experience": {
+            "from": 9,
+            "to": 9
+          },
+          "page": {
+            "kind": "person",
+            "name": "Kijuro Tetsune",
+            "address": "kijuro-tetsune"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "strength",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "object",
+          "text": "Bloodbound Heart",
+          "item": null,
+          "from": "Bloodbound Heart",
+          "reply": "[With all your might, you swing your fist into the orb]",
+          "experience": {
+            "from": 10,
+            "to": 10
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Shattered Sanctum",
+              "address": "shattered-sanctum"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -525.4,
+            "y": 46.3,
+            "z": -903.1
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Alteration Magic 25",
+              "stats": [
+                {
+                  "words": "Alteration Magic 25",
+                  "stat": "alteration_magic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "text": "Heavy Board",
+          "item": null,
+          "from": "Heavy Board",
+          "reply": "[Shove the board away]",
+          "experience": {
+            "from": 10,
+            "to": 10
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Sinang Hollow",
+              "address": "sinang-hollow"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -278.9,
+            "y": 43.5,
+            "z": -979.5
+          },
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "object",
+          "text": "Vent",
+          "item": null,
+          "from": "Vent",
+          "reply": "[Forcefully smash the blockage, relieving the pressure]",
+          "experience": {
+            "from": 10,
+            "to": 10
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Sinang Hollow",
+              "address": "sinang-hollow"
+            },
+            {
+              "kind": "place",
+              "name": "Nasuke Homestead",
+              "address": "nasuke-homestead"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -157.7,
+            "y": 34.6,
+            "z": -1049.4
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Intellect 10",
+              "stats": [
+                {
+                  "words": "Intellect 10",
+                  "stat": "intelligence"
+                }
+              ]
+            },
+            {
+              "text": "a Throwing Potion of Poison",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "text": "50 XP",
+          "item": null,
+          "from": null,
+          "reply": "\"Slam your fists into the stone.\"",
+          "experience": {
+            "from": 11,
+            "to": 11
+          },
+          "page": null,
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Cowled Elf",
+          "reply": "[Force the bars open with your brawn.]",
+          "experience": {
+            "from": 10,
+            "to": 10
+          },
+          "page": {
+            "kind": "person",
+            "name": "Cowled Elf",
+            "address": "cowled-elf"
+          },
+          "places": [],
+          "quest": "An Unlikely Unlocking",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Thievery 20",
+              "stats": [
+                {
+                  "words": "Thievery 20",
+                  "stat": "thievery"
+                }
+              ]
+            },
+            {
+              "text": "Charisma 10",
+              "stats": [
+                {
+                  "words": "Charisma 10",
+                  "stat": "charisma"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "10 XP",
+          "item": null,
+          "from": null,
+          "reply": "[Spin the wheel as hard as you can]",
+          "experience": {
+            "from": 10,
+            "to": 10
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Nasuke Homestead",
+              "address": "nasuke-homestead"
+            }
+          ],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "strength",
+      "points": 11,
+      "rewards": [
+        {
+          "kind": "item",
+          "text": "Wind Beast's Horn",
+          "item": {
+            "name": "Wind Beast's Horn",
+            "address": "wind-beasts-horn"
+          },
+          "from": "House of Wisdom Antiquarian",
+          "reply": "\"I'm going to take that horn, and you can't stop me.\"",
+          "experience": {
+            "from": 11,
+            "to": 11
+          },
+          "page": {
+            "kind": "person",
+            "name": "House of Wisdom Antiquarian",
+            "address": "house-of-wisdom-antiquarian"
+          },
+          "places": [],
+          "quest": "Horn in one's side",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Speech 45",
+              "stats": [
+                {
+                  "words": "Speech 45",
+                  "stat": "speech"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "text": "Bloodbound Heart",
+          "item": null,
+          "from": "Bloodbound Heart",
+          "reply": "[With all your might, you swing your fist into the orb]",
+          "experience": {
+            "from": 11,
+            "to": 11
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Lost Vein",
+              "address": "lost-vein"
+            },
+            {
+              "kind": "place",
+              "name": "Sharabyu Ruins",
+              "address": "sharabyu-ruins"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -71,
+            "y": 52.5,
+            "z": 113
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Alteration Magic 65",
+              "stats": [
+                {
+                  "words": "Alteration Magic 65",
+                  "stat": "alteration_magic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "lock",
+          "text": "Reinforced Chest",
+          "item": null,
+          "from": "Reinforced Chest",
+          "reply": "[Tear off the hinges with immediate force]",
+          "experience": {
+            "from": 11,
+            "to": 11
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Wisp Field",
+              "address": "wisp-field"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -405.6,
+            "y": 57.2,
+            "z": 114.6
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Athletics 55",
+              "stats": [
+                {
+                  "words": "Athletics 55",
+                  "stat": "athletics"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "text": "50 XP",
+          "item": null,
+          "from": "Cult Leader Hebichi",
+          "reply": null,
+          "experience": null,
+          "page": {
+            "kind": "person",
+            "name": "Cult Leader Hebichi",
+            "address": "cult-leader-hebichi"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "intelligence",
+      "points": 1,
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": null,
+          "reply": "[This is too difficult. Just make up some numbers. (INT 1) ]",
+          "experience": {
+            "from": 10,
+            "to": 10
+          },
+          "page": null,
+          "places": [],
+          "quest": "Cart before the Yanaki",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Vagabond trait",
+              "stats": []
+            },
+            {
+              "text": "the Capitalist trait",
+              "stats": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "intelligence",
+      "points": 8,
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Iago the Old",
+          "reply": "\"Why build your homes of brown timber and save the green coral for the fire?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "intelligence",
+      "points": 9,
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": null,
+          "reply": "\"Carefully reattach the various parts.\"",
+          "experience": {
+            "from": 11,
+            "to": 11
+          },
+          "page": null,
+          "places": [],
+          "quest": "A Breath of Fresh Air",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Khosh qul Zesh",
+          "reply": "\"The mail has been delayed because of the troubles with the port, but word has been sent.\"",
+          "experience": {
+            "from": 9,
+            "to": 9
+          },
+          "page": {
+            "kind": "person",
+            "name": "Khosh qul Zesh",
+            "address": "khosh-qul-zesh"
+          },
+          "places": [],
+          "quest": "Dying Light",
+          "spot": null,
+          "also": [
+            {
+              "text": "a Nayyar Elf (Sand Elf) character",
+              "stats": []
+            }
+          ],
+          "instead": [
+            {
+              "text": "Speech 5",
+              "stats": [
+                {
+                  "words": "Speech 5",
+                  "stat": "speech"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "9 XP",
+          "item": null,
+          "from": "House of Wisdom Antiquarian",
+          "reply": "\"Look! I think I see the remains of a Scapula over there!\"",
+          "experience": {
+            "from": 9,
+            "to": 9
+          },
+          "page": {
+            "kind": "person",
+            "name": "House of Wisdom Antiquarian",
+            "address": "house-of-wisdom-antiquarian"
+          },
+          "places": [],
+          "quest": "Horn in one's side",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "intelligence",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "object",
+          "text": "Vent",
+          "item": null,
+          "from": "Vent",
+          "reply": "[Blast the blockage with a burst of mana]",
+          "experience": {
+            "from": 10,
+            "to": 10
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Sinang Hollow",
+              "address": "sinang-hollow"
+            },
+            {
+              "kind": "place",
+              "name": "Nasuke Homestead",
+              "address": "nasuke-homestead"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -157.7,
+            "y": 34.6,
+            "z": -1049.4
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 10",
+              "stats": [
+                {
+                  "words": "Strength 10",
+                  "stat": "strength"
+                }
+              ]
+            },
+            {
+              "text": "a Throwing Potion of Poison",
+              "stats": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "agility",
+      "points": 7,
+      "rewards": [
+        {
+          "kind": "shortcut",
+          "text": "Shortcut",
+          "item": null,
+          "from": "Wazumo Hole",
+          "reply": "[Crawl through]",
+          "experience": {
+            "from": 7,
+            "to": 7
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Wazumo Ruin",
+              "address": "wazumo-ruin"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Athletics 10",
+              "stats": [
+                {
+                  "words": "Athletics 10",
+                  "stat": "athletics"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "agility",
+      "points": 8,
+      "rewards": [
+        {
+          "kind": "shortcut",
+          "text": "Shortcut",
+          "item": null,
+          "from": "Small Gap",
+          "reply": "[Slide through]",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Shattered Sanctum",
+              "address": "shattered-sanctum"
+            },
+            {
+              "kind": "place",
+              "name": "Sinang Hollow",
+              "address": "sinang-hollow"
+            },
+            {
+              "kind": "place",
+              "name": "Small Cavern",
+              "address": "small-cavern-in-arawasi-crags"
+            },
+            {
+              "kind": "place",
+              "name": "Bubbledew Cavern",
+              "address": "bubbledew-cavern"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Survivalist trait",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": null,
+          "reply": "[Try to detangle the threads]",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Nasuke Homestead",
+              "address": "nasuke-homestead"
+            }
+          ],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "agility",
+      "points": 9,
+      "rewards": [
+        {
+          "kind": "shortcut",
+          "text": "Shortcut",
+          "item": null,
+          "from": "Small Gap",
+          "reply": "[Slide through]",
+          "experience": {
+            "from": 9,
+            "to": 9
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Chasm",
+              "address": "chasm"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Survivalist trait",
+              "stats": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "endurance",
+      "points": 8,
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Strange Bag",
+          "reply": "[Effortlessly blaze your way through the stock.]",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "charisma",
+      "points": 7,
+      "rewards": [
+        {
+          "kind": "reputation",
+          "text": "+50 reputation with Flamemaker Hidari",
+          "item": null,
+          "from": "Flamemaker Hidari",
+          "reply": "\"I'd rather hear more of what you do.\"",
+          "experience": {
+            "from": 7,
+            "to": 7
+          },
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Mercenary trait",
+              "stats": []
+            },
+            {
+              "text": "the Occultist trait",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "7 XP",
+          "item": null,
+          "from": "Ryu Yoshiaki",
+          "reply": "\"Is that right?\"",
+          "experience": {
+            "from": 7,
+            "to": 7
+          },
+          "page": {
+            "kind": "person",
+            "name": "Ryu Yoshiaki",
+            "address": "ryu-yoshiaki"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "7 XP",
+          "item": null,
+          "from": "Chief Renhai",
+          "reply": "[Lie] I was overtaken by cultists. They were lost in the struggle.",
+          "experience": {
+            "from": 7,
+            "to": 7
+          },
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "charisma",
+      "points": 8,
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "8 XP",
+          "item": null,
+          "from": "Delver Nisa",
+          "reply": "\"Why, I would never dare touch an innocent life! I'm sure you can extend such kindness to me, yes?\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Delver Nisa",
+            "address": "delver-nisa"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "charisma",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Cowled Elf",
+          "reply": "[Persuade the Black Moth agent to teach the adventurers how to lock pick.]",
+          "experience": {
+            "from": 10,
+            "to": 10
+          },
+          "page": {
+            "kind": "person",
+            "name": "Cowled Elf",
+            "address": "cowled-elf"
+          },
+          "places": [],
+          "quest": "An Unlikely Unlocking",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 10",
+              "stats": [
+                {
+                  "words": "Strength 10",
+                  "stat": "strength"
+                }
+              ]
+            },
+            {
+              "text": "Thievery 20",
+              "stats": [
+                {
+                  "words": "Thievery 20",
+                  "stat": "thievery"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "alchemy",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "15 XP",
+          "item": null,
+          "from": "Keeper of Wazishi",
+          "reply": "\"It has gone pale, as if lacking in nutrients.\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Keeper of Wazishi",
+            "address": "keeper-of-wazishi"
+          },
+          "places": [],
+          "quest": "Cure the Wazumo",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "athletics",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "shortcut",
+          "text": "Shortcut",
+          "item": null,
+          "from": "Wazumo Hole",
+          "reply": "\"Force your way into the burrow, digging out the tighter sections as you go.\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Wazumo Ruin",
+              "address": "wazumo-ruin"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Agility 7",
+              "stats": [
+                {
+                  "words": "Agility 7",
+                  "stat": "agility"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "shortcut",
+          "text": "Shortcut",
+          "item": null,
+          "from": "Strange Cavern",
+          "reply": "[Attempt to swim through]",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Suromi Southern Coast",
+              "address": "suromi-southern-coast"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Survivalist trait",
+              "stats": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "athletics",
+      "points": 20,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Reinforced Chest",
+          "item": null,
+          "from": "Reinforced Chest",
+          "reply": "[Slowly but surely tear the metal bindings off the lock]",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Wazumo Ruin",
+              "address": "wazumo-ruin"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "interior",
+            "x": -2857.6,
+            "y": 11.6,
+            "z": 3285.5
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 9",
+              "stats": [
+                {
+                  "words": "Strength 9",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "athletics",
+      "points": 40,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Reinforced Chest",
+          "item": null,
+          "from": "Reinforced Chest",
+          "reply": "[Slowly but surely tear the metal bindings off the lock]",
+          "experience": {
+            "from": 60,
+            "to": 60
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Merchant Camp",
+              "address": "merchant-camp"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -231.8,
+            "y": 45.4,
+            "z": 100.5
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 9",
+              "stats": [
+                {
+                  "words": "Strength 9",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "athletics",
+      "points": 45,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Reinforced Chest",
+          "item": null,
+          "from": "Reinforced Chest",
+          "reply": "[Slowly but surely tear the metal bindings off the lock]",
+          "experience": {
+            "from": 68,
+            "to": 68
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Falanas-Maro Settlement",
+              "address": "falanas-maro-settlement"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": 37.6,
+            "y": 36.8,
+            "z": -58.4
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 9",
+              "stats": [
+                {
+                  "words": "Strength 9",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "athletics",
+      "points": 55,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Reinforced Chest",
+          "item": null,
+          "from": "Reinforced Chest",
+          "reply": "[Slowly but surely tear the metal bindings off the lock]",
+          "experience": {
+            "from": 82,
+            "to": 82
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Wisp Field",
+              "address": "wisp-field"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -405.6,
+            "y": 57.2,
+            "z": 114.6
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 11",
+              "stats": [
+                {
+                  "words": "Strength 11",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Magically Reinforced Chest",
+          "item": null,
+          "from": "Magically Reinforced Chest",
+          "reply": "[Alter the energies defending the container]",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Wazumo Ruin",
+              "address": "wazumo-ruin"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "interior",
+            "x": -2819.9,
+            "y": 5.1,
+            "z": 3168.4
+          },
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "135 XP",
+          "item": null,
+          "from": null,
+          "reply": "\"Attune yourself to the stones, gathering any weakness that may exist.\"",
+          "experience": {
+            "from": 135,
+            "to": 135
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Waterlogged Cavern",
+              "address": "waterlogged-cavern"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 15,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Magically Reinforced Chest",
+          "item": null,
+          "from": "Magically Reinforced Chest",
+          "reply": "[Alter the energies defending the container]",
+          "experience": {
+            "from": 22,
+            "to": 22
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Itsaru Burrow",
+              "address": "itsaru-burrow"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "interior",
+            "x": 2705.2,
+            "y": 78.6,
+            "z": 4015.5
+          },
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 25,
+      "rewards": [
+        {
+          "kind": "object",
+          "text": "Bloodbound Heart",
+          "item": null,
+          "from": "Bloodbound Heart",
+          "reply": "[Allow the orb's essence envelop your mind, your heart, and your spirit.], then [You continue, resolute and ready for anything]",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Shattered Sanctum",
+              "address": "shattered-sanctum"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -525.4,
+            "y": 46.3,
+            "z": -903.1
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 10",
+              "stats": [
+                {
+                  "words": "Strength 10",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "lock",
+          "text": "Magically Reinforced Chest",
+          "item": null,
+          "from": "Magically Reinforced Chest",
+          "reply": "[Alter the energies defending the container]",
+          "experience": {
+            "from": 38,
+            "to": 38
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": 71.4,
+            "y": 35.1,
+            "z": -1047.9
+          },
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 35,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Magically Reinforced Chest",
+          "item": null,
+          "from": "Magically Reinforced Chest",
+          "reply": "[Alter the energies defending the container]",
+          "experience": {
+            "from": 52,
+            "to": 52
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Karu Ruin Cave",
+              "address": "karu-ruin-cave"
+            },
+            {
+              "kind": "place",
+              "name": "Bone Charmer Cave",
+              "address": "bone-charmer-cave"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "interior",
+            "x": -2679.1,
+            "y": 62.3,
+            "z": -296.4
+          },
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 45,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Magically Reinforced Chest",
+          "item": null,
+          "from": "Magically Reinforced Chest",
+          "reply": "[Alter the energies defending the container]",
+          "experience": {
+            "from": 68,
+            "to": 68
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Sharabyu Ruins",
+              "address": "sharabyu-ruins"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": 139.8,
+            "y": 62.2,
+            "z": -61.9
+          },
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 55,
+      "rewards": [
+        {
+          "kind": "object",
+          "text": "Bloodbound Heart",
+          "item": null,
+          "from": "Bloodbound Heart",
+          "reply": "[Allow the orb's essence envelop your mind, your heart, and your spirit.], then [You continue, resolute and ready for anything]",
+          "experience": {
+            "from": 82,
+            "to": 82
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Lost Vein",
+              "address": "lost-vein"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -71,
+            "y": 52.5,
+            "z": 113
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 11",
+              "stats": [
+                {
+                  "words": "Strength 11",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "lock",
+          "text": "Magically Reinforced Chest",
+          "item": null,
+          "from": "Magically Reinforced Chest",
+          "reply": "[Alter the energies defending the container]",
+          "experience": {
+            "from": 82,
+            "to": 82
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Korsa Niru Temple Ruins",
+              "address": "korsa-niru-temple-ruins"
+            },
+            {
+              "kind": "place",
+              "name": "Haneyura Temple of the Flower",
+              "address": "haneyura-temple-of-the-flower"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -449,
+            "y": 64.3,
+            "z": 66
+          },
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 65,
+      "rewards": [
+        {
+          "kind": "object",
+          "text": "Bloodbound Heart",
+          "item": null,
+          "from": "Bloodbound Heart",
+          "reply": "[Allow the orb's essence envelop your mind, your heart, and your spirit.], then [You continue, resolute and ready for anything]",
+          "experience": {
+            "from": 98,
+            "to": 98
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Sharabyu Ruins",
+              "address": "sharabyu-ruins"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": 158,
+            "y": 75.2,
+            "z": -217.6
+          },
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 11",
+              "stats": [
+                {
+                  "words": "Strength 11",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 70,
+      "rewards": [
+        {
+          "kind": "lock",
+          "text": "Magically Reinforced Chest",
+          "item": null,
+          "from": "Magically Reinforced Chest",
+          "reply": "[Alter the energies defending the container]",
+          "experience": {
+            "from": 105,
+            "to": 105
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Korsa Niru Temple Ruins",
+              "address": "korsa-niru-temple-ruins"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": -480.2,
+            "y": 67.6,
+            "z": 93.5
+          },
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "conjuring_magic",
+      "points": 25,
+      "rewards": [
+        {
+          "kind": "experience",
+          "text": "50 XP",
+          "item": null,
+          "from": null,
+          "reply": null,
+          "experience": null,
+          "page": null,
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [
+            {
+              "text": "the Mystic trait",
+              "stats": []
+            }
+          ],
+          "instead": [
+            {
+              "text": "Strength 10",
+              "stats": [
+                {
+                  "words": "Strength 10",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "conjuring_magic",
+      "points": 35,
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "52 XP",
+          "item": null,
+          "from": null,
+          "reply": "\"I do not sense the smell of death. In fact, you seem to be very much alive.\"",
+          "experience": {
+            "from": 52,
+            "to": 52
+          },
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            }
+          ],
+          "quest": null,
+          "spot": null,
+          "also": [
+            {
+              "text": "Conjuring Magic 35",
+              "stats": [
+                {
+                  "words": "Conjuring Magic 35",
+                  "stat": "conjuring_magic"
+                }
+              ]
+            }
+          ],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "elemental_magic",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "item",
+          "text": "Potion of Standard Restore Mana (3)",
+          "item": {
+            "name": "Potion of Restore Mana",
+            "address": "potion-of-restore-mana"
+          },
+          "from": "Trader Shono",
+          "reply": "\"At an encampment of wizards, I'd imagine you have some mana potions as well.\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Trader Shono",
+            "address": "trader-shono"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "psychic_magic",
+      "points": 50,
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "75 XP",
+          "item": null,
+          "from": "Outlaw Guard Yorish",
+          "reply": "\"It's... Moon Kissed!\"",
+          "experience": {
+            "from": 75,
+            "to": 75
+          },
+          "page": {
+            "kind": "person",
+            "name": "Outlaw Guard Yorish",
+            "address": "outlaw-guard-yorish"
+          },
+          "places": [],
+          "quest": "Disenchanted",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "marksman",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "item",
+          "text": "Arohari Feather (30)",
+          "item": {
+            "name": "Arohari Feather",
+            "address": "arohari-feather"
+          },
+          "from": "Trader Shono",
+          "reply": "\"While I appreciate this, arrows would serve me better than food or trinkets.\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Trader Shono",
+            "address": "trader-shono"
+          },
+          "places": [],
+          "quest": "Where the Wind Blows",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "speech",
+      "points": 5,
+      "rewards": [
+        {
+          "kind": "money",
+          "text": "200 Diyuul",
+          "item": null,
+          "from": "Iago the Old",
+          "reply": "\"As I have resolved your trade route, perhaps some gold for a weary traveler?\"",
+          "experience": {
+            "from": 68,
+            "to": 68
+          },
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "places": [],
+          "quest": "Between a rock and a hard place",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Khosh qul Zesh",
+          "reply": "\"Look, I don't have all day to sit here. I need to be on a ship back home tomorrow morning.\"",
+          "experience": {
+            "from": 8,
+            "to": 8
+          },
+          "page": {
+            "kind": "person",
+            "name": "Khosh qul Zesh",
+            "address": "khosh-qul-zesh"
+          },
+          "places": [],
+          "quest": "Dying Light",
+          "spot": null,
+          "also": [
+            {
+              "text": "a Nayyar Elf (Sand Elf) character",
+              "stats": []
+            }
+          ],
+          "instead": [
+            {
+              "text": "Intellect 9",
+              "stats": [
+                {
+                  "words": "Intellect 9",
+                  "stat": "intelligence"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "speech",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "item",
+          "text": "Food Store Key",
+          "item": {
+            "name": "Food Store Key",
+            "address": "food-store-key"
+          },
+          "from": "Mirk",
+          "reply": "\"(Lie) There's an emergency! Iago sent me to get the key to the food store!\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Mirk",
+            "address": "mirk"
+          },
+          "places": [],
+          "quest": "Between a rock and a hard place",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reputation",
+          "text": "+50 reputation with Yugen the Silk",
+          "item": null,
+          "from": "Yugen the Silk",
+          "reply": "\"These people are at my beck and call, easily swayed by my tongue of silver.\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "a reputation of Loved or better with Akaga",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Shrine Maiden Noriko",
+          "reply": "\"He is apologetic and wants nothing more than to beg the spirits for forgiveness.\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Shrine Maiden Noriko",
+            "address": "shrine-maiden-noriko"
+          },
+          "places": [],
+          "quest": "Plates Left Bare",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Mercenary trait",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Khosh qul Zesh",
+          "reply": "[Lie] Aren't you Khosh? Someone down at the general store was looking for you.",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Khosh qul Zesh",
+            "address": "khosh-qul-zesh"
+          },
+          "places": [],
+          "quest": "Dying Light",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "a Nayyar Elf (Sand Elf) character",
+              "stats": []
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "text": "15 XP",
+          "item": null,
+          "from": "Keeper of Wazishi",
+          "reply": "[Lie] I found a Wazumo in the wild who is sick, I need your help.",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Keeper of Wazishi",
+            "address": "keeper-of-wazishi"
+          },
+          "places": [],
+          "quest": "Cure the Wazumo",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "15 XP",
+          "item": null,
+          "from": "Kioko Nasuke",
+          "reply": "\"You'll be busier than ever if you take this offer. Imagine the people of Norakoji wearing your beautiful fabrics!\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Kioko Nasuke",
+            "address": "kioko-nasuke"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "15 XP",
+          "item": null,
+          "from": "Teika",
+          "reply": "[Lie] I assure you, I didn't fight any birds for a piece of jewelry and you are keeping me from a very appointment appointment.",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Teika",
+            "address": "teika"
+          },
+          "places": [],
+          "quest": "The Perch and the Pendant",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "speech",
+      "points": 20,
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "30 XP",
+          "item": null,
+          "from": "Kioko Nasuke",
+          "reply": "\"Imagine the people of Norakoji wearing your beautiful fabrics! The fact they would be willing to give coin simply proves their passion for your work.\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": {
+            "kind": "person",
+            "name": "Kioko Nasuke",
+            "address": "kioko-nasuke"
+          },
+          "places": [],
+          "quest": "The Caravan's New Clothes",
+          "spot": null,
+          "also": [],
+          "instead": []
+        },
+        {
+          "kind": "reply",
+          "text": "30 XP",
+          "item": null,
+          "from": "Master of the Herd",
+          "reply": "[Lie] A trick of the light, fluctuations in weather; natural phenomena, and nothing more.",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": {
+            "kind": "person",
+            "name": "Master of the Herd",
+            "address": "master-of-the-herd"
+          },
+          "places": [],
+          "quest": "Restless Spirits",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "speech",
+      "points": 30,
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "45 XP",
+          "item": null,
+          "from": "Eman qul Rasharut",
+          "reply": "[Lie] There's no shop. Whoever wrote that password was leading you on.",
+          "experience": {
+            "from": 45,
+            "to": 45
+          },
+          "page": {
+            "kind": "person",
+            "name": "Eman qul Rasharut",
+            "address": "eman-qul-rasharut"
+          },
+          "places": [],
+          "quest": "Disenchanted",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "speech",
+      "points": 45,
+      "rewards": [
+        {
+          "kind": "item",
+          "text": "Wind Beast's Horn",
+          "item": {
+            "name": "Wind Beast's Horn",
+            "address": "wind-beasts-horn"
+          },
+          "from": "House of Wisdom Antiquarian",
+          "reply": "\"That horn over there is clearly ruined by wind. I can take it off your hands.\"",
+          "experience": {
+            "from": 68,
+            "to": 68
+          },
+          "page": {
+            "kind": "person",
+            "name": "House of Wisdom Antiquarian",
+            "address": "house-of-wisdom-antiquarian"
+          },
+          "places": [],
+          "quest": "Horn in one's side",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 11",
+              "stats": [
+                {
+                  "words": "Strength 11",
+                  "stat": "strength"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "speech",
+      "points": 50,
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Arakasha Guard Kata",
+          "reply": "[Lie] A piece of jewelry, long in their family - mind if I take a look around?",
+          "experience": {
+            "from": 75,
+            "to": 75
+          },
+          "page": {
+            "kind": "person",
+            "name": "Arakasha Guard Kata",
+            "address": "arakasha-guard-kata"
+          },
+          "places": [],
+          "quest": "Out of their Hands",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
+    },
+    {
+      "stat": "stealth",
+      "points": 10,
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Alchemist Kazuki",
+          "reply": "\"Adorable story, but you'll be discovered sooner or later if you keep sneaking like this. Your gait is too noticeable, both noise and shape.\", then \"Perhaps I shall demonstrate. Watch and learn.\"",
+          "experience": {
+            "from": 15,
+            "to": 15
+          },
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "places": [],
+          "quest": "Snooping Around",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "the Scholar trait",
+              "stats": []
+            },
+            {
+              "text": "the Aristocrat trait",
+              "stats": []
+            },
+            {
+              "text": "the Brute trait",
+              "stats": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stat": "thievery",
+      "points": 20,
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another reply",
+          "item": null,
+          "from": "Marihisha",
+          "reply": "\"The art of lockpicking is not nearly as difficult as it sounds. Perhaps I can lend a hand.\"",
+          "experience": {
+            "from": 30,
+            "to": 30
+          },
+          "page": {
+            "kind": "person",
+            "name": "Marihisha",
+            "address": "marihisha"
+          },
+          "places": [],
+          "quest": "An Unlikely Unlocking",
+          "spot": null,
+          "also": [],
+          "instead": [
+            {
+              "text": "Strength 10",
+              "stats": [
+                {
+                  "words": "Strength 10",
+                  "stat": "strength"
+                }
+              ]
+            },
+            {
+              "text": "Charisma 10",
+              "stats": [
+                {
+                  "words": "Charisma 10",
+                  "stat": "charisma"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

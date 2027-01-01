@@ -1,0 +1,332 @@
+{
+  "kind": "creature",
+  "address": "snapper",
+  "name": "Snapper",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -24.9,
+          "y": 46.8,
+          "z": -928.5
+        },
+        {
+          "map": "world",
+          "x": -32,
+          "y": 46.8,
+          "z": -928.5
+        },
+        {
+          "map": "world",
+          "x": -36.9,
+          "y": 47.4,
+          "z": -942.7
+        },
+        {
+          "map": "world",
+          "x": -41.1,
+          "y": 47.4,
+          "z": -941.9
+        },
+        {
+          "map": "world",
+          "x": -51.2,
+          "y": 47.5,
+          "z": -931
+        },
+        {
+          "map": "world",
+          "x": -41.3,
+          "y": 46.7,
+          "z": -916.8
+        },
+        {
+          "map": "world",
+          "x": -45.6,
+          "y": 46.7,
+          "z": -918.7
+        }
+      ],
+      "count": 7,
+      "most": 7,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bone Charmer Cave",
+        "address": "bone-charmer-cave"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1564.8,
+          "y": -0.5,
+          "z": 3661.7
+        },
+        {
+          "map": "interior",
+          "x": 1563.1,
+          "y": -0.5,
+          "z": 3662.9
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 20 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -377.4,
+          "y": 45.5,
+          "z": -436.4
+        },
+        {
+          "map": "world",
+          "x": -379.5,
+          "y": 45.5,
+          "z": -434.9
+        },
+        {
+          "map": "world",
+          "x": -374.9,
+          "y": 45.5,
+          "z": -435.2
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 30 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Waterlogged Cavern",
+        "address": "waterlogged-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2470.3,
+          "y": 21.1,
+          "z": 40.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "name": "Snapper",
+      "level": 3,
+      "health": 1,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 1,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 1,
+          "damageType": "Bleed",
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 20 health",
+      "name": "Snapper",
+      "level": 7,
+      "health": 20,
+      "physicalArmor": 3,
+      "magicArmor": 3,
+      "experience": 1,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 24,
+          "damageType": "Bleed",
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 30 health",
+      "name": "Snapper",
+      "level": 7,
+      "health": 30,
+      "physicalArmor": 4,
+      "magicArmor": 5,
+      "experience": 1,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 28,
+          "damageType": "Bleed",
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10",
+      "name": "Snapper",
+      "level": 10,
+      "health": 20,
+      "physicalArmor": 3,
+      "magicArmor": 3,
+      "experience": 1,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 24,
+          "damageType": "Bleed",
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Snapper lives at the Nasuke Homestead, in the Bone Charmer Cave, in Ishgana and in the Waterlogged Cavern.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 3 to 4 damage or a spell of 3 to 5 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 3"
+      ],
+      "armor": null
+    },
+    {
+      "forms": [
+        "Level 7, 20 health"
+      ],
+      "armor": "Its armor blocks half of a hit of 3 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, 30 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 5 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 10"
+      ],
+      "armor": "Its armor blocks half of a hit of 3 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

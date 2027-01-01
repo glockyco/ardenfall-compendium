@@ -1,0 +1,337 @@
+{
+  "kind": "place",
+  "address": "golden-flower-docks",
+  "name": "Golden Flower Docks",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Golden Flower Docks are in the south of Akaga.",
+  "whereabouts": "In the south of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "The Sazziad Empire built this port about ten years ago.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Port Guard Zeregh is proud of it and turns drunk people back.",
+      "links": [
+        {
+          "text": "Port Guard Zeregh",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Port Guard Zeregh",
+            "address": "port-guard-zeregh"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "A few huts away, the fishermen of Akaga complain about the noise and say that the ships have chased the fish away.",
+      "links": [
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": {
+    "map": "world",
+    "x": 51,
+    "y": 39.7,
+    "z": -1070.3
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Port Guard Zeregh",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 51.2,
+          "y": 32.9,
+          "z": -1070.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 15,
+        "to": 15
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Port Guard Zeregh",
+        "address": "port-guard-zeregh"
+      },
+      "forms": [
+        "Level 15"
+      ]
+    },
+    {
+      "name": "Sazziad Port Guard",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 51.2,
+          "y": 32.9,
+          "z": -1070.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 15,
+        "to": 15
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Port Guard",
+        "address": "sazziad-port-guard"
+      },
+      "forms": [
+        "Level 15"
+      ]
+    },
+    {
+      "name": "Yi'toya",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 58.4,
+          "y": 33.1,
+          "z": -1071.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Yi'toya",
+        "address": "yitoya"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 34.1,
+          "y": 20.1,
+          "z": -1091.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Seashell",
+        "address": "seashell"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 31.8,
+          "y": 33,
+          "z": -1067.7
+        },
+        {
+          "map": "world",
+          "x": 30.4,
+          "y": 31.4,
+          "z": -1077.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.3,
+          "y": 29.8,
+          "z": -1094.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": 59.4,
+          "y": 32.9,
+          "z": -1071
+        },
+        {
+          "map": "world",
+          "x": 51.2,
+          "y": 32.9,
+          "z": -1077.5
+        },
+        {
+          "map": "world",
+          "x": 60,
+          "y": 32.9,
+          "z": -1071.6
+        },
+        {
+          "map": "world",
+          "x": 52.1,
+          "y": 32.9,
+          "z": -1077.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

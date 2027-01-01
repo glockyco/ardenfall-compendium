@@ -1,0 +1,2480 @@
+{
+  "kind": "quest",
+  "address": "between-a-rock-and-a-hard-place",
+  "name": "Between a rock and a hard place",
+  "opening": "Iago the Old starts this quest in Bisawa.",
+  "about": "A bizarre and massive creature blocks my path out of this coastal valley.",
+  "starts": [
+    {
+      "name": "Iago the Old",
+      "page": {
+        "kind": "person",
+        "name": "Iago the Old",
+        "address": "iago-the-old"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -216.8,
+          "y": 37.6,
+          "z": -1085.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Go to the Coral Forest",
+      "optional": false,
+      "journal": [
+        "I found little welcome in Bisawa - the elder made that clear enough. Still, he spoke of a hermit in Sinang Hollow, a man called Yogek. If anyone holds the answers to getting me out of this valley, it may be him."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -207,
+          "y": 46.2,
+          "z": -992.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find a way to remove the creature from the pass",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.3,
+          "y": 46.8,
+          "z": -1018.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [
+        {
+          "title": "Speak to the hermit in the coral forest",
+          "optional": false,
+          "journal": [],
+          "people": [
+            {
+              "name": "Hermit Yogek",
+              "page": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "count": 1,
+              "part": "talk"
+            }
+          ],
+          "items": [],
+          "place": {
+            "kind": "place",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -237.3,
+              "y": 46.8,
+              "z": -1018.5
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        },
+        {
+          "title": "Search the hermit's body in the coral forest",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Incomplete Mixture",
+                "address": "incomplete-mixture"
+              },
+              "count": 1,
+              "way": "It is on the body of Hermit Yogek.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -237.3,
+              "y": 46.8,
+              "z": -1018.5
+            }
+          ],
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [
+                "Hermit Yogek"
+              ],
+              "kind": "needs",
+              "text": "Hermit Yogek has to be dead for this.",
+              "short": "Hermit Yogek has to be dead for this.",
+              "ask": null,
+              "until": null
+            }
+          ],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        }
+      ],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find an active ingredient",
+      "optional": false,
+      "journal": [
+        "I have an incomplete mixture from the hermit. It still needs an active ingredient from around the forest. One option is the Mysterious Flower, found underwater. Its effects are unknown, hence the name. Another option is the Blossom of Serenity, found in higher areas. It will supposedly resolve this issue in a peaceful manner. The final ingredient I could use is the Vine of Chaos, found in corrupted lands. Judging by the name, this ingredient will surely be exciting."
+      ],
+      "people": [],
+      "items": [],
+      "place": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -208.9,
+          "y": 32.9,
+          "z": -967.3
+        },
+        {
+          "map": "world",
+          "x": -154.6,
+          "y": 108.5,
+          "z": -1057.4
+        },
+        {
+          "map": "world",
+          "x": -245.4,
+          "y": 52.3,
+          "z": -932.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [
+        {
+          "title": "Find the 'Mysterious Flower'",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Mysterious Flower",
+                "address": "mysterious-flower"
+              },
+              "count": 1,
+              "way": "It grows in Sinang Hollow.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -208.9,
+              "y": 32.9,
+              "z": -967.3
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        },
+        {
+          "title": "Find the 'Blossom of Serenity'",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "count": 1,
+              "way": "It grows on the floating island northeast of Bisawa.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Floating island northeast of Bisawa",
+            "address": "bisawa"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -154.6,
+              "y": 108.5,
+              "z": -1057.4
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        },
+        {
+          "title": "Find the 'Vine of Chaos'",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Vine of Chaos",
+                "address": "vine-of-chaos"
+              },
+              "count": 1,
+              "way": "It grows in Sinang Hollow.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -245.4,
+              "y": 52.3,
+              "z": -932.3
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        }
+      ],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to the Creature",
+      "optional": false,
+      "journal": [
+        "I have found an active ingredient I can use to take care of the Creature. I may look for other ingredients, or travel to the Creature to resolve this once and for all."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -78.5,
+          "y": 42.9,
+          "z": -1078.9
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Break the Beam]",
+                "then": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Underground Preservium",
+                  "address": "underground-preservium"
+                },
+                "conditions": [],
+                "pages": []
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Mirk attacks you when you talk to him.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Mirk",
+                    "address": "mirk"
+                  }
+                ],
+                "about": {
+                  "kind": "fight",
+                  "who": "Mirk"
+                }
+              },
+              {
+                "text": "Chasa no longer has a bed for you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": true
+                }
+              },
+              {
+                "text": "Zoa no longer heals you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Zoa",
+                  "service": "heal",
+                  "isLost": true
+                }
+              },
+              {
+                "text": "Hiamo's prices rise by up to 10%.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  }
+                ],
+                "about": {
+                  "kind": "prices",
+                  "whose": [
+                    "Hiamo"
+                  ],
+                  "way": "rise"
+                }
+              }
+            ],
+            "journal": [
+              "I have successfully moved the beast by collapsing the food store underneath it. The creature is now buried beneath rubble."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "-50 reputation with Bisawa",
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": -50
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Vine of Chaos with the incomplete mixture]",
+                "then": [
+                  "[Mix the Vine of Chaos]"
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Chasa no longer has a bed for you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": true
+                }
+              },
+              {
+                "text": "Zoa no longer heals you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Zoa",
+                  "service": "heal",
+                  "isLost": true
+                }
+              },
+              {
+                "text": "Hiamo's prices rise by up to 10%.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  }
+                ],
+                "about": {
+                  "kind": "prices",
+                  "whose": [
+                    "Hiamo"
+                  ],
+                  "way": "rise"
+                }
+              }
+            ],
+            "journal": [
+              "I fed the creature a very potent potion, and its effects were quite violent. Viscera and bone fragments litter the beach, all that remains of the poor beast."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "-50 reputation with Bisawa",
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": -50
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Blossom of Serenity with the incomplete mixture]",
+                "then": [
+                  "[Mix the Blossom of Serenity]"
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Chasa lets you sleep for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": false
+                }
+              },
+              {
+                "text": "Zoa heals you for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Zoa",
+                  "service": "heal",
+                  "isLost": false
+                }
+              },
+              {
+                "text": "Hiamo's prices fall by about 5%.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  }
+                ],
+                "about": {
+                  "kind": "prices",
+                  "whose": [
+                    "Hiamo"
+                  ],
+                  "way": "fall"
+                }
+              }
+            ],
+            "journal": [
+              "The serene potion has allowed the beast to break free from its position, and it has gracefully glided away."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "+100 reputation with Bisawa",
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": 100
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Mysterious Flower with the incomplete mixture]",
+                "then": [
+                  "[Mix the Mysterious Flower]"
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Chasa lets you sleep for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": false
+                }
+              }
+            ],
+            "journal": [
+              "The mysterious creature blocking the route from Bisawa has been cleared by feeding it a potion with surprising effects - it has shrunken down into a small version of itself!"
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "+50 reputation with Bisawa",
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": 50
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "do",
+                "before": [],
+                "label": "Attack Giant Creature",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "Zoa, Mirk, Chasa, Hiamo, Iago the Old, Bisawa Villager and Delver Nisa die.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Mirk",
+                    "address": "mirk"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Iago the Old",
+                    "address": "iago-the-old"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Bisawa Villager",
+                    "address": "bisawa-villager"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Delver Nisa",
+                    "address": "delver-nisa"
+                  }
+                ],
+                "about": {
+                  "kind": "death",
+                  "whose": [
+                    "Zoa",
+                    "Mirk",
+                    "Chasa",
+                    "Hiamo",
+                    "Iago the Old",
+                    "Bisawa Villager",
+                    "Delver Nisa"
+                  ]
+                }
+              }
+            ],
+            "changes": [],
+            "journal": [
+              "After a few hits, the beast became furious, breaking free from its position. The village of Bisawa was in its destructive path."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "Reputation with Bisawa down to Despised",
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": -10000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [
+    "You can skip steps 1 to 3 for \"Break the Beam\" or \"Attack Giant Creature\"."
+  ],
+  "rewards": [
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [
+    {
+      "people": [
+        {
+          "name": "Iago the Old",
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -216.8,
+          "y": 37.6,
+          "z": -1085.3
+        }
+      ],
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "As I have resolved your trade route, perhaps some gold for a weary traveler?",
+          "then": [],
+          "place": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Needs Speech 5.",
+              "short": "Speech 5",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "Speech 5",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Iago the Old",
+              "address": "iago-the-old"
+            }
+          ]
+        }
+      ],
+      "after": [
+        "[Mix the Blossom of Serenity with the incomplete mixture]",
+        "[Mix the Mysterious Flower with the incomplete mixture]"
+      ],
+      "rewards": [
+        {
+          "text": "200 Diyuul",
+          "item": null,
+          "standing": null
+        }
+      ]
+    },
+    {
+      "people": [
+        {
+          "name": "Iago the Old",
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -216.8,
+          "y": 37.6,
+          "z": -1085.3
+        }
+      ],
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "Now that I've saved your village, I believe payment is necessary.",
+          "then": [
+            "The merchant's road has been unblocked, allowing trade to flourish. Is that not worth a few coins?"
+          ],
+          "place": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Needs the Capitalist trait.",
+              "short": "Capitalist trait",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "the Capitalist trait",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Iago the Old",
+              "address": "iago-the-old"
+            }
+          ]
+        }
+      ],
+      "after": [
+        "[Mix the Blossom of Serenity with the incomplete mixture]",
+        "[Mix the Mysterious Flower with the incomplete mixture]"
+      ],
+      "rewards": [
+        {
+          "text": "100 Diyuul",
+          "item": null,
+          "standing": null
+        }
+      ]
+    },
+    {
+      "people": [
+        {
+          "name": "Iago the Old",
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -216.8,
+          "y": 37.6,
+          "z": -1085.3
+        }
+      ],
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "Now that I've saved your village, I believe payment is necessary.",
+          "then": [
+            "Naturally, and yet here you are, providing thanks. Let's settle this honorably."
+          ],
+          "place": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Needs the Capitalist trait.",
+              "short": "Capitalist trait",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "the Capitalist trait",
+                "isEither": false
+              },
+              "until": null
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Needs the Aristocrat trait.",
+              "short": "Aristocrat trait",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "the Aristocrat trait",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Iago the Old",
+              "address": "iago-the-old"
+            }
+          ]
+        }
+      ],
+      "after": [
+        "[Mix the Blossom of Serenity with the incomplete mixture]",
+        "[Mix the Mysterious Flower with the incomplete mixture]"
+      ],
+      "rewards": [
+        {
+          "text": "250 Diyuul",
+          "item": null,
+          "standing": null
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "early": [
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "[Break the Beam]",
+          "then": [],
+          "place": {
+            "kind": "place",
+            "name": "Underground Preservium",
+            "address": "underground-preservium"
+          },
+          "conditions": [],
+          "pages": []
+        }
+      ],
+      "ends": false,
+      "fails": false,
+      "note": null,
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [
+        {
+          "text": "Hiamo's prices rise by up to 10%.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Hiamo",
+              "address": "hiamo"
+            }
+          ],
+          "about": {
+            "kind": "prices",
+            "whose": [
+              "Hiamo"
+            ],
+            "way": "rise"
+          }
+        },
+        {
+          "text": "Unlike during the quest, Mirk doesn't attack you, Chasa still has a bed for you and Zoa still heals you.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Mirk",
+              "address": "mirk"
+            },
+            {
+              "kind": "person",
+              "name": "Chasa",
+              "address": "chasa"
+            },
+            {
+              "kind": "person",
+              "name": "Zoa",
+              "address": "zoa"
+            }
+          ],
+          "about": null
+        }
+      ],
+      "journal": [
+        "I have successfully moved the beast by collapsing the food store underneath it. The creature is now buried beneath rubble.",
+        "The creature has been removed from the path."
+      ],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "100 XP",
+          "item": null,
+          "standing": null
+        },
+        {
+          "text": "-50 reputation with Bisawa",
+          "item": null,
+          "standing": {
+            "faction": "Bisawa",
+            "by": -50
+          }
+        }
+      ]
+    }
+  ],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "A giant creature is stuck in the pass and blocks the only road out of Bisawa.",
+        "links": [
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Iago the Old in Bisawa, 6:00 to 12:00",
+          "links": [
+            {
+              "text": "Iago the Old",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "Speech 5 or the Capitalist trait, for the coins at the end",
+          "links": []
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "serene-end",
+        "name": "A Serene End",
+        "facts": [
+          {
+            "label": "Creature",
+            "value": {
+              "mark": null,
+              "text": "Flies away",
+              "links": []
+            }
+          },
+          {
+            "label": "Reputation",
+            "value": {
+              "mark": null,
+              "text": "+100, and Hiamo lowers her prices by about 5%",
+              "links": [
+                {
+                  "text": "Hiamo",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Bisawa",
+            "value": {
+              "mark": null,
+              "text": "Free healing and a free bed",
+              "links": []
+            }
+          }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Zoa",
+            "service": "heal",
+            "isLost": false
+          },
+          {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": false
+          }
+        ]
+      },
+      {
+        "id": "mysterious-end",
+        "name": "A Mysterious End",
+        "facts": [
+          {
+            "label": "Creature",
+            "value": {
+              "mark": null,
+              "text": "Shrinks",
+              "links": []
+            }
+          },
+          {
+            "label": "Reputation",
+            "value": {
+              "mark": null,
+              "text": "+50",
+              "links": []
+            }
+          },
+          {
+            "label": "Bisawa",
+            "value": {
+              "mark": null,
+              "text": "A free bed",
+              "links": []
+            }
+          }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": false
+          }
+        ]
+      },
+      {
+        "id": "chaotic-end",
+        "name": "A Chaotic End",
+        "facts": [
+          {
+            "label": "Creature",
+            "value": {
+              "mark": null,
+              "text": "Explodes",
+              "links": []
+            }
+          },
+          {
+            "label": "Reputation",
+            "value": {
+              "mark": null,
+              "text": "-50, and Hiamo raises her prices by up to 10%",
+              "links": [
+                {
+                  "text": "Hiamo",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Bisawa",
+            "value": {
+              "mark": null,
+              "text": "No healing and no bed",
+              "links": []
+            }
+          }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Zoa",
+            "service": "heal",
+            "isLost": true
+          },
+          {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": true
+          }
+        ]
+      },
+      {
+        "id": "crushing-end",
+        "name": "A Crushing End",
+        "facts": [
+          {
+            "label": "Creature",
+            "value": {
+              "mark": null,
+              "text": "Crashes into the food store",
+              "links": []
+            }
+          },
+          {
+            "label": "Reputation",
+            "value": {
+              "mark": null,
+              "text": "-50, and Hiamo raises her prices by up to 10%",
+              "links": [
+                {
+                  "text": "Hiamo",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Bisawa",
+            "value": {
+              "mark": null,
+              "text": "No healing, no bed, and Mirk attacks you",
+              "links": [
+                {
+                  "text": "Mirk",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Mirk",
+                    "address": "mirk"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Zoa",
+            "service": "heal",
+            "isLost": true
+          },
+          {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": true
+          }
+        ]
+      },
+      {
+        "id": "violent-end",
+        "name": "A Violent End",
+        "facts": [
+          {
+            "label": "Creature",
+            "value": {
+              "mark": null,
+              "text": "Destroys Bisawa",
+              "links": [
+                {
+                  "text": "Bisawa",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Bisawa",
+                    "address": "bisawa"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Reputation",
+            "value": {
+              "mark": null,
+              "text": "Down to Despised",
+              "links": []
+            }
+          },
+          {
+            "label": "Bisawa",
+            "value": {
+              "mark": null,
+              "text": "Almost everyone is dead",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "Every ending opens the road and gives 100 XP.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "To see all five endings, bring the mixture, all three plants and a few lockpicks to the creature and save there. You can load that save after each ending. Play the ending that you want to keep last.",
+        "links": [
+          {
+            "text": "mixture",
+            "item": {
+              "name": "Incomplete Mixture",
+              "address": "incomplete-mixture"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Iago in Bisawa",
+          "links": [
+            {
+              "text": "Iago",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is in front of his house from 6:00 to 12:00.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Ask him about the creature.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You don't need Iago or the mixture from step 2 for two of the endings.",
+            "links": [
+              {
+                "text": "mixture",
+                "item": {
+                  "name": "Incomplete Mixture",
+                  "address": "incomplete-mixture"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "quests/between-a-rock-and-a-hard-place/iago",
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Break the beam in the food store",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "crushing-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Use a lockpick (Very Easy) or the Food Store Key to open the trapdoor next to the creature.",
+                "links": [
+                  {
+                    "text": "Food Store Key",
+                    "item": {
+                      "name": "Food Store Key",
+                      "address": "food-store-key"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Mirk gives you the key if you lie to him (Speech 10).",
+                "links": [
+                  {
+                    "text": "Mirk",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Mirk",
+                      "address": "mirk"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "In the room below, lean against the rotten support beam and break it.",
+                "links": []
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/beam",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -96.3,
+                "y": 42.9,
+                "z": -1064.5
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": {
+                  "mark": null,
+                  "text": "Before you talk to Iago",
+                  "links": []
+                },
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "If you break the beam before you ask Iago about the creature, you still lose 50 reputation, but nobody attacks you. Zoa and Chasa still help you.",
+                    "links": [
+                      {
+                        "text": "Zoa",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "person",
+                          "name": "Zoa",
+                          "address": "zoa"
+                        },
+                        "spell": null,
+                        "quest": null,
+                        "achievement": null,
+                        "faction": null,
+                        "version": null
+                      },
+                      {
+                        "text": "Chasa",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "person",
+                          "name": "Chasa",
+                          "address": "chasa"
+                        },
+                        "spell": null,
+                        "quest": null,
+                        "achievement": null,
+                        "faction": null,
+                        "version": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              }
+            ]
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Attack the creature",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "violent-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Hit it four times.",
+                "links": []
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/creature",
+            "at": "creatures/giant-creature",
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get the mixture from Hermit Yogek",
+          "links": [
+            {
+              "text": "mixture",
+              "item": {
+                "name": "Incomplete Mixture",
+                "address": "incomplete-mixture"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Hermit Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "incomplete-mixture"
+        ],
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "His camp is on the west side of the forest in Sinang Hollow. Walk in from the north.",
+            "links": [
+              {
+                "text": "Sinang Hollow",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sinang Hollow",
+                  "address": "sinang-hollow"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Tell him about the beast, and he gives you the mixture.",
+            "links": []
+          }
+        ],
+        "picture": "quests/between-a-rock-and-a-hard-place/yogek",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -237.3,
+            "y": 46.8,
+            "z": -1018.5
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get one of three plants",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can take all three and choose at the creature.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Blossom of Serenity",
+              "links": [
+                {
+                  "text": "Blossom of Serenity",
+                  "item": {
+                    "name": "Blossom of Serenity",
+                    "address": "blossom-of-serenity"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [
+              "blossom-of-serenity"
+            ],
+            "endings": [
+              "serene-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "It grows on the island above Bisawa.",
+                "links": [
+                  {
+                    "text": "Bisawa",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Bisawa",
+                      "address": "bisawa"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "To get up there, unblock the vent at the northeast edge of the village, next to the small house by the cliff. Blast it open with mana (Intellect 10), smash it (Strength 10) or throw a Throwing Potion of Poison into it.",
+                "links": [
+                  {
+                    "text": "Throwing Potion of Poison",
+                    "item": {
+                      "name": "Throwing Potion of Poison",
+                      "address": "throwing-potion-of-poison"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "A bubble then carries you up. Jump south as soon as it stops.",
+                "links": []
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/blossom",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -167.9,
+                "y": 112.5,
+                "z": -1071.8
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Mysterious Flower",
+              "links": [
+                {
+                  "text": "Mysterious Flower",
+                  "item": {
+                    "name": "Mysterious Flower",
+                    "address": "mysterious-flower"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [
+              "mysterious-flower"
+            ],
+            "endings": [
+              "mysterious-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "It grows in a flooded cave under the pond in the middle of Sinang Hollow.  From the pond, swim north under the rock to the far end of the cave.",
+                "links": [
+                  {
+                    "text": "Sinang Hollow",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Sinang Hollow",
+                      "address": "sinang-hollow"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/flower",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -208.9,
+                "y": 32.9,
+                "z": -967.3
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Vine of Chaos",
+              "links": [
+                {
+                  "text": "Vine of Chaos",
+                  "item": {
+                    "name": "Vine of Chaos",
+                    "address": "vine-of-chaos"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [
+              "vine-of-chaos"
+            ],
+            "endings": [
+              "chaotic-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "It grows in the red grass at the north end of Sinang Hollow. A Kimashi guards it.",
+                "links": [
+                  {
+                    "text": "Kimashi",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "creature",
+                      "name": "Kimashi",
+                      "address": "kimashi"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "You don't have to fight the Kimashi: grab the vine and run.",
+                "links": []
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/vine",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -245.4,
+                "y": 52.3,
+                "z": -932.3
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Add the plant to the mixture at the creature",
+          "links": [
+            {
+              "text": "mixture",
+              "item": {
+                "name": "Incomplete Mixture",
+                "address": "incomplete-mixture"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The creature is in the pass at the east end of the beach.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Talk to it when you have the plant and the mixture.",
+            "links": []
+          }
+        ],
+        "picture": "quests/between-a-rock-and-a-hard-place/pass",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -91.9,
+            "y": 41.6,
+            "z": -1073.9
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask Iago for coins",
+          "links": [
+            {
+              "text": "Iago",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "serene-end",
+          "mysterious-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "With Speech 5 you get 200 Diyuul.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "With the Capitalist trait you get 100,",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Or 250 if you also have the Aristocrat or the Brute trait.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Iago only pays you once.",
+            "links": []
+          }
+        ],
+        "picture": "people/iago-the-old",
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Yogek says he has no time",
+          "links": [
+            {
+              "text": "Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Talk to Iago or go to the creature first.",
+            "links": [
+              {
+                "text": "Iago",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Iago the Old",
+                  "address": "iago-the-old"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Yogek is dead",
+          "links": [
+            {
+              "text": "Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The mixture is on his body.",
+            "links": [
+              {
+                "text": "mixture",
+                "item": {
+                  "name": "Incomplete Mixture",
+                  "address": "incomplete-mixture"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You are stuck on the island above Bisawa",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The unlocked chest on its west side has four Potions of Standard Slowfall.",
+            "links": [
+              {
+                "text": "Potions of Standard Slowfall",
+                "item": {
+                  "name": "Potion of Slowfall",
+                  "address": "potion-of-slowfall"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -174.2,
+            "y": 112.3,
+            "z": -1065.6
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

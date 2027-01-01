@@ -1,0 +1,178 @@
+{
+  "kind": "item",
+  "address": "stave-of-candlelight",
+  "name": "Stave of Candlelight",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Elemental Magic Stave",
+  "icon": {
+    "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
+    "tint": "#ff845fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Stave of Candlelight",
+      "label": null,
+      "icon": {
+        "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
+        "tint": "#ff845fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 50,
+        "weight": 4,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 10,
+        "cooldown": null,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 1,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "380 casts",
+            "note": "and then only half the strength",
+            "remark": "Once it breaks, it keeps half its strength."
+          }
+        ],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts a ball of flame.",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Applies 8.5 Fire Damage on impact. Applies 3.6 Fire Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 1
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    6
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    2.5
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          },
+          {
+            "when": "Secondary",
+            "from": null,
+            "text": "Casts a volley of short ranged fireballs",
+            "grows": null
+          },
+          {
+            "when": "Secondary",
+            "from": null,
+            "text": "Applies 1.3 Fire Damage on impact. Applies 0.4 Fire Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 1
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    8
+                  ],
+                  "among": [
+                    0,
+                    6
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    2.5
+                  ],
+                  "among": [
+                    0,
+                    6
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Firelight",
+            "address": "firelight"
+          },
+          {
+            "name": "Firebolt",
+            "address": "firebolt"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

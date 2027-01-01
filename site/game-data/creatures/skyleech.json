@@ -1,0 +1,306 @@
+{
+  "kind": "creature",
+  "address": "skyleech",
+  "name": "Skyleech",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island southeast of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -523.6,
+          "y": 134.6,
+          "z": -387.3
+        },
+        {
+          "map": "world",
+          "x": -522.7,
+          "y": 153.4,
+          "z": -378.8
+        },
+        {
+          "map": "world",
+          "x": -508.3,
+          "y": 135.5,
+          "z": -388.7
+        },
+        {
+          "map": "world",
+          "x": -506.7,
+          "y": 151.4,
+          "z": -371.3
+        },
+        {
+          "map": "world",
+          "x": -512.9,
+          "y": 151.4,
+          "z": -377.3
+        },
+        {
+          "map": "world",
+          "x": -531.8,
+          "y": 152.3,
+          "z": -370
+        }
+      ],
+      "count": 6,
+      "most": 6,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island southeast of the Kawasi Plantation",
+        "address": "kawasi-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -478.1,
+          "y": 174.7,
+          "z": -274
+        },
+        {
+          "map": "world",
+          "x": -452.1,
+          "y": 164.5,
+          "z": -284.7
+        },
+        {
+          "map": "world",
+          "x": -469.4,
+          "y": 175.8,
+          "z": -252.6
+        },
+        {
+          "map": "world",
+          "x": -485.7,
+          "y": 179.2,
+          "z": -259.6
+        },
+        {
+          "map": "world",
+          "x": -425.8,
+          "y": 148.8,
+          "z": -291.6
+        },
+        {
+          "map": "world",
+          "x": -441.2,
+          "y": 194,
+          "z": -212.2
+        },
+        {
+          "map": "world",
+          "x": -445.8,
+          "y": 191.1,
+          "z": -239.2
+        },
+        {
+          "map": "world",
+          "x": -438.6,
+          "y": 147.7,
+          "z": -294.5
+        },
+        {
+          "map": "world",
+          "x": -446.5,
+          "y": 165.2,
+          "z": -268.9
+        },
+        {
+          "map": "world",
+          "x": -428.6,
+          "y": 172.8,
+          "z": -273.9
+        },
+        {
+          "map": "world",
+          "x": -414,
+          "y": 188.3,
+          "z": -239.8
+        },
+        {
+          "map": "world",
+          "x": -430.1,
+          "y": 184.5,
+          "z": -257.2
+        }
+      ],
+      "count": 12,
+      "most": 12,
+      "level": {
+        "from": 8,
+        "to": 10
+      },
+      "forms": [
+        "Level 10",
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 7",
+      "name": "Skyleech",
+      "level": 7,
+      "health": 90,
+      "physicalArmor": 15,
+      "magicArmor": 8,
+      "experience": 12,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 20.8,
+          "damageType": "Bleed",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 50,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Collapse Levitation",
+              "level": 1,
+              "seconds": 10,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8",
+      "name": "Skyleech",
+      "level": 8,
+      "health": 90,
+      "physicalArmor": 15,
+      "magicArmor": 8,
+      "experience": 12,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 20.8,
+          "damageType": "Bleed",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 50,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Collapse Levitation",
+              "level": 1,
+              "seconds": 10,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10",
+      "name": "Skyleech",
+      "level": 10,
+      "health": 90,
+      "physicalArmor": 15,
+      "magicArmor": 8,
+      "experience": 12,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 20.8,
+          "damageType": "Bleed",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 50,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Collapse Levitation",
+              "level": 1,
+              "seconds": 10,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Skyleech lives on the floating island southeast of the Yanaki Graveyard and on the floating island southeast of the Kawasi Plantation.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 15 damage or a spell of 8 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 48
+  }
+}

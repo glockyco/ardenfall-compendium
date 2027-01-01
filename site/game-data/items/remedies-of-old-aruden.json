@@ -1,0 +1,71 @@
+{
+  "kind": "item",
+  "address": "remedies-of-old-aruden",
+  "name": "Remedies of Old Aruden",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Remedies of Old Aruden",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Remedies of Old Aruden",
+            "Author's Note\n\nBack sometime after the age of the Tsukasa but prior to the building of the city of Garkai, The elves and other races of the Nakibani have used a wide variety of herbs and creatures to soothe what ails them.\nMy great-grandmother would talk extensively over evening fires of the many remedies and tinctures of old Aruden, which I will now account for in this journal.\n\n- Ura Ekiro",
+            "Grey Fever\n\nFrom all accounts, Grey Fever is an ancient and foul illness. It seems to attack with a more intense fervor the younger and healthier the host. You will notice the skin of the Karu start to fade to a bleak yellow. The horns will become brittle and flakey. They are very fragile in this state, so it is important to stay away from anything rough or strenuous. This usually is not a problem because someone afflicted with grey fever usually spends most of their days on bed rest.\n\nGrey fever has a high mortality rate for an illness that affects the young, seeming to kill 1 in every 100 or so that get it. It seems incredibly potent to young females.\nThat is why if you know someone afflicted, it is important to make a salve from venuki, hollowhorn, and the marrow of a powerful creature. Grey Fever Salve Recipe\n\n3 Leaves of the Venuki\n\n3 Hollowhorn Fungus\n\nThe marrow of a Karuntak (Usually extracted from the teeth.)\n\nOnce you've gathered the ingredients, mash them with waters from the Karu's native land, and mix until you have a smooth, pink salve. You will rub this into the palm of the afflicted once a day until recovered."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

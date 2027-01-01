@@ -4,10 +4,10 @@
 //
 // Without names it draws all of them. The names stand at the end of this file.
 //
-// The captures are our own from the running Demo: `pictures` and `map` with their descriptions, which
+// The captures are our own from the Demo, whose first places are those of the full game: `pictures` and `map` with their descriptions, which
 // Git ignores. The studio's folder holds the unpacked archives of https://ardenfall.com/press-kit
 // (LogosAndBranding and Trailers). Stills from the trailer are cut out with ffmpeg, which has to be on the PATH.
-import { mkdir, mkdtemp } from "node:fs/promises";
+import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
@@ -223,138 +223,16 @@ async function writeScenes(scenes: readonly Scene[]) {
     await write(cut, name, widths, quality);
   }
 }
-/**
- * The pictures at the top of a quest and beside its steps, for `demo/photos/quests`. The build makes the smaller ones, and the
- * written text about the quest names each. `light` lifts a dark capture.
- */
-async function drawQuests() {
-  const crops: [name: string, from: string, part: Region, light: number][] = [
-    // At the top of the page.
-    ["scene", "creature-three-quarter", { left: 0, top: 120, width: 3840, height: 1920 }, 1.1],
-    ["scene-iago", "iago-house", { left: 0, top: 200, width: 3840, height: 1920 }, 1.1],
-    ["scene-yogek", "yogek-camp", { left: 0, top: 180, width: 3840, height: 1920 }, 1.1],
-    ["scene-pass", "creature-pass", { left: 0, top: 240, width: 3840, height: 1920 }, 1.1],
-    ["scene-island", "island-over-bisawa", { left: 0, top: 0, width: 3840, height: 1920 }, 1],
-    ["scene-flower", "flower", { left: 0, top: 120, width: 3840, height: 1920 }, 1.1],
-    ["scene-vine", "vine", { left: 0, top: 60, width: 3840, height: 1920 }, 1.1],
-    ["scene-store", "store-beam", { left: 0, top: 200, width: 3840, height: 1920 }, 1.1],
-    ["scene-creature", "creature-side", { left: 0, top: 0, width: 3840, height: 1920 }, 1.1],
-    ["stop-vent-blocked", "vent-blocked", { left: 500, top: 160, width: 2700, height: 1800 }, 1],
-    ["stop-way-2-bubble", "way-2-bubble", { left: 560, top: 300, width: 2700, height: 1800 }, 1],
-    [
-      "stop-way-5-island-edge",
-      "way-5-island-edge",
-      { left: 760, top: 40, width: 2900, height: 1933 },
-      1,
-    ],
-    ["stop-blossom", "blossom", { left: 1000, top: 0, width: 2300, height: 1533 }, 1],
-    ["stop-flower-pond", "flower-pond", { left: 300, top: 160, width: 3000, height: 2000 }, 1.1],
-    ["stop-flower-cave", "flower-cave", { left: 1100, top: 500, width: 2100, height: 1400 }, 1.2],
-    [
-      "stop-way-to-red-grass",
-      "way-to-red-grass",
-      { left: 0, top: 100, width: 2900, height: 1933 },
-      1.1,
-    ],
-    [
-      "stop-vine-and-kimashi",
-      "vine-and-kimashi",
-      { left: 300, top: 120, width: 2900, height: 1933 },
-      1.15,
-    ],
-    [
-      "stop-trapdoor-and-creature",
-      "trapdoor-and-creature",
-      { left: 600, top: 260, width: 2800, height: 1867 },
-      1.1,
-    ],
-    [
-      "stop-store-from-ladder",
-      "store-from-ladder",
-      { left: 700, top: 100, width: 2700, height: 1800 },
-      1.2,
-    ],
-    ["stop-key-in-stove", "key-in-stove", { left: 1000, top: 500, width: 2100, height: 1400 }, 1.2],
-    [
-      "outcome-serene",
-      "outcomes/serene-pass",
-      { left: 0, top: 100, width: 3840, height: 1920 },
-      1.1,
-    ],
-    [
-      "outcome-mysterious",
-      "outcomes/mysterious-small-creature",
-      { left: 0, top: 200, width: 3840, height: 1920 },
-      1.1,
-    ],
-    [
-      "outcome-chaotic",
-      "outcomes/chaotic-bones",
-      { left: 0, top: 240, width: 3840, height: 1920 },
-      1.1,
-    ],
-    [
-      "outcome-crushing",
-      "outcomes/crushed-store",
-      { left: 0, top: 240, width: 3840, height: 1920 },
-      1.15,
-    ],
-    [
-      "outcome-violent",
-      "outcomes/violent-deck",
-      { left: 0, top: 200, width: 3840, height: 1920 },
-      1.1,
-    ],
-  ];
-  const draw = async (address: string, [name, from, part, light]: (typeof crops)[number]) => {
-    const folder = join(site, "demo/photos/quests", address);
-    await mkdir(folder, { recursive: true });
-    await sharp(capture(from))
-      .flatten()
-      .extract(part)
-      .linear(light, 0)
-      // The one at the top of the page is as wide as the page.
-      .resize(name === "scene" ? 1920 : 1280)
-      .webp({ quality: 85 })
-      .toFile(join(folder, `${name}.webp`));
-  };
-  for (const crop of crops) await draw("between-a-rock-and-a-hard-place", crop);
-  const sea = { left: 0, top: 500, width: 2900, height: 1450 };
-  await draw("a-lantern-for-the-sea", ["scene", "jellyfish", sea, 1.1]);
-  const arms = { left: 2500, top: 1000, width: 1200, height: 800 };
-  await draw("a-lantern-for-the-sea", ["stop-jellyfish", "jellyfish-floating", arms, 1.1]);
-}
-/** The Demo guide and Game Mechanics. Their captures are smaller than the others. */
-const drawDemoGuide = () =>
+/** About and Game Mechanics. Their captures are smaller than the others. */
+const drawViews = () =>
   writeScenes([
     {
-      name: "demo-beach",
-      from: capture("start-beach"),
-      part: { left: 0, top: 0, width: 3840, height: 1920 },
-      widths: [640, 1280],
-    },
-    {
-      name: "demo-campfire",
+      name: "campfire",
       from: capture("campfire-dusk"),
       part: { left: 0, top: 160, width: 3840, height: 1920 },
       widths: [640, 1280, 1920],
       light: 1.1,
     },
-    {
-      name: "demo-gekki",
-      from: capture("gekki"),
-      part: { left: 240, top: 400, width: 1680, height: 2100 },
-      widths: [240, 480],
-      light: 1.1,
-    },
-    {
-      name: "demo-stave",
-      from: capture("torches-and-stave"),
-      part: { left: 0, top: 120, width: 2560, height: 1280 },
-      widths: [640, 1280],
-      light: 1.15,
-    },
-    // The first stave, for the page about the rules.
     {
       name: "rules",
       from: capture("torches-and-stave"),
@@ -363,85 +241,12 @@ const drawDemoGuide = () =>
       light: 1.15,
     },
     {
-      name: "demo-frost-vines",
+      name: "frost-vines",
       from: capture("frost-vines"),
       part: { left: 0, top: 80, width: 2560, height: 1280 },
       widths: [640, 1280],
       light: 1.15,
     },
-    {
-      name: "red-sparks",
-      from: capture("red-sparks"),
-      // Round in the list of what heals, so it holds only the brightest of them.
-      part: { left: 1290, top: 510, width: 360, height: 360 },
-      widths: [160],
-      light: 2,
-      dark: -20,
-    },
-    {
-      name: "demo-red-sparks",
-      from: capture("red-sparks"),
-      part: { left: 640, top: 360, width: 1600, height: 800 },
-      widths: [640, 1280],
-      light: 1.3,
-    },
-    {
-      name: "demo-treasured-ogobi",
-      from: capture("treasured-ogobi"),
-      part: { left: 700, top: 60, width: 2800, height: 1400 },
-      widths: [640, 1280],
-      light: 1.4,
-    },
-    {
-      name: "effects-play",
-      from: capture("effects-play"),
-      part: { left: 2880, top: 1620, width: 960, height: 480 },
-      widths: [720],
-    },
-    {
-      name: "effects-inventory",
-      from: capture("effects-inventory"),
-      part: { left: 2560, top: 1215, width: 1010, height: 505 },
-      widths: [720, 1010],
-    },
-    {
-      name: "effects-enemy",
-      from: capture("effects-enemy"),
-      part: { left: 1440, top: 20, width: 960, height: 480 },
-      widths: [720],
-    },
-    {
-      name: "crime-pickpocket",
-      from: capture("crime-pickpocket"),
-      part: { left: 1420, top: 980, width: 1000, height: 800 },
-      widths: [768],
-    },
-    {
-      name: "crime-steal",
-      from: capture("crime-steal"),
-      part: { left: 1420, top: 840, width: 1000, height: 800 },
-      widths: [768],
-    },
-    {
-      name: "moon-chest-night",
-      from: capture("moon-chest-night"),
-      part: { left: 1000, top: 80, width: 1800, height: 1350 },
-      widths: [480],
-      light: 1.2,
-    },
-    {
-      name: "moon-chest-noon",
-      from: capture("moon-chest-noon"),
-      part: { left: 1000, top: 80, width: 1800, height: 1350 },
-      widths: [480],
-    },
-    // Untouched, because they show how dark it is.
-    ...["night-nothing", "night-torch"].map((name) => ({
-      name,
-      from: capture(name),
-      part: { left: 0, top: 0, width: 2560, height: 1440 },
-      widths: [640, 1280],
-    })),
   ]);
 
 /** The marks that the other compendiums use for themselves, as compendiums.org shows them. */
@@ -546,8 +351,7 @@ const drawings = {
   map: drawMap,
   harbor: drawHarbor,
   scenes: drawScenes,
-  quests: drawQuests,
-  demo: drawDemoGuide,
+  views: drawViews,
   compendiums: drawCompendiums,
   mark: drawMark,
 };

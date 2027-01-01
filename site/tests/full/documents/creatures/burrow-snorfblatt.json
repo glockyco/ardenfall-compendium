@@ -43,7 +43,6 @@
         {
           "kind": "Ranged",
           "damage": 120,
-          "headDamage": 180,
           "damageType": null,
           "isMagic": true,
           "hits": {
@@ -81,7 +80,6 @@
         {
           "kind": "Melee",
           "damage": 90,
-          "headDamage": null,
           "damageType": null,
           "isMagic": false,
           "hits": {

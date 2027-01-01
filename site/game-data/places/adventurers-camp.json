@@ -1,0 +1,902 @@
+{
+  "kind": "place",
+  "address": "adventurers-camp",
+  "name": "Adventurer's Camp",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "Adventurer's Camp is southwest of Ishgana in the Wahasi Forest.",
+  "whereabouts": "Southwest of Ishgana, in the Wahasi Forest",
+  "about": [
+    {
+      "mark": null,
+      "text": "Marihisha and his two friends have only just become adventurers.",
+      "links": [
+        {
+          "text": "Marihisha",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Marihisha",
+            "address": "marihisha"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "They want to learn how to pick locks, so they are keeping an agent of the Black Moth in a cage beside their fire until he teaches them.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "In \"An Unlikely Unlocking\", you can talk to him on their behalf or take his side.",
+      "links": [
+        {
+          "text": "An Unlikely Unlocking",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "An Unlikely Unlocking",
+            "address": "an-unlikely-unlocking"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Wahasi Forest",
+    "address": "wahasi-forest"
+  },
+  "centre": {
+    "map": "world",
+    "x": -545.5,
+    "y": 64.1,
+    "z": -723.6
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Cell Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -553.1,
+          "y": 63.2,
+          "z": -721.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard).",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "name": "Bahkini",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -545.1,
+          "y": 64.5,
+          "z": -727.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bahkini",
+        "address": "bahkini"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Cowled Elf",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -554.4,
+          "y": 63.9,
+          "z": -721.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard).",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 11,
+        "to": 11
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Cowled Elf",
+        "address": "cowled-elf"
+      },
+      "forms": [
+        "Level 11"
+      ]
+    },
+    {
+      "name": "Marihisha",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -543.2,
+          "y": 63.3,
+          "z": -728.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Marihisha",
+        "address": "marihisha"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Utashgu",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -545.5,
+          "y": 64.7,
+          "z": -729.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Utashgu",
+        "address": "utashgu"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Bone Charmer",
+      "where": "Northeast of Adventurer's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -504.1,
+          "y": 46.3,
+          "z": -704.5
+        },
+        {
+          "map": "world",
+          "x": -510.3,
+          "y": 46.3,
+          "z": -698.7
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer",
+        "address": "bone-charmer"
+      },
+      "forms": [
+        "Level 1, 109 health",
+        "Level 6, up to 10 damage"
+      ]
+    },
+    {
+      "name": "Bone Charmer",
+      "where": "East of Adventurer's Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -505.1,
+          "y": 46.3,
+          "z": -717.8
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer",
+        "address": "bone-charmer"
+      },
+      "forms": [
+        "Level 6, up to 8 damage"
+      ]
+    }
+  ],
+  "creatures": [],
+  "quests": [
+    {
+      "quest": "An Unlikely Unlocking",
+      "from": "Marihisha",
+      "page": {
+        "kind": "person",
+        "name": "Marihisha",
+        "address": "marihisha"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -543.2,
+          "y": 63.3,
+          "z": -728.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Cuirass",
+        "address": "cuirass"
+      },
+      "version": "No skill",
+      "type": "Light Armor",
+      "value": 70,
+      "kind": "person",
+      "from": "Cowled Elf",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -554.4,
+          "y": 63.9,
+          "z": -721.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard).",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Cowled Elf",
+          "kind": "kill",
+          "text": "The Cowled Elf wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "No skill",
+      "type": "Light Armor",
+      "value": 80,
+      "kind": "person",
+      "from": "Cowled Elf",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -554.4,
+          "y": 63.9,
+          "z": -721.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard).",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Cowled Elf",
+          "kind": "kill",
+          "text": "The Cowled Elf wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "No skill",
+      "type": "Light Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Cowled Elf",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -554.4,
+          "y": 63.9,
+          "z": -721.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard).",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Cowled Elf",
+          "kind": "kill",
+          "text": "The Cowled Elf wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pants",
+        "address": "pants-light-armor"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 40,
+      "kind": "person",
+      "from": "Cowled Elf",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -554.4,
+          "y": 63.9,
+          "z": -721.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard).",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Cowled Elf",
+          "kind": "kill",
+          "text": "The Cowled Elf wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of Adventurer's Camp",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -519.2,
+          "y": 46.5,
+          "z": -666.6
+        },
+        {
+          "map": "world",
+          "x": -514.6,
+          "y": 45.8,
+          "z": -665.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of Adventurer's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -505.2,
+          "y": 45.9,
+          "z": -763.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of Adventurer's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -504,
+          "y": 45.9,
+          "z": -746.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "East of Adventurer's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -498.9,
+          "y": 46.2,
+          "z": -728.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -544.9,
+          "y": 63.3,
+          "z": -710.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -548.3,
+          "y": 63.3,
+          "z": -711.6
+        },
+        {
+          "map": "world",
+          "x": -547.1,
+          "y": 63.3,
+          "z": -721.8
+        },
+        {
+          "map": "world",
+          "x": -548,
+          "y": 63.3,
+          "z": -721.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "East of Adventurer's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -503.3,
+          "y": 46.3,
+          "z": -723.3
+        },
+        {
+          "map": "world",
+          "x": -504.3,
+          "y": 46.3,
+          "z": -721.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Northeast of Adventurer's Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -516.5,
+          "y": 45.9,
+          "z": -666.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "East of Adventurer's Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -503.2,
+          "y": 46.3,
+          "z": -722.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

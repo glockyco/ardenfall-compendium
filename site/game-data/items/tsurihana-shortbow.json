@@ -1,0 +1,109 @@
+{
+  "kind": "item",
+  "address": "tsurihana-shortbow",
+  "name": "Tsurihana Shortbow",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Shortbow",
+  "icon": {
+    "sha256": "5f3f00d47b20f5d1731b4fd26ee8de2e09c44be7fdaa521e30aa648ff430af16",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Tsurihana Shortbow",
+      "label": null,
+      "icon": {
+        "sha256": "5f3f00d47b20f5d1731b4fd26ee8de2e09c44be7fdaa521e30aa648ff430af16",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 160,
+        "weight": 7,
+        "damage": 15,
+        "shot": {
+          "arrow": {
+            "name": "Shell Arrow",
+            "address": "shell-arrow"
+          },
+          "damage": 23
+        },
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "bow",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "50%",
+            "note": "1.5x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "30%",
+            "note": "2 damage over 1 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "2x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Range",
+            "value": "30.5 m",
+            "note": "full damage up to 30 m",
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "700 shots",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

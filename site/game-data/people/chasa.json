@@ -1,0 +1,890 @@
+{
+  "kind": "person",
+  "address": "chasa",
+  "name": "Chasa",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -170.3,
+          "y": 31.9,
+          "z": -1104.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Chasa",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "quests": [
+      "A Lantern for the Sea"
+    ],
+    "tells": [],
+    "first": "Chasa starts the quest \"A Lantern for the Sea\" in Bisawa and rents you a bed if your reputation with Bisawa is Accepted or better",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [
+    "Bisawa"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [
+    {
+      "item": {
+        "name": "Glowing Cave Jellyfish",
+        "address": "glowing-cave-jellyfish"
+      },
+      "count": 1,
+      "quest": "A Lantern for the Sea"
+    }
+  ],
+  "teaches": [],
+  "services": [
+    {
+      "kind": "bed",
+      "price": 10,
+      "free": {
+        "quests": [
+          {
+            "name": "A Lantern for the Sea",
+            "isAnyEnd": true
+          },
+          {
+            "name": "Between a rock and a hard place",
+            "isAnyEnd": false
+          }
+        ]
+      },
+      "from": "Accepted",
+      "upTo": null
+    }
+  ],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "A Lantern for the Sea",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Chasa",
+          "kind": "kill",
+          "text": "Chasa wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Shirt",
+        "address": "suromi-shirt"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Chasa",
+          "kind": "kill",
+          "text": "Chasa wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Chasa",
+          "kind": "kill",
+          "text": "Chasa wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Chasa",
+          "kind": "kill",
+          "text": "Chasa wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "A Lantern for the Sea",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": "He went out to fish. I remember how still the sea was that day. Every boat came home save his.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Welcome back, traveler. Have you come to pay respects to the sea-spirits?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Bisawa is Hated or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "You again, outsider?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What happened to your husband?",
+              "needs": []
+            }
+          ],
+          "after": "You mentioned spirits of the sea. What are they?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He went out to fish. I remember how still the sea was that day. Every boat came home save his.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He must have lost his way in the mist. These days, I ask the spirits only to return his boat to me. Or... what remains of him.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "She lowers her eyes.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "And yet, whenever a boat comes in, I still look to see who's at the oars.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You've carried that sorrow a long while. Whom do you mourn?",
+              "needs": [
+                "Needs the Mystic trait."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Her eyes widen, then she smiles wearily.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "I thought I bore it better than that.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "My husband, dear stranger.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He went out to fish. I remember how still the sea was that day. Every boat came home save his.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He must have lost his way in the mist. These days, I ask the spirits only to return his boat to me. Or... what remains of him.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "She lowers her eyes.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "And yet, whenever a boat comes in, I still look to see who's at the oars.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You mentioned spirits of the sea. What are they?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You're not from Aruden, are you? All Karu give offerings to the spirits, to ask their help and calm their wrath. We live with the sea, so we give to the sea-spirits.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Karu Elf",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You are Karu - you know this as well as I do. We give offerings to the spirits, to ask their help and calm their wrath. We live with the sea, so we give to the sea-spirits.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You sand-skinned foreigners know nothing about our lands, do you? Nor about the sea that you came in from.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "All Karu give offerings to the spirits to ask their help and calm their wrath. We live with the sea, so we give to the sea-spirits.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Their blessings ensure a good catch, and sometimes treasures come in with the tide. Wood from shipwrecks we can use... or maybe...",
+                      "isAct": false
+                    },
+                    {
+                      "text": "She lets out a wistful sigh.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Maybe one day they'll return my husband from the depths they pulled him into.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Do you have a place for a wayward traveler to rest?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I don't want strangers in my home. Find another place to sleep.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Bisawa is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "After all you've done, you dare ask? I won't honor your insolence with an answer.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Bisawa is Accepted or better",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I suppose you may rest in my home for the night. I don't have much, but if you don't mind sleeping in a chair, you're welcome to it.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "However, I must ask for a mere 10 gold.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "[Pay 10 Diyuul]",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Rest easy.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "I have changed my mind.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Please return if you need a place to rest.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Between a rock and a hard place",
+          "answers": [
+            {
+              "ask": "You mentioned spirits of the sea. What are they?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "She turns away from you.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "I have nothing to say to you.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quest": "A Lantern for the Sea",
+          "answers": [
+            {
+              "ask": "Do you have a place for a wayward traveler to rest?",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "She smiles wearily.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Of course, outsider. Please, take a rest.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -146.6,
+          "y": 39.2,
+          "z": -1060.3
+        },
+        "ground": {
+          "x": -146.6,
+          "z": -1060.3,
+          "radius": null,
+          "corners": [
+            {
+              "x": -143,
+              "z": -1066
+            },
+            {
+              "x": -140,
+              "z": -1059
+            },
+            {
+              "x": -150.2,
+              "z": -1054.6
+            },
+            {
+              "x": -153.2,
+              "z": -1061.5
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "act": "rest",
+        "doing": "Sits on the ground",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -170.2,
+          "y": 30.2,
+          "z": -1104.9
+        },
+        "ground": null,
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "music",
+        "doing": "Plays the erhu",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -152.2,
+          "y": 30.8,
+          "z": -1103.7
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -146.6,
+      "z": -1060.3,
+      "radius": null,
+      "corners": [
+        {
+          "x": -143,
+          "z": -1066
+        },
+        {
+          "x": -140,
+          "z": -1059
+        },
+        {
+          "x": -150.2,
+          "z": -1054.6
+        },
+        {
+          "x": -153.2,
+          "z": -1061.5
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

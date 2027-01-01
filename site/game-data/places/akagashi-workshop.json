@@ -1,0 +1,141 @@
+{
+  "kind": "place",
+  "address": "akagashi-workshop",
+  "name": "Akagashi Workshop",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Akagashi Workshop is in the southwest of Akaga.",
+  "whereabouts": "In the southwest of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "Metalsmith Sagyo makes weapons from metal and shells at this forge.",
+      "links": [
+        {
+          "text": "Metalsmith Sagyo",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "His fire holds the power of Gunozabyu, the Great Ogobi, he says, but the light of the Beacon drives that power out.",
+      "links": [
+        {
+          "text": "Ogobi",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Ogobi",
+            "address": "ogobi"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "In \"Dying Light\", he asks you to help him against the Beacon.",
+      "links": [
+        {
+          "text": "Dying Light",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Dying Light",
+            "address": "dying-light"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": {
+    "map": "world",
+    "x": 10.3,
+    "y": 34.1,
+    "z": -1054.3
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": 7.7,
+          "y": 33.2,
+          "z": -1056.2
+        },
+        {
+          "map": "world",
+          "x": 7.2,
+          "y": 33.7,
+          "z": -1056.2
+        },
+        {
+          "map": "world",
+          "x": 6.9,
+          "y": 33.2,
+          "z": -1056.3
+        },
+        {
+          "map": "world",
+          "x": 7.1,
+          "y": 33.2,
+          "z": -1053
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

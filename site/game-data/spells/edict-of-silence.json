@@ -1,0 +1,139 @@
+{
+  "kind": "spell",
+  "address": "edict-of-silence",
+  "name": "Edict of Silence",
+  "addition": null,
+  "icon": {
+    "sha256": "63b47f9aeac2036b1963d2ad7e9aaa7da7cbb300d82f701b9cb63e8a03fee0d3",
+    "tint": "#99b2ffff"
+  },
+  "skill": "Psychic Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Edict of Silence",
+        "address": "slate-of-edict-of-silence"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Witnesses cannot spread crimes committed by you to others for 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Edict of Silence",
+        "address": "slate-of-edict-of-silence"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Witnesses cannot spread crimes committed by you to others for 91 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Supreme Edict of Silence",
+        "address": "slate-of-edict-of-silence"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Witnesses cannot spread crimes committed by you to others for 155 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 40
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  90
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 4,
+      "minimumSkill": 40,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

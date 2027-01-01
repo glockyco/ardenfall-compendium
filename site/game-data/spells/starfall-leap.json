@@ -1,0 +1,116 @@
+{
+  "kind": "spell",
+  "address": "starfall-leap",
+  "name": "Starfall Leap",
+  "addition": null,
+  "icon": {
+    "sha256": "9a150dece90cb5ebcb148711b9cb12ff93762c33f1f6494291a3d17fc4452c32",
+    "tint": null
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Fallen Star",
+        "address": "fallen-star"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Leap into the sky and crash down like a falling star.",
+          "grows": null
+        },
+        {
+          "text": "Deals 15 damage on landing.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 15,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Waterlogged Cavern",
+          "address": "waterlogged-cavern",
+          "region": null,
+          "entrances": [
+            {
+              "place": "Lucentmere",
+              "address": "lucentmere",
+              "spot": {
+                "map": "world",
+                "x": -357.7,
+                "y": 24,
+                "z": -836.7
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2461.8,
+            "y": 13.1,
+            "z": 24.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it in the Waterlogged Cavern.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Waterlogged Cavern",
+          "address": "waterlogged-cavern"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

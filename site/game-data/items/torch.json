@@ -1,0 +1,342 @@
+{
+  "kind": "item",
+  "address": "torch",
+  "name": "Torch",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Miscellaneous",
+  "icon": {
+    "sha256": "0ada93c86027031adc8a77137d7af22e9b61a16055f9d007a2c7ce3fa8505904",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": {
+    "text": "You can find it in 4 places in the Katsowa Coastal Cavern.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Torch",
+      "label": null,
+      "icon": {
+        "sha256": "0ada93c86027031adc8a77137d7af22e9b61a16055f9d007a2c7ce3fa8505904",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A simple torch fueled by Yanaki fat.",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 15,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Near the start of the game",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2611.2,
+              "y": 34.2,
+              "z": -730.6
+            },
+            {
+              "map": "interior",
+              "x": 2618.6,
+              "y": 34.1,
+              "z": -730.1
+            },
+            {
+              "map": "interior",
+              "x": 2611.5,
+              "y": 34.2,
+              "z": -727.8
+            },
+            {
+              "map": "interior",
+              "x": 2618.6,
+              "y": 34.1,
+              "z": -727.3
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -8.2,
+              "y": 73.9,
+              "z": -577.4
+            },
+            {
+              "map": "world",
+              "x": 30,
+              "y": 64.5,
+              "z": -533.9
+            },
+            {
+              "map": "world",
+              "x": 33.4,
+              "y": 64.5,
+              "z": -531.9
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -20.4,
+              "y": 93.2,
+              "z": -583.2
+            },
+            {
+              "map": "world",
+              "x": -11.5,
+              "y": 86.5,
+              "z": -583.3
+            },
+            {
+              "map": "world",
+              "x": -22.7,
+              "y": 78.1,
+              "z": -572.2
+            },
+            {
+              "map": "world",
+              "x": -13.9,
+              "y": 78.1,
+              "z": -584.6
+            },
+            {
+              "map": "world",
+              "x": -12.8,
+              "y": 93.2,
+              "z": -570
+            },
+            {
+              "map": "world",
+              "x": -15.9,
+              "y": 85.5,
+              "z": -568.9
+            }
+          ],
+          "count": 6,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [
+                {
+                  "name": "Sanai Arohari Tower Key",
+                  "address": "sanai-arohari-tower-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You need the Sanai Arohari Tower Key.",
+              "short": "Behind a locked door",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You need the Sanai Arohari Tower Key.",
+              "level": null,
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

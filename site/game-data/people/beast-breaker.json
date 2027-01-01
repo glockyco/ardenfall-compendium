@@ -1,0 +1,657 @@
+{
+  "kind": "person",
+  "address": "beast-breaker",
+  "name": "Beast Breaker",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Beast Breaker Camp",
+        "address": "beast-breaker-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 72.3,
+          "y": 41,
+          "z": -649
+        },
+        {
+          "map": "world",
+          "x": 37,
+          "y": 41,
+          "z": -660.3
+        },
+        {
+          "map": "world",
+          "x": 69.3,
+          "y": 41,
+          "z": -650.2
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -243.2,
+          "y": 35,
+          "z": -728.7
+        },
+        {
+          "map": "world",
+          "x": -249.2,
+          "y": 34.9,
+          "z": -732
+        },
+        {
+          "map": "world",
+          "x": -251.2,
+          "y": 34.8,
+          "z": -736.8
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Beast Breaker",
+      "level": 1,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5",
+      "name": "Beast Breaker",
+      "level": 5,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Beast Breaker Camp",
+      "address": "beast-breaker-camp"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 6 Beast Breakers",
+    "others": [
+      "You meet them in the Beast Breaker Camp and west of the Tsubaki Hold of Administrative Enforcement."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": {
+    "level": {
+      "from": 1,
+      "to": 5
+    },
+    "health": {
+      "from": 140,
+      "to": 140
+    },
+    "hit": 7
+  },
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Quickdraw Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "A Beast Breaker carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stalker's Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cuirass",
+        "address": "cuirass"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Boots",
+        "address": "boots-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 3,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Beast Breaker",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": null,
+  "home": null,
+  "closed": []
+}

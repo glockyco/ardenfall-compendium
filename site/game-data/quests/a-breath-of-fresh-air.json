@@ -1,0 +1,1393 @@
+{
+  "kind": "quest",
+  "address": "a-breath-of-fresh-air",
+  "name": "A Breath of Fresh Air",
+  "opening": "Chief Renhai starts this quest in Ishgana.",
+  "about": "Renhai has asked for my help preparing the Festival of the Wandering Wind. Holy water is needed for the ceremony, fireworks for the sky, and food for all who attend. Shrinemaiden Tama, Flamemaker Hidari and Hunter Ninsei can each see to one of these. Renhai also mentioned that flutes and woven decorations would be welcome, though they are not required.",
+  "starts": [
+    {
+      "name": "Chief Renhai",
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Complete the quest \"Where the Wind Blows\" first.",
+      "quest": {
+        "name": "Where the Wind Blows",
+        "address": "where-the-wind-blows"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "complete",
+        "isForSome": false
+      }
+    }
+  ],
+  "closes": [
+    {
+      "text": "If Treefeller Narihari, Weaver Ume or Mechanist Shunisa dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Treefeller Narihari",
+          "address": "treefeller-narihari"
+        },
+        {
+          "kind": "person",
+          "name": "Weaver Ume",
+          "address": "weaver-ume"
+        },
+        {
+          "kind": "person",
+          "name": "Mechanist Shunisa",
+          "address": "mechanist-shunisa"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "The quest fails if Chief Renhai, Shrinemaiden Tama, Flamemaker Hidari or Hunter Ninsei dies while you are on it.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Chief Renhai",
+          "address": "chief-renhai"
+        },
+        {
+          "kind": "person",
+          "name": "Shrinemaiden Tama",
+          "address": "shrinemaiden-tama"
+        },
+        {
+          "kind": "person",
+          "name": "Flamemaker Hidari",
+          "address": "flamemaker-hidari"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [
+    {
+      "quest": {
+        "name": "Festival of the Wandering Wind",
+        "address": "festival-of-the-wandering-wind"
+      },
+      "when": "Once you get to \"When you are ready, return to Renhai to begin the events\""
+    }
+  ],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Talk to Shrinemaiden Tama",
+      "optional": false,
+      "journal": [
+        "We are in need of holy water for the festival's ceremony. I am to go to Shrinemaiden Tama to achieve this goal."
+      ],
+      "people": [
+        {
+          "name": "Shrinemaiden Tama",
+          "page": {
+            "kind": "person",
+            "name": "Shrinemaiden Tama",
+            "address": "shrinemaiden-tama"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Ask Flamemaker Hidari to set up fireworks",
+      "optional": false,
+      "journal": [
+        "Fireworks are necessary for the festival. I am to speak to Flamemaker Hidari about this matter."
+      ],
+      "people": [
+        {
+          "name": "Flamemaker Hidari",
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Repair the fireworks launcher",
+      "optional": true,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -272.8,
+          "y": 45.2,
+          "z": -450.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs Intellect 9.",
+          "short": "Intellect 9",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "Intellect 9",
+            "isEither": false
+          },
+          "until": null
+        }
+      ],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": "You don't need step 7 after this.",
+      "hints": []
+    },
+    {
+      "title": "Ask Hunter Ninsei to bring food",
+      "optional": false,
+      "journal": [
+        "Every festival needs food! I am to ask Hunter Ninsei to go out and hunt for the settlement."
+      ],
+      "people": [
+        {
+          "name": "Hunter Ninsei",
+          "page": {
+            "kind": "person",
+            "name": "Hunter Ninsei",
+            "address": "hunter-ninsei"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -220.9,
+          "y": 43.6,
+          "z": -404.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Collect water from the Silver Stream",
+      "optional": false,
+      "journal": [
+        "I have been told to collect water from the Silver Stream, northwest of Ishgana."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Silver Stream",
+        "address": "silver-stream"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -315.8,
+          "y": 50.9,
+          "z": -377.1
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to Shrinemaiden Tama",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Shrinemaiden Tama",
+          "page": {
+            "kind": "person",
+            "name": "Shrinemaiden Tama",
+            "address": "shrinemaiden-tama"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find someone who can repair the launcher",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Mechanist Shunisa",
+          "page": {
+            "kind": "person",
+            "name": "Mechanist Shunisa",
+            "address": "mechanist-shunisa"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -301.8,
+          "y": 52.2,
+          "z": -494.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to Flamemaker Hidari",
+      "optional": false,
+      "journal": [
+        "With the fireworks launcher repaired, I should return to Flamemaker Hidari and tell him the good news."
+      ],
+      "people": [
+        {
+          "name": "Flamemaker Hidari",
+          "page": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Acquire flutes from Narihari",
+      "optional": true,
+      "journal": [],
+      "people": [
+        {
+          "name": "Treefeller Narihari",
+          "page": {
+            "kind": "person",
+            "name": "Treefeller Narihari",
+            "address": "treefeller-narihari"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -240.5,
+          "y": 45.2,
+          "z": -394.4
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Enlist the help of Ume to weave some banners",
+      "optional": true,
+      "journal": [],
+      "people": [
+        {
+          "name": "Weaver Ume",
+          "page": {
+            "kind": "person",
+            "name": "Weaver Ume",
+            "address": "weaver-ume"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.7,
+          "y": 48.6,
+          "z": -390.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "Weaver Ume gives you Wish Charm for this during the quest \"Festival of the Wandering Wind\".",
+          "quest": null,
+          "pages": [],
+          "about": null
+        }
+      ]
+    },
+    {
+      "title": "Get fresh meat for Hunter Ninsei",
+      "optional": false,
+      "journal": [
+        "Hunter Ninsei is still weak from his capture, and is unable to hunt. He told me I should hunt for some Itsaru and bring 5 Itsaru Meat to him."
+      ],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "count": 5,
+          "way": "Itsaru Scout, Arohari, Windswept Ogobi and other creatures drop it when you kill them.",
+          "from": [
+            {
+              "kind": "creature",
+              "name": "Itsaru Scout",
+              "address": "itsaru-scout"
+            },
+            {
+              "kind": "creature",
+              "name": "Arohari",
+              "address": "arohari"
+            },
+            {
+              "kind": "creature",
+              "name": "Windswept Ogobi",
+              "address": "windswept-ogobi"
+            }
+          ]
+        }
+      ],
+      "place": null,
+      "spots": [],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return meat to Hunter Ninsei",
+      "optional": false,
+      "journal": [
+        "I have collected enough fresh meat for the festival. I must bring it to Hunter Ninsei to allow him to prepare the meals."
+      ],
+      "people": [
+        {
+          "name": "Hunter Ninsei",
+          "page": {
+            "kind": "person",
+            "name": "Hunter Ninsei",
+            "address": "hunter-ninsei"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -220.9,
+          "y": 43.6,
+          "z": -404.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "When you are ready, return to Renhai to begin the events",
+      "optional": false,
+      "journal": [
+        "All of the required preparations for the festival are complete. I can return to Renhai whenever I am ready to begin."
+      ],
+      "people": [
+        {
+          "name": "Chief Renhai",
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "250 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Chief Renhai is preparing a festival in Ishgana and needs you to get holy water, fireworks and food for it.",
+        "links": [
+          {
+            "text": "Chief Renhai",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Chief Renhai",
+              "address": "chief-renhai"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Ishgana",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Chief Renhai in Ishgana, 12:00 to midnight",
+          "links": [
+            {
+              "text": "Chief Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Unlocked by",
+        "value": {
+          "mark": null,
+          "text": "\"Where the Wind Blows\"",
+          "links": [
+            {
+              "text": "Where the Wind Blows",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Where the Wind Blows",
+                "address": "where-the-wind-blows"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 250 XP.",
+        "links": []
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Accept Renhai's invitation to the festival",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She only invites you after you have completed \"Where the Wind Blows\".",
+            "links": [
+              {
+                "text": "Where the Wind Blows",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Where the Wind Blows",
+                  "address": "where-the-wind-blows"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Do the three errands in any order",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "ways",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Water",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [
+              "silver-spring-water"
+            ],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Ask Shrinemaiden Tama about the holy water, then draw water from the Silver Stream northwest of Ishgana and bring it to her.",
+                "links": [
+                  {
+                    "text": "Shrinemaiden Tama",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Shrinemaiden Tama",
+                      "address": "shrinemaiden-tama"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Silver Stream",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Silver Stream",
+                      "address": "silver-stream"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Ishgana",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Ishgana",
+                      "address": "ishgana"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -315.8,
+                "y": 50.9,
+                "z": -377.1
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Fireworks",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Ask Flamemaker Hidari to set up the fireworks. His launcher is broken and has to be repaired first.",
+                "links": [
+                  {
+                    "text": "Flamemaker Hidari",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Flamemaker Hidari",
+                      "address": "flamemaker-hidari"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "You can do that yourself with Intellect 9, or ask Mechanist Shunisa to do it.",
+                "links": [
+                  {
+                    "text": "Mechanist Shunisa",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Mechanist Shunisa",
+                      "address": "mechanist-shunisa"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Then tell Hidari that the launcher works again.",
+                "links": []
+              }
+            ],
+            "picture": "people/flamemaker-hidari",
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Food",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Ask Hunter Ninsei to bring food, and get him the Common Raw Meat (5) that he needs for it.",
+                "links": [
+                  {
+                    "text": "Hunter Ninsei",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Hunter Ninsei",
+                      "address": "hunter-ninsei"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Common Raw Meat",
+                    "item": {
+                      "name": "Raw Meat",
+                      "address": "raw-meat"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": "Common"
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Ninsei sends you to the forest in the east, but Common Raw Meat from any other place works too.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask for music and banners, if you like",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "wish-charm"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Treefeller Narihari can make flutes for the festival, and Weaver Ume can weave banners.",
+            "links": [
+              {
+                "text": "Treefeller Narihari",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Treefeller Narihari",
+                  "address": "treefeller-narihari"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Weaver Ume",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Weaver Ume",
+                  "address": "weaver-ume"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "If you ask Ume for banners, she gives you a Wish Charm at the festival.",
+            "links": [
+              {
+                "text": "Wish Charm",
+                "item": {
+                  "name": "Wish Charm",
+                  "address": "wish-charm"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "people/weaver-ume",
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tell Renhai that you are ready",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The festival starts right away.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Narihari won't make the flutes",
+          "links": [
+            {
+              "text": "Narihari",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Treefeller Narihari",
+                "address": "treefeller-narihari"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "This happens if you blackmailed the man in the tent in \"Snooping Around\" or were cruel when you told Narihari about him.",
+            "links": [
+              {
+                "text": "Snooping Around",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Snooping Around",
+                  "address": "snooping-around"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The flutes are optional, so you can still complete the quest.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Narihari, Ume or Shunisa is dead",
+          "links": [
+            {
+              "text": "Narihari",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Treefeller Narihari",
+                "address": "treefeller-narihari"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ume",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Weaver Ume",
+                "address": "weaver-ume"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Shunisa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Mechanist Shunisa",
+                "address": "mechanist-shunisa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Renhai, Tama, Hidari or Ninsei is dead",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Tama",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Tama",
+                "address": "shrinemaiden-tama"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Hidari",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Flamemaker Hidari",
+                "address": "flamemaker-hidari"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ninsei",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hunter Ninsei",
+                "address": "hunter-ninsei"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

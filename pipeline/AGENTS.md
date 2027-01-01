@@ -18,7 +18,7 @@ Read the skill for your task first:
 
 ## Publish the pages
 
-`bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. `public` takes only a released build, and `protected` takes any accepted one. Both write the same pages. The output goes to `snapshots/`. The command also prints how many things in the world a player can take, open, use or walk into, and how many of them are `open`, which means that no document tells of them (`publish/things.ts`).
+`bun run pipeline/src/publish.ts <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. The output goes to `snapshots/`. The command also prints how many things in the world a player can take, open, use or walk into, and how many of them are `open`, which means that no document tells of them (`publish/things.ts`).
 
 When the search through a quest stops at one of its `LIMITS`, find out why the quest has so many states before you raise the limit.
 

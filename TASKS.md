@@ -18,11 +18,11 @@ When the studio publishes its next large update, section 10 comes first.
 
 At the moment, `main` can publish the preview but not the real site.
 
-- [ ] Let `deploy` build and publish the full game. It refuses today, and its commands only know the Demo.
-- [ ] Store the published documents and pictures where GitHub and a second computer can get them, once the place is decided.
+- [x] Let `deploy` build and publish the full game. It refuses today, and its commands only know the Demo.
+- [x] Store the published documents and pictures where GitHub and a second computer can get them, once the place is decided.
 - [ ] Prepare the release day: the site goes online with the last version that we have checked, and each page names it. The new version follows as soon as it is exported and compared.
-- [ ] Accept a new name of the game. Our tools only accept "Ardenfall Alpha".
-- [ ] Lead the 35 addresses that only the Demo has to the closest page. Our Steam guide links to one of them, `/demo-guide`.
+- [x] Accept a new name of the game. Our tools only accept "Ardenfall Alpha".
+- [x] Lead the 35 addresses that only the Demo has to the closest page. Our Steam guide links to one of them, `/demo-guide`.
 - [ ] Compare each page of the live Demo with the full game, so that nothing else gets lost in the switch.
 - [ ] Practice the release and the way back to the old site, after permission.
 
@@ -30,7 +30,7 @@ At the moment, `main` can publish the preview but not the real site.
 
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Tell nobody to open a lock for a quest when the quest can't notice it. The cage in "An Unlikely Unlocking" stays without effect, because the quest's link to its door is deleted in the game. The export has such links without an object and a position.
-- [ ] Name the game's version on every page.
+- [x] Name the game's version on every page.
 
 ## 5. Play the full game
 
@@ -114,10 +114,10 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 
 The branch `demo` keeps the live site, so nothing on `main` has to work for the Demo. This starts now, beside the other sections, because every leftover makes other work slower.
 
-- [ ] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
+- [x] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
 - [ ] With the next export, take `gaps` out of the contract. Only the Demo had members that it couldn't export. Then the members marked `[NullOnlyForGap]` can no longer be null, and the checks for them go. `Stacking.addedLevel` and `SpellAction.eachProjectile` go too, because they never differ in the full game.
-- [ ] Remove the check that searches the public site for beta content, once the full game is public.
-- [ ] Update the README, the agent instructions and the skills.
+- [x] Remove the check that searches the public site for beta content, once the full game is public.
+- [x] Update the README, the agent instructions and the skills.
 
 ## 12. Before and on the release day
 

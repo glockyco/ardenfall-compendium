@@ -1,0 +1,998 @@
+{
+  "kind": "person",
+  "address": "ein-yoshihaida",
+  "name": "Ein Yoshihaida",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 61.1,
+          "y": 46.2,
+          "z": -981.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Ein Yoshihaida",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Ein Yoshihaida in Akaga",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [
+    {
+      "item": {
+        "name": "Mushroom Arani",
+        "address": "mushroom-arani"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs the Scholar trait.",
+          "short": "Scholar trait",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "the Scholar trait",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Ein Yoshihaida",
+          "kind": "kill",
+          "text": "Ein Yoshihaida wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Cuirass",
+        "address": "suromi-fisher-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Ein Yoshihaida",
+          "kind": "kill",
+          "text": "Ein Yoshihaida wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Ein Yoshihaida",
+          "kind": "kill",
+          "text": "Ein Yoshihaida wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Ein Yoshihaida",
+          "kind": "kill",
+          "text": "Ein Yoshihaida wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tattered Hat",
+        "address": "tattered-hat"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Ein Yoshihaida",
+          "kind": "kill",
+          "text": "Ein Yoshihaida wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Another one washed up from the sea, then. Come to splash about the bay like the others?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "replies",
+          "replies": [
+            {
+              "asks": [
+                {
+                  "text": "Of course not. That would scare what little fish must be left in the harbor.",
+                  "needs": [
+                    "Needs the Scholar trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "effects",
+                  "effects": [
+                    {
+                      "text": "+5 reputation with Akaga Laborers",
+                      "item": null,
+                      "quest": null
+                    },
+                    {
+                      "text": "+50 reputation with Ein Yoshihaida",
+                      "item": null,
+                      "quest": null
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "That it would. At least you understand that much... keep that good sense and folk around this part of Akaga will tolerate you.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Here, take an Arani, on me.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "effects",
+                  "effects": [
+                    {
+                      "text": "You get Mushroom Arani",
+                      "item": {
+                        "name": "Mushroom Arani",
+                        "address": "mushroom-arani"
+                      },
+                      "quest": null
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Masetake never shows up without a cask when he goes to Garkai. I can spare one drink.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "No.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Good. Keep it that way. The ships are scaring away enough of the fish already, going in and out of port day after day.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "We don't need outsiders to mess with our livelihood, too.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Why would I do that?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "To make my life miserable. That's all I've ever seen outsiders do.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Between those accursed ships and the viasha they bring, we're lucky we have any fish left in the harbor at all.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "I do what I want, hut-dweller.",
+                  "needs": []
+                },
+                {
+                  "text": "Ugh! You reek of cheap booze and soiled clothes.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "effects",
+                  "effects": [
+                    {
+                      "text": "-5 reputation with Akaga Laborers",
+                      "item": null,
+                      "quest": null
+                    },
+                    {
+                      "text": "-50 reputation with Ein Yoshihaida",
+                      "item": null,
+                      "quest": null
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Just as rotten as the other foreigners that step off these accursed ships. Sky-worshippers and dwarves, the lot of them.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "If I'd my way, you'd all be tossed to the sea, swimmin' back to yer motherlands!",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Huh? What is it?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Loved or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah, it's you. Brought anything to drink?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about Akaga?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Used to be nice and quiet. Could just sit at the beach and look out to sea and be at peace with yer thoughts. Then the Sazzis came with their port.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Now it's all noise and crowds and ships blocking the view across the sea.",
+                              "isAct": false
+                            },
+                            {
+                              "text": "He begins to sigh, but it turns into a burp, making the wistful expression appear comical instead.",
+                              "isAct": true
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Not even fish in the harbor anymore. All chased away by those sandskins.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You gotta lotta nerve askin' me that, Sazzi! You sandskins are what ruined it. Ruined!",
+                              "isAct": false
+                            },
+                            {
+                              "text": "He sweeps his arms around in a grand gesture, throwing a forlorn look at his surroundings.",
+                              "isAct": true
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Used to be nice. Used to be quiet. Used to be I didn't have to drink all the time.",
+                              "isAct": false
+                            },
+                            {
+                              "text": "He coughs and spits a gob of phlegm at your feet.",
+                              "isAct": true
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Now I gotta go drown out the noise of your ships and your men and all the useless wares they bring. Not even good booze!",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "If at least you sandskins had...",
+                              "isAct": false
+                            },
+                            {
+                              "text": "hic",
+                              "isAct": true
+                            },
+                            {
+                              "text": "... good booze...",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What's leadership like around here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Leadership? Oh, right. Logo - Oneg - Nogi - uhm...",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He burps loudly, emitting a shower of droplets that smell strongly of liquor.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Osoga Tsubaki - the bastard.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If he ever comes down here, I'll beat him good - real bad, like, not the way I brawl at the inn. Why, if I had him on the ground, I'd, I'd...!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The elf seems to trail off in his head.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Right, well anyway. He's a right bastard.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Ha! BOOM! Did you see that wretched Beacon burst? Good riddance, you old heap of cursed stone!",
+                          "isAct": false
+                        },
+                        {
+                          "text": "The man waves grandly toward the bay where the Beacon lies.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "A fine day, traveler. A right blessed, beautiful day.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "What can you tell me about Akaga?",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Used to sit here with a jug of Arani and watch the moons come up. Then the Sazzis came, and all I had to look at was the hulls of their damned ships.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Can see clear across the bay again now. Missed that more than I knew.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -0.2,
+          "y": 37.1,
+          "z": -1057.9
+        },
+        "ground": {
+          "x": -0.2,
+          "z": -1057.9,
+          "radius": null,
+          "corners": [
+            {
+              "x": 6.5,
+              "z": -1057.3
+            },
+            {
+              "x": 1.8,
+              "z": -1051.5
+            },
+            {
+              "x": -6.8,
+              "z": -1058.5
+            },
+            {
+              "x": -2.1,
+              "z": -1064.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "act": "fish",
+        "doing": "Fishes",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 61.1,
+          "y": 46.2,
+          "z": -981.6
+        },
+        "ground": {
+          "x": 61.1,
+          "z": -981.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": 59.4,
+              "z": -983.7
+            },
+            {
+              "x": 63.7,
+              "z": -982.3
+            },
+            {
+              "x": 62.8,
+              "z": -979.4
+            },
+            {
+              "x": 58.5,
+              "z": -980.9
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -2.2,
+          "y": 33.9,
+          "z": -1113.4
+        },
+        "ground": {
+          "x": -2.2,
+          "z": -1113.4,
+          "radius": null,
+          "corners": [
+            {
+              "x": 3.6,
+              "z": -1104.3
+            },
+            {
+              "x": -7.9,
+              "z": -1104.2
+            },
+            {
+              "x": -8.1,
+              "z": -1122.5
+            },
+            {
+              "x": 3.4,
+              "z": -1122.6
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -0.2,
+      "z": -1057.9,
+      "radius": null,
+      "corners": [
+        {
+          "x": 6.5,
+          "z": -1057.3
+        },
+        {
+          "x": 1.8,
+          "z": -1051.5
+        },
+        {
+          "x": -6.8,
+          "z": -1058.5
+        },
+        {
+          "x": -2.1,
+          "z": -1064.3
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

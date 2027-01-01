@@ -1,0 +1,3067 @@
+{
+  "kind": "person",
+  "address": "magic-fence-kai-eja",
+  "name": "Magic Fence Kai-eja",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -53.8,
+          "y": 171,
+          "z": -817.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Magic Fence Kai-eja",
+      "level": 1,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 6,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Floating island northwest of the Nasuke Homestead",
+      "address": "nasuke-homestead"
+    },
+    "quests": [
+      "Disenchanted"
+    ],
+    "tells": [
+      "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"."
+    ],
+    "first": "Magic Fence Kai-eja sells slates, jewelry, throwing potions and more on the floating island northwest of the Nasuke Homestead, but only once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [
+    {
+      "item": {
+        "name": "Slate of Standard Raise Dead",
+        "address": "slate-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Raise Dead",
+        "address": "slate-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Raise Nearby Dead",
+        "address": "slate-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Raise Dead",
+        "address": "scroll-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 10,
+        "to": 15
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 10,
+        "to": 15
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 10,
+        "to": 20
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 6,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Blinding",
+        "address": "throwing-potion-of-blinding"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 25,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Charming",
+        "address": "throwing-potion-of-charming"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 25,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Burning",
+        "address": "throwing-potion-of-burning"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Shock",
+        "address": "throwing-potion-of-shock"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 12,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of Light Fingers",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1814,
+          "to": 0.1814
+        },
+        "any": 0.1814
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of the Hollow",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1814,
+          "to": 0.1814
+        },
+        "any": 0.1814
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of the Tomb",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1814,
+          "to": 0.1814
+        },
+        "any": 0.1814
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of Calling",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1814,
+          "to": 0.1814
+        },
+        "any": 0.1814
+      },
+      "price": 780,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of the Bound",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1814,
+          "to": 0.1814
+        },
+        "any": 0.1814
+      },
+      "price": 780,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of the Gravefed",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1814,
+          "to": 0.1814
+        },
+        "any": 0.1814
+      },
+      "price": 780,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of Arcane Resistance",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1814,
+          "to": 0.1814
+        },
+        "any": 0.1814
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Summon Javak",
+        "address": "slate-of-summon-javak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Summon Lyken",
+        "address": "slate-of-summon-lyken"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Summon Ogobi",
+        "address": "slate-of-summon-ogobi"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Decoy",
+        "address": "slate-of-summon-decoy"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Javak",
+        "address": "slate-of-summon-javak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Lyken",
+        "address": "slate-of-summon-lyken"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Ogobi",
+        "address": "slate-of-summon-ogobi"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.08333,
+          "to": 0.08333
+        },
+        "any": 0.08333
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.08333,
+          "to": 0.08333
+        },
+        "any": 0.08333
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.08333,
+          "to": 0.08333
+        },
+        "any": 0.08333
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Dig Attack",
+        "address": "slate-of-dig-attack"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0625,
+          "to": 0.0625
+        },
+        "any": 0.0625
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fireball",
+        "address": "slate-of-fireball"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0625,
+          "to": 0.0625
+        },
+        "any": 0.0625
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fortify Agility",
+        "address": "slate-of-fortify-agility"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0625,
+          "to": 0.0625
+        },
+        "any": 0.0625
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fortify Charisma",
+        "address": "slate-of-fortify-charisma"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0625,
+          "to": 0.0625
+        },
+        "any": 0.0625
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fortify Fortitude",
+        "address": "slate-of-fortify-fortitude"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0625,
+          "to": 0.0625
+        },
+        "any": 0.0625
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fortify Strength",
+        "address": "slate-of-fortify-strength"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0625,
+          "to": 0.0625
+        },
+        "any": 0.0625
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Ice Spike",
+        "address": "slate-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0625,
+          "to": 0.0625
+        },
+        "any": 0.0625
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Lightning Spirit",
+        "address": "slate-of-lightning-spirit"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0625,
+          "to": 0.0625
+        },
+        "any": 0.0625
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of Peace",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 900,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 2807,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of the Open Mind",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 900,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 2807,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of the Bloodpact",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 900,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 2807,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of Mage-Bane",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of the Gravecaller",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Amulet of the Love-Knot",
+        "address": "bone-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of Dread",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 1403,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of Rot",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 1403,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of the Leech",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 1403,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of the Shroud",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 1403,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of the Tavern",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 1403,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bone Ring of Soaring Arcane Resistance",
+        "address": "bone-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05478,
+          "to": 0.05478
+        },
+        "any": 0.05478
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Calm",
+        "address": "slate-of-calm"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Charm",
+        "address": "slate-of-charm"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Fear",
+        "address": "slate-of-fear"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Invisibility",
+        "address": "slate-of-invisibility"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Shroud",
+        "address": "slate-of-shroud"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fling",
+        "address": "slate-of-fling"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Levitation",
+        "address": "slate-of-levitation"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Storm Cloak",
+        "address": "slate-of-storm-cloak"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Marking",
+        "address": "slate-of-marking"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Recall",
+        "address": "slate-of-recall"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Raise Nearby Dead",
+        "address": "slate-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02083,
+          "to": 0.02083
+        },
+        "any": 0.02083
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "priceChanges": [
+    {
+      "text": "Magic Fence Kai-eja pays you 20% less for what you sell after some choices in the quest \"Disenchanted\" and another talk with her.",
+      "quest": "Disenchanted"
+    }
+  ],
+  "buys": {
+    "money": 1500,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": true
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Viewing Lenses",
+        "address": "viewing-lenses"
+      },
+      "version": null,
+      "type": "Mask",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Magic Fence Kai-eja",
+          "kind": "kill",
+          "text": "Magic Fence Kai-eja wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Amulet",
+        "address": "expensive-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Magic Fence Kai-eja",
+          "kind": "kill",
+          "text": "Magic Fence Kai-eja wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Magic Fence Kai-eja",
+          "kind": "kill",
+          "text": "Magic Fence Kai-eja carries it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Woven Mage Robes",
+        "address": "woven-mage-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Magic Fence Kai-eja",
+          "kind": "kill",
+          "text": "Magic Fence Kai-eja wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Woven Gloves",
+        "address": "woven-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Magic Fence Kai-eja",
+          "kind": "kill",
+          "text": "Magic Fence Kai-eja wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Woven Hood",
+        "address": "woven-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Magic Fence Kai-eja",
+          "kind": "kill",
+          "text": "Magic Fence Kai-eja wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Raise Dead",
+        "address": "slate-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Magic Fence Kai-eja",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Woven Shoes",
+        "address": "woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Magic Fence Kai-eja",
+          "kind": "kill",
+          "text": "Magic Fence Kai-eja wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Raise Dead",
+        "address": "scroll-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Magic Fence Kai-eja",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Magic Fence Kai-eja",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "stand",
+        "doing": "Stands around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Floating island northwest of the Nasuke Homestead",
+          "address": "nasuke-homestead"
+        },
+        "spot": {
+          "map": "world",
+          "x": -53.8,
+          "y": 171,
+          "z": -817.7
+        },
+        "ground": {
+          "x": -53.8,
+          "z": -817.7,
+          "radius": 10,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

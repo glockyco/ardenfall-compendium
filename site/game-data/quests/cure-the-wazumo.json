@@ -1,0 +1,1099 @@
+{
+  "kind": "quest",
+  "address": "cure-the-wazumo",
+  "name": "Cure the Wazumo",
+  "opening": "Worm Warden Hakiya starts this quest in the Hakiya Wazumo Plantation.",
+  "about": "The owner of the Wazumo Plantation has a sick Wazumo, and is unable to help it.",
+  "starts": [
+    {
+      "name": "Worm Warden Hakiya",
+      "page": {
+        "kind": "person",
+        "name": "Worm Warden Hakiya",
+        "address": "worm-warden-hakiya"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -482,
+          "y": 45.4,
+          "z": -101.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Worm Warden Hakiya or Sick Wazumo dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Worm Warden Hakiya",
+          "address": "worm-warden-hakiya"
+        },
+        {
+          "kind": "creature",
+          "name": "Sick Wazumo",
+          "address": "sick-wazumo"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "You can't start it anymore after the reply \"Your poor creature is probably better off dead anyways.\"",
+      "quest": null,
+      "pages": [],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Convince the Worshippers to give the cure",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Keeper of Wazishi",
+          "page": {
+            "kind": "person",
+            "name": "Keeper of Wazishi",
+            "address": "keeper-of-wazishi"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -588.4,
+          "y": 62.1,
+          "z": -49.1
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [
+        {
+          "title": "Find another way to find the cure",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "The Worm of the World",
+                "address": "the-worm-of-the-world"
+              },
+              "count": 1,
+              "way": "You can find it northwest of the Hakiya Wazumo Plantation, but taking it is stealing.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Northwest of the Hakiya Wazumo Plantation",
+            "address": "hakiya-wazumo-plantation"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -592.9,
+              "y": 63.4,
+              "z": -44.5
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        }
+      ],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Collect Acidic Wisp",
+      "optional": false,
+      "journal": [
+        "I have found a book in the Wazumo Camp, detailing a supposed acidic wisp that can clear the blockage. It is north of the Wazumo Camp.",
+        "The Acidic Wisp may be found in a Wisp field northwest of the Wazumo plantation."
+      ],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Acidic Wisp",
+            "address": "acidic-wisp"
+          },
+          "count": 1,
+          "way": "It grows at the Wisp Field.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Wisp Field",
+        "address": "wisp-field"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -369.9,
+          "y": 39.1,
+          "z": 94.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Give the cure to the Wazumo",
+      "optional": false,
+      "journal": [
+        "I have successfully collected the rather foul smelling Acidic Wisp. I should return to the plantation and feed this to the sickly Wazumo. The beast should be kept in the southernmost pit, marked with a red lantern."
+      ],
+      "people": [
+        {
+          "name": "Sick Wazumo",
+          "page": {
+            "kind": "creature",
+            "name": "Sick Wazumo",
+            "address": "sick-wazumo"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -539.2,
+          "y": 37.1,
+          "z": -109.4
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to the owner of the Wazumo Plantation",
+      "optional": false,
+      "journal": [
+        "I have successfully brought the sickly Wazumo from the brink of death. It now holds a deep hunger, as is its nature. I should report back to the Worm Warden."
+      ],
+      "people": [
+        {
+          "name": "Worm Warden Hakiya",
+          "page": {
+            "kind": "person",
+            "name": "Worm Warden Hakiya",
+            "address": "worm-warden-hakiya"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -482,
+          "y": 45.4,
+          "z": -101.1
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Your beast nearly bit my head off. Looks like its appetite returned.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Worm Warden Hakiya",
+                    "address": "worm-warden-hakiya"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "300 Diyuul",
+                "item": null,
+                "standing": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "I have taken care of those worshippers for you.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Worm Warden Hakiya",
+                    "address": "worm-warden-hakiya"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": "Before that, kill Keeper of Wazishi and 4 Wazumo Worshippers.",
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "600 Diyuul",
+                "item": null,
+                "standing": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "300 or 600 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+50 reputation with Worm Warden Hakiya",
+      "item": null,
+      "standing": {
+        "faction": "Worm Warden Hakiya",
+        "by": 50
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "One of Warden Hakiya's giant worms is sick. Find a cure for it.",
+        "links": [
+          {
+            "text": "Warden Hakiya",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Worm Warden Hakiya",
+              "address": "worm-warden-hakiya"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Worm Warden Hakiya at the Hakiya Wazumo Plantation, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Worm Warden Hakiya",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Worm Warden Hakiya",
+                "address": "worm-warden-hakiya"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Hakiya Wazumo Plantation",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Hakiya Wazumo Plantation",
+                "address": "hakiya-wazumo-plantation"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "The Apothecary trait, because you then know the cure from the start",
+          "links": []
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "the-worshippers-live",
+        "name": "The worshippers live",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "300 Diyuul, 100 XP and +50 reputation with Worm Warden Hakiya",
+              "links": [
+                {
+                  "text": "Worm Warden Hakiya",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Worm Warden Hakiya",
+                    "address": "worm-warden-hakiya"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "the-worshippers-die",
+        "name": "The worshippers die",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "600 Diyuul, 100 XP and +50 reputation with Worm Warden Hakiya",
+              "links": [
+                {
+                  "text": "Worm Warden Hakiya",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Worm Warden Hakiya",
+                    "address": "worm-warden-hakiya"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask Hakiya about the sick Wazumo",
+          "links": [
+            {
+              "text": "Hakiya",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Worm Warden Hakiya",
+                "address": "worm-warden-hakiya"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "sick Wazumo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Sick Wazumo",
+                "address": "sick-wazumo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-worshippers-live",
+          "the-worshippers-die"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is at the Hakiya Wazumo Plantation. Offer to talk to the worshippers.",
+            "links": [
+              {
+                "text": "Hakiya Wazumo Plantation",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Hakiya Wazumo Plantation",
+                  "address": "hakiya-wazumo-plantation"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "With the Apothecary trait, you already know the cure and can go straight to step 3.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go to the worshippers' camp",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-worshippers-live",
+          "the-worshippers-die"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The camp is up the hill northwest of the plantation.",
+            "links": []
+          }
+        ],
+        "picture": "people/keeper-of-wazishi",
+        "at": "people/keeper-of-wazishi",
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Ask for a cure",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-worshippers-live"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Ask them how to heal a Wazumo, but don't mention the plantation. If you say that it refuses to eat, they tell you the cure.",
+                "links": [
+                  {
+                    "text": "Wazumo",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "creature",
+                      "name": "Wazumo",
+                      "address": "wazumo"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "You can also find the cure in the book \"The Worm of the World\" in their camp. Read the book without picking it up, because taking it is theft.",
+                "links": [
+                  {
+                    "text": "The Worm of the World",
+                    "item": {
+                      "name": "The Worm of the World",
+                      "address": "the-worm-of-the-world"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -592.9,
+                "y": 63.4,
+                "z": -44.5
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Kill the worshippers",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-worshippers-die"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Kill the Keeper of Wazishi and the other 4 worshippers.",
+                "links": [
+                  {
+                    "text": "Keeper of Wazishi",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Keeper of Wazishi",
+                      "address": "keeper-of-wazishi"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Then go back to Hakiya to complete the quest. You don't have to cure the Wazumo.",
+                "links": [
+                  {
+                    "text": "Hakiya",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Worm Warden Hakiya",
+                      "address": "worm-warden-hakiya"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Pick an Acidic Wisp in the Wisp Field",
+          "links": [
+            {
+              "text": "Acidic Wisp",
+              "item": {
+                "name": "Acidic Wisp",
+                "address": "acidic-wisp"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Wisp Field",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Wisp Field",
+                "address": "wisp-field"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "acidic-wisp"
+        ],
+        "endings": [
+          "the-worshippers-live"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The field is northeast of the plantation, although the journal says northwest.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -369.9,
+            "y": 39.1,
+            "z": 94.6
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Feed it to the sick Wazumo",
+          "links": [
+            {
+              "text": "sick Wazumo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Sick Wazumo",
+                "address": "sick-wazumo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-worshippers-live"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The Wazumo is in the southernmost pit, which is marked with a red lantern. Choose \"Feed the creature the Acidic Wisp\".",
+            "links": [
+              {
+                "text": "Wazumo",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Wazumo",
+                  "address": "wazumo"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Acidic Wisp",
+                "item": {
+                  "name": "Acidic Wisp",
+                  "address": "acidic-wisp"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Hakiya",
+          "links": [
+            {
+              "text": "Hakiya",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Worm Warden Hakiya",
+                "address": "worm-warden-hakiya"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-worshippers-live"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell him that the Wazumo eats again.",
+            "links": [
+              {
+                "text": "Wazumo",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Wazumo",
+                  "address": "wazumo"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "The worshippers sent you away",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-worshippers-live",
+          "the-worshippers-die"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can still find the cure in the book in their camp.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You told Hakiya that the creature is better off dead",
+          "links": [
+            {
+              "text": "Hakiya",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Worm Warden Hakiya",
+                "address": "worm-warden-hakiya"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [
+          "the-worshippers-live",
+          "the-worshippers-die"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He never gives you the quest again.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Hakiya or the sick Wazumo is dead",
+          "links": [
+            {
+              "text": "Hakiya",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Worm Warden Hakiya",
+                "address": "worm-warden-hakiya"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "sick Wazumo",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Sick Wazumo",
+                "address": "sick-wazumo"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-worshippers-live",
+          "the-worshippers-die"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

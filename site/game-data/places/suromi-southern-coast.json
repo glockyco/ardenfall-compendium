@@ -1,0 +1,561 @@
+{
+  "kind": "place",
+  "address": "suromi-southern-coast",
+  "name": "Suromi Southern Coast",
+  "addition": null,
+  "type": "Region",
+  "isDungeon": false,
+  "opening": null,
+  "whereabouts": null,
+  "about": [],
+  "region": null,
+  "centre": null,
+  "places": [
+    {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    {
+      "kind": "place",
+      "name": "Akagashi Workshop",
+      "address": "akagashi-workshop"
+    },
+    {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    {
+      "kind": "place",
+      "name": "Bubbledew Cavern",
+      "address": "bubbledew-cavern"
+    },
+    {
+      "kind": "place",
+      "name": "Golden Flower Docks",
+      "address": "golden-flower-docks"
+    },
+    {
+      "kind": "place",
+      "name": "Gunozabyu Temple",
+      "address": "gunozabyu-temple"
+    },
+    {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    {
+      "kind": "place",
+      "name": "Sari Outlook",
+      "address": "sari-outlook"
+    },
+    {
+      "kind": "place",
+      "name": "Sazziad Lighthouse",
+      "address": "sazziad-lighthouse"
+    },
+    {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    {
+      "kind": "place",
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-northeast-of-akaga"
+    },
+    {
+      "kind": "place",
+      "name": "Underground Preservium",
+      "address": "underground-preservium"
+    }
+  ],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Outlaw",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -483.4,
+          "y": 73.4,
+          "z": -1080.8
+        },
+        {
+          "map": "world",
+          "x": -478.3,
+          "y": 70.2,
+          "z": -1098.1
+        },
+        {
+          "map": "world",
+          "x": -471.4,
+          "y": 70,
+          "z": -1097.2
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 1, without an effect, 125 health, up to 6 damage",
+        "Level 1, without an effect, 125 health, up to 7 damage"
+      ]
+    }
+  ],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Nayyar Robes",
+        "address": "nayyar-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "kind": "body",
+      "from": "Body of Sazziad Worker",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -485.4,
+          "y": 30.9,
+          "z": -1194.4
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Unseen",
+        "address": "scroll-of-unseen"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -512.2,
+          "y": 47.8,
+          "z": -1217.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Only there from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -567.5,
+          "y": 56.2,
+          "z": -1179.6
+        },
+        {
+          "map": "world",
+          "x": -481.3,
+          "y": 35.3,
+          "z": -1109.1
+        },
+        {
+          "map": "world",
+          "x": -571,
+          "y": 56.2,
+          "z": -1179.8
+        },
+        {
+          "map": "world",
+          "x": -478.1,
+          "y": 35.6,
+          "z": -1112.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -545.6,
+          "y": 53.4,
+          "z": -1229.9
+        },
+        {
+          "map": "world",
+          "x": -522.8,
+          "y": 73.1,
+          "z": -1099.8
+        },
+        {
+          "map": "world",
+          "x": -540,
+          "y": 62.3,
+          "z": -1141.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -478.5,
+          "y": 36.1,
+          "z": -1109.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -486.1,
+          "y": 31.9,
+          "z": -1192.7
+        },
+        {
+          "map": "world",
+          "x": -481.9,
+          "y": 73.3,
+          "z": -1083.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Sazziad Worker",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -485.4,
+          "y": 30.9,
+          "z": -1194.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -512.2,
+          "y": 47.8,
+          "z": -1217.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Only there from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 11,
+      "spots": [
+        {
+          "map": "world",
+          "x": -508.4,
+          "y": 29.6,
+          "z": -1160.9
+        },
+        {
+          "map": "world",
+          "x": -512.1,
+          "y": 29.5,
+          "z": -1161.3
+        },
+        {
+          "map": "world",
+          "x": -485.9,
+          "y": 31.2,
+          "z": -1193.7
+        },
+        {
+          "map": "world",
+          "x": -486.4,
+          "y": 31.4,
+          "z": -1194.4
+        },
+        {
+          "map": "world",
+          "x": -419.2,
+          "y": 19.8,
+          "z": -1312.3
+        },
+        {
+          "map": "world",
+          "x": -419.8,
+          "y": 19.7,
+          "z": -1311.3
+        },
+        {
+          "map": "world",
+          "x": -478.5,
+          "y": 70.3,
+          "z": -1099.9
+        },
+        {
+          "map": "world",
+          "x": -479.2,
+          "y": 70.3,
+          "z": -1099.2
+        },
+        {
+          "map": "world",
+          "x": -471,
+          "y": 70.2,
+          "z": -1098.1
+        },
+        {
+          "map": "world",
+          "x": -470.7,
+          "y": 70.1,
+          "z": -1097.7
+        },
+        {
+          "map": "world",
+          "x": -478.9,
+          "y": 70.9,
+          "z": -1099.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -579.4,
+          "y": 29.8,
+          "z": -1153.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look down, about 30 m below the paths there.",
+          "short": "about 30 m below the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "below",
+          "from": 30,
+          "to": 30
+        }
+      ]
+    },
+    {
+      "name": "Pirate's Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -579.7,
+          "y": 31.2,
+          "z": -1153.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look down, about 30 m below the paths there.",
+          "short": "about 30 m below the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "below",
+          "from": 30,
+          "to": 30
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

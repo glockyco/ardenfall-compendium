@@ -1,0 +1,1351 @@
+{
+  "kind": "place",
+  "address": "butchers-camp",
+  "name": "Butcher's Camp",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "Butcher's Camp is southwest of Ishgana in the Wahasi Forest.",
+  "whereabouts": "Southwest of Ishgana, in the Wahasi Forest",
+  "about": [
+    {
+      "mark": null,
+      "text": "Three Butchers camp around a fire beside an old tower.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "In \"The Stolen Queen\", you follow the trail of the stolen Ogobi Queen from the Pagitulo Aquafields to this camp.",
+      "links": [
+        {
+          "text": "The Stolen Queen",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "The Stolen Queen",
+            "address": "the-stolen-queen"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Ogobi",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Ogobi",
+            "address": "ogobi"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Pagitulo Aquafields",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Pagitulo Aquafields",
+            "address": "pagitulo-aquafields"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Beside the fire, you sometimes find a recipe for a roast, jerky or soup.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Wahasi Forest",
+    "address": "wahasi-forest"
+  },
+  "centre": {
+    "map": "world",
+    "x": -426.4,
+    "y": 42.5,
+    "z": -764.9
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Butcher",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -427.7,
+          "y": 41.7,
+          "z": -766.7
+        },
+        {
+          "map": "world",
+          "x": -427.9,
+          "y": 41.8,
+          "z": -763.3
+        },
+        {
+          "map": "world",
+          "x": -423.9,
+          "y": 41.7,
+          "z": -764.3
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Butcher",
+        "address": "butcher"
+      },
+      "forms": [
+        "Level 6"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Alpha Laiken",
+      "where": "Northeast of Butcher's Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -401.6,
+          "y": 32.4,
+          "z": -733.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 6, 100 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "West of Butcher's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -461.6,
+          "y": 32.5,
+          "z": -774.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 6, 58 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "South of Butcher's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -436.3,
+          "y": 32.3,
+          "z": -830.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 6, 58 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Northeast of Butcher's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -401.6,
+          "y": 32.4,
+          "z": -733.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 6, 85 health"
+      ]
+    },
+    {
+      "name": "Wazumo",
+      "where": "Southeast of Butcher's Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -413.3,
+          "y": 41.4,
+          "z": -795.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo",
+        "address": "wazumo"
+      },
+      "forms": [
+        "Level 6"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "Southwest of Butcher's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -461.7,
+          "y": 33.2,
+          "z": -814.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 6, 150 health"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "Northeast of Butcher's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -364.3,
+          "y": 32.4,
+          "z": -728.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 6, 150 health"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "North of Butcher's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -424,
+          "y": 35.7,
+          "z": -743
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 6, 150 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Ogobi Queen Eggs",
+        "address": "ogobi-queen-eggs"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -423.3,
+          "y": 41.8,
+          "z": -770.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dunokuno Roast Recipe",
+        "address": "dunokuno-roast-recipe"
+      },
+      "version": null,
+      "type": "Recipe",
+      "value": 100,
+      "kind": "container",
+      "from": "Crate",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1111,
+          "to": 0.1111
+        },
+        "any": 0.1111
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -428.3,
+          "y": 41.9,
+          "z": -762.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Smoked Arohari Jerky Recipe",
+        "address": "smoked-arohari-jerky-recipe"
+      },
+      "version": null,
+      "type": "Recipe",
+      "value": 100,
+      "kind": "container",
+      "from": "Crate",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1111,
+          "to": 0.1111
+        },
+        "any": 0.1111
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -428.3,
+          "y": 41.9,
+          "z": -762.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spiced Ogobi Soup Recipe",
+        "address": "spiced-ogobi-soup-recipe"
+      },
+      "version": null,
+      "type": "Recipe",
+      "value": 100,
+      "kind": "container",
+      "from": "Crate",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1111,
+          "to": 0.1111
+        },
+        "any": 0.1111
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -428.3,
+          "y": 41.9,
+          "z": -762.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -429.5,
+          "y": 42.1,
+          "z": -756.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of Butcher's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -395.9,
+          "y": 34.5,
+          "z": -749.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of Butcher's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -470.1,
+          "y": 35.9,
+          "z": -752.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "East of Butcher's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -365.6,
+          "y": 34.6,
+          "z": -748.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of Butcher's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -425.4,
+          "y": 35.4,
+          "z": -740.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of Butcher's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -453.6,
+          "y": 31.9,
+          "z": -791.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of Butcher's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -470.1,
+          "y": 35.4,
+          "z": -756.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "South of Butcher's Camp",
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -430.9,
+          "y": 32.1,
+          "z": -788.6
+        },
+        {
+          "map": "world",
+          "x": -436.5,
+          "y": 32.1,
+          "z": -812.4
+        },
+        {
+          "map": "world",
+          "x": -417.6,
+          "y": 40.9,
+          "z": -801.4
+        },
+        {
+          "map": "world",
+          "x": -427.2,
+          "y": 41.7,
+          "z": -775.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of Butcher's Camp",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -404.8,
+          "y": 41.4,
+          "z": -796.6
+        },
+        {
+          "map": "world",
+          "x": -404.1,
+          "y": 32.3,
+          "z": -777.2
+        },
+        {
+          "map": "world",
+          "x": -408.9,
+          "y": 41.1,
+          "z": -790.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "East of Butcher's Camp",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -387.8,
+          "y": 32.4,
+          "z": -751.9
+        },
+        {
+          "map": "world",
+          "x": -390.3,
+          "y": 32.5,
+          "z": -773.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of Butcher's Camp",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -382,
+          "y": 29.7,
+          "z": -715
+        },
+        {
+          "map": "world",
+          "x": -380.7,
+          "y": 32.3,
+          "z": -732
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of Butcher's Camp",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -447.3,
+          "y": 41.8,
+          "z": -776.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -428.9,
+          "y": 41.9,
+          "z": -763.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Ogobi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -424.6,
+          "y": 41.6,
+          "z": -768.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": -426.8,
+          "y": 42.5,
+          "z": -768.7
+        },
+        {
+          "map": "world",
+          "x": -427.3,
+          "y": 41.6,
+          "z": -768.2
+        },
+        {
+          "map": "world",
+          "x": -426.8,
+          "y": 41.6,
+          "z": -769.2
+        },
+        {
+          "map": "world",
+          "x": -426.5,
+          "y": 41.6,
+          "z": -768.5
+        },
+        {
+          "map": "world",
+          "x": -428.3,
+          "y": 41.9,
+          "z": -762.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "West of Butcher's Camp",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -463.9,
+          "y": 33.2,
+          "z": -779
+        },
+        {
+          "map": "world",
+          "x": -465,
+          "y": 33.2,
+          "z": -778
+        },
+        {
+          "map": "world",
+          "x": -464.7,
+          "y": 33.2,
+          "z": -778.8
+        },
+        {
+          "map": "world",
+          "x": -459.7,
+          "y": 32.3,
+          "z": -773
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Outlaw",
+      "where": "South of Butcher's Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -415,
+          "y": 42.1,
+          "z": -796.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Northeast of Butcher's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -402.8,
+          "y": 36.3,
+          "z": -732.3
+        },
+        {
+          "map": "world",
+          "x": -413.9,
+          "y": 43,
+          "z": -741.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "South of Butcher's Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -415.1,
+          "y": 41.5,
+          "z": -797
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Northeast of Butcher's Camp",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -405.9,
+          "y": 35.9,
+          "z": -752.6
+        },
+        {
+          "map": "world",
+          "x": -402.3,
+          "y": 32.5,
+          "z": -735.3
+        },
+        {
+          "map": "world",
+          "x": -401.4,
+          "y": 32.5,
+          "z": -735.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "West of Butcher's Camp",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -463.9,
+          "y": 32,
+          "z": -776.3
+        },
+        {
+          "map": "world",
+          "x": -460.9,
+          "y": 32.4,
+          "z": -775.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

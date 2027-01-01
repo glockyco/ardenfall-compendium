@@ -1,0 +1,215 @@
+{
+  "kind": "item",
+  "address": "observations-of-the-reinoku-faith",
+  "name": "Observations of the Reinoku Faith",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "The Bookseller sells it for 156 Diyuul in the Tsubaki Hold of Administrative Enforcement.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Bookseller",
+      "address": "bookseller"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "price": 156,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Observations of the Reinoku Faith",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Observations of the Reinoku Faith",
+            "It is widely known among scholars across the Empire that the people of Ardenfall adhere to a faith known as Reinuku, though what it is precisely about remains mostly unknown. As a scholar living in the newly acquired province, I have taken it upon me to investigate their religious beliefs and capture my observations in writing. In doing so, I have discovered a surprising amount of similarities to our own faith, pointing perhaps to common origins.\nThe Reinuku faith understands the world in threes: fire, earth, water; action, belief, mind; hands, feet, eyes. These three body parts are considered the sacred pairs, as they correspond to the three elements and the threefold division of the soul. In this, they bear a striking resemblance to our own concept of sacred astral geometry. Even their association of hands with action and feet with belief are surprisingly similar to our own doctrine, although they lack the connection to masculinity and femininity.\nAdherents of the Reinuku faith venerate their ancestors and believe in the immortality of the soul. In death, a soul becomes a ghost tied to the land it inhabited in life. These spirits offer spiritual aid to their living descendants, but when a bloodline ends, they roam the land aimlessly, devoid of purpose. Therefore, Reinuku places a high importance on the continuation of one’s bloodline. To die without heirs is to doom the souls of your ancestors to a horrid fate. But even worse is to neglect the veneration of your ancestors: those who actively sever the ties of their bloodline commit a cardinal sin according to Reinuku doctrine.\nThere are obvious problems with the notion of souls remaining in material world after death, but the Reinuku faith does not tie them entirely to the flesh. It is believed that the soul ventures into other realms during sleep, and this is how dreams come to be. Perhaps the adherents of Reinuku are enough in tune with the astral to venture there in their sleep? There is, certainly, enough truth in their tenets to assume a connection to the astral, even if only tenuous.\n\nIt can be concluded that the Reinuku faith possesses knowledge of cosmic truth, but is incomplete in its comprehension. They should be quite receptive towards our own more intricately developed cosmotheology; Reinuku is a faith very easy to syncretize with our own."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Bookseller",
+          "page": {
+            "kind": "person",
+            "name": "Bookseller",
+            "address": "bookseller"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -132.7,
+              "y": 46.6,
+              "z": -707.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 156,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Bookseller",
+          "address": "bookseller"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

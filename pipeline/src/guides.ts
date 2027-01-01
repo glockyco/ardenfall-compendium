@@ -20,7 +20,7 @@ async function main(): Promise<number> {
     return 2;
   }
   const loaded = await loadSnapshot(folder);
-  const plays = fitPlays(loaded, await playsOf(loaded.snapshot.build.productName, playsFolder));
+  const plays = fitPlays(loaded, await playsOf(playsFolder));
   const site = publishSite(loaded, plays, await wordingOf(guidesFolder));
   const { guides, problems, byHand } = await checkGuides(guidesFolder, site);
   process.stdout.write(

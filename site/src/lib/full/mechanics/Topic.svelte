@@ -1,10 +1,8 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { isDemo } from "#lib/build.ts";
   import type { ShownTopic } from "../topics.server.ts";
   import Part from "../Part.svelte";
   import Pieces from "../Pieces.svelte";
-  import Shot from "./Shot.svelte";
 
   interface Props {
     topic: ShownTopic;
@@ -15,7 +13,7 @@
   const { topic, drawing }: Props = $props();
   const { id, title, advice, lead, notes } = $derived(topic);
   /** The table of the levels is long and narrow, so its notes stand beside it. */
-  const isTall = $derived(id === "levels" && !isDemo);
+  const isTall = $derived(id === "levels");
 </script>
 
 <Part {id} {title}>
@@ -24,22 +22,10 @@
     <div class="drawing">{@render drawing(id)}</div>
     {#if notes.length > 0}
       <ul class="notes" style:--notes={Math.min(notes.length, 3)}>
-        {#each notes as { id: noteId, title: name, pieces, pictures } (noteId)}
+        {#each notes as { id: noteId, title: name, pieces } (noteId)}
           <li>
             <Part id={noteId} title={name} level="h3">
               <p><Pieces {pieces} /></p>
-              {#if pictures.length > 0}
-                <div class="pair">
-                  {#each pictures as shot (shot.name)}
-                    <Shot
-                      {...shot}
-                      width={480}
-                      height={360}
-                      sizes="(max-width: 40rem) 50vw, 12rem"
-                    />
-                  {/each}
-                </div>
-              {/if}
             </Part>
           </li>
         {/each}
@@ -85,11 +71,5 @@
       columns: 1;
       margin-top: var(--space-3);
     }
-  }
-  .pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-2);
-    margin-top: var(--space-2);
   }
 </style>

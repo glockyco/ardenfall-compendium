@@ -6,7 +6,7 @@ import { factionUrl } from "./factionlinks.server.ts";
 import type { MenuArt } from "../menu.ts";
 import { linked, type Named, type Piece } from "./links.ts";
 import type { LoreLink } from "./lore.ts";
-import { loreOf, questions } from "./lore.server.ts";
+import { loreOf } from "./lore.server.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
@@ -177,7 +177,6 @@ export function glossary() {
   const arts = artsOf(groups.map((group) => group.words));
   return {
     /** Whether another page of the site leads here. */
-    isInLore: questions.size > 0,
     greeting,
     groups: groups.map((group, at) => ({ ...group, ...(arts[at] ? { art: arts[at] } : {}) })),
   };

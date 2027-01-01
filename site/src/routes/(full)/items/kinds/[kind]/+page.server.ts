@@ -1,18 +1,15 @@
-import { isDemo } from "#lib/build.ts";
 import { bowNote } from "#lib/full/named.server.ts";
 import { items, spells } from "#lib/full/documents.server.ts";
 import { enchantmentsPath } from "#lib/full/enchantments.ts";
 import { kindsWith } from "#lib/full/kinds.ts";
 import type { Named, Piece } from "#lib/full/links.ts";
 import { listingOf } from "#lib/full/lists.server.ts";
-import { noBrewing } from "#lib/guide/items.ts";
 
 const kinds = kindsWith([...items.values()].map(({ type }) => type));
 export const entries = () => kinds.map(({ id }) => ({ kind: id }));
 
 /** What a reader has to know before the rows. */
 const NOTES: Record<string, readonly Piece[]> = {
-  ...(isDemo ? { ingredients: [{ text: `${noBrewing}, so sell your ingredients.` }] } : {}),
   weapons: bowNote ?? [],
 };
 /** The page that says more about the things of a list. */

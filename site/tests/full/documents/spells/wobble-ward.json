@@ -29,7 +29,6 @@
         }
       ],
       "manaCost": 12,
-      "manaNeeded": null,
       "cooldown": null,
       "minimumSkill": null,
       "source": {
@@ -99,7 +98,6 @@
         }
       ],
       "manaCost": 12,
-      "manaNeeded": null,
       "cooldown": null,
       "minimumSkill": null,
       "source": {

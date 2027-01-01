@@ -1,0 +1,360 @@
+{
+  "kind": "item",
+  "address": "akagian-fabric",
+  "name": "Akagian Fabric",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Quest item",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#6fa4e9ff"
+  },
+  "easiest": {
+    "text": "Shojiro Nasuke gives it to you at the Nasuke Homestead for Yugen's Contract. Available once you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\".",
+    "version": null,
+    "kind": "gift",
+    "page": {
+      "kind": "person",
+      "name": "Shojiro Nasuke",
+      "address": "shojiro-nasuke"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Nasuke Homestead",
+      "address": "nasuke-homestead"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "items": [
+        {
+          "name": "Yugen's Contract",
+          "address": "yugens-contract"
+        }
+      ],
+      "factions": [],
+      "quests": [],
+      "people": [],
+      "text": "You hand over Yugen's Contract.",
+      "short": "Hand over Yugen's Contract",
+      "kind": "needs",
+      "ask": {
+        "form": "gives",
+        "words": "Yugen's Contract",
+        "isEither": false
+      },
+      "until": null
+    }
+  },
+  "versions": [
+    {
+      "name": "Akagian Fabric",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#6fa4e9ff"
+      },
+      "facts": {
+        "description": "A lightweight yet durable fabric, the likes of which you've never seen.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": true,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "gift",
+          "from": "Shojiro Nasuke",
+          "page": {
+            "kind": "person",
+            "name": "Shojiro Nasuke",
+            "address": "shojiro-nasuke"
+          },
+          "place": {
+            "name": "Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -14.9,
+              "y": 46.7,
+              "z": -919
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [
+                {
+                  "name": "Yugen's Contract",
+                  "address": "yugens-contract"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "You hand over Yugen's Contract.",
+              "short": "Hand over Yugen's Contract",
+              "kind": "needs",
+              "ask": {
+                "form": "gives",
+                "words": "Yugen's Contract",
+                "isEither": false
+              },
+              "until": null
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "The Caravan's New Clothes"
+              ],
+              "people": [
+                "Kioko Nasuke"
+              ],
+              "kind": "quest",
+              "text": "Available once you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\".",
+              "short": "Quest: The Caravan's New Clothes",
+              "moment": {
+                "relation": "once",
+                "clause": "you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "gift",
+          "from": "Kioko Nasuke",
+          "page": {
+            "kind": "person",
+            "name": "Kioko Nasuke",
+            "address": "kioko-nasuke"
+          },
+          "place": {
+            "name": "Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -3.1,
+              "y": 46.5,
+              "z": -905
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "The Caravan's New Clothes"
+              ],
+              "people": [],
+              "kind": "quest",
+              "text": "Only during the quest \"The Caravan's New Clothes\".",
+              "short": "Quest: The Caravan's New Clothes",
+              "moment": null,
+              "during": "The Caravan's New Clothes"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "gift",
+          "from": "Kioko Nasuke",
+          "page": {
+            "kind": "person",
+            "name": "Kioko Nasuke",
+            "address": "kioko-nasuke"
+          },
+          "place": {
+            "name": "Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -3.1,
+              "y": 46.5,
+              "z": -905
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [
+                {
+                  "name": "Yugen's Contract",
+                  "address": "yugens-contract"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "You hand over Yugen's Contract.",
+              "short": "Hand over Yugen's Contract",
+              "kind": "needs",
+              "ask": {
+                "form": "gives",
+                "words": "Yugen's Contract",
+                "isEither": false
+              },
+              "until": null
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Dying Light",
+                "The Caravan's New Clothes"
+              ],
+              "people": [],
+              "kind": "quest",
+              "text": "Available once you have talked to Kioko Nasuke about the cloth in the quest \"The Caravan's New Clothes\" or the quest \"Dying Light\" is over.",
+              "short": "Quest: Dying Light, The Caravan's New Clothes",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Kioko Nasuke about the cloth in the quest \"The Caravan's New Clothes\" or the quest \"Dying Light\" is over",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 2.6,
+              "y": 50,
+              "z": -918.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a door that is locked from midnight to 6:00.",
+              "short": "Behind a door that is locked from midnight to 6:00",
+              "of": "door",
+              "where": "Behind a door that is locked from midnight to 6:00",
+              "opens": null,
+              "level": "Easy",
+              "isByHours": true,
+              "isCrime": false
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": [
+      {
+        "quest": "The Caravan's New Clothes",
+        "text": "You can show it to Yugen the Silk.",
+        "people": [
+          "Yugen the Silk"
+        ]
+      }
+    ]
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -1,0 +1,888 @@
+{
+  "kind": "creature",
+  "address": "tanayu",
+  "name": "Tanayu",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -466,
+          "y": 44.2,
+          "z": -502.4
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Falanas-Maro Settlement",
+        "address": "falanas-maro-settlement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -25.8,
+          "y": 70.8,
+          "z": 24.5
+        },
+        {
+          "map": "world",
+          "x": -35.3,
+          "y": 71.8,
+          "z": 3.2
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 150 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Korsa Niru Temple Ruins",
+        "address": "korsa-niru-temple-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -432.6,
+          "y": 56.8,
+          "z": 156.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 150 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 6 m above the paths there.",
+          "short": "about 6 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 6,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -163.6,
+          "y": 46.4,
+          "z": 118.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 150 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -288.9,
+          "y": 38.8,
+          "z": -78
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 130 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -258.1,
+          "y": 38.8,
+          "z": -95.7
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 130 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -127.7,
+          "y": 50.3,
+          "z": -114.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Korsa Niru Temple Ruins",
+        "address": "korsa-niru-temple-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -489.4,
+          "y": 44.6,
+          "z": 51.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Korsa Niru Temple Ruins",
+        "address": "korsa-niru-temple-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -514.3,
+          "y": 57.8,
+          "z": 134
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 7",
+      "name": "Tanayu",
+      "level": 7,
+      "health": 130,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 31.46,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 36.4,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 28.6,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 19.5,
+              "seconds": 4,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": 1
+        },
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 130 health",
+      "name": "Tanayu",
+      "level": 8,
+      "health": 130,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 31.46,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 41.6,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 28.6,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 22.1,
+              "seconds": 4,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": 1
+        },
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 150 health",
+      "name": "Tanayu",
+      "level": 8,
+      "health": 150,
+      "physicalArmor": 18,
+      "magicArmor": 20,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 35.75,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 41.6,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 32.5,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 22.1,
+              "seconds": 4,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": 1
+        },
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 9",
+      "name": "Tanayu",
+      "level": 9,
+      "health": 150,
+      "physicalArmor": 18,
+      "magicArmor": 20,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 35.75,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 46.8,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 32.5,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 24.7,
+              "seconds": 4,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": 1
+        },
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 10",
+      "name": "Tanayu",
+      "level": 10,
+      "health": 150,
+      "physicalArmor": 18,
+      "magicArmor": 20,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 35.75,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 52,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 32.5,
+          "damageType": "Shock",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Shock",
+              "level": 27.3,
+              "seconds": 4,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": 1
+        },
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Tanayu lives west of Ishgana, in the Falanas-Maro Settlement and in 7 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 14 to 18 damage or a spell of 14 to 20 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 7"
+      ],
+      "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, 150 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 18 damage or a spell of 20 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, 130 health"
+      ],
+      "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 18 damage or a spell of 20 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 10"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 18 damage or a spell of 20 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

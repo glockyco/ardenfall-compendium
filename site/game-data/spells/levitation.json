@@ -1,0 +1,693 @@
+{
+  "kind": "spell",
+  "address": "levitation",
+  "name": "Levitation",
+  "addition": null,
+  "icon": {
+    "sha256": "ea88b1b1b80c123fb4b778482b464f6ee032c89638299b354dd23e100c4edb0b",
+    "tint": null
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Levitation",
+        "address": "slate-of-levitation"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Gain the ability to levitate for 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Yoichi Shuncho",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "name": "Akaga",
+          "address": "akaga",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 17.8,
+            "y": 44.8,
+            "z": -1036.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 4,
+          "to": 20
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1314,
+            "to": 0.1314
+          },
+          "any": 0.1314
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Behind a door that is locked from midnight to 6:00.",
+            "short": "Behind a door that is locked from midnight to 6:00",
+            "of": "door",
+            "where": "Behind a door that is locked from midnight to 6:00",
+            "opens": null,
+            "level": "Medium",
+            "isByHours": true,
+            "isCrime": false
+          },
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Yoichi Shuncho sells it for 62 Diyuul in Akaga behind a door that is locked from midnight to 6:00, with a 13% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1314,
+            "to": 0.1314
+          },
+          "any": 0.1314
+        },
+        "condition": {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        }
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Levitation",
+        "address": "scroll-of-levitation"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Gain the ability to levitate for 28 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -166.5,
+            "y": 56,
+            "z": -971.9
+          },
+          {
+            "map": "world",
+            "x": -288.9,
+            "y": 54.5,
+            "z": -1003.1
+          },
+          {
+            "map": "world",
+            "x": -162.6,
+            "y": 66.1,
+            "z": -1005.3
+          },
+          {
+            "map": "world",
+            "x": -294,
+            "y": 75.1,
+            "z": -1020.7
+          }
+        ],
+        "count": 4,
+        "amount": {
+          "from": 1,
+          "to": 10
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0341,
+            "to": 0.0341
+          },
+          "any": 0.1296
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is up to a 16% chance to find it in the 5 chests in Sinang Hollow. One of them is only there from 20:00 to 4:00.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0341,
+            "to": 0.0341
+          },
+          "any": 0.1593
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Levitation",
+        "address": "slate-of-levitation"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Gain the ability to levitate for 30 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -534.3,
+            "y": 39.8,
+            "z": -883.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.01843,
+            "to": 0.01843
+          },
+          "any": 0.01843
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 2% chance to find it in a chest in the Shattered Sanctum.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.01843,
+            "to": 0.01843
+          },
+          "any": 0.01843
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Levitation",
+        "address": "scroll-of-levitation"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Gain the ability to levitate for 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Sharabyu Ruins",
+          "address": "sharabyu-ruins",
+          "region": "Shisivi Wood",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 143.6,
+            "y": 75.3,
+            "z": -211.3
+          },
+          {
+            "map": "world",
+            "x": 154.5,
+            "y": 70.2,
+            "z": -208.4
+          }
+        ],
+        "count": 2,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.007394,
+            "to": 0.007394
+          },
+          "any": 0.01473
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Locked (Medium).",
+            "short": "Locked (Medium)",
+            "of": "itself",
+            "where": "Locked (Medium)",
+            "opens": "You need a lockpick (Medium).",
+            "level": "Medium",
+            "isByHours": false,
+            "isCrime": false
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is up to a 2% chance to find it in the 3 chests in the Sharabyu Ruins. Two of them are locked (Medium).",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Sharabyu Ruins",
+          "address": "sharabyu-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.007394,
+            "to": 0.007394
+          },
+          "any": 0.02202
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Levitation",
+        "address": "slate-of-levitation"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Gain the ability to levitate for 86 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 40
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  50
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 4,
+      "minimumSkill": 40,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -524,
+            "y": 39.9,
+            "z": -908.4
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0166,
+            "to": 0.0166
+          },
+          "any": 0.0166
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 3% chance to find it in the 2 chests in the Shattered Sanctum.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0166,
+            "to": 0.01667
+          },
+          "any": 0.03299
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Supreme Levitation",
+        "address": "slate-of-levitation"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Gain the ability to levitate for 160 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 75
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  80
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 200,
+      "cooldown": 4,
+      "minimumSkill": 75,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Wazumo Ruin",
+          "address": "wazumo-ruin",
+          "region": null,
+          "entrances": [
+            {
+              "place": "West of Ishgana",
+              "address": "ishgana",
+              "spot": {
+                "map": "world",
+                "x": -492.2,
+                "y": 46.8,
+                "z": -413.4
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": -2839.5,
+            "y": -1.3,
+            "z": 3174.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0166,
+            "to": 0.0166
+          },
+          "any": 0.0166
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 2% chance to find it in a chest in the Wazumo Ruin.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Wazumo Ruin",
+          "address": "wazumo-ruin"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0166,
+            "to": 0.0166
+          },
+          "any": 0.0166
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

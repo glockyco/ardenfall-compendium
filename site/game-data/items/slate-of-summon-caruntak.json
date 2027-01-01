@@ -1,0 +1,138 @@
+{
+  "kind": "item",
+  "address": "slate-of-summon-caruntak",
+  "name": "Slate of Summon Caruntak",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Greater Summon Caruntak",
+    "Slate of Supreme Summon Caruntak"
+  ],
+  "type": "Conjuring Magic Slate",
+  "icon": {
+    "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
+    "tint": null
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Greater Summon Caruntak",
+      "label": "Greater",
+      "icon": {
+        "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 80,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 150,
+        "cooldown": 30,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 40,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Summons a Caruntak",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Summon Caruntak",
+            "address": "summon-caruntak"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Supreme Summon Caruntak",
+      "label": "Supreme",
+      "icon": {
+        "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 120,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 200,
+        "cooldown": 30,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 75,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Summons a Caruntak",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Summon Caruntak",
+            "address": "summon-caruntak"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

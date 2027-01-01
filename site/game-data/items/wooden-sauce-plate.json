@@ -1,0 +1,614 @@
+{
+  "kind": "item",
+  "address": "wooden-sauce-plate",
+  "name": "Wooden Sauce Plate",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Miscellaneous",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "You can find it in 6 places in Akaga, but taking it is stealing.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "theft",
+      "text": "Theft.",
+      "short": "Theft",
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Wooden Sauce Plate",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 1,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -0.1,
+              "y": 31.3,
+              "z": -1117.4
+            },
+            {
+              "map": "world",
+              "x": -4,
+              "y": 31.3,
+              "z": -1113
+            },
+            {
+              "map": "world",
+              "x": -3.1,
+              "y": 33.3,
+              "z": -1090.3
+            },
+            {
+              "map": "world",
+              "x": 0.1,
+              "y": 31.3,
+              "z": -1118.4
+            },
+            {
+              "map": "world",
+              "x": -3.4,
+              "y": 31.3,
+              "z": -1113.8
+            },
+            {
+              "map": "world",
+              "x": 101.9,
+              "y": 41.8,
+              "z": -1083.2
+            }
+          ],
+          "count": 6,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Utsu-Ara Watchtower",
+            "address": "utsu-ara-watchtower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -335.5,
+              "y": 47.5,
+              "z": -186.3
+            },
+            {
+              "map": "world",
+              "x": -335.2,
+              "y": 47.5,
+              "z": -187
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -8.7,
+              "y": 33.7,
+              "z": -1075.7
+            },
+            {
+              "map": "world",
+              "x": 17.4,
+              "y": 34.2,
+              "z": -1052.4
+            },
+            {
+              "map": "world",
+              "x": 24.6,
+              "y": 33.8,
+              "z": -1068.6
+            },
+            {
+              "map": "world",
+              "x": 51.8,
+              "y": 36.5,
+              "z": -1045.9
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door (Very Easy). Opening it is a crime.",
+              "short": "Behind a locked door (Very Easy)",
+              "of": "door",
+              "where": "Behind a locked door (Very Easy)",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 8.9,
+              "y": 50.6,
+              "z": -993.2
+            },
+            {
+              "map": "world",
+              "x": 9,
+              "y": 50.6,
+              "z": -993.9
+            },
+            {
+              "map": "world",
+              "x": 7.9,
+              "y": 50.6,
+              "z": -993.7
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a door that is locked from midnight to 6:00.",
+              "short": "Behind a door that is locked from midnight to 6:00",
+              "of": "door",
+              "where": "Behind a door that is locked from midnight to 6:00",
+              "opens": null,
+              "level": "Medium",
+              "isByHours": true,
+              "isCrime": false
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 22.3,
+              "y": 52.8,
+              "z": -964.9
+            },
+            {
+              "map": "world",
+              "x": 22.6,
+              "y": 52.8,
+              "z": -965.6
+            },
+            {
+              "map": "world",
+              "x": 19.9,
+              "y": 42.9,
+              "z": -1010.6
+            },
+            {
+              "map": "world",
+              "x": 19.6,
+              "y": 42.9,
+              "z": -1011.4
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door (Medium). Opening it is a crime.",
+              "short": "Behind a locked door (Medium)",
+              "of": "door",
+              "where": "Behind a locked door (Medium)",
+              "opens": "You need a lockpick (Medium). Opening it is a crime.",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 3,
+              "y": 47.5,
+              "z": -908.9
+            },
+            {
+              "map": "world",
+              "x": 3.3,
+              "y": 47.5,
+              "z": -909.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a door that is locked from midnight to 6:00.",
+              "short": "Behind a door that is locked from midnight to 6:00",
+              "of": "door",
+              "where": "Behind a door that is locked from midnight to 6:00",
+              "opens": null,
+              "level": "Easy",
+              "isByHours": true,
+              "isCrime": false
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Gunozabyu Temple",
+            "address": "gunozabyu-temple",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 86.3,
+              "y": 42.4,
+              "z": -1029.1
+            },
+            {
+              "map": "world",
+              "x": 85.7,
+              "y": 42.4,
+              "z": -1029.5
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door (Very Easy). Opening it is a crime.",
+              "short": "Behind a locked door (Very Easy)",
+              "of": "door",
+              "where": "Behind a locked door (Very Easy)",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

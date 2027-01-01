@@ -1,0 +1,969 @@
+{
+  "kind": "quest",
+  "address": "to-the-slaughter",
+  "name": "To The Slaughter",
+  "opening": "Tillmaster Motoshi starts this quest in Ishgana.",
+  "about": "Motoshi, the Tillmaster, told me his yanaki, Gorash, has broken loose and fallen into a terrible rage. He cannot wrangle the beast back in, and though it pains him, he insists Gorash must be put down before someone is hurt.",
+  "starts": [
+    {
+      "name": "Tillmaster Motoshi",
+      "page": {
+        "kind": "person",
+        "name": "Tillmaster Motoshi",
+        "address": "tillmaster-motoshi"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -184.8,
+          "y": 44.6,
+          "z": -424.4
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "The quest fails if Tillmaster Motoshi dies while you are on it.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Tillmaster Motoshi",
+          "address": "tillmaster-motoshi"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "You can't start it anymore after the reply \"Perhaps the animal went mad because it could no longer stand its captivity. I won't aid you in its execution. Let it live in freedom!\"",
+      "quest": null,
+      "pages": [],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Investigate the Ishgana yanaki pen",
+      "optional": true,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -381.9,
+          "y": 47.5,
+          "z": -408.9
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Take care of the crazed yanaki",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Gorash",
+          "page": {
+            "kind": "creature",
+            "name": "Gorash",
+            "address": "gorash"
+          },
+          "count": 1,
+          "part": "fight"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "West of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -448.7,
+          "y": 23.8,
+          "z": -410.6
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "kill",
+                "before": [],
+                "label": "Gorash",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Gorash",
+                    "address": "gorash"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [
+              {
+                "title": "Return to Motoshi",
+                "optional": false,
+                "journal": [
+                  "Gorash's rage could not be soothed. I had no choice but to kill him before he became a greater danger. I should bring word back to the Tillmaster."
+                ],
+                "people": [
+                  {
+                    "name": "Tillmaster Motoshi",
+                    "page": {
+                      "kind": "person",
+                      "name": "Tillmaster Motoshi",
+                      "address": "tillmaster-motoshi"
+                    },
+                    "count": 1,
+                    "part": "talk"
+                  }
+                ],
+                "items": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": -184.8,
+                    "y": 44.6,
+                    "z": -424.4
+                  }
+                ],
+                "conditions": [],
+                "choice": null,
+                "instead": [],
+                "anyOf": [],
+                "note": null,
+                "hints": []
+              }
+            ],
+            "rewards": [
+              {
+                "text": "200 Diyuul",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "50 XP",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "+10 reputation with Ishgana Wind Wizards",
+                "item": null,
+                "standing": {
+                  "faction": "Ishgana Wind Wizards",
+                  "by": 10
+                }
+              },
+              {
+                "text": "+10 reputation with Tillmaster Motoshi",
+                "item": null,
+                "standing": {
+                  "faction": "Tillmaster Motoshi",
+                  "by": 10
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Send the animal home.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs the Survivalist trait.",
+                    "short": "Survivalist trait",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "the Survivalist trait",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Gorash",
+                    "address": "gorash"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [
+              {
+                "title": "Return to Motoshi with the good news",
+                "optional": false,
+                "journal": [
+                  "I managed to soothe Gorash before matters turned worse. The yanaki returned to his pen of his own accord, sparing both him and the Tillmaster any further grief."
+                ],
+                "people": [
+                  {
+                    "name": "Tillmaster Motoshi",
+                    "page": {
+                      "kind": "person",
+                      "name": "Tillmaster Motoshi",
+                      "address": "tillmaster-motoshi"
+                    },
+                    "count": 1,
+                    "part": "talk"
+                  }
+                ],
+                "items": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": -184.8,
+                    "y": 44.6,
+                    "z": -424.4
+                  }
+                ],
+                "conditions": [],
+                "choice": null,
+                "instead": [],
+                "anyOf": [],
+                "note": null,
+                "hints": []
+              }
+            ],
+            "rewards": [
+              {
+                "text": "300 Diyuul",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "100 XP",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "+30 reputation with Ishgana Wind Wizards",
+                "item": null,
+                "standing": {
+                  "faction": "Ishgana Wind Wizards",
+                  "by": 30
+                }
+              },
+              {
+                "text": "+50 reputation with Tillmaster Motoshi",
+                "item": null,
+                "standing": {
+                  "faction": "Tillmaster Motoshi",
+                  "by": 50
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "200 or 300 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "50 or 100 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Gorash, the yanaki of Tillmaster Motoshi, has gone mad and broken out of his pen. Motoshi asks you to kill him.",
+        "links": [
+          {
+            "text": "Gorash",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "creature",
+              "name": "Gorash",
+              "address": "gorash"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Tillmaster Motoshi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Tillmaster Motoshi",
+              "address": "tillmaster-motoshi"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Tillmaster Motoshi in Ishgana, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Tillmaster Motoshi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tillmaster Motoshi",
+                "address": "tillmaster-motoshi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "The Survivalist trait",
+          "links": []
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "gorash-dies",
+        "name": "Gorash dies",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "200 Diyuul, 50 XP and +10 reputation with the Ishgana Wind Wizards and with Tillmaster Motoshi",
+              "links": [
+                {
+                  "text": "Ishgana Wind Wizards",
+                  "item": null,
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": {
+                    "name": "Ishgana Wind Wizards",
+                    "address": "ishgana-wind-wizards"
+                  },
+                  "version": null
+                },
+                {
+                  "text": "Tillmaster Motoshi",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Tillmaster Motoshi",
+                    "address": "tillmaster-motoshi"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "gorash-goes-home",
+        "name": "Gorash goes home",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "The Survivalist trait",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "300 Diyuul, 100 XP, +30 reputation with the Ishgana Wind Wizards and +50 reputation with Tillmaster Motoshi",
+              "links": [
+                {
+                  "text": "Ishgana Wind Wizards",
+                  "item": null,
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": {
+                    "name": "Ishgana Wind Wizards",
+                    "address": "ishgana-wind-wizards"
+                  },
+                  "version": null
+                },
+                {
+                  "text": "Tillmaster Motoshi",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Tillmaster Motoshi",
+                    "address": "tillmaster-motoshi"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Motoshi in Ishgana",
+          "links": [
+            {
+              "text": "Motoshi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tillmaster Motoshi",
+                "address": "tillmaster-motoshi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "gorash-dies",
+          "gorash-goes-home"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Promise to deal with Gorash, his yanaki, who has gone mad.",
+            "links": [
+              {
+                "text": "Gorash",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Gorash",
+                  "address": "gorash"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "He is at the east side of the village from 6:00 to midnight.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go to Gorash",
+          "links": [
+            {
+              "text": "Gorash",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Gorash",
+                "address": "gorash"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "gorash-dies",
+          "gorash-goes-home"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is west of Ishgana.",
+            "links": [
+              {
+                "text": "Ishgana",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Kill him",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "gorash-dies"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Send him home",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "gorash-goes-home"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Hum to him, then choose the replies in which you keep humming, move slowly and stay gentle. After that, send him home.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "A wrong reply starts a fight.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Motoshi",
+          "links": [
+            {
+              "text": "Motoshi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tillmaster Motoshi",
+                "address": "tillmaster-motoshi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "gorash-dies",
+          "gorash-goes-home"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell him how it went.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You met Gorash before Motoshi",
+          "links": [
+            {
+              "text": "Gorash",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Gorash",
+                "address": "gorash"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Motoshi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tillmaster Motoshi",
+                "address": "tillmaster-motoshi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "gorash-dies",
+          "gorash-goes-home"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell Motoshi what you did, and he pays you the same.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You told Motoshi to let Gorash live in freedom",
+          "links": [
+            {
+              "text": "Motoshi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tillmaster Motoshi",
+                "address": "tillmaster-motoshi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Gorash",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Gorash",
+                "address": "gorash"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [
+          "gorash-dies",
+          "gorash-goes-home"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He never gives you the quest again.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Motoshi is dead",
+          "links": [
+            {
+              "text": "Motoshi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tillmaster Motoshi",
+                "address": "tillmaster-motoshi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "gorash-dies",
+          "gorash-goes-home"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

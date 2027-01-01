@@ -1,0 +1,938 @@
+{
+  "kind": "creature",
+  "address": "tame-yanaki",
+  "name": "Tame Yanaki",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 86.2,
+          "y": 43,
+          "z": -986.4
+        },
+        {
+          "map": "world",
+          "x": 86.7,
+          "y": 43,
+          "z": -996.3
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -19,
+          "y": 46.1,
+          "z": -889.3
+        },
+        {
+          "map": "world",
+          "x": -8.6,
+          "y": 47.2,
+          "z": -893.5
+        },
+        {
+          "map": "world",
+          "x": -25.7,
+          "y": 46.1,
+          "z": -894.1
+        },
+        {
+          "map": "world",
+          "x": -18.7,
+          "y": 46.1,
+          "z": -895.6
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 77.9,
+          "y": 45.4,
+          "z": -947.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Caravan Merchant",
+        "address": "caravan-merchant"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 83.4,
+          "y": 36.9,
+          "z": -581.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.4,
+          "y": 43.6,
+          "z": -348.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -373.2,
+          "y": 38.1,
+          "z": -630.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -413.1,
+          "y": 48.2,
+          "z": -512.4
+        },
+        {
+          "map": "world",
+          "x": -354.5,
+          "y": 47.3,
+          "z": -412.2
+        },
+        {
+          "map": "world",
+          "x": -364.9,
+          "y": 47.3,
+          "z": -407.8
+        },
+        {
+          "map": "world",
+          "x": -357.5,
+          "y": 47.2,
+          "z": -405.6
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -420.4,
+          "y": 48.4,
+          "z": -509.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Shuko-Yan",
+        "address": "shuko-yan"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -227,
+          "y": 39.9,
+          "z": -225.6
+        },
+        {
+          "map": "world",
+          "x": -237.8,
+          "y": 39.6,
+          "z": -235
+        },
+        {
+          "map": "world",
+          "x": -231.4,
+          "y": 39.6,
+          "z": -236.8
+        },
+        {
+          "map": "world",
+          "x": -226.9,
+          "y": 40.3,
+          "z": -208.7
+        },
+        {
+          "map": "world",
+          "x": -232.7,
+          "y": 39.7,
+          "z": -210.3
+        },
+        {
+          "map": "world",
+          "x": -229.1,
+          "y": 39.7,
+          "z": -233.3
+        },
+        {
+          "map": "world",
+          "x": -235.5,
+          "y": 40.9,
+          "z": -218.6
+        }
+      ],
+      "count": 7,
+      "most": 7,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.5,
+          "y": 42.6,
+          "z": -2
+        },
+        {
+          "map": "world",
+          "x": -244.8,
+          "y": 42.6,
+          "z": 1.5
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lost Vein",
+        "address": "lost-vein"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -70.1,
+          "y": 46.3,
+          "z": 63.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -492.3,
+          "y": 44.5,
+          "z": -86.9
+        },
+        {
+          "map": "world",
+          "x": -494,
+          "y": 44.4,
+          "z": -88.6
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "name": "Tame Yanaki",
+      "level": 3,
+      "health": 140,
+      "physicalArmor": 10,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5",
+      "name": "Tame Yanaki",
+      "level": 5,
+      "health": 140,
+      "physicalArmor": 10,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 6",
+      "name": "Tame Yanaki",
+      "level": 6,
+      "health": 140,
+      "physicalArmor": 10,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7",
+      "name": "Tame Yanaki",
+      "level": 7,
+      "health": 140,
+      "physicalArmor": 10,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8",
+      "name": "Tame Yanaki",
+      "level": 8,
+      "health": 140,
+      "physicalArmor": 10,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10",
+      "name": "Tame Yanaki",
+      "level": 10,
+      "health": 140,
+      "physicalArmor": 10,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12.5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Tame Yanaki lives in Akaga, at the Nasuke Homestead and in 16 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a hit of 10 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Yanaki Saddle",
+        "address": "yanaki-saddle"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 34
+    },
+    {
+      "item": {
+        "name": "Yanaki Horn Wrap",
+        "address": "yanaki-horn-wrap"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 34
+    }
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

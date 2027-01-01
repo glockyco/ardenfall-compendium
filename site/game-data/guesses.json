@@ -1,0 +1,594 @@
+[
+  {
+    "address": "bi6",
+    "place": "akaga",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 21.4,
+    "y": -981.4
+  },
+  {
+    "address": "fq3",
+    "place": "akaga",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 64.4,
+    "y": -977.7
+  },
+  {
+    "address": "jbl",
+    "place": "akagashi-workshop",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": 42.1,
+    "y": -1086.1
+  },
+  {
+    "address": "oor",
+    "place": "akagashi-workshop",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 12,
+    "y": -1048.3
+  },
+  {
+    "address": "t7g",
+    "place": "akagashi-workshop",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 16.8,
+    "y": -1081
+  },
+  {
+    "address": "qm6",
+    "place": "beast-breaker-camp",
+    "region": "Arawasi Crags",
+    "isEasy": false,
+    "x": 47.1,
+    "y": -662.2
+  },
+  {
+    "address": "qug",
+    "place": "beast-breaker-camp",
+    "region": "Arawasi Crags",
+    "isEasy": false,
+    "x": -1.3,
+    "y": -666.9
+  },
+  {
+    "address": "hde",
+    "place": "bisawa",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": -206.7,
+    "y": -1104
+  },
+  {
+    "address": "ouu",
+    "place": "bisawa",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -189.4,
+    "y": -1103
+  },
+  {
+    "address": "owv",
+    "place": "bisawa",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": -213.3,
+    "y": -1120.3
+  },
+  {
+    "address": "p4p",
+    "place": "bisawa",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -208.2,
+    "y": -1115.5
+  },
+  {
+    "address": "pco",
+    "place": "bisawa",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": -205.4,
+    "y": -1103
+  },
+  {
+    "address": "tjt",
+    "place": "bisawa",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": -184.3,
+    "y": -1143.2
+  },
+  {
+    "address": "wxl",
+    "place": "bisawa",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -389.2,
+    "y": -1124
+  },
+  {
+    "address": "yzf",
+    "place": "butchers-camp",
+    "region": "Wahasi Forest",
+    "isEasy": false,
+    "x": -410.9,
+    "y": -788.9
+  },
+  {
+    "address": "zgz",
+    "place": "butchers-camp",
+    "region": "Wahasi Forest",
+    "isEasy": false,
+    "x": -418.1,
+    "y": -767.8
+  },
+  {
+    "address": "i4w",
+    "place": "caravan-merchant",
+    "region": "Arawasi Crags",
+    "isEasy": false,
+    "x": 92.4,
+    "y": -578.9
+  },
+  {
+    "address": "nkr",
+    "place": "falanas-maro-settlement",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -30.2,
+    "y": -34.6
+  },
+  {
+    "address": "s1x",
+    "place": "falanas-maro-settlement",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -33.4,
+    "y": 58.9
+  },
+  {
+    "address": "ac3",
+    "place": "golden-flower-docks",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": 49.2,
+    "y": -1113.6
+  },
+  {
+    "address": "cwq",
+    "place": "golden-flower-docks",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 50.7,
+    "y": -1054
+  },
+  {
+    "address": "f9r",
+    "place": "golden-flower-docks",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": 81.1,
+    "y": -1081.6
+  },
+  {
+    "address": "gtf",
+    "place": "golden-flower-docks",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 52,
+    "y": -1058.1
+  },
+  {
+    "address": "jvu",
+    "place": "golden-flower-docks",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": 59,
+    "y": -1062
+  },
+  {
+    "address": "m04",
+    "place": "golden-flower-docks",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": 66.9,
+    "y": -1062.5
+  },
+  {
+    "address": "shw",
+    "place": "golden-flower-docks",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": 48.4,
+    "y": -1074.4
+  },
+  {
+    "address": "6nk",
+    "place": "hakiya-wazumo-plantation",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -462.6,
+    "y": -146.5
+  },
+  {
+    "address": "5pj",
+    "place": "haneyura-temple-of-the-flower",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -179.6,
+    "y": -76
+  },
+  {
+    "address": "1ff",
+    "place": "ishgana",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -175.6,
+    "y": -417.5
+  },
+  {
+    "address": "bzt",
+    "place": "ishgana",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -300.4,
+    "y": -499.2
+  },
+  {
+    "address": "duo",
+    "place": "ishgana",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -252.5,
+    "y": -426.6
+  },
+  {
+    "address": "fgh",
+    "place": "ishgana",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -188.8,
+    "y": -426.8
+  },
+  {
+    "address": "hdt",
+    "place": "ishgana",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -288.3,
+    "y": -436.2
+  },
+  {
+    "address": "kan",
+    "place": "ishgana",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -220.2,
+    "y": -390.7
+  },
+  {
+    "address": "jt9",
+    "place": "lucentmere",
+    "region": "Wahasi Forest",
+    "isEasy": false,
+    "x": -219,
+    "y": -839
+  },
+  {
+    "address": "q5x",
+    "place": "lucentmere",
+    "region": "Wahasi Forest",
+    "isEasy": false,
+    "x": -207,
+    "y": -748
+  },
+  {
+    "address": "wma",
+    "place": "merchant-camp",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -232.6,
+    "y": 26.1
+  },
+  {
+    "address": "3n7",
+    "place": "nasuke-homestead",
+    "region": "Yakuvaru",
+    "isEasy": false,
+    "x": -50.5,
+    "y": -829.3
+  },
+  {
+    "address": "8nn",
+    "place": "nasuke-homestead",
+    "region": "Yakuvaru",
+    "isEasy": false,
+    "x": -116,
+    "y": -855
+  },
+  {
+    "address": "e0o",
+    "place": "nasuke-homestead",
+    "region": "Yakuvaru",
+    "isEasy": false,
+    "x": 33.4,
+    "y": -866.3
+  },
+  {
+    "address": "eiv",
+    "place": "nasuke-homestead",
+    "region": "Yakuvaru",
+    "isEasy": false,
+    "x": -5,
+    "y": -901.8
+  },
+  {
+    "address": "hhd",
+    "place": "nasuke-homestead",
+    "region": "Yakuvaru",
+    "isEasy": true,
+    "x": -16,
+    "y": -942.1
+  },
+  {
+    "address": "opi",
+    "place": "nasuke-homestead",
+    "region": "Yakuvaru",
+    "isEasy": true,
+    "x": 5,
+    "y": -813
+  },
+  {
+    "address": "pej",
+    "place": "nasuke-homestead",
+    "region": "Yakuvaru",
+    "isEasy": false,
+    "x": -30.8,
+    "y": -926
+  },
+  {
+    "address": "s34",
+    "place": "nasuke-homestead",
+    "region": "Yakuvaru",
+    "isEasy": false,
+    "x": -22,
+    "y": -912.9
+  },
+  {
+    "address": "5ht",
+    "place": "pagitulo-aquafields",
+    "region": "Arawasi Crags",
+    "isEasy": true,
+    "x": -261.1,
+    "y": -540.8
+  },
+  {
+    "address": "urg",
+    "place": "pagitulo-aquafields",
+    "region": "Arawasi Crags",
+    "isEasy": false,
+    "x": -295.6,
+    "y": -639
+  },
+  {
+    "address": "eop",
+    "place": "sari-outlook",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": 11,
+    "y": -1111.9
+  },
+  {
+    "address": "jx4",
+    "place": "sari-outlook",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 0.5,
+    "y": -1077.5
+  },
+  {
+    "address": "kmk",
+    "place": "sari-outlook",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -6.4,
+    "y": -1133
+  },
+  {
+    "address": "pvn",
+    "place": "sari-outlook",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": -19.3,
+    "y": -1119.3
+  },
+  {
+    "address": "zyj",
+    "place": "sari-outlook",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -19.3,
+    "y": -1069.3
+  },
+  {
+    "address": "5wb",
+    "place": "sharabyu-ruins",
+    "region": "Shisivi Wood",
+    "isEasy": false,
+    "x": 136.1,
+    "y": -184.5
+  },
+  {
+    "address": "sqk",
+    "place": "sharabyu-ruins",
+    "region": "Shisivi Wood",
+    "isEasy": true,
+    "x": 152,
+    "y": -221
+  },
+  {
+    "address": "9by",
+    "place": "shattered-sanctum",
+    "region": "Wahasi Forest",
+    "isEasy": true,
+    "x": -506.2,
+    "y": -891.8
+  },
+  {
+    "address": "udt",
+    "place": "shattered-sanctum",
+    "region": "Wahasi Forest",
+    "isEasy": true,
+    "x": -499.6,
+    "y": -866.2
+  },
+  {
+    "address": "fgd",
+    "place": "shuko-yan",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -243.3,
+    "y": -205.3
+  },
+  {
+    "address": "9ag",
+    "place": "sinang-hollow",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -270.2,
+    "y": -997.4
+  },
+  {
+    "address": "kid",
+    "place": "sinang-hollow",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -236.9,
+    "y": -1015.4
+  },
+  {
+    "address": "ppi",
+    "place": "sinang-hollow",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -274.3,
+    "y": -1004.8
+  },
+  {
+    "address": "sx8",
+    "place": "sinang-hollow",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": -116,
+    "y": -957
+  },
+  {
+    "address": "uvi",
+    "place": "sinang-hollow",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -233.2,
+    "y": -1007.2
+  },
+  {
+    "address": "xcb",
+    "place": "sinang-hollow",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": -209.9,
+    "y": -1001
+  },
+  {
+    "address": "ciz",
+    "place": "traveling-caravan-north-of-hakiya-wazumo-plantation",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -496.4,
+    "y": 21.8
+  },
+  {
+    "address": "qyn",
+    "place": "traveling-caravan-north-of-hakiya-wazumo-plantation",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -511.2,
+    "y": -27
+  },
+  {
+    "address": "syy",
+    "place": "traveling-caravan-northeast-of-akaga",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 61.5,
+    "y": -975.3
+  },
+  {
+    "address": "yck",
+    "place": "traveling-caravan-west-of-pagitulo-aquafields",
+    "region": "Arawasi Crags",
+    "isEasy": true,
+    "x": -385.3,
+    "y": -612.3
+  },
+  {
+    "address": "guj",
+    "place": "tsubaki-hold-of-administrative-enforcement",
+    "region": "Arawasi Crags",
+    "isEasy": false,
+    "x": 0,
+    "y": -729
+  },
+  {
+    "address": "tkl",
+    "place": "tsubaki-hold-of-administrative-enforcement",
+    "region": "Arawasi Crags",
+    "isEasy": true,
+    "x": -139.3,
+    "y": -707
+  },
+  {
+    "address": "w2s",
+    "place": "tsubaki-hold-of-administrative-enforcement",
+    "region": "Arawasi Crags",
+    "isEasy": true,
+    "x": -152.9,
+    "y": -706.7
+  },
+  {
+    "address": "nxa",
+    "place": "twisted-hollow",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -99.7,
+    "y": -126.3
+  },
+  {
+    "address": "ff8",
+    "place": "utsu-ara-smithy",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -354.2,
+    "y": -155.9
+  },
+  {
+    "address": "r5s",
+    "place": "wisp-field",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -369.4,
+    "y": 71.4
+  },
+  {
+    "address": "zni",
+    "place": "yanaki-graveyard",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -585.3,
+    "y": -249.5
+  }
+]

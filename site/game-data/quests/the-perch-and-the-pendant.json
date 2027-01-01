@@ -1,0 +1,699 @@
+{
+  "kind": "quest",
+  "address": "the-perch-and-the-pendant",
+  "name": "The Perch and the Pendant",
+  "opening": "Teika starts this quest northwest of the Nasuke Homestead.",
+  "about": "A girl named Teika had her necklace snatched by an Itsaru. She said it ran west through the coral forest to its burrow.",
+  "starts": [
+    {
+      "name": "Teika",
+      "page": {
+        "kind": "person",
+        "name": "Teika",
+        "address": "teika"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -52.4,
+          "y": 46.9,
+          "z": -822.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "The quest fails if Teika dies while you are on it.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Teika",
+          "address": "teika"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Find the Itsaru's burrow",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -88,
+          "y": 47.4,
+          "z": -860.9
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find Teika's Necklace",
+      "optional": false,
+      "journal": [
+        "I've located the burrow of the Itsaru that stole Teika's necklace. Time start my search."
+      ],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Teika's Shell Necklace",
+            "address": "teikas-shell-necklace"
+          },
+          "count": 1,
+          "way": "You can find it in the Itsaru Burrow.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Itsaru Burrow",
+        "address": "itsaru-burrow"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2748.6,
+          "y": 70.3,
+          "z": 3951.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to Teika with the necklace",
+      "optional": false,
+      "journal": [
+        "I've recovered the necklace. Teika will be pleased."
+      ],
+      "people": [
+        {
+          "name": "Teika",
+          "page": {
+            "kind": "person",
+            "name": "Teika",
+            "address": "teika"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -52.4,
+          "y": 46.9,
+          "z": -822.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "100 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "50 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [
+    "You get 300 Diyuul instead of 100 Diyuul if you say \"I know you have more than 100 Diyuul. Besides, I wouldn't lift a finger for less than 300\" before you accept. Needs the Capitalist trait."
+  ],
+  "afterwards": [],
+  "changes": [],
+  "early": [
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "[Give necklace back] You look down and see a name carved into the necklace. You must be Teika.",
+          "then": [],
+          "place": {
+            "kind": "place",
+            "name": "Northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead"
+          },
+          "conditions": [],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Teika",
+              "address": "teika"
+            }
+          ]
+        },
+        {
+          "kind": "say",
+          "before": [
+            "Which way did it go?"
+          ],
+          "label": "[Return Teika's necklace] I believe I came across this necklace already.",
+          "then": [
+            "Take care."
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead"
+          },
+          "conditions": [],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Teika",
+              "address": "teika"
+            }
+          ]
+        }
+      ],
+      "ends": false,
+      "fails": false,
+      "note": "You need Teika's Shell Necklace for it.",
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [],
+      "journal": [
+        "I got the necklace back for Teika."
+      ],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "100 Diyuul",
+          "item": null,
+          "standing": null
+        },
+        {
+          "text": "50 XP",
+          "item": null,
+          "standing": null
+        }
+      ]
+    },
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "[Lie] You quickly hide the necklace. No. I did not, in fact. It's been in my family for several generations.",
+          "then": [
+            "Really!? It's too bad you were so careless with it then. Consider it a lesson.",
+            "Fine. Take the damned necklace."
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead"
+          },
+          "conditions": [],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Teika",
+              "address": "teika"
+            }
+          ]
+        }
+      ],
+      "ends": false,
+      "fails": false,
+      "note": "You need Teika's Shell Necklace for it.",
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [],
+      "journal": [
+        "I got the necklace back for Teika."
+      ],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "50 XP",
+          "item": null,
+          "standing": null
+        }
+      ]
+    }
+  ],
+  "ending": [
+    "I got the necklace back for Teika."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "An Itsaru stole a necklace from Teika, a girl in the coral forest.",
+        "links": [
+          {
+            "text": "necklace",
+            "item": {
+              "name": "Teika's Shell Necklace",
+              "address": "teikas-shell-necklace"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Teika",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Teika",
+              "address": "teika"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Teika, northwest of the Nasuke Homestead",
+          "links": [
+            {
+              "text": "Teika",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Teika",
+                "address": "teika"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Nasuke Homestead",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Nasuke Homestead",
+                "address": "nasuke-homestead"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "The Capitalist trait, for 300 Diyuul",
+          "links": []
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 100 Diyuul and 50 XP.",
+        "links": []
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Teika",
+          "links": [
+            {
+              "text": "Teika",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Teika",
+                "address": "teika"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is northwest of the Nasuke Homestead. Promise to get her necklace back.",
+            "links": [
+              {
+                "text": "Nasuke Homestead",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Nasuke Homestead",
+                  "address": "nasuke-homestead"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "necklace",
+                "item": {
+                  "name": "Teika's Shell Necklace",
+                  "address": "teikas-shell-necklace"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "With the Capitalist trait, you can ask for 300 Diyuul instead of 100 if you first tell her that you owe her nothing.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Take the necklace from the Itsaru Burrow",
+          "links": [
+            {
+              "text": "necklace",
+              "item": {
+                "name": "Teika's Shell Necklace",
+                "address": "teikas-shell-necklace"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Itsaru Burrow",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Itsaru Burrow",
+                "address": "itsaru-burrow"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "teikas-shell-necklace"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The burrow is a short way southwest of Teika, and you can recognize it by the blue mushrooms that grow on it.",
+            "links": [
+              {
+                "text": "Teika",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Teika",
+                  "address": "teika"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Bring it back to Teika",
+          "links": [
+            {
+              "text": "Teika",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Teika",
+                "address": "teika"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell her that you have it.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You found the necklace first",
+          "links": [
+            {
+              "text": "necklace",
+              "item": {
+                "name": "Teika's Shell Necklace",
+                "address": "teikas-shell-necklace"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Give it to Teika when you meet her, and you get the same 100 Diyuul.",
+            "links": [
+              {
+                "text": "Teika",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Teika",
+                  "address": "teika"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "If you are wearing the necklace and first claim that it's yours, she doesn't pay you.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Teika is dead",
+          "links": [
+            {
+              "text": "Teika",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Teika",
+                "address": "teika"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

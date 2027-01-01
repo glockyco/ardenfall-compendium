@@ -1,0 +1,355 @@
+{
+  "kind": "person",
+  "address": "outlaw-guard-acantzi",
+  "name": "Outlaw Guard Acantzi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -60.9,
+          "y": 171,
+          "z": -813.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 7",
+      "name": "Outlaw Guard Acantzi",
+      "level": 7,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 15,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Floating island northwest of the Nasuke Homestead",
+      "address": "nasuke-homestead"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Outlaw Guard Acantzi on the floating island northwest of the Nasuke Homestead",
+    "others": []
+  },
+  "race": "Obsidian Dwarf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Emerald Blade of Vengeance",
+        "address": "emerald-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 325,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Outlaw Guard Acantzi carries it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Crimson Marrow Boots",
+        "address": "crimson-marrow-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Outlaw Guard Acantzi wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Chestplate of Bouncing Back",
+        "address": "yanaki-plate-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Outlaw Guard Acantzi wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stormcharged Arohari Plate Gloves",
+        "address": "arohari-plate-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Outlaw Guard Acantzi wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Greaves",
+        "address": "reinforced-greaves"
+      },
+      "version": "Heavy Armor 15",
+      "type": "Heavy Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Outlaw Guard Acantzi wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Hood",
+        "address": "reinforced-hood"
+      },
+      "version": "Heavy Armor 15",
+      "type": "Heavy Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Outlaw Guard Acantzi wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "guard",
+        "doing": "Stands guard",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Floating island northwest of the Nasuke Homestead",
+          "address": "nasuke-homestead"
+        },
+        "spot": {
+          "map": "world",
+          "x": -61,
+          "y": 171,
+          "z": -813.5
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

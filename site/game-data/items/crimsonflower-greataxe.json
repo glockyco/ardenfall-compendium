@@ -1,0 +1,551 @@
+{
+  "kind": "item",
+  "address": "crimsonflower-greataxe",
+  "name": "Crimsonflower Greataxe",
+  "addition": null,
+  "alsoCalled": [
+    "Berserk Crimson Greataxe",
+    "Bloodthirsty Crimson Greataxe",
+    "Sundering Crimson Greataxe",
+    "Terrifying Crimson Greataxe"
+  ],
+  "type": "Heavy Weapon",
+  "icon": {
+    "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimsonflower Greataxe",
+      "label": "Plain",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1000,
+        "weight": 15,
+        "damage": 42,
+        "shot": null,
+        "heavyAttackDamage": 63,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 50
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 50,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stun chance",
+            "value": "30%",
+            "note": "heavy attacks only",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Berserk Crimson Greataxe",
+      "label": "Berserk Crimson Greataxe",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1700,
+        "weight": 15,
+        "damage": 42,
+        "shot": null,
+        "heavyAttackDamage": 63,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 50
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 50,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stun chance",
+            "value": "30%",
+            "note": "heavy attacks only",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "Below 50% Health",
+            "from": "Berserk",
+            "text": "Increases Attack Speed by 2.5%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 50
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Berserk"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Bloodthirsty Crimson Greataxe",
+      "label": "Bloodthirsty Crimson Greataxe",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1700,
+        "weight": 15,
+        "damage": 42,
+        "shot": null,
+        "heavyAttackDamage": 63,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 50
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 50,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stun chance",
+            "value": "30%",
+            "note": "heavy attacks only",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Kill",
+            "from": "Bloodthirst",
+            "text": "Restores 4.4 Health over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 50
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    35
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Bloodthirst"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Sundering Crimson Greataxe",
+      "label": "Sundering Crimson Greataxe",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1700,
+        "weight": 15,
+        "damage": 42,
+        "shot": null,
+        "heavyAttackDamage": 63,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 50
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 50,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stun chance",
+            "value": "30%",
+            "note": "heavy attacks only",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Sundering",
+            "text": "Ignores 4.4% of the target's armor",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 50
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    35
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Sundering"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Terrifying Crimson Greataxe",
+      "label": "Terrifying Crimson Greataxe",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1700,
+        "weight": 15,
+        "damage": 42,
+        "shot": null,
+        "heavyAttackDamage": 63,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 50
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 50,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stun chance",
+            "value": "30%",
+            "note": "heavy attacks only",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "Heavy Attack",
+            "from": "Terrifying",
+            "text": "2.5% chance to terrify.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 50
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          },
+          {
+            "when": "Heavy Attack",
+            "from": "Terrifying",
+            "text": "Makes the target run away for 2 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Terrifying"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

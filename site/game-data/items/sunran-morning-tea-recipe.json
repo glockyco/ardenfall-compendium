@@ -1,0 +1,116 @@
+{
+  "kind": "item",
+  "address": "sunran-morning-tea-recipe",
+  "name": "Sunran Morning Tea Recipe",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Recipe",
+  "icon": {
+    "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Sunran Morning Tea Recipe",
+      "label": null,
+      "icon": {
+        "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "You can learn this recipe, adding it to your recipe book.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 100,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "from": null,
+            "text": "Increases Health by 50 for 60 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": {
+          "name": "Sunran Morning Tea",
+          "craft": "Cooking",
+          "skill": "Alchemy",
+          "products": [
+            {
+              "item": {
+                "name": "Sunran Morning Tea",
+                "address": "sunran-morning-tea"
+              },
+              "skill": {
+                "from": 10,
+                "to": null
+              }
+            }
+          ],
+          "ingredients": [
+            {
+              "count": 2,
+              "name": "Healing",
+              "items": [
+                {
+                  "name": "Beruto Flower",
+                  "address": "beruto-flower"
+                },
+                {
+                  "name": "Raguchi Pod",
+                  "address": "raguchi-pod"
+                },
+                {
+                  "name": "Sweetleaf",
+                  "address": "sweetleaf"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "name": "Sweet",
+              "items": [
+                {
+                  "name": "Sweetleaf",
+                  "address": "sweetleaf"
+                }
+              ]
+            }
+          ]
+        },
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

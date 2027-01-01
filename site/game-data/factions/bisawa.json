@@ -1,0 +1,218 @@
+{
+  "kind": "faction",
+  "address": "bisawa",
+  "name": "Bisawa",
+  "icon": {
+    "sha256": "d18e9444733eab4189168a850fb7ce3958437187fbeb9c53930537922706619f",
+    "tint": null
+  },
+  "about": [
+    {
+      "text": {
+        "mark": null,
+        "text": "The people of Bisawa, a modest fishing village.",
+        "links": []
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "They need the trade road to Akaga for their supplies.",
+        "links": [
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Iago the Old",
+          "address": "iago-the-old"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "Iago and Zoa don't want strangers in the village.",
+        "links": [
+          {
+            "text": "Iago",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Iago the Old",
+              "address": "iago-the-old"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Zoa",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Zoa",
+              "address": "zoa"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Iago the Old",
+          "address": "iago-the-old"
+        },
+        {
+          "kind": "person",
+          "name": "Zoa",
+          "address": "zoa"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    }
+  ],
+  "home": {
+    "kind": "place",
+    "name": "Bisawa",
+    "address": "bisawa"
+  },
+  "gains": [
+    {
+      "page": {
+        "kind": "person",
+        "name": "Chasa",
+        "address": "chasa"
+      },
+      "item": null,
+      "quests": [],
+      "brief": "a bed for the night",
+      "text": "Chasa rents you a bed for the night for 10 Diyuul, and for free after some quests.",
+      "only": "Chasa only rents you a bed",
+      "without": "Chasa no longer rents you a bed.",
+      "step": "Accepted",
+      "isPersonal": true
+    }
+  ],
+  "losses": [],
+  "raises": [
+    {
+      "quest": "Between a rock and a hard place",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        100,
+        50
+      ]
+    },
+    {
+      "quest": "A Lantern for the Sea",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    }
+  ],
+  "lowers": [
+    {
+      "quest": "Between a rock and a hard place",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        -10000,
+        -50
+      ]
+    }
+  ],
+  "worn": [],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Bisawa Villager",
+      "address": "bisawa-villager"
+    },
+    {
+      "kind": "person",
+      "name": "Chasa",
+      "address": "chasa"
+    },
+    {
+      "kind": "person",
+      "name": "Delver Nisa",
+      "address": "delver-nisa"
+    },
+    {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
+    {
+      "kind": "person",
+      "name": "Iago the Old",
+      "address": "iago-the-old"
+    },
+    {
+      "kind": "person",
+      "name": "Mirk",
+      "address": "mirk"
+    },
+    {
+      "kind": "person",
+      "name": "Zoa",
+      "address": "zoa"
+    }
+  ],
+  "traders": [
+    {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    }
+  ]
+}

@@ -125,7 +125,7 @@ function powersOf(at: (share: number) => number): number[] | null {
   const by = [none, one - none - square, square].map(rounded4);
   while (by.length > 1 && by.at(-1) === 0) by.pop();
   const isExact = [0.2, 0.7, 2.6].every(
-    (times) => Math.abs(grownTo(growthBy(by), { times, plus: 0 }) - at(times)) <= 0.01,
+    (share) => Math.abs(grownTo(growthBy(by), share) - at(share)) <= 0.01,
   );
   return isExact ? by : null;
 }

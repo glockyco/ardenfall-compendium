@@ -1,0 +1,1646 @@
+{
+  "kind": "place",
+  "address": "haneyura-temple-of-the-flower",
+  "name": "Haneyura Temple of the Flower",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Haneyura Temple of the Flower is north of Ishgana in the Plains of Gan.",
+  "whereabouts": "North of Ishgana, in the Plains of Gan",
+  "about": [
+    {
+      "mark": null,
+      "text": "A huge flower sits on the tower of this ruined temple, and you can see it from the road.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Bandits live here now and attack travelers nearby.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "In \"Flowers On Their Grave\", Shrinemaiden Norie wants you to kill all the bandits, including those high up in the ruin, and then put up a bell.",
+      "links": [
+        {
+          "text": "Flowers On Their Grave",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Flowers On Their Grave",
+            "address": "flowers-on-their-grave"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Shrinemaiden Norie",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Shrinemaiden Norie",
+            "address": "shrinemaiden-norie"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Its pedestal is on the round platform north of the tower: walk up the ramp inside the tower and cross the bridge.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -152,
+    "y": 47,
+    "z": -88
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -170.2,
+          "y": 46.3,
+          "z": -57.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Outlaw",
+      "where": null,
+      "count": 10,
+      "spots": [
+        {
+          "map": "world",
+          "x": -173,
+          "y": 45.7,
+          "z": -77.5
+        },
+        {
+          "map": "world",
+          "x": -159,
+          "y": 47.6,
+          "z": -118.7
+        },
+        {
+          "map": "world",
+          "x": -164,
+          "y": 47.1,
+          "z": -117
+        },
+        {
+          "map": "world",
+          "x": -168,
+          "y": 45.7,
+          "z": -61
+        },
+        {
+          "map": "world",
+          "x": -164.4,
+          "y": 46.3,
+          "z": -48.8
+        },
+        {
+          "map": "world",
+          "x": -133.5,
+          "y": 49.6,
+          "z": -90.5
+        },
+        {
+          "map": "world",
+          "x": -139.5,
+          "y": 48.4,
+          "z": -88
+        },
+        {
+          "map": "world",
+          "x": -142.9,
+          "y": 72.9,
+          "z": -122.7
+        },
+        {
+          "map": "world",
+          "x": -147.2,
+          "y": 73.1,
+          "z": -44.6
+        },
+        {
+          "map": "world",
+          "x": -148,
+          "y": 70,
+          "z": -88
+        }
+      ],
+      "conditions": [],
+      "most": 10,
+      "level": {
+        "from": 8,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 8, 156 health, up to 10 damage",
+        "Level 8, 156 health, up to 15 damage",
+        "Level 8, 156 health, up to 9 damage",
+        "Level 8, 187 health, up to 13 damage",
+        "Level 9, 156 health, up to 10 damage",
+        "Level 9, 187 health, up to 12 damage",
+        "Level 9, 187 health, up to 16 damage"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Alpha Laiken",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -127.7,
+          "y": 50.3,
+          "z": -114.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 9, 150 health"
+      ]
+    },
+    {
+      "name": "Bunayu",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -127.7,
+          "y": 50.3,
+          "z": -114.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Bunayu",
+        "address": "bunayu"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -127.7,
+          "y": 50.3,
+          "z": -114.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 9, 130 health"
+      ]
+    },
+    {
+      "name": "Tanayu",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -127.7,
+          "y": 50.3,
+          "z": -114.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tanayu",
+        "address": "tanayu"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Arohari",
+      "where": "North of the Haneyura Temple of the Flower",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -153.3,
+          "y": 44.7,
+          "z": -7.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Arohari",
+        "address": "arohari"
+      },
+      "forms": [
+        "Level 8, 163 health"
+      ]
+    },
+    {
+      "name": "Scorched Arohari",
+      "where": "North of the Haneyura Temple of the Flower",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -153.3,
+          "y": 44.7,
+          "z": -7.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Scorched Arohari",
+        "address": "scorched-arohari"
+      },
+      "forms": [
+        "Level 8"
+      ]
+    },
+    {
+      "name": "Tanayu",
+      "where": "West of the Haneyura Temple of the Flower",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -258.1,
+          "y": 38.8,
+          "z": -95.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tanayu",
+        "address": "tanayu"
+      },
+      "forms": [
+        "Level 8, 130 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Ostiiko Slate Arrow",
+        "address": "ostiiko-slate-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 6,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -187.6,
+          "y": 47.8,
+          "z": -66.4
+        },
+        {
+          "map": "world",
+          "x": -187.6,
+          "y": 45.8,
+          "z": -66.4
+        },
+        {
+          "map": "world",
+          "x": -188.4,
+          "y": 46.8,
+          "z": -66.3
+        },
+        {
+          "map": "world",
+          "x": -187.8,
+          "y": 47.9,
+          "z": -67.2
+        },
+        {
+          "map": "world",
+          "x": -188.2,
+          "y": 47.8,
+          "z": -67.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Supreme Summon Arohari",
+        "address": "slate-of-summon-arohari"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 120,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -150.9,
+          "y": 85.7,
+          "z": -88.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 16 m above the paths there.",
+          "short": "about 16 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 16,
+          "to": 16
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Cuirass",
+        "address": "reinforced-cuirass"
+      },
+      "version": "Heavy Armor 15",
+      "type": "Heavy Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -168,
+          "y": 45.7,
+          "z": -61
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Katana",
+        "address": "steel-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 100,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -165.1,
+          "y": 45.7,
+          "z": -30.2
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Greater Enhance Alchemy",
+        "address": "potion-of-enhance-alchemy"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 40,
+      "kind": "lying",
+      "from": null,
+      "where": "Southwest of the Haneyura Temple of the Flower",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -207.2,
+          "y": 73.5,
+          "z": -136.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 25 m above the paths there.",
+          "short": "about 25 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 25,
+          "to": 25
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Throwing Star",
+        "address": "steel-wing-throwing-star"
+      },
+      "version": null,
+      "type": "Throwing Star",
+      "value": 4,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -130.3,
+          "y": 51.6,
+          "z": -98.7
+        },
+        {
+          "map": "world",
+          "x": -129.9,
+          "y": 52.4,
+          "z": -98.5
+        },
+        {
+          "map": "world",
+          "x": -130,
+          "y": 52.2,
+          "z": -98.6
+        },
+        {
+          "map": "world",
+          "x": -130,
+          "y": 51.7,
+          "z": -98.6
+        },
+        {
+          "map": "world",
+          "x": -130.3,
+          "y": 51.8,
+          "z": -98.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -181.6,
+          "y": 46,
+          "z": -94.1
+        },
+        {
+          "map": "world",
+          "x": -173.1,
+          "y": 47.6,
+          "z": -115.7
+        },
+        {
+          "map": "world",
+          "x": -133.6,
+          "y": 47.9,
+          "z": -67.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of the Haneyura Temple of the Flower",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215.5,
+          "y": 45.3,
+          "z": -45.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Haneyura Temple of the Flower",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -161.6,
+          "y": 43.3,
+          "z": -6.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Barigana Bulb",
+        "address": "barigana-bulb"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "West of the Haneyura Temple of the Flower",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -294.7,
+          "y": 38.8,
+          "z": -67.4
+        },
+        {
+          "map": "world",
+          "x": -294.9,
+          "y": 38.8,
+          "z": -66.2
+        },
+        {
+          "map": "world",
+          "x": -293.6,
+          "y": 38.8,
+          "z": -66
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Barigana Bulb",
+        "address": "barigana-bulb"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Haneyura Temple of the Flower",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -226.7,
+          "y": 48.7,
+          "z": -136
+        },
+        {
+          "map": "world",
+          "x": -226.1,
+          "y": 48.6,
+          "z": -136.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Longcap",
+        "address": "longcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Haneyura Temple of the Flower",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -186.3,
+          "y": 50.4,
+          "z": 7.6
+        },
+        {
+          "map": "world",
+          "x": -186.9,
+          "y": 50.4,
+          "z": 7.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Longcap",
+        "address": "longcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Near the Chasm",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -143.7,
+          "y": 39.5,
+          "z": 35.7
+        },
+        {
+          "map": "world",
+          "x": -142.9,
+          "y": 39.5,
+          "z": 36.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of the Haneyura Temple of the Flower",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -283.7,
+          "y": 39.1,
+          "z": -59.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Whistlethorn",
+        "address": "whistlethorn"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Haneyura Temple of the Flower",
+      "count": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -123.5,
+          "y": 79.8,
+          "z": -55.4
+        },
+        {
+          "map": "world",
+          "x": -124,
+          "y": 70.5,
+          "z": -62.4
+        },
+        {
+          "map": "world",
+          "x": -124.2,
+          "y": 70.4,
+          "z": -64
+        },
+        {
+          "map": "world",
+          "x": -122.6,
+          "y": 69.7,
+          "z": -62.5
+        },
+        {
+          "map": "world",
+          "x": -125,
+          "y": 81.5,
+          "z": -55.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 7 to 19 m above the paths there.",
+          "short": "about 7 to 19 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 7,
+          "to": 19
+        },
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Whistlethorn",
+        "address": "whistlethorn"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Haneyura Temple of the Flower",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -236.6,
+          "y": 66.6,
+          "z": -144.9
+        },
+        {
+          "map": "world",
+          "x": -239.6,
+          "y": 68.2,
+          "z": -142.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 18 to 19 m above the paths there.",
+          "short": "about 18 to 19 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 18,
+          "to": 19
+        },
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Wisp",
+        "address": "wisp"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "South of the Haneyura Temple of the Flower",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -140.2,
+          "y": 52.4,
+          "z": -185.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -152.2,
+          "y": 85.8,
+          "z": -88
+        },
+        {
+          "map": "world",
+          "x": -161.3,
+          "y": 45.6,
+          "z": -51.7
+        },
+        {
+          "map": "world",
+          "x": -143.6,
+          "y": 72.9,
+          "z": -128.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -171.2,
+          "y": 46.3,
+          "z": -48.9
+        },
+        {
+          "map": "world",
+          "x": -149.8,
+          "y": 73.1,
+          "z": -40.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Only there from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -153.3,
+          "y": 62.3,
+          "z": -87.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -144.1,
+          "y": 70.3,
+          "z": -92.8
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard).",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": -170,
+          "y": 45.9,
+          "z": -71
+        },
+        {
+          "map": "world",
+          "x": -167,
+          "y": 55.9,
+          "z": -112
+        },
+        {
+          "map": "world",
+          "x": -184.7,
+          "y": 45.7,
+          "z": -44.6
+        },
+        {
+          "map": "world",
+          "x": -184.7,
+          "y": 46.4,
+          "z": -44.7
+        },
+        {
+          "map": "world",
+          "x": -184.4,
+          "y": 45.7,
+          "z": -45.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "Near the Chasm",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -130.3,
+          "y": 54.4,
+          "z": 36.9
+        },
+        {
+          "map": "world",
+          "x": -130.4,
+          "y": 54.4,
+          "z": 37.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "West of the Haneyura Temple of the Flower",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -269,
+          "y": 37.9,
+          "z": -86.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Near the Chasm",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -144.6,
+          "y": 40.9,
+          "z": 25.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Northwest of the Haneyura Temple of the Flower",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -254.7,
+          "y": 38.4,
+          "z": -39.6
+        },
+        {
+          "map": "world",
+          "x": -250.6,
+          "y": 38.5,
+          "z": -32.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Near the Outlaw Hideout",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -189.5,
+          "y": 41.2,
+          "z": -158.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Magically Reinforced Chest",
+      "where": "Southwest of the Haneyura Temple of the Flower",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -208,
+          "y": 73.5,
+          "z": -136.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Alteration Magic 70.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Alteration Magic 70.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "away",
+          "text": "Look up, about 25 m above the paths there.",
+          "short": "about 25 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 25,
+          "to": 25
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

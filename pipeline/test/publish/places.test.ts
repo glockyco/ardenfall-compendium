@@ -596,7 +596,7 @@ test("what a player finds first says so, and what is on an island in the sky nam
   expect(containers.map(({ name, where }) => [name, where])).toEqual([
     ["Barrel", "East of Westford"],
     ["Chest", "Floating island east of Westford"],
-    ["Crate", START_SPOT.main],
+    ["Crate", START_SPOT],
     ["Urn", "East of Westford"],
   ]);
 });

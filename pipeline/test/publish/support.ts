@@ -117,7 +117,7 @@ export const STATS = [
   stat("marksman", "Aim"),
 ];
 
-function cell(id: string, map: string, name: string | null): Cell {
+export function cell(id: string, map: string, name: string | null): Cell {
   return {
     id,
     map: { kind: "map", id: map },

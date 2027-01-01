@@ -1,0 +1,824 @@
+{
+  "kind": "place",
+  "address": "lost-vein",
+  "name": "Lost Vein",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "Lost Vein is north of Ishgana in the Plains of Gan.",
+  "whereabouts": "North of Ishgana, in the Plains of Gan",
+  "about": [
+    {
+      "mark": null,
+      "text": "Armored Wazumo live in these ruins, where the Children of the Crimson Serpent, a blood cult, once put up a red dome and Skulls of Haste.",
+      "links": [
+        {
+          "text": "Armored Wazumo",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Armored Wazumo",
+            "address": "armored-wazumo"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Skulls",
+          "item": {
+            "name": "Skull",
+            "address": "skull"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "None of the cult is here now, and the dome heals nobody else, so you can leave it and the skulls alone.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -40,
+    "y": 82.5,
+    "z": 110.1
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Yusuf Sherin",
+      "where": "Southwest of Lost Vein",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -71.6,
+          "y": 44.9,
+          "z": 70
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Yusuf Sherin",
+        "address": "yusuf-sherin"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Armored Wazumo",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -60.8,
+          "y": 47.5,
+          "z": 105
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Armored Wazumo",
+        "address": "armored-wazumo"
+      },
+      "forms": [
+        "Level 8"
+      ]
+    },
+    {
+      "name": "Wazumo Larvae",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -60.8,
+          "y": 47.5,
+          "z": 105
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo Larvae",
+        "address": "wazumo-larvae"
+      },
+      "forms": [
+        "Level 8"
+      ]
+    },
+    {
+      "name": "Armored Wazumo",
+      "where": "West of Lost Vein",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -87.7,
+          "y": 47.3,
+          "z": 107.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Armored Wazumo",
+        "address": "armored-wazumo"
+      },
+      "forms": [
+        "Level 8"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Southwest of Lost Vein",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -82.1,
+          "y": 46.5,
+          "z": 91.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 5,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 8, 78 health"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "Southwest of Lost Vein",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -70.1,
+          "y": 46.3,
+          "z": 63.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 8"
+      ]
+    },
+    {
+      "name": "Wazumo Larvae",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -87.7,
+          "y": 47.3,
+          "z": 107.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo Larvae",
+        "address": "wazumo-larvae"
+      },
+      "forms": [
+        "Level 8"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Scroll of Greater Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 20,
+      "kind": "body",
+      "from": "Body of Bone Charmer",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -72.5,
+          "y": 47.3,
+          "z": 113.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Boots",
+        "address": "maromaset-boots"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 100,
+      "kind": "body",
+      "from": "Body of Bone Charmer",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -72.5,
+          "y": 47.3,
+          "z": 113.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Cuirass",
+        "address": "maromaset-cuirass"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 70,
+      "kind": "body",
+      "from": "Body of Bone Charmer",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -72.5,
+          "y": 47.3,
+          "z": 113.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Gloves",
+        "address": "maromaset-gloves"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 80,
+      "kind": "body",
+      "from": "Body of Bone Charmer",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -72.5,
+          "y": 47.3,
+          "z": 113.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Hood",
+        "address": "maromaset-hood"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 50,
+      "kind": "body",
+      "from": "Body of Bone Charmer",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -72.5,
+          "y": 47.3,
+          "z": 113.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Pants",
+        "address": "maromaset-pants"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 40,
+      "kind": "body",
+      "from": "Body of Bone Charmer",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -72.5,
+          "y": 47.3,
+          "z": 113.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    }
+  ],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -67,
+          "y": 46.6,
+          "z": 92.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -54.1,
+          "y": 48,
+          "z": 121.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Dead body",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -53.3,
+          "y": 59.7,
+          "z": 108.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -69.1,
+          "y": 47.4,
+          "z": 114.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Raised Elf Skeleton",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -55.8,
+          "y": 48.3,
+          "z": 119.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -91.8,
+          "y": 47.3,
+          "z": 116.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Bone Charmer",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -72.5,
+          "y": 47.3,
+          "z": 113.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southwest of Lost Vein",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -79.4,
+          "y": 48,
+          "z": 80.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "West of Lost Vein",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -80.3,
+          "y": 51,
+          "z": 103
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "West of Lost Vein",
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.3,
+          "y": 47.7,
+          "z": 117.3
+        },
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 47.2,
+          "z": 102.8
+        },
+        {
+          "map": "world",
+          "x": -83.3,
+          "y": 47.2,
+          "z": 103.6
+        },
+        {
+          "map": "world",
+          "x": -72.9,
+          "y": 47.1,
+          "z": 98.9
+        },
+        {
+          "map": "world",
+          "x": -73.4,
+          "y": 47.1,
+          "z": 98.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Southwest of Lost Vein",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -73.3,
+          "y": 44.5,
+          "z": 72.6
+        },
+        {
+          "map": "world",
+          "x": -72.8,
+          "y": 44.5,
+          "z": 73.2
+        },
+        {
+          "map": "world",
+          "x": -75.6,
+          "y": 47,
+          "z": 93
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Dead body",
+      "where": "West of Lost Vein",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -93.3,
+          "y": 48.4,
+          "z": 108.1
+        },
+        {
+          "map": "world",
+          "x": -84.1,
+          "y": 52.5,
+          "z": 104.1
+        },
+        {
+          "map": "world",
+          "x": -72.2,
+          "y": 52.5,
+          "z": 97.7
+        },
+        {
+          "map": "world",
+          "x": -93.7,
+          "y": 48.7,
+          "z": 102.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "West of Lost Vein",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -70.7,
+          "y": 47.4,
+          "z": 110.8
+        },
+        {
+          "map": "world",
+          "x": -87.4,
+          "y": 47.4,
+          "z": 112
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Raised Elf Skeleton",
+      "where": "West of Lost Vein",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -78.9,
+          "y": 47.3,
+          "z": 103
+        },
+        {
+          "map": "world",
+          "x": -79,
+          "y": 47.7,
+          "z": 115.8
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

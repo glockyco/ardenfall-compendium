@@ -84,15 +84,10 @@ const rangeOf = (at: number) => {
 const placeOfStep = (name: string) => standings.steps.findIndex((step) => step.name === name);
 
 /** What a step does to prices, such as `4 to 7% lower prices`. Nobody trades at the worst one. */
-function pricesOf(
-  { prices, pricesAtEnd }: (typeof standings.steps)[number],
-  merchants: readonly Face[],
-): Piece[][] {
+function pricesOf({ prices, pricesAtEnd }: (typeof standings.steps)[number]): Piece[][] {
   if (pricesAtEnd === null) return [];
   const [low, high] = [number(prices), number(pricesAtEnd)];
-  const whose = merchants.length === 0 ? "" : ` from ${and(merchants.map(({ name }) => name))}`;
-  const change = `${low === high ? low : `${low} to ${high}`}% ${prices > 0 ? "higher" : "lower"}`;
-  return [linked(`${change} prices${whose}`, merchants)];
+  return [[{ text: `${low === high ? low : `${low} to ${high}`}% ${prices > 0 ? "higher" : "lower"} prices` }]]; // prettier-ignore
 }
 
 /** What happens at the steps, with those of one name together. A gain counts from its step on, a loss up to it. */
@@ -130,12 +125,7 @@ const placeLink = ({ name, address }: { name: string; address: string }) => ({
 });
 
 /** A quest that raises a reputation says who starts it, and one that lowers it which quest a player can finish instead. */
-function questChange(
-  faction: FactionDocument,
-  change: ChangedStanding,
-  isRaise: boolean,
-  choices: string,
-): Change {
+function questChange(faction: FactionDocument, change: ChangedStanding, isRaise: boolean): Change {
   const name = change.quest!;
   const href = questUrl(name);
   const document = [...quests.values()].find((quest) => quest.name === name);
@@ -157,7 +147,7 @@ function questChange(
     ...(face ? { face } : {}),
     lines: [
       ...(start ? [start] : []),
-      ...(isOpen ? [[{ text: choices }]] : []),
+      ...(isOpen ? [[{ text: "Depends on your choices." }]] : []),
       ...ends.map(({ text, quest }) =>
         linked(
           text,
@@ -173,12 +163,12 @@ function questChange(
 }
 
 /** The quests first, then what a player can do again, then what they can say. */
-function changesOf(faction: FactionDocument, isRaise: boolean, choices: string): Change[] {
+function changesOf(faction: FactionDocument, isRaise: boolean): Change[] {
   const all = isRaise ? faction.raises : faction.lowers;
   const said = new Set<string>();
   const changes = all.flatMap((change): Change[] => {
     const { amounts, quest, page, reply, object, place, note } = change;
-    if (quest !== null) return [questChange(faction, change, isRaise, choices)];
+    if (quest !== null) return [questChange(faction, change, isRaise)];
     const points = signed(amounts[0]!);
     if (object !== null) {
       const deed = reply?.replace(/^\[|\]$/g, "") ?? "";
@@ -326,7 +316,7 @@ export function effectsOf(faction: FactionDocument): string[] {
 
 const WORDS: Record<number, string> = { 3: "three", 4: "four", 5: "five", 6: "six" };
 /** How far the quests of a faction bring a player, and what is left for something that works again and again. */
-export function reachOf({ raises }: FactionDocument): string {
+function reachOf({ raises }: FactionDocument): string {
   const own = raises.filter(({ quest }) => quest !== null);
   const documents = own.flatMap(
     ({ quest }) => [...quests.values()].find(({ name }) => name === quest) ?? [],
@@ -385,8 +375,7 @@ function namedBy({
     .map(({ name: title, address, type }) => ({ name: title, href: `/items/${address}`, look: lookOf(address), line: type })); // prettier-ignore
 }
 
-/** `choices` is what a quest says whose points depend on how it goes. */
-export function factionAt(address: string, choices: string) {
+export function factionAt(address: string) {
   const faction = factions.get(address);
   if (!faction) throw new Error(`there is no faction "${address}"`);
   const homes = homesOf(faction);
@@ -408,14 +397,13 @@ export function factionAt(address: string, choices: string) {
     losses: stepsOf(losses, false),
     merchants: facesOf(traders),
     members: membersOf(faction),
-    raises: changesOf(faction, true, choices),
+    raises: changesOf(faction, true),
     reach: reachOf(faction),
-    lowers: changesOf(faction, false, choices),
+    lowers: changesOf(faction, false),
   };
 }
 
-/** With `merchants`, the prices of each step say whose they are. */
-export const factionList = (merchants: readonly Face[]) => ({
+export const factionList = () => ({
   tiles: [...factions.values()].map((faction): CardItem => {
     const { address, name, icon } = faction;
     const scene = sceneOf(faction);
@@ -434,7 +422,7 @@ export const factionList = (merchants: readonly Face[]) => ({
     name: step.name,
     range: rangeOf(at),
     texts: [
-      ...(step.edge === 0 ? [[{ text: "You start here" }]] : pricesOf(step, merchants)),
+      ...(step.edge === 0 ? [[{ text: "You start here" }]] : pricesOf(step)),
       ...(at === 0 ? [[{ text: "Won't talk or trade with you, except for quests" }]] : []), // prettier-ignore
     ],
   })),

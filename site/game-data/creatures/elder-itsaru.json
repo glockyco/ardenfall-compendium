@@ -1,0 +1,110 @@
+{
+  "kind": "creature",
+  "address": "elder-itsaru",
+  "name": "Elder Itsaru",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Itsaru Burrow",
+        "address": "itsaru-burrow"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2726.3,
+          "y": 71.3,
+          "z": 3951.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "name": "Elder Itsaru",
+      "level": 3,
+      "health": 25,
+      "physicalArmor": 3,
+      "magicArmor": 4,
+      "experience": 7,
+      "attacks": [
+        {
+          "kind": "Waking",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Teleport",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Elder Itsaru lives in the Itsaru Burrow.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 3 damage or a spell of 4 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "sleeps",
+    "wakes": null,
+    "sees": 8
+  }
+}

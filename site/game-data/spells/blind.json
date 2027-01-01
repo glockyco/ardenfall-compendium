@@ -1,0 +1,196 @@
+{
+  "kind": "spell",
+  "address": "blind",
+  "name": "Blind",
+  "addition": null,
+  "icon": {
+    "sha256": "b871e880bdf0964e69a25d784ffd109fb89dd1d3d40464c7cc7101210a183248",
+    "tint": null
+  },
+  "skill": "Psychic Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Standard Blind",
+        "address": "scroll-of-blind"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Reduces the target's Vision on Touch",
+          "grows": null
+        },
+        {
+          "text": "Limits the view distance for the target over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Blind",
+        "address": "slate-of-blind"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Reduces the target's Vision on Touch",
+          "grows": null
+        },
+        {
+          "text": "Limits the view distance for the target over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Blind",
+        "address": "scroll-of-blind"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Reduces the target's Vision on Touch",
+          "grows": null
+        },
+        {
+          "text": "Limits the view distance for the target over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": null,
+      "way": null,
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Blind",
+        "address": "slate-of-blind"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Reduces the target's Vision on Touch",
+          "grows": null
+        },
+        {
+          "text": "Limits the view distance for the target over 30 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}
