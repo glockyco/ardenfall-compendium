@@ -190,6 +190,8 @@ function followerOf(item: ItemDocument, version: Version, stat: CharacterStat): 
   if (!scale) return null;
   const { physicalArmor, skill } = version.facts;
   const damage = damageOf(version.facts);
+  // The game has a knife that hurts nobody.
+  if (damage === 0) return null;
   return {
     address: item.address,
     href: rowUrl(item, version),

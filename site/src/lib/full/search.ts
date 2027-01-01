@@ -118,7 +118,7 @@ export const wordsOf = (text: string) =>
     .filter(Boolean);
 
 /** Words that a reader leaves out or mixes up without meaning anything by it. */
-export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for", "as", "with"]); // prettier-ignore
+export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "at", "from", "and", "for", "as", "with"]); // prettier-ignore
 /** What a reader writes around the word that counts, as in "how do I heal". A name can hold them too. */
 export const asking: ReadonlySet<string> = new Set(["how", "where", "what", "which", "who", "when", "why", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some", "all", "best", "better", "good", "fast", "list", "too", "something"]); // prettier-ignore
 /** Words that stand in every text. Nobody looks for what a page says by one of them. */
