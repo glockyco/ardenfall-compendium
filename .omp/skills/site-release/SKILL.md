@@ -20,11 +20,11 @@ Ask before a deployment or a rollback, because both replace the live site. Ask b
 1. Wait until `CI Success` has passed for the newest commit of `main` on GitHub.
 2. Read every sentence pattern that the last release didn't have, as `skill://site-text` describes under "Let someone else read it": `bun run --cwd site patterns <build> <build of the last release>`.
 3. Run `bun run --cwd site deploy --dry-run`, which does everything except publishing. It names what would stop the real one.
-4. Ask, then run it without `--dry-run`. Afterwards it compares every file at the address with the build.
+4. Ask, then run it without `--dry-run`. GitHub builds and uploads the site, and the command waits for it. Afterwards it compares every file at the address with the checksums of the files that GitHub uploaded.
 
 ## Roll back
 
-`deploy` prints the command that brings back the version before it. `bunx wrangler deployments list --config live/wrangler.toml` in `site/` shows the versions with the commit of each, the newest last. `bunx wrangler rollback <version> --config live/wrangler.toml --message <reason>` brings one back. Then repair the fault in a new commit.
+The summary of the workflow run has the command that brings back the version before it. `deploy` prints the address of the run. `bunx wrangler deployments list --config live/wrangler.toml` in `site/` shows the versions with the commit of each, the newest last. `bunx wrangler rollback <version> --config live/wrangler.toml --message <reason>` brings one back. Then repair the fault in a new commit.
 
 ## Publish the preview of the full game
 

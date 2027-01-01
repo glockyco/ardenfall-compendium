@@ -1,0 +1,70 @@
+name: deploy
+# Builds main and publishes it for everyone. `bun run --cwd site deploy` starts this and then
+# compares the live site with the checksums of the files that were uploaded.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full hash of the newest commit on main
+        type: string
+        required: true
+run-name: deploy ${{ inputs.commit }}
+permissions:
+  contents: read
+# A second deployment waits instead of ending the first one halfway.
+concurrency:
+  group: deploy
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: read
+    outputs:
+      message: ${{ steps.message.outputs.message }}
+    steps:
+      # The owner can push to main without the checks, and a push after the approval must not go live unseen.
+      - name: Check the commit
+        env:
+          COMMIT: ${{ inputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$COMMIT" = "$GITHUB_SHA"
+          result=$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/check-runs?check_name=CI%20Success" --jq '.check_runs[0].conclusion')
+          test "$result" = success || { echo "::error::\"CI Success\" hasn't passed for $COMMIT."; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with: { bun-version: 1.4.5 }
+      - run: bun install --frozen-lockfile
+      - name: Check that the full game may go live
+        run: bun run site/scripts/release.ts
+      - run: bun run --cwd site build
+      - name: Pack the site
+        run: |
+          tar -cf site.tar -C site live/wrangler.toml build
+          bun run site/scripts/files.ts site/build > hashes.json
+      - id: message
+        run: echo "message=${GITHUB_SHA:0:12} $(git log -1 --format=%s) (game $(jq -er .version site/game-data/release.json))" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site.tar
+          compression-level: 1
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hashes
+          path: hashes.json
+          if-no-files-found: error
+
+  upload:
+    needs: build
+    uses: glockyco/compendiums.org/.github/workflows/upload-site.yml@c2ff2f9ccc523390df66f529cc0e798c15279467
+    with:
+      message: ${{ needs.build.outputs.message }}
+      configs: live/wrangler.toml
+    secrets: inherit

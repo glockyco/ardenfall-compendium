@@ -68,7 +68,9 @@ Keep game assemblies and snapshots out of Git. The pictures that the website sho
 
 ## Publish the website
 
-`bun run --cwd site deploy` replaces the public website with a build from `site/game-data`. It takes only the newest commit of `main` on GitHub, after its checks have passed. Add `--dry-run` to see what it would do. It needs the GitHub CLI and Wrangler with a login, `gh auth login` and `bunx wrangler login` in `site/`. The [procedure for a release](.omp/skills/site-release/SKILL.md) has the steps.
+`bun run --cwd site deploy` replaces the public website with a build from `site/game-data`. GitHub builds and uploads it in the workflow [`deploy.yml`](.github/workflows/deploy.yml). It takes only the newest commit of `main` on GitHub, after its checks have passed. The command needs the GitHub CLI with a login, `gh auth login`. Add `--dry-run` to see what it would do. When GitHub doesn't work, `--direct` builds and uploads from your computer, which also needs `bunx wrangler login` in `site/`.
+
+The workflow reads the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID` from the GitHub environment `cloudflare`, which only `main` may use. The token may only edit the Worker `ardenfall-compendium-site`, and not the one of the preview. The [procedure for a release](.omp/skills/site-release/SKILL.md) has the steps.
 
 ## Change the project
 
