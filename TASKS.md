@@ -69,8 +69,8 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
 - [ ] Show the glowing sparks in caves, which the game's files say heal you, make you faster or let you jump higher. Nobody has seen one work in 0.8.3.22. Once somebody has, read their strength from the files, because the export lacks it. The pages show the vines already.
-- [ ] Say what the people of Bisawa really do through the day, such as "Kneels in front of his house" instead of "Works".
-- [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
+- [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
+- [ ] Decide what the site should say about the 194 things in the world that a player can use and that no document mentions. Nine of them are benches that the map shows, so let `things.ts` count what the rules, the walkthroughs and the creation page tell. It also says that nothing switches on the two bubble lifts, although unblocking the vents does. Begin with the winds that throw a player from island to island above the plains. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
 - [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".
 
 ## 7. Improve the weakest pages

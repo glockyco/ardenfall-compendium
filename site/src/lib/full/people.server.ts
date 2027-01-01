@@ -373,15 +373,18 @@ export function hoursOf(person: PersonDocument): Hour[] {
       // In an interior without a map, the mark stands at the way into it.
       const isHere = isMapped && (spot.map === "world" || spots.some(({ inside }) => inside));
       const value = `${clock(from)} to ${clock(to)}`;
+      // Three or more activities are too long for a name on a phone, so the first stands for them.
+      const [name, ...others] = (isOutside(person, spot, act) ? `${doing} outside the house` : doing).split(", "); // prettier-ignore
       return {
         id: `hour-${at}`,
         kind: actId(act),
-        name: isOutside(person, spot, act) ? `${doing} outside the house` : doing,
+        name: name!,
         label: joined.length === 1 ? person.name : `${doing}, ${value}`,
         value: value.replace(/^m/, "M"),
         from,
         to,
         lines: [
+          ...(others.length > 0 ? [[{ text: `Also ${others.join(", ")}` }]] : []),
           ...(place && !only ? [[{ text: splitPlace(placeTitle(place))[0].replace(/^./, (c) => c.toUpperCase()) }, { text: spotName(placeTitle(place)), href: placePath(place) }]] : []), // prettier-ignore
           ...(act === "sleep" ? asleepOf(person) : companyOf(person, { from, to, act, spot })),
         ],

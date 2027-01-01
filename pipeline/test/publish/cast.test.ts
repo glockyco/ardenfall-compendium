@@ -1250,9 +1250,9 @@ describe("the day of a person", () => {
       expect(part?.ground).toBeNull();
     });
 
-    test("leaves the area when someone can choose", () => {
+    test("names every choice and leaves the area when someone can choose", () => {
       expect(partWith(drum(22), drum(18, "pre_aiobject_utility_play-erhu_001"))).toMatchObject({
-        doing: expect.not.stringMatching(/drum|erhu/),
+        doing: expect.stringMatching(/drum or .*erhu/),
         spot: { x: 20 },
         ground: { radius: 5 },
       });
