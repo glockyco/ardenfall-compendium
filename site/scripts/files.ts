@@ -1,5 +1,5 @@
 import { readdir } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 /** An address that no site has. It answers with the 404 page. */
 export const missing = "/an-address-without-a-page";
@@ -45,11 +45,4 @@ export async function problemsOf(
   };
   await Promise.all(Array.from({ length: 24 }, ask));
   return wrong;
-}
-
-// The workflow that publishes the site keeps these, so that `deploy` can compare the live site with what was uploaded.
-if (import.meta.main) {
-  const [build] = Bun.argv.slice(2);
-  if (!build) throw new Error("usage: files <build>");
-  process.stdout.write(JSON.stringify(await hashesOf(resolve(build))));
 }

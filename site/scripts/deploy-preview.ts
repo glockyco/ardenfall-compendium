@@ -1,7 +1,10 @@
-// Builds the site from `game-data` and publishes it behind a password, for people who may see it before its release.
+// Publishes the site behind a password, for people who may see it before its release. GitHub builds the newest commit of
+// `main`, tries every file without the password and uploads it, in `.github/workflows/deploy.yml`.
 //
-//   bun run --cwd site deploy:preview --dry-run   does everything except publishing
 //   bun run --cwd site deploy:preview             replaces the preview
+//   bun run --cwd site deploy:preview --dry-run   does everything here except publishing
+//   bun run --cwd site deploy:preview --direct    builds and uploads from here, also a commit that isn't on `main`
+//   bun run --cwd site deploy:preview --build     only builds and tries the password, as the workflow does
 //
 // It can't touch ardenfall.compendiums.org. It takes no name and no address, reads both from
 // `preview/wrangler.toml`, and stops when that file shares one of them with `live/wrangler.toml` of the public site.
@@ -9,22 +12,16 @@ import { join } from "node:path";
 import { protectedBuild as build } from "./build.ts";
 import { addressOf, filesOf, missing, problemsOf } from "./files.ts";
 import { gameData } from "./gamedata.ts";
+import { currentCommit, problemOnGitHub, publishOnGitHub, run, uncommitted } from "./github.ts";
 import { releaseOf } from "./release.ts";
 
 const flags = Bun.argv.slice(2);
-if (flags.some((flag) => flag !== "--dry-run"))
-  throw new Error("usage: deploy:preview [--dry-run]");
-const dryRun = flags.includes("--dry-run");
+const [flag] = flags;
+if (flags.length > 1 || (flag && !["--dry-run", "--direct", "--build"].includes(flag)))
+  throw new Error("usage: deploy:preview [--dry-run | --direct | --build]");
 
 const site = join(import.meta.dirname, "..");
 const config = "preview/wrangler.toml";
-
-async function run(...command: string[]) {
-  console.warn(`\n> ${command.join(" ")}`);
-  const code = await Bun.spawn(command, { cwd: site, stdio: ["inherit", "inherit", "inherit"] })
-    .exited;
-  if (code !== 0) throw new Error(`${command.join(" ")} failed with exit code ${code}`);
-}
 
 interface Config {
   name: string;
@@ -44,9 +41,9 @@ async function previewOrigin(): Promise<string> {
   return `https://${route.pattern}`;
 }
 
-/** Why the preview can't be published now, or an empty text. */
-async function problemOf(): Promise<string> {
-  const changed = await Bun.$`git status --porcelain`.cwd(site).text();
+/** Why the preview can't be published from here now, or an empty text. */
+async function problemHere(): Promise<string> {
+  const changed = await uncommitted();
   if (changed)
     return `The preview has to come from a commit. Commit these changes, or use a clean clone:\n${changed}`;
   const secrets = await Bun.$`wrangler secret list --config ${config}`.cwd(site).nothrow().quiet();
@@ -125,22 +122,24 @@ async function checkLocally(files: readonly string[]) {
   }
 }
 
-const origin = await previewOrigin();
-const problem = await problemOf();
-if (problem && !dryRun) throw new Error(problem);
-if (problem) console.warn(`This preview couldn't be published now. ${problem}`);
+/** Builds the preview and tries the password on this computer. Returns its files. */
+async function buildHere() {
+  await run("bun", "run", "build", "--protected");
+  const files = await filesOf(build);
+  await checkLocally(files);
+  return files;
+}
 
-const { version } = releaseOf(gameData);
-await run("bun", "run", "build", "--protected");
-const files = await filesOf(build);
-await checkLocally(files);
+async function publishFromHere() {
+  const files = await buildHere();
+  const { version } = releaseOf(gameData);
+  const subject = (await Bun.$`git log -1 --format=${"%h %s"}`.cwd(site).text()).trim();
+  await run("wrangler", "deploy", "--config", config, "--message", `${subject} (game ${version})`);
+  return files;
+}
 
-if (dryRun) {
-  await run("wrangler", "deploy", "--config", config, "--dry-run");
-  console.warn(`\nDry run, nothing published. The preview would stand at ${origin}.`);
-} else {
-  const commit = (await Bun.$`git log -1 --format=${"%h %s"}`.cwd(site).text()).trim();
-  await run("wrangler", "deploy", "--config", config, "--message", `${commit} (game ${version})`); // prettier-ignore
+/** Waits for the new version and then tries every file without the password. */
+async function checkLive(origin: string, files: readonly string[]) {
   // A new address can take minutes to answer. One file shows when it does, because every request runs the Worker, and a
   // free account has 100,000 of those a day for all of its sites.
   let open = await openFiles(origin, files.slice(0, 1));
@@ -154,4 +153,23 @@ if (dryRun) {
       `the preview isn't closed everywhere:\n${open.slice(0, 60).join("\n")}\n\nTake it down with:\n  cd site && bunx wrangler delete --config ${config}`,
     );
   console.warn(`\nPublished at ${origin}. Every file there needs the password.`);
+}
+
+const origin = await previewOrigin();
+if (flag === "--build") await buildHere();
+else if (flag === "--dry-run") {
+  const problem = await problemHere();
+  if (problem) console.warn(`This preview couldn't be published now. ${problem}`);
+  await buildHere();
+  await run("wrangler", "deploy", "--config", config, "--dry-run");
+  console.warn(`\nDry run, nothing published. The preview would stand at ${origin}.`);
+} else {
+  const commit = await currentCommit();
+  const problem = await (flag === "--direct" ? problemHere() : problemOnGitHub(commit));
+  if (problem) throw new Error(problem);
+  const files =
+    flag === "--direct"
+      ? await publishFromHere()
+      : Object.keys((await publishOnGitHub("preview", commit)).hashes);
+  await checkLive(origin, files);
 }

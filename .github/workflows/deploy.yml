@@ -1,14 +1,19 @@
 name: deploy
-# Builds main and publishes it for everyone. `bun run --cwd site deploy` starts this and then
-# compares the live site with the checksums of the files that were uploaded.
+# Builds main and publishes it, as the site for everyone or as the preview behind a password.
+# `bun run --cwd site deploy` and `deploy:preview` start this and check the result afterwards.
 on:
   workflow_dispatch:
     inputs:
+      target:
+        description: What to publish
+        type: choice
+        options: [site, preview]
+        required: true
       commit:
         description: Full hash of the newest commit on main
         type: string
         required: true
-run-name: deploy ${{ inputs.commit }}
+run-name: deploy ${{ inputs.target }} ${{ inputs.commit }}
 permissions:
   contents: read
 # A second deployment waits instead of ending the first one halfway.
@@ -38,14 +43,21 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with: { bun-version: 1.4.5 }
+      # Wrangler, which serves the preview for the check of its password, needs Node.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, package-manager-cache: false }
       - run: bun install --frozen-lockfile
       - name: Check that the full game may go live
+        if: inputs.target == 'site'
         run: bun run site/scripts/release.ts
-      - run: bun run --cwd site build
-      - name: Pack the site
-        run: |
-          tar -cf site.tar -C site live/wrangler.toml build
-          bun run site/scripts/files.ts site/build > hashes.json
+      - if: inputs.target == 'site'
+        run: bun run --cwd site build
+      - if: inputs.target == 'preview'
+        run: bun run --cwd site deploy:preview --build
+      - name: Pack it
+        env:
+          TARGET: ${{ inputs.target }}
+        run: bun run --cwd site pack "$TARGET" "$PWD"
       - id: message
         run: echo "message=${GITHUB_SHA:0:12} $(git log -1 --format=%s) (game $(jq -er .version site/game-data/release.json))" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -66,5 +78,5 @@ jobs:
     uses: glockyco/compendiums.org/.github/workflows/upload-site.yml@c2ff2f9ccc523390df66f529cc0e798c15279467
     with:
       message: ${{ needs.build.outputs.message }}
-      configs: live/wrangler.toml
+      configs: wrangler.json
     secrets: inherit
