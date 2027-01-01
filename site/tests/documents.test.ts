@@ -41,6 +41,7 @@ test("the invented documents have every member that the pipeline writes, and no 
   for (const [name, fields] of [
     ["effects", declared.STATE_FIELDS],
     ["words", declared.WORD_FIELDS],
+    ["bugs", declared.BUG_FIELDS],
     ["enchantments", declared.ENCHANTMENT_FIELDS],
   ] as const)
     walkValue(await load(name), { list: { fields: fields as Fields } }, name, to);

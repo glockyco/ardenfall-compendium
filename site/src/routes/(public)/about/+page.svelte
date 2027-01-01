@@ -9,6 +9,7 @@
   import { authorPicture, picture } from "#lib/pictures.ts";
   import {
     aboutPath,
+    bugsPath,
     compendiumsUrl,
     contactUrl,
     discordUrl,
@@ -101,7 +102,8 @@
         <h3>Version</h3>
         <p>
           This compendium is for version {gameVersion} of the <a href={gameUrl}>full game</a>. I
-          last updated the data on {dataDay}.
+          last updated the data on {dataDay}. I also keep a list of
+          <a href={bugsPath}>known bugs</a>.
         </p>
       </li>
       <li id="buy">

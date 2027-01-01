@@ -57,6 +57,7 @@ An introduction earns its place with something a player can use and doesn't find
 | Healing, armor, crime and trade (below "Game Mechanics")        | Nothing. A description for search engines gives the first facts. |
 
 - Only the steps of a walkthrough are commands in a heading.
+- Only "About" says "I", because its reader wants to know who makes the site. Elsewhere, write "This may be on purpose" instead of "I don't know whether this is on purpose".
 - Don't begin every page with the same frame, such as "X wants Y".
 
 ## Use one word for one thing

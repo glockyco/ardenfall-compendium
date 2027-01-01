@@ -1,4 +1,5 @@
 <script lang="ts">
+  import BugNote from "./BugNote.svelte";
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { game } from "#lib/build.ts";
@@ -74,7 +75,11 @@
 </Scene>
 
 {#snippet above()}
-  <Opening pieces={data.opening} />
+  <Opening pieces={data.opening}>
+    {#each data.bugs as { href, text, lastSeen } (href)}
+      <BugNote {href} pieces={[{ text }]} {lastSeen} />
+    {/each}
+  </Opening>
 {/snippet}
 {#snippet regionMap()}
   <PlaceMap
@@ -121,7 +126,7 @@
 
 <Page
   {parts}
-  above={data.opening.length > 0 ? above : undefined}
+  above={data.opening.length + data.bugs.length > 0 ? above : undefined}
   map={regionMap}
   label="Map of {data.name}"
   isMapKept

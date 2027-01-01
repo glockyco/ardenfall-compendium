@@ -1,6 +1,6 @@
 ---
 name: guide-text
-description: Write or correct a walkthrough of a quest or an achievement, or a question about the lore, for the Ardenfall website, in `pipeline/guides-full`. Covers the form of the files, their settings and the source behind each sentence.
+description: Write or correct a walkthrough of a quest or an achievement, a question about the lore or a known bug, for the Ardenfall website, in `pipeline/guides-full`. Covers the form of the files, their settings and the source behind each sentence.
 ---
 
 # Walkthroughs
@@ -83,6 +83,19 @@ Each file in `lore-pages` tells the lore of one page that exists, which its firs
 A subject without a page, such as spirits, gets one at `/lore/spirits` from `spirits.md`. Instead of `page:`, its file names a `picture:`, also one of the gallery such as `gallery/lake-at-night`, and, as a question does, `focus:`, `search:` and the pages in `shown:` that lead to it. The text above its first section opens the page, and its first sentence stands in lists and in the search. Give a subject a page only when it fills one without repeating others. Otherwise, it is a section of the page where a player meets it.
 
 In `lore/overview.md` and in these files, write what a player would tell a friend, with one fact in each sentence. Show a difference between two sources only when it says something about the world. One line that nothing else in the game supports, such as a fourth clan that only Kenza names, makes readers doubt the page and teaches them nothing. Leave it out, and note it in a `D:` comment.
+
+## Write about a known bug
+
+Each file in `bugs` is one bug on `/known-bugs`, and its name is the address there. `list.md` gives the order: first what costs a player something for good, then what doesn't work at all, then what gives less than it promises, and last what helps the player.
+
+- Add a bug only once somebody has seen it in the running game. `<!-- seen: 0.8.3.22 -->` is the last version in which that happened, and a `G:` comment with the same version has to prove it. After an update, leave the number as it is until somebody has seen the bug again, because the page then says that nobody has tried it in the new version.
+- The title says what a player notices. What gives a quest away stands in one folded point, whose words end the sentence before it as a link, such as `- **Show what happens** <!-- folded --> ...`.
+- "What to do", "How to see it", "Cause" and "On other pages" are required. Write `none` below the first when nothing helps, and below the last when no other page needs a note. For a bug that helps the player, say that nothing needs to be done, and never how to profit from it. Say so when the bug may be on purpose.
+- `- items/broken-oar: ...` below "On other pages" is the note for the page of an item or a place, and `- game-mechanics#oars: ...` or `- quests/lost-goose#find-the-goose: ...` for a part of the rules or a step of a walkthrough. It stands there alone, so it says what happens and what helps. Don't write it into the page too, because it goes away once the bug is fixed.
+- `<!-- again: play oar -->` names what to play again after an update, or `<!-- again: watch OarItem -->` what has to change for it. `bun run game:compare` lists both. `picture:` is the page whose picture stands beside the bug, and `search:` holds other words that players use for it.
+- Once the bug is gone, add `<!-- fixed: 0.8.4.0 -->`. The notes disappear, and the page lists it below "Fixed" until the next version. Then the publication asks you to remove the file.
+
+A problem of a walkthrough that comes from a bug of the game gets `<!-- bug -->`, and the page shows "Known bug" before its text.
 
 ## Word the steps of quests elsewhere
 

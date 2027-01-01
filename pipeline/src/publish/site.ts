@@ -3,6 +3,7 @@ import type { Plays } from "../reach/plays.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type {
   AchievementsDocument,
+  BugDocument,
   EnchantmentDocument,
   LoreDocument,
   WrittenDocument,
@@ -37,6 +38,8 @@ export interface Published {
   readonly start: WrittenDocument | null;
   /** The ways up to the floating islands, each step with the name of one. The same. */
   readonly islands: WrittenDocument | null;
+  /** The known bugs of the game, in the order of the page. */
+  readonly bugs: readonly BugDocument[];
 }
 
 export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wording): Published {
@@ -58,5 +61,6 @@ export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wordi
     lore: null,
     start: null,
     islands: null,
+    bugs: [],
   };
 }

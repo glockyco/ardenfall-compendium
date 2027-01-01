@@ -11,6 +11,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, symlink } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { bugsToTry } from "./guides/bugs.ts";
 import { dialoguesWith } from "./guides/sources.ts";
 import { type Played, playedAgain, type Replay } from "./update/played.ts";
 
@@ -54,6 +55,7 @@ const { changes } = JSON.parse(await diffodilWith(["show", "--not-linked", "--js
 const linked = JSON.parse(await diffodilWith(["show", "--linked", "--json"], "pipe")) as { changes: Change[] }; // prettier-ignore
 const files = await textFiles();
 print("Classes that a file names without a member, and that changed", classesIn([...changes]));
+print("Known bugs to try again", new Map(bugsToTry(new Map([...files].flatMap(([path, lines]) => (/\/bugs\/(?!list)/.test(path) ? [[path, lines.join("\n")] as const] : []))), now.name, [...changes, ...linked.changes].flatMap(({ name, group }) => [name, group ?? ""])).map((line) => [line, []]))); // prettier-ignore
 const [before, after] = await Promise.all([old, now].map(exportIn));
 if (before && after) {
   print("Guides that quote a changed conversation", talksIn([...changes, ...linked.changes], [...before.dialogues, ...after.dialogues])); // prettier-ignore

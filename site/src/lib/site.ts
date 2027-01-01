@@ -15,6 +15,9 @@ export const guessPath = "/guess-the-place";
 export const guessName = "Guess the place";
 /** The way through the start of the game. */
 export const firstHourPath = "/first-hour";
+/** The known bugs of the game. */
+export const bugsPath = "/known-bugs";
+export const bugsTitle = "Known bugs";
 
 export const reportUrl =
   "https://github.com/glockyco/ardenfall-compendium-feedback/issues/new?template=mistake.yml";

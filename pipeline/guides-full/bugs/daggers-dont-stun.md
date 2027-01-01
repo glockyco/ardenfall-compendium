@@ -21,4 +21,4 @@ The chance to stun an unaware enemy is set to 0% for every dagger. <!-- D: files
 
 ## On other pages
 
-- game-mechanics#daggers-stun: The tutorial says that daggers stun unaware enemies, but they don't. Parry an attack to stun an enemy. <!-- G: played in 0.8.3.22 -->
+- game-mechanics#daggers-stun: The tutorial says that daggers stun unaware enemies. They don't, but they deal more damage to them. <!-- G: played in 0.8.3.22 -->

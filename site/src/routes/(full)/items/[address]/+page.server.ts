@@ -1,6 +1,6 @@
 import type { ItemDocument } from "../../../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../../../pipeline/src/publish/numbers.ts";
-import { REACHLESS } from "../../../../../../pipeline/src/rules/unexported.ts";
+import { bugNotesOn } from "#lib/full/bugs.server.ts";
 import { lookOf, madeBy, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
@@ -89,10 +89,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       steps: stepsThatGet(address),
       ingredientOf: item.uses.ingredientOf,
       unobtainable: item.obtainable ? null : unobtainable("this", item.whyNot),
-      warning:
-        item.obtainable && item.versions.some(({ facts }) => facts.hardlyHits)
-          ? `In version ${REACHLESS.version}, quick attacks with this weapon almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the weapon. Heavy attacks hit, but only if the enemy is right in front of you.`
-          : null,
+      bugs: bugNotesOn(`items/${address}`),
       leftOut: onlyInFiles(item.onlyInFiles, "version", "versions"),
       about: aboutVersions(item),
       rivals: item.obtainable ? rivalsOf(item) : null,

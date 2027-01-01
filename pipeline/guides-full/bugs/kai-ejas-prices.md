@@ -11,7 +11,7 @@ One choice in "Disenchanted" changes the prices of Magic Fence Kai-eja, but not 
 
 ## What to do
 
-Sell your items to somebody else. <!-- I: no other merchant has this discount -->
+After that choice, sell your items to somebody else. Gekki buys stolen ones too. <!-- I: no other merchant has this discount -->
 
 ## How to see it
 
@@ -19,7 +19,7 @@ Compare what Kai-eja asks and pays for the same items before and after that choi
 
 ## Cause
 
-Her discount is meant for what a merchant sells, and the trade window applies it to what you sell. <!-- C: InventoryTradeUI.CalculateItemValue passes the opposite direction to ShopInstance.CalculateDiscountedPrice, and "Outlaw's Gratitude" has the type Sale -->
+Her discount should lower what you pay, but the trade window takes it off what she pays you. <!-- C: InventoryTradeUI.CalculateItemValue passes the opposite direction to ShopInstance.CalculateDiscountedPrice, and "Outlaw's Gratitude" has the type Sale -->
 
 ## On other pages
 

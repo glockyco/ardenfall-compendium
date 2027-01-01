@@ -19,7 +19,7 @@ Hold the attack button until the bow is ready, shoot, and repeat this for 15 sec
 
 ## Cause
 
-The game can ignore the speed of a weapon while you aim. That is switched on for shortbows and longbows. <!-- D: files, enableItemSpeedMultiplier is 0 for hsh_shortbow and hsh_longbow --> <!-- C: AimingHandStateHandler then uses a speed of 1 -->
+The game ignores the speed of a weapon while you aim with a shortbow or a longbow. <!-- D: files, enableItemSpeedMultiplier is 0 for hsh_shortbow and hsh_longbow --> <!-- C: AimingHandStateHandler then uses a speed of 1 -->
 
 ## On other pages
 

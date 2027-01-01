@@ -1,4 +1,5 @@
 <script lang="ts">
+  import BugNote from "./BugNote.svelte";
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { game } from "#lib/build.ts";
@@ -134,6 +135,9 @@
 
 {#snippet opening()}
   <Opening pieces={data.opening}>
+    {#each data.bugs as { href, text, lastSeen } (href)}
+      <BugNote {href} pieces={[{ text }]} {lastSeen} />
+    {/each}
     {#if data.islands.length > 0}<p><Pieces pieces={data.islands} /></p>{/if}
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
     {#each data.spoilers as { title: name, pieces } (name)}
@@ -180,6 +184,7 @@
 <Page
   {parts}
   above={data.opening.length > 0 ||
+  data.bugs.length > 0 ||
   data.islands.length > 0 ||
   data.closed.length > 0 ||
   data.entrance

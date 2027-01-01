@@ -1459,6 +1459,8 @@ export interface GuidePart {
   readonly folds: readonly GuidePart[];
   /** Whether it is something to say or do that ends the quest for good. */
   readonly losesQuest: boolean;
+  /** Whether it tells of a bug of the game. */
+  readonly isBug: boolean;
   /** The items that a player gets there, by their addresses. Their pages show the step. */
   readonly gets: readonly string[];
 }
@@ -1525,6 +1527,30 @@ export interface AchievementGroup {
 export interface WrittenDocument {
   readonly name: string;
   readonly guide: QuestGuide;
+}
+/** A known bug of the game. */
+export interface BugDocument {
+  /** Its address on the page. */
+  readonly id: string;
+  /** What a player notices. */
+  readonly title: string;
+  readonly text: readonly GuideText[];
+  /** What gives a quest away, behind the words that ask for it. */
+  readonly secret: { readonly title: string; readonly texts: readonly GuideText[] } | null;
+  /** What a player can do. Empty when nothing helps. */
+  readonly help: readonly GuideText[];
+  readonly how: readonly GuideText[];
+  readonly cause: readonly GuideText[];
+  /** What the pages of what it is about say, such as `items/broken-oar` and `game-mechanics#oars`. */
+  readonly notes: readonly { readonly page: string; readonly text: string }[];
+  /** The page whose picture it shows. */
+  readonly picture: string;
+  /** Other words with which players look for it. */
+  readonly search: string;
+  /** The last version in which somebody saw it. */
+  readonly seen: string;
+  /** The version in which it was gone. */
+  readonly fixed: string | null;
 }
 export interface AchievementsDocument {
   readonly groups: readonly AchievementGroup[];

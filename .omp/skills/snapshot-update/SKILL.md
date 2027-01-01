@@ -31,6 +31,8 @@ Read every linked change with `diffodil show --linked`, and then the others with
 
 The steps to play again come from the marks in the guides, such as `<!-- G: played in 0.8.3.22 -->`. First stand those that quote a line or a rule that changed, then those with a change elsewhere in the same conversation or quest. Play the first ones, and read the change before you leave out one of the others. Write the new version into the mark of each step that you have played, and it leaves the list. A later comparison no longer knows about this one, so finish the list before the next update, or name the older version with `--from`. The list leaves out a played line on the page of a place or a lore question that quotes no conversation. For records of the ways to a place, `update.ts` says which ones no longer count.
 
+It also lists the known bugs of `/known-bugs` that nobody has seen in the new version, with what to play or what it watched. Play them, then write the new version into `seen:` and its `G:` comment, or add `fixed:` as `skill://guide-text` describes. Until then, the page says that nobody has tried them in the new version.
+
 The command can't see what an export gets wrong by itself, a quotation whose line has another number or a fact that only follows from several rows. The publication, `snapshot:check` and `update.ts` find those, so run all of them.
 
 Run `bun run pipeline/src/update.ts <folder> --previous <last accepted folder> --plays <folder> --decisions <file>` on a new export that passed the check. It computes the classes of both exports and prints a line for each thing that a person has to decide:

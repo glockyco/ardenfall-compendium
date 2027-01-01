@@ -11,6 +11,7 @@
 </script>
 
 <script lang="ts">
+  import BugNote from "./BugNote.svelte";
   import { inOne, textOf } from "./links.ts";
   import { mapTie } from "./maptie.svelte.ts";
   import More from "./More.svelte";
@@ -123,6 +124,9 @@
     <p><Pieces pieces={inOne(plain.map(({ pieces }) => pieces))} /></p>
   {/if}
   {@render said(part.texts)}
+  {#each part.bugs as { href, text, lastSeen } (href)}
+    <BugNote {href} pieces={[{ text }]} {lastSeen} />
+  {/each}
 {/snippet}
 
 <!-- The branches of a step are rows of their own. -->

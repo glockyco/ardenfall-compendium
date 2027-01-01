@@ -13,7 +13,7 @@ Save before you attack it, and use a weak weapon, so that it survives four hits.
 
 ## How to see it
 
-Hit the Giant Creature three times, and kill it with the fourth hit. In my test, I had lowered its health before that hit. <!-- G: played in 0.8.3.22, a script set its health to 1 after the third hit --> If the first hit kills it, no scene starts and you can walk on. <!-- G: played in 0.8.3.22 -->
+Hit the Giant Creature three times, and kill it with the fourth hit. <!-- G: played in 0.8.3.22, a script set its health to 1 after the third hit --> If the first hit kills it, no scene starts and you can walk on. <!-- G: played in 0.8.3.22 -->
 
 ## Cause
 
@@ -21,4 +21,4 @@ The game counts the hits, but doesn't ask whether the creature is still alive be
 
 ## On other pages
 
-- quests/between-a-rock-and-a-hard-place: If your fourth hit kills the Giant Creature, the game hangs. Save before, and attack it with a weak weapon. <!-- G: played in 0.8.3.22 -->
+- quests/between-a-rock-and-a-hard-place#attack-the-creature: If your fourth hit kills the Giant Creature, the game hangs. Save before, and use a weak weapon, so that it survives four hits. <!-- G: played in 0.8.3.22 -->

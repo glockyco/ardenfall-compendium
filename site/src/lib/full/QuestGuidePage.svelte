@@ -6,6 +6,7 @@
   import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
+  import BugNote from "./BugNote.svelte";
   import Groups from "./Groups.svelte";
   import { inOne, type Piece, textOf } from "./links.ts";
   import { tieMap } from "./maptie.svelte.ts";
@@ -296,9 +297,12 @@
     </Part>
     {#if guide.problems.length > 0}
       <Part id="problems" title="Problems">
-        {#each guide.problems as { id, name, texts } (name)}
+        {#each guide.problems as { id, name, texts, isBug } (name)}
+          {@const pieces = inOne(texts.map(({ pieces }) => pieces))}
           <div class="fold" {id}>
-            <More title={name}><Pieces pieces={inOne(texts.map(({ pieces }) => pieces))} /></More>
+            <More title={name}>
+              {#if isBug}<BugNote {pieces} />{:else}<Pieces {pieces} />{/if}
+            </More>
           </div>
         {/each}
       </Part>

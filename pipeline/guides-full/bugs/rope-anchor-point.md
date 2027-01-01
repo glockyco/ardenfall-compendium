@@ -5,7 +5,7 @@
 <!-- picture: items/yanaki-hair-rope -->
 <!-- search: rope ropes anchor climb duplicate double -->
 
-The game has one Anchor Point, on a cliff south of the Wazumo Ruin. <!-- D: things, the only pre_puzzle_rope-teleporter is at -468, 60, -484, and the ruin at -492, -413 --> When you tie your Yanaki Hair Rope to it, you keep the rope and get another one. <!-- G: played in 0.8.3.22, one rope before and two after --> This works only once. <!-- C: the conversation sets hasUnlocked and then only offers to climb -->
+The game has one Anchor Point, on a cliff south of the Wazumo Ruin. <!-- D: things, the only pre_puzzle_rope-teleporter is at -468, 60, -484, and the ruin at -492, -413 --> When you tie your Yanaki Hair Rope to it, you keep the rope and get another one. <!-- G: played in 0.8.3.22, one rope before and two after -->
 
 ## What to do
 

@@ -1,7 +1,7 @@
 // The page "Game Mechanics". rules-sources.md beside this file names the evidence. Every number and
 // every name of a person or an item comes in through `RuleFacts`, so new documents change the page without a change here.
 import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
-import { GONGS, REACHLESS, WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
+import { GONGS, WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
 import { and, atPlace } from "../full/words.ts";
 import type { TopicText } from "./topics.ts";
 
@@ -333,7 +333,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "clubs-miss",
           title: "Clubs",
-          text: `In version ${REACHLESS.version}, quick attacks with a club almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the club. Heavy attacks hit, but only if the enemy is right in front of you.`,
+          text: "",
         },
         {
           id: "daggers-stun",
@@ -490,7 +490,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "stolen",
           title: "Stolen items",
-          text: `${n.fences} buy stolen or illegal items, even if nobody saw you take them. When you pay your bounty or go to jail, the guards take your stolen items, but you keep all others.${crime.keeps.length > 0 ? ` In ${crime.keeps.map(({ name }) => name).join(" and ")}, you can steal them back from the Confiscation Lockbox near the jail. Everywhere else, the stolen items are gone for good.` : ""}`,
+          text: `${n.fences} buy stolen or illegal items, even if nobody saw you take them. When you pay your bounty or go to jail, the guards take your stolen items, but you keep all others.${crime.keeps.length > 0 ? ` In ${crime.keeps.map(({ name }) => name).join(" and ")}, you can steal them back from the Confiscation Lockbox near the jail.` : ""}`,
         },
         {
           id: "pickpocketing",

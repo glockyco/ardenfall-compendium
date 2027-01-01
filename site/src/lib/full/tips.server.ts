@@ -38,6 +38,7 @@ import { noteOf } from "./lists.server.ts";
 import { saidBy } from "./lore.ts";
 import { lineOf, linkOf, pictureFor, questions, subjects } from "./lore.server.ts";
 import { rulesPage } from "./gamerules.server.ts";
+import { saidIn } from "./topics.server.ts";
 import { personAt } from "./people.server.ts";
 import { figureOf } from "./photos.ts";
 import { photosOf } from "./photos.server.ts";
@@ -307,7 +308,7 @@ function ruleTips(): Tips {
   return Object.fromEntries([
     ...topics.flatMap(({ id, title, advice, notes, icon }) => [
       [id, word(title, advice, icon)] as const,
-      ...notes.map((note) => [note.id, word(note.title, note.pieces)] as const),
+      ...notes.map((note) => [note.id, word(note.title, saidIn(note))] as const),
     ]),
     ...drawings.effects.flatMap(
       ({ title, effects }) =>

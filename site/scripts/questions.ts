@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { wordsOf } from "../src/lib/full/plainwords.ts";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { openProblems, pageWords } from "../src/lib/full/searchlists.ts";
-import { galleryPath, guessPath } from "../src/lib/site.ts";
+import { bugsPath, galleryPath, guessPath } from "../src/lib/site.ts";
 
 const firstQuest = "/quests/between-a-rock-and-a-hard-place";
 const stuck = `${firstQuest}#you-are-stuck-on-the-island-above-bisawa`;
@@ -89,6 +89,10 @@ const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["orc", "/character#race"],
   ["human", "/character#race"],
   ["changelog", "/about#game"],
+  ["bug", bugsPath],
+  ["glitch", bugsPath],
+  ["broken", bugsPath],
+  ["stuck", bugsPath],
   ["GOG", "/about#buy"],
   ["translation", "/about#languages"],
   ["mods", "/game-mechanics#mods"],
