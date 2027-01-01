@@ -268,7 +268,7 @@
   .spots :global(.map-number.picked) {
     background: var(--beam);
   }
-  .spots :global(.map-number:is(:hover, .pointed)) {
+  .spots :global(.map-number:is(:hover, .pointed):not(.picked)) {
     box-shadow: 0 0 0 2px var(--ink);
   }
   a {
