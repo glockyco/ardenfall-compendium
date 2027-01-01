@@ -67,7 +67,7 @@ export const decided: readonly Decided[] = [
       ["Strange Cavern", -526.8, -1209.7],
       ["Strange Cavern", -583.9, -1158.8],
     ],
-    on: ["places/suromi-southern-coast.html", "narrow opening"],
+    on: ["first-hour.html", "narrow opening"],
   },
   {
     things: [

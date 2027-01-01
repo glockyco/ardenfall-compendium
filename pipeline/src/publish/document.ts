@@ -547,6 +547,8 @@ export interface PlaceLink {
   readonly address: string;
 }
 
+/** What someone wrote about a place. */
+export type PlaceText = Pick<PlaceDocument, "about" | "spoilers">;
 /**
  * A place with a name of its own. In every row, `where` is null for the place itself and otherwise says how
  * the spot around it is called, such as `North of Westford`. A list that has nothing is empty.
@@ -573,6 +575,8 @@ export interface PlaceDocument {
   readonly whereabouts: string | null;
   /** What it is and how to get in or up, as someone wrote it. Empty when nobody has written about it. */
   readonly about: readonly GuideText[];
+  /** The secrets of the place. The page keeps them closed, and the title only says that there is one. */
+  readonly spoilers: readonly { readonly title: string; readonly texts: readonly GuideText[] }[];
   readonly region: PlaceLink | null;
   /** Where the map of the game marks it, or its middle. Null for an interior and for some regions. */
   readonly centre: Spot | null;

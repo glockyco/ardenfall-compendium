@@ -41,7 +41,8 @@ People in this game contradict each other on purpose. Before you state something
 `places/<address>.md` tells somebody who stands before a place or reads its name what it is, how to get in or up, who or what is there and why a player goes there, in two to four sentences. They begin the page. The line below the title already says where the place is, so they don't repeat it, but it names no passage and no lock, so say it when a place is reached through another one. Names of pages become links as in a walkthrough.
 
 - Leave out what the lists and the map of the page show, and every sentence that would fit another place too. A place about which nothing is worth saying gets no file.
-- Name a quest that needs the place, but not how it can end.
+- Name a quest that needs the place, but not how it can end, and not what the quest asks the player to find out or to find.
+- A hidden room, a trick or an ambush is a surprise. Leave it out, or put it below the sentences as `- **Spoiler: a secret in this cave** <!-- folded --> ...`. The title only says that there is something.
 - When only one person in the game says something, such as that a machine shoots, name that person.
 - Vary how the texts begin. A reader who opens several places notices a pattern at once.
 - Open the picture of the place before you describe how it looks, and compare the direction of a thing with the spots in the export.

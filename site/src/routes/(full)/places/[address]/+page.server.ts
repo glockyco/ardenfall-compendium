@@ -5,7 +5,7 @@ import { regionOf } from "#lib/full/regions.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
 import { piecesOf } from "#lib/full/guidetext.server.ts";
 import { islandsNear } from "#lib/full/islands.server.ts";
-import { joined, textOf } from "#lib/full/links.ts";
+import { inOne, joined, textOf } from "#lib/full/links.ts";
 import { entranceOf, photosOf } from "#lib/full/photos.server.ts";
 import {
   contentOf,
@@ -31,7 +31,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
 
 function listed(address: string, rest: ReturnType<typeof restOf>) {
   const place = placeAt(address);
-  const { name, addition, type, region, centre, opening, whereabouts, about, access } = place;
+  const { name, addition, type, region, centre, opening, whereabouts, about, spoilers, access } =
+    place;
   // The sentence about an interior already says how to get in.
   const sentence = withPlaces(opening ?? access ?? "", address, keysTo(place));
   const namesRegion = region
@@ -62,6 +63,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     opening: joined([isListed || line.length > 0 ? [] : sentence, ...texts]),
     /** Search engines cut off anything longer. */
     description: textOf(joined([sentence, ...texts.slice(0, 1)])),
+    spoilers: spoilers.map(({ title, texts }) => ({ title, pieces: inOne(texts.map(piecesOf)) })),
     /** The places behind invisible walls that a player sees from here. */
     closed: closedBeside(address),
     islands: islandsNear(address),

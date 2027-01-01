@@ -17,6 +17,7 @@
   import RowList from "./RowList.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
+  import More from "./More.svelte";
   import { atPlace, capitalized, splitPlace } from "./words.ts";
 
   const { data }: { data: NonNullable<PageData["listed"]> } = $props();
@@ -135,6 +136,9 @@
   <Opening pieces={data.opening}>
     {#if data.islands.length > 0}<p><Pieces pieces={data.islands} /></p>{/if}
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
+    {#each data.spoilers as { title: name, pieces } (name)}
+      <More title={name}><p><Pieces {pieces} /></p></More>
+    {/each}
     {#if data.start}<NewHere start={data.start} />{/if}
   </Opening>
 {/snippet}

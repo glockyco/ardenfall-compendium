@@ -463,6 +463,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   opening: ours,
   whereabouts: ours,
   about: list(guideText),
+  spoilers: list(fields({ title: written, texts: list(guideText) } as const)),
   region: placeLink("liesIn"),
   centre: spot,
   places: list(placeLink("holds")),

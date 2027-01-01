@@ -5,7 +5,7 @@ import type {
   AchievementsDocument,
   EnchantmentDocument,
   GuidePart,
-  GuideText,
+  PlaceText,
   LoreDocument,
   QuestDocument,
   QuestGuide,
@@ -37,7 +37,7 @@ export interface CheckedGuides {
   /** What each faction is, by its address. */
   readonly factions: ReadonlyMap<string, readonly SaidFact[]>;
   /** What a player wants to know about a place, by its address. */
-  readonly places: ReadonlyMap<string, readonly GuideText[]>;
+  readonly places: ReadonlyMap<string, PlaceText>;
   /** Both in the order and the groups of their lists. */
   readonly words: readonly WordDocument[];
   readonly enchantments: readonly EnchantmentDocument[];

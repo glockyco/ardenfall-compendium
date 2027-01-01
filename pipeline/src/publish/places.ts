@@ -224,6 +224,7 @@ class PlacePublisher {
       whereabouts: opening.line,
       // The written texts come in with the guides.
       about: [],
+      spoilers: [],
       region: region === null ? null : world.region(region),
       centre,
       places,

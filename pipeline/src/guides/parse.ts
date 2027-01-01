@@ -66,6 +66,8 @@ export interface Guide {
   /** The picture at the top of the page, such as `places/westford`. Null when the site chooses. */
   readonly banner: string | null;
   readonly intro: readonly Passage[];
+  /** The list below the first sentences, such as what the page of a place keeps closed. */
+  readonly points: readonly GuideItem[];
   /** What a player wants to know before the quest: who starts it, what it takes. */
   readonly glance: GuideBlock | null;
   readonly endings: GuideBlock | null;
@@ -208,6 +210,7 @@ export function parseText(file: string, source: string): Guide {
     name,
     banner,
     intro: blocks.get("")!.passages,
+    points: blocks.get("")!.items,
     glance: blocks.get(GLANCE) ?? null,
     endings: blocks.get(ENDINGS) ?? null,
     list: blocks.get(LIST) ?? null,
@@ -298,9 +301,10 @@ const factsBelow = (items: readonly GuideItem[]): Fact[] =>
 
 /** Everything that a text rests on. */
 export function factsOf(guide: Guide): Fact[] {
-  const { intro, glance, endings, list, rewards, changes, way, problems, roles } = guide;
+  const { intro, points, glance, endings, list, rewards, changes, way, problems, roles } = guide;
   return [
     ...factsIn(intro),
+    ...factsBelow(points),
     ...[glance, endings, list, rewards, changes, way, problems, roles].flatMap((block) =>
       block === null
         ? []
