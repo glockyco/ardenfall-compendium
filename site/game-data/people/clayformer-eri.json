@@ -1,0 +1,721 @@
+{
+  "kind": "person",
+  "address": "clayformer-eri",
+  "name": "Clayformer Eri",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -236.5,
+          "y": 46.9,
+          "z": -405.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Clayformer Eri",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [
+      "Snooping Around"
+    ],
+    "tells": [],
+    "first": "Clayformer Eri starts the quest \"Snooping Around\" in Ishgana",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Snooping Around",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Masters of Clay",
+        "address": "masters-of-clay"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Clayformer Eri",
+          "kind": "take",
+          "text": "You can pickpocket them from her, or take them from her body if you kill her.",
+          "also": "You can also pickpocket them from her, or take them from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Clayformer Eri",
+          "kind": "kill",
+          "text": "Clayformer Eri wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Clayformer Eri",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Clay Block",
+        "address": "clay-block"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Clayformer Eri",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "I am the local clayformer. I make pots and the like, though there is more to it than that. The Ori Tree chose this duty for me, as it chooses for every soul in Ishgana.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Go away from me, viasha. I have missing wizards on my mind, and foul noises creeping through the dark. I am in no mood to entertain you.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Ishgana Wind Wizards is Loved or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah, [your name]! Good to see you again. Did you need something?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Where can I find Renhai?",
+              "needs": []
+            }
+          ],
+          "after": "What's this about missing Wizards?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "You may find her by the Ori Tree, if she is about her duties. More likely, she has withdrawn to her tent on the tall hill to the north.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'm a lawman of sorts. Perhaps I can help locate these missing wizards?",
+              "needs": [
+                "Needs the Mercenary trait."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A lawman, are you? Ishgana has its own law, viasha, and little need for strangers who appear after folk have gone missing. How am I to know you had no hand in it?",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Renhai is village chief. If you mean to involve yourself, you will need to speak with her first - fond as she is of saying Ishgana has its own law, she has been slow to act in the face of danger.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What's this about missing Wizards?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If you want the tale of it, speak with Renhai. She is village chief, and it is her place to answer such questions - though she has done precious little else while our kith vanish.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What kinds of noises have you been hearing in the dark?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I have said enough. With folk vanishing as they are, I will not speak carelessly of what I hear in the dark. Take your questions to Renhai.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Where the Wind Blows",
+          "answers": [
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Oh, you're the viasha that freed us from the torment of those awful folk in the woods.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Oh, [your name]. I've been meaning to apologize for my ugliness earlier.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Fear truly brings out the worst in me.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "What do you do?",
+              "when": "After you start the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I am the local clayformer. I make pots and the like, though there is more to it than that. The Ori Tree chose this duty for me, as it chooses for every soul in Ishgana.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "What can you tell me about Ishgana?",
+              "when": "After you start the quest",
+              "beats": [
+                {
+                  "kind": "cases",
+                  "cases": [
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Ishgana has been troubled lately. Wizards vanishing, neighbors whispering, everyone watching the paths more closely than before. It wears on a village.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": "After you complete the quest",
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Ishgana has breathed easier since you drove off those awful cultists.",
+                                  "isAct": false
+                                }
+                              ]
+                            },
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Just hearing what Enchanter Kinji and Hunter Ninsei went through... Thank the Ori that whole mess is behind us.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -236.5,
+          "y": 46.9,
+          "z": -405.9
+        },
+        "ground": {
+          "x": -236.5,
+          "z": -405.9,
+          "radius": null,
+          "corners": [
+            {
+              "x": -235.9,
+              "z": -413.7
+            },
+            {
+              "x": -228.7,
+              "z": -405.3
+            },
+            {
+              "x": -237.2,
+              "z": -398
+            },
+            {
+              "x": -244.4,
+              "z": -406.5
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "act": "work",
+        "doing": "Works at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -236.5,
+          "y": 46.9,
+          "z": -405.9
+        },
+        "ground": {
+          "x": -236.5,
+          "z": -405.9,
+          "radius": null,
+          "corners": [
+            {
+              "x": -235.9,
+              "z": -413.7
+            },
+            {
+              "x": -228.7,
+              "z": -405.3
+            },
+            {
+              "x": -237.2,
+              "z": -398
+            },
+            {
+              "x": -244.4,
+              "z": -406.5
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -253,
+          "y": 52,
+          "z": -475.5
+        },
+        "ground": {
+          "x": -253,
+          "z": -475.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -243.9,
+              "z": -460.4
+            },
+            {
+              "x": -268.2,
+              "z": -466.4
+            },
+            {
+              "x": -262.1,
+              "z": -490.7
+            },
+            {
+              "x": -237.8,
+              "z": -484.6
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -236.5,
+      "z": -405.9,
+      "radius": null,
+      "corners": [
+        {
+          "x": -235.9,
+          "z": -413.7
+        },
+        {
+          "x": -228.7,
+          "z": -405.3
+        },
+        {
+          "x": -237.2,
+          "z": -398
+        },
+        {
+          "x": -244.4,
+          "z": -406.5
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 18,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

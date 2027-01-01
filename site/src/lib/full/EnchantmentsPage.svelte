@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Head from "../components/Head.svelte";
-  import { game, isDemo, titled } from "../build.ts";
+  import { game, titled } from "../build.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { statsOf } from "./character/learned.svelte.ts";
   import Chips from "./Chips.svelte";
@@ -124,7 +124,7 @@
   <Opening
     pieces={[
       { text: "Some weapons, armor and jewelry are enchanted. You can't " },
-      { text: "enchant items", ...(isDemo ? {} : { href: ruleUrl("enchantments") }) },
+      { text: "enchant items", href: ruleUrl("enchantments") },
       { text: " yourself." },
     ]}
   />

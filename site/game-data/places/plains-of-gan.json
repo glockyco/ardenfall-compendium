@@ -1,0 +1,257 @@
+{
+  "kind": "place",
+  "address": "plains-of-gan",
+  "name": "Plains of Gan",
+  "addition": null,
+  "type": "Region",
+  "isDungeon": false,
+  "opening": null,
+  "whereabouts": null,
+  "about": [],
+  "region": null,
+  "centre": null,
+  "places": [
+    {
+      "kind": "place",
+      "name": "Arakasha Stronghold",
+      "address": "arakasha-stronghold"
+    },
+    {
+      "kind": "place",
+      "name": "Chasm",
+      "address": "chasm"
+    },
+    {
+      "kind": "place",
+      "name": "Falanas-Maro Settlement",
+      "address": "falanas-maro-settlement"
+    },
+    {
+      "kind": "place",
+      "name": "Hakiya Wazumo Plantation",
+      "address": "hakiya-wazumo-plantation"
+    },
+    {
+      "kind": "place",
+      "name": "Haneyura Temple of the Flower",
+      "address": "haneyura-temple-of-the-flower"
+    },
+    {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    {
+      "kind": "place",
+      "name": "Kawasi Plantation",
+      "address": "kawasi-plantation"
+    },
+    {
+      "kind": "place",
+      "name": "Korsa Niru Temple Ruins",
+      "address": "korsa-niru-temple-ruins"
+    },
+    {
+      "kind": "place",
+      "name": "Lost Vein",
+      "address": "lost-vein"
+    },
+    {
+      "kind": "place",
+      "name": "Merchant Camp",
+      "address": "merchant-camp"
+    },
+    {
+      "kind": "place",
+      "name": "Outlaw Hideout",
+      "address": "outlaw-hideout"
+    },
+    {
+      "kind": "place",
+      "name": "Shuko-Yan",
+      "address": "shuko-yan"
+    },
+    {
+      "kind": "place",
+      "name": "Silver Stream",
+      "address": "silver-stream"
+    },
+    {
+      "kind": "place",
+      "name": "Small Cavern",
+      "address": "small-cavern-in-plains-of-gan"
+    },
+    {
+      "kind": "place",
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-north-of-hakiya-wazumo-plantation"
+    },
+    {
+      "kind": "place",
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-northeast-of-ishgana"
+    },
+    {
+      "kind": "place",
+      "name": "Twisted Hollow",
+      "address": "twisted-hollow"
+    },
+    {
+      "kind": "place",
+      "name": "Utsu-Ara Smithy",
+      "address": "utsu-ara-smithy"
+    },
+    {
+      "kind": "place",
+      "name": "Utsu-Ara Watchtower",
+      "address": "utsu-ara-watchtower"
+    },
+    {
+      "kind": "place",
+      "name": "Wazumo Ruin",
+      "address": "wazumo-ruin"
+    },
+    {
+      "kind": "place",
+      "name": "Wisp Field",
+      "address": "wisp-field"
+    },
+    {
+      "kind": "place",
+      "name": "Yanaki Graveyard",
+      "address": "yanaki-graveyard"
+    }
+  ],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -727.3,
+          "y": 54.8,
+          "z": 43.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Red Ogobi",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -721.2,
+          "y": 53.5,
+          "z": 104.2
+        },
+        {
+          "map": "world",
+          "x": -654.6,
+          "y": 55.8,
+          "z": 190.9
+        },
+        {
+          "map": "world",
+          "x": -663.2,
+          "y": 55.7,
+          "z": 185.6
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 10, 1 health",
+        "Level 8"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -708.4,
+          "y": 55.5,
+          "z": 104.9
+        },
+        {
+          "map": "world",
+          "x": -731.8,
+          "y": 53.1,
+          "z": 118.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -719.7,
+          "y": 53.7,
+          "z": 115.4
+        },
+        {
+          "map": "world",
+          "x": -719.5,
+          "y": 53.6,
+          "z": 116.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -708.4,
+          "y": 55.3,
+          "z": 103.5
+        },
+        {
+          "map": "world",
+          "x": -731,
+          "y": 53,
+          "z": 119.4
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

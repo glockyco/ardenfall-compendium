@@ -52,10 +52,9 @@ public sealed class RunningBuildTests
     [Fact]
     public void RefusesAnyOtherGame()
     {
-        var build = new RunningBuild(RunningBuild.Product, "1.0", null, Game, Mod).Build;
+        var build = new RunningBuild("Game", "1.0", null, Game, Mod).Build;
 
         Assert.Null(RunningBuild.Refusal(build));
-        Assert.Contains("Another Game", RunningBuild.Refusal(build with { ProductName = "Another Game" }));
         Assert.Contains("other", RunningBuild.Refusal(build with { GameAssemblySha256 = "other" }));
     }
 

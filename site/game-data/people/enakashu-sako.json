@@ -1,0 +1,801 @@
+{
+  "kind": "person",
+  "address": "enakashu-sako",
+  "name": "Enakashu Sako",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Enakashu Sako",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Enakashu Sako in Akaga",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Potent Seashell",
+        "address": "potent-seashell"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Enakashu Sako",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enakashu Sako",
+          "kind": "kill",
+          "text": "Enakashu Sako wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enakashu Sako",
+          "kind": "kill",
+          "text": "Enakashu Sako wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Cuirass",
+        "address": "suromi-fisher-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enakashu Sako",
+          "kind": "kill",
+          "text": "Enakashu Sako wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enakashu Sako",
+          "kind": "kill",
+          "text": "Enakashu Sako wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enakashu Sako",
+          "kind": "kill",
+          "text": "Enakashu Sako wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tattered Hat",
+        "address": "tattered-hat"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enakashu Sako",
+          "kind": "kill",
+          "text": "Enakashu Sako wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Earrings",
+        "address": "shell-earrings"
+      },
+      "version": null,
+      "type": "Earring",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Enakashu Sako",
+          "kind": "kill",
+          "text": "Enakashu Sako wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah. Another foreigner. Keep away from the shells, you hear me?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What is it, outsider?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Loved or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "[your name]. Come to see the shells?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What is it you do in Akaga?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I'm a forager of shells and other similar items.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Akaga is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "That's none of your concern, outsider.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Call me Enakashu. I'm of the Sako clan, from the village of Garkai.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Akaga is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Someone who does not speak to outsiders.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Do you miss Garkai?",
+              "needs": []
+            }
+          ],
+          "after": "Who are you?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Do I miss hiding our light during a caruntak attack, wearing a mask to protect my nose from kimashi spores, getting sick from the marshy water?",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "She lets out a long sigh.",
+                      "isAct": true
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "It may have been dangerous, but I do miss home.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The calming sounds of crickets in the evening, the calls of the lake birds ... for all its dangers, Garkai still keeps my heart enwrapped in its branches.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Moon after moon, I have knelt within the temple and begged for the Beacon's end. Now, at long last, the spirits have heard me.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -2.9,
+          "y": 35.8,
+          "z": -1087.1
+        },
+        "ground": {
+          "x": -2.9,
+          "z": -1087.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": -3.4,
+              "z": -1080.4
+            },
+            {
+              "x": -9.3,
+              "z": -1085
+            },
+            {
+              "x": -2.4,
+              "z": -1093.8
+            },
+            {
+              "x": 3.5,
+              "z": -1089.1
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 6.6,
+          "y": 28.4,
+          "z": -1113.1
+        },
+        "ground": {
+          "x": 6.6,
+          "z": -1113.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": -9.9,
+              "z": -1138
+            },
+            {
+              "x": 23.1,
+              "z": -1138
+            },
+            {
+              "x": 23.1,
+              "z": -1088.3
+            },
+            {
+              "x": -9.9,
+              "z": -1088.3
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -2.9,
+      "z": -1087.1,
+      "radius": null,
+      "corners": [
+        {
+          "x": -3.4,
+          "z": -1080.4
+        },
+        {
+          "x": -9.3,
+          "z": -1085
+        },
+        {
+          "x": -2.4,
+          "z": -1093.8
+        },
+        {
+          "x": 3.5,
+          "z": -1089.1
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Masetake Sako",
+        "called": "Masetake Sako"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

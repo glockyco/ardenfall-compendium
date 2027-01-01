@@ -1,0 +1,804 @@
+{
+  "kind": "person",
+  "address": "bookseller",
+  "name": "Bookseller",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -132.7,
+          "y": 46.6,
+          "z": -707.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Bookseller",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "The Bookseller sells books in the Tsubaki Hold of Administrative Enforcement",
+    "others": []
+  },
+  "race": "Sand Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Sazziad Empire"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Expensive Haro Ink",
+        "address": "haro-ink"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 200,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Quality Haro Ink",
+        "address": "haro-ink"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 100,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "A True and Unembelleshed Encounter",
+        "address": "a-true-and-unembelleshed-encounter"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bury Me With The Trees",
+        "address": "bury-me-with-the-trees"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Low Quality Haro Ink",
+        "address": "haro-ink"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 50,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Observations of the Reinoku Faith",
+        "address": "observations-of-the-reinoku-faith"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "The Age of Mystical Indulgence",
+        "address": "the-age-of-mystical-indulgence"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "The Gift Of The Motherflower",
+        "address": "the-gift-of-the-motherflower"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "The Wall of Islands",
+        "address": "the-wall-of-islands"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "To Find a Puddle",
+        "address": "to-find-a-puddle"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Golden Parchment",
+        "address": "golden-parchment"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 5,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 16,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from a crate. Every new stock changes them.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ink Brush",
+        "address": "ink-brush"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from a crate. Every new stock changes them.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ink Dish",
+        "address": "ink-dish"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from a crate. Every new stock changes them.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Parchment",
+        "address": "parchment"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "display",
+          "text": "You can steal a few of the goods from a crate. Every new stock changes them.",
+          "short": "Some on display",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 300,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": false
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Nayyar Robes",
+        "address": "nayyar-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Bookseller",
+          "kind": "kill",
+          "text": "The Bookseller wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Nayyar Boots",
+        "address": "nayyar-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Bookseller",
+          "kind": "kill",
+          "text": "The Bookseller wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Whether it is a carefully leather bound book with its pages pristine, or a simple scroll with scrawlings of cheap ink, the knowledge that can be found is priceless.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Where do these books come from?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Everywhere. Some traveled across the ocean alongside myself, and others I have found during my travels. I also trade paper, bindings, and ink as well.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "While Sazziad parchment is without a doubt of higher quality, I have become obsessed with the beauty of this Karu ink. Haro Ink, they call it. Suru Haro himself is a master of the trade, although he refuses to reveal his secrets. I fear his techniques will die with him.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What books do you sell?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Priceless knowledge, and the tools to create your own masterpiece.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -142.5,
+          "y": 47,
+          "z": -703.6
+        },
+        "ground": {
+          "x": -142.5,
+          "z": -703.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": -153.8,
+              "z": -715
+            },
+            {
+              "x": -131.2,
+              "z": -715
+            },
+            {
+              "x": -131.2,
+              "z": -692.1
+            },
+            {
+              "x": -153.8,
+              "z": -692.1
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "shop",
+        "doing": "Keeps the shop",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -133.8,
+          "y": 45.8,
+          "z": -705.8
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -142.5,
+      "z": -703.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": -153.8,
+          "z": -715
+        },
+        {
+          "x": -131.2,
+          "z": -715
+        },
+        {
+          "x": -131.2,
+          "z": -692.1
+        },
+        {
+          "x": -153.8,
+          "z": -692.1
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Traveling Businessman",
+        "called": "a Traveling Businessman"
+      },
+      {
+        "name": "Traveling Businessman",
+        "called": "a Traveling Businessman"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

@@ -16,7 +16,7 @@
 {/snippet}
 
 {#each sides as [one, other] (one.name)}
-  <div class="choice">
+  <div class="choice" role="group" aria-label="{one.name} or {other.name}">
     {@render quest(one)}
     <span class="or">or</span>
     {@render quest(other)}

@@ -1,0 +1,215 @@
+{
+  "kind": "item",
+  "address": "the-wall-of-islands",
+  "name": "The Wall of Islands",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "The Bookseller sells it for 156 Diyuul in the Tsubaki Hold of Administrative Enforcement.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Bookseller",
+      "address": "bookseller"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "price": 156,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "The Wall of Islands",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "The Wall of Islands: The Imperial assault against Clan Tsubaki\nMemoirs of General-Advisor Harun qul Hazzadin in service of the Throne of Emerald and Sapphire",
+            "It had been a hard year on the sea and coast of our empire. The winds of Saeaqan are rarely kind, but never in my memory had they been as harsh as in that fateful year. It was a portent of things to come: we had been given the order to depart for the island of Aruden, which would become part of our beloved empire.\nAt the time, I was just a newly promoted Oathblade put in charge of seven enthusiastic recruits who had enlisted just before the start of the campaign. We were one of seven squads on the Eater of Shores. To this day I am grateful for the opportunity to serve on one of the largest ships ever to grace the Imperial Navy.\nOur Petal-Seer gave each of us a precious sip of water from the sacred wells of the capital as a reminder of what we were fighting for. For the Throne of Sapphire and Emerald, for the Mother, and for the Emperor. The ship was captained by one of the Empire's most experienced seafarers: Wave-lord Khurzai qul Balqar. His expectations were high, his discipline strict, but our opportunities were great. He valued soldiers who showed initiative and delegated command to those who proved themselves worthy.\nAll who served in our Empire’s glorious armed forces are likely to relate to my first mistake, made before I even set foot on our ship. The night before we set sail, I indulged in too much drink with my comrades. I remember the throbbing pain behind my forehead when First Thorn Yedruk woke me up, lifting me by my vomit-soaked collar. I scrubbed the deck alongside my comrades for a week.\nThe Mai Ri islands, which have to be passed on the way to Aruden, are perilous to sail between. We were heading towards the first islands of the chain, led by navigators familiar with the area from their days of captaining merchant ships. We avoided the jagged rocks undersea but felt the bite of Tsubaki patrol ships.\nWe were the third ship to engage their patrol boats. We welcomed them with a volley of arrows, though their size and speed made them difficult targets. Our cannons could have sunk them with a single hit, but had little hope of landing a shot. Our cannoneers were under the command of Mazirra, the ship’s engineer, whose skill in ballistics was rivaled by none, yet not one cannonball struck true. The Tsubaki boats shimmered as if under a desert sun, appearing to the eye like mirages that seemed closer than they were.\nThey kept harassing us with their agile patrol ships, and neither arrow nor cannonball could chase them away. One time, they got too cocky and passed right by our hull. This close, our Petal-Seer felt their presence and we managed to catch it with grappling hooks. I saw my first proper action boarding their little ship, as well as my first casualty.\nWe jumped onto their deck from above, expecting little resistance. As soon as our boots hit the planks, I heard a man next to me scream. I saw the skin of his face turn to liquid and melt away; the sight churned my stomach and made my skin crawl. I knew war had its horrors when I signed up, but not like this.. Forcing my attention back to the battle, I spotted a purple-robed man in the center of the deck, weaving his hands in vile, evil-looking patterns. I charged at him and swung my cutlass. We fought a duel of magic versus steel - and my steel prevailed. I felt a rib crack as his blade glanced off my armor, but mine went through his robe without resistance and found his heart.\nThe battle ended quickly. It took me a while to realize it was over. The only sound I could hear was the pitiful screaming of my comrade disfigured by enemy sorcery. I went back to where he had collapsed and tried to tend to his wound, but there was nothing to be done. Bulging eyes looked at me from a fleshless skull, begging for release. I drove my blade through his chest and gave him peace. His name was Balayyum, one of the oldest recruits. I remember the nights we spent carousing in dockside taverns, sweeping the deck together after our captain caught us both drunk, patrolling the deck night and day as we made our way into enemy waters. You never forget the first time you lose a comrade. To this day, his mangled face haunts my dreams.\nThe experience only served to reinforce my apprehension towards sorcery. I am not in possession of magical powers; I have always been gifted with good fortune, a modicum of innate aptitude in the realm of command, and many years of assiduous toil on the field. Even back then, I feared magic. It took me a long time to admit. Now, years later, I am not ashamed - not after what I saw. Most people know that our Empire's battle mages focus on the art of fire, unlike our dearest and holiest Priestesses whose arts are of water and life. In the engagements to come, flames from our mage-ships clashed with the thunder of Tsubaki wizards, creating a fearsome spectacle above the waves. Tsubaki wizards hide their faces behind masks of coral, yet beneath the mask of the one I killed I found only the face of an elf. No vile monster, no beast, just an elf. I still carry the mask with me wherever I go. I was told this mask marked him as one of the noblest and oldest Tsubaki bloodlines and it brings me much honor to have killed him.\nWe didn’t make landfall when we finally reached the islands. The Third Navy was tasked with landing operations, and I did not envy them. Near the coast, the Tsubaki met them with heavier, sturdier ships, yet still far more maneuverable than our own. They had small, long cannons that shot bullets which spread in the air and stung our men with thousands of small thorns. Those hit by them fell onto the deck, paralysed by mysterious numbing toxins.\nDespite that, we were informed that the Third Navy only suffered minimal casualties while taking out many Tsubaki vessels. We took over their simple shipyards to repair the damage we had taken to our hulls. As we disembarked into the harbor, the wait for action turned into months of constant stress - the Tsubaki clan's ground troops were few in number, but formidable. I wasn’t keen to encounter another of their mages, or their infamous Coral Brigade, who were among the most dreadful soldiers I had ever heard of. Clad in armor of corals dredged up from the depths of the sea, the mere thought of meeting them in battle filled me with anxiety. What kind of elf would clad himself in such hideous things?\nThe moment of rest allowed me to collect and connect my thoughts and write the first portion of my memories, all these years ago. That and seeing my scribe's pained expression, makes it a good place for a break in this manuscript.\n\nMay we all bask in Emperor's Grace."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Bookseller",
+          "page": {
+            "kind": "person",
+            "name": "Bookseller",
+            "address": "bookseller"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -132.7,
+              "y": 46.6,
+              "z": -707.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 156,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Bookseller",
+          "address": "bookseller"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

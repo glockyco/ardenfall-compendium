@@ -1,0 +1,1180 @@
+{
+  "kind": "person",
+  "address": "alchemist-kazuki",
+  "name": "Alchemist Kazuki",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -252,
+          "y": 47.9,
+          "z": -482.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Alchemist Kazuki",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Alchemist Kazuki sells potions and throwing potions in Ishgana",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Potion of Greater Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Greater Restore Mana",
+        "address": "potion-of-restore-mana"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 40,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Greater Restore Stamina",
+        "address": "potion-of-restore-stamina"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Greater Jump",
+        "address": "potion-of-jump"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.488,
+          "to": 0.488
+        },
+        "any": 0.488
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Greater Levitation",
+        "address": "potion-of-levitation"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.488,
+          "to": 0.488
+        },
+        "any": 0.488
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Greater Speed",
+        "address": "potion-of-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.488,
+          "to": 0.488
+        },
+        "any": 0.488
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Attack Speed",
+        "address": "potion-of-attack-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.488,
+          "to": 0.488
+        },
+        "any": 0.488
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Slowfall",
+        "address": "potion-of-slowfall"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.488,
+          "to": 0.488
+        },
+        "any": 0.488
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3333,
+          "to": 0.3333
+        },
+        "any": 0.3333
+      },
+      "price": 50,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3333,
+          "to": 0.3333
+        },
+        "any": 0.3333
+      },
+      "price": 50,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3333,
+          "to": 0.3333
+        },
+        "any": 0.3333
+      },
+      "price": 25,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 500,
+    "share": 29,
+    "otherShare": null,
+    "takesStolen": false
+  },
+  "gives": [
+    {
+      "item": {
+        "name": "Diyuul",
+        "address": "diyuul"
+      },
+      "version": null,
+      "type": "Money",
+      "value": 1,
+      "amount": {
+        "from": 100,
+        "to": 100
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Snooping Around"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Snooping Around\".",
+          "short": "Quest: Snooping Around",
+          "moment": null,
+          "during": "Snooping Around"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Carved Figurine",
+        "address": "carved-figurine"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs the Aristocrat trait.",
+          "short": "Aristocrat trait",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "the Aristocrat trait",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Snooping Around"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Snooping Around\".",
+          "short": "Quest: Snooping Around",
+          "moment": null,
+          "during": "Snooping Around"
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Alchemist Kazuki",
+          "kind": "kill",
+          "text": "Alchemist Kazuki wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Alchemist Kazuki",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Boots",
+        "address": "wind-wizard-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Alchemist Kazuki",
+          "kind": "kill",
+          "text": "Alchemist Kazuki wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "No offense intended, traveler. I do not perceive you as an intruder upon my studies. Some people get the wrong impression. I do not hate company, I merely love solitude.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Be on your way, traveler. There is darkness moving through Ishgana, and I would be a fool to do business with someone I do not know.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "I'd like to purchase some potions.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "These alchemical creations are sure to mend your wounds and add a spring to your step.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "When he isn't working",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He shakes his head",
+                              "isAct": true
+                            },
+                            {
+                              "text": "I'm afraid you'll have to wait until I am at my stand to purchase potions from me.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I am the potion master of Ishgana. Whether you seek a cure for an ailment or a little performance enhancer, I can provide you with concoctions of the highest quality.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "And what's your name?",
+              "needs": []
+            }
+          ],
+          "after": "Who are you?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Waotoka, the potion master. My first name is for my wife and people close to me. I see little value in becoming overly familiar with passing acquaintances.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "How did you come to be a potion master?",
+              "needs": []
+            }
+          ],
+          "after": "Who are you?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "How did you come to be a wanderer? How does one come to be a yanaki herder? Whether you inherit it from your father or pursue it by choice, your profession is in your blood. Potioncraft happens to be in mine.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If you want to know how I attained the skill of master - practice. Study. Dedication. Only through continuous application and a ceaseless quest for improvement does one attain mastery of a subject.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Wouldn't a big city be a better place for an accomplished alchemist?",
+              "needs": []
+            }
+          ],
+          "after": "You seem to like it here.",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "It most certainly wouldn't. Too many people!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Customers bursting into my shop every single day. The noise of chatty neighbors and boots on cobblestone.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A thousand rabid yanaki couldn't drive me into a city. Those accursed places offer no privacy.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You mentioned experiments. What exactly are you working on?",
+              "needs": []
+            }
+          ],
+          "after": "You seem to like it here.",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I experiment with alchemy. That is all you need to know. I would be a fool to share the details with outsiders. I don't even share them with my nosy wife, bless her curious soul!",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You seem to like it here.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "His lips curve upward in the slightest smile.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "And why wouldn't I? My medicinal expertise provides me with a constant stream of revenue.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "It is known that I require peace and quiet for my work, so most of the time, I am left alone.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I get to focus on my experiments, and the people of Ishgana get to experience their benefits. And the wilderness around us provides me with all the alchemical ingredients I need.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about Ishgana?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A quiet village, all things considered. We receive few visitors, and I am glad for it. I welcome those who wish to purchase my services, but when I work on my potions, I like to be left alone.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "No offense intended, traveler. I do not perceive you as an intruder upon my studies. Some people get the wrong impression. I do not hate company, I merely love solitude.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Aren't you worried about the Blood Cultists?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "People have a tendency to worry overly much. One day there is a cult, another day there are vile beasts, yet another it's the weather, or a famine, or disease. It is in the nature of commoners to panic, but not in mine.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "To The Slaughter",
+          "answers": [
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I had my reservations about you at first, traveler. It seems they were misplaced. You have shown genuine concern for Ishgana and its people. If you wish, you may browse my wares.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quest": "Where the Wind Blows",
+          "answers": [
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "So Renhai has entrusted our troubles to an outsider. I cannot say I approve. Complete what you have undertaken and return Kinji and Ninsei to sacred ground. Until then, I see little reason for us to speak.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I hear Tama has chosen to involve you despite Renhai's objections. I cannot say I share her confidence. Bring Kinji and Ninsei home safely, and perhaps that will change.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -236.7,
+          "y": 49.9,
+          "z": -369.5
+        },
+        "ground": {
+          "x": -236.7,
+          "z": -369.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -244.4,
+              "z": -370.8
+            },
+            {
+              "x": -235.5,
+              "z": -377.3
+            },
+            {
+              "x": -228.9,
+              "z": -368.2
+            },
+            {
+              "x": -237.9,
+              "z": -361.7
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "shop",
+        "doing": "Keeps the shop",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -251.2,
+          "y": 47,
+          "z": -483.2
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -236.7,
+      "z": -369.5,
+      "radius": null,
+      "corners": [
+        {
+          "x": -244.4,
+          "z": -370.8
+        },
+        {
+          "x": -235.5,
+          "z": -377.3
+        },
+        {
+          "x": -228.9,
+          "z": -368.2
+        },
+        {
+          "x": -237.9,
+          "z": -361.7
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Flyer Mochihiro",
+        "called": "Flyer Mochihiro"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": [
+    {
+      "from": 0,
+      "to": 6
+    }
+  ]
+}

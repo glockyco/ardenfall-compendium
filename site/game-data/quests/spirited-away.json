@@ -1,0 +1,713 @@
+{
+  "kind": "quest",
+  "address": "spirited-away",
+  "name": "Spirited Away",
+  "opening": "Shrinemaiden Tama starts this quest in Ishgana.",
+  "about": "I have been made aware of three Wind Spirits that have lived amongst the people of Ishgana for generations, but the fading of the Ori Tree seemed to have caused them distress. I have been asked to search for these spirits and return them to Ishgana. One spirit traveled in the direction of the Wisp Fields, far to the northwest of Ishgana. Another towards Dawa Lake, north of the village. The final spirit seemed to fly to the west, and would settle somewhere in the cavernous western plains.",
+  "starts": [
+    {
+      "name": "Shrinemaiden Tama",
+      "page": {
+        "kind": "person",
+        "name": "Shrinemaiden Tama",
+        "address": "shrinemaiden-tama"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Complete the quest \"Where the Wind Blows\" first.",
+      "quest": {
+        "name": "Where the Wind Blows",
+        "address": "where-the-wind-blows"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "complete",
+        "isForSome": false
+      }
+    }
+  ],
+  "closes": [
+    {
+      "text": "The quest fails if Shrinemaiden Tama dies while you are on it.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Shrinemaiden Tama",
+          "address": "shrinemaiden-tama"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Find the first Wind Spirit",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "South of the Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -383.3,
+          "y": 39.1,
+          "z": -259.9
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find the second Wind Spirit",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "South of the Korsa Niru Temple Ruins",
+        "address": "korsa-niru-temple-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -424.1,
+          "y": 44.7,
+          "z": 19.4
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find the third Wind Spirit",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "West of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -503.8,
+          "y": 45.5,
+          "z": -472.8
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Speak to Shrinemaiden Tama",
+      "optional": false,
+      "journal": [
+        "All three spirits of wind have returned to their home. I should return as well and speak to Tama."
+      ],
+      "people": [
+        {
+          "name": "Shrinemaiden Tama",
+          "page": {
+            "kind": "person",
+            "name": "Shrinemaiden Tama",
+            "address": "shrinemaiden-tama"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "300 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "Slate of Windstrider",
+      "item": {
+        "name": "Slate of Windstrider",
+        "address": "slate-of-windstrider"
+      },
+      "standing": null
+    },
+    {
+      "text": "+30 reputation with Ishgana Wind Wizards",
+      "item": null,
+      "standing": {
+        "faction": "Ishgana Wind Wizards",
+        "by": 30
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "The three Wind Spirits have returned to Ishgana, and Ishgana is yet again grateful."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Find three wind spirits that left Ishgana and send them home for Shrinemaiden Tama.",
+        "links": [
+          {
+            "text": "Ishgana",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Shrinemaiden Tama",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Shrinemaiden Tama",
+              "address": "shrinemaiden-tama"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Shrinemaiden Tama in Ishgana, 6:00 to 18:00",
+          "links": [
+            {
+              "text": "Shrinemaiden Tama",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Tama",
+                "address": "shrinemaiden-tama"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Unlocked by",
+        "value": {
+          "mark": null,
+          "text": "\"Where the Wind Blows\"",
+          "links": [
+            {
+              "text": "Where the Wind Blows",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Where the Wind Blows",
+                "address": "where-the-wind-blows"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 300 Diyuul, 100 XP, a Slate of Windstrider and +30 reputation with the Ishgana Wind Wizards.",
+        "links": [
+          {
+            "text": "Slate of Windstrider",
+            "item": {
+              "name": "Slate of Windstrider",
+              "address": "slate-of-windstrider"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Ishgana Wind Wizards",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Ishgana Wind Wizards",
+              "address": "ishgana-wind-wizards"
+            },
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask Tama whether you can help",
+          "links": [
+            {
+              "text": "Tama",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Tama",
+                "address": "shrinemaiden-tama"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is by the Ori Tree in Ishgana from 6:00 to 18:00.",
+            "links": [
+              {
+                "text": "Ishgana",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "She only gives you the quest after you have completed \"Where the Wind Blows\".",
+            "links": [
+              {
+                "text": "Where the Wind Blows",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Where the Wind Blows",
+                  "address": "where-the-wind-blows"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Send the three spirits home",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can visit them in any order.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Talk to each spirit and tell it that it can come back.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "It also goes home if you say something else.",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": null,
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "One south of the Utsu-Ara Watchtower",
+                "links": [
+                  {
+                    "text": "Utsu-Ara Watchtower",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Utsu-Ara Watchtower",
+                      "address": "utsu-ara-watchtower"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -383.3,
+                "y": 39.1,
+                "z": -259.9
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": null,
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "One south of the Korsa Niru Temple Ruins",
+                "links": [
+                  {
+                    "text": "Korsa Niru Temple Ruins",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Korsa Niru Temple Ruins",
+                      "address": "korsa-niru-temple-ruins"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -424.1,
+                "y": 44.7,
+                "z": 19.4
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": null,
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "One west of Ishgana",
+                "links": [
+                  {
+                    "text": "Ishgana",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Ishgana",
+                      "address": "ishgana"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -503.8,
+                "y": 45.5,
+                "z": -472.8
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Tama",
+          "links": [
+            {
+              "text": "Tama",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Tama",
+                "address": "shrinemaiden-tama"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell her that the spirits have returned.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tama is dead",
+          "links": [
+            {
+              "text": "Tama",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Tama",
+                "address": "shrinemaiden-tama"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

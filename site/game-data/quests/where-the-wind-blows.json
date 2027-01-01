@@ -1,0 +1,1993 @@
+{
+  "kind": "quest",
+  "address": "where-the-wind-blows",
+  "name": "Where the Wind Blows",
+  "opening": "Shrinemaiden Tama starts this quest in Ishgana.",
+  "about": "I've been tasked with bringing home the missing Wind Wizards of Ishgana. From what I can gather, they are being held in the Shisivi Wood.",
+  "starts": [
+    {
+      "name": "Shrinemaiden Tama",
+      "page": {
+        "kind": "person",
+        "name": "Shrinemaiden Tama",
+        "address": "shrinemaiden-tama"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chief Renhai",
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Chief Renhai dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Chief Renhai",
+          "address": "chief-renhai"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [
+    {
+      "quest": {
+        "name": "Snooping Around",
+        "address": "snooping-around"
+      },
+      "when": "From the start of this quest"
+    },
+    {
+      "quest": {
+        "name": "Cleaned Up",
+        "address": "cleaned-up"
+      },
+      "when": "After \"Rescue the hostage Wind Wizards from the Blood Mages\""
+    },
+    {
+      "quest": {
+        "name": "A Breath of Fresh Air",
+        "address": "a-breath-of-fresh-air"
+      },
+      "when": "After this quest"
+    },
+    {
+      "quest": {
+        "name": "Spirited Away",
+        "address": "spirited-away"
+      },
+      "when": "After this quest"
+    }
+  ],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Go to the Shisivi Wood",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 135.6,
+          "y": 98.8,
+          "z": -220
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "Trader Shono gives you Antidote of Poison (3), Potion of Standard Restore Health (3), Ganura (10) and Lockpick (5). You can also ask for Arohari Feather (30) and Potion of Standard Restore Mana (3).",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Trader Shono",
+              "address": "trader-shono"
+            }
+          ],
+          "about": null
+        }
+      ]
+    },
+    {
+      "title": "Find where the abductors are encamped",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 132.9,
+          "y": 98.4,
+          "z": -212.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Search for the Wind Wizards",
+      "optional": false,
+      "journal": [
+        "I've found the fiends' hiding place. I'll slip into their decrepit den to free the Wind Wizards - perhaps there are others in need of rescue, too."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 142.4,
+          "y": 67,
+          "z": -224.8
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Rescue the hostage Wind Wizards from the Blood Mages",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Enchanter Kinji",
+          "page": {
+            "kind": "person",
+            "name": "Enchanter Kinji",
+            "address": "enchanter-kinji"
+          },
+          "count": 1,
+          "part": "talk"
+        },
+        {
+          "name": "Hunter Ninsei",
+          "page": {
+            "kind": "person",
+            "name": "Hunter Ninsei",
+            "address": "hunter-ninsei"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 142.1,
+          "y": 67.1,
+          "z": -230.9
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to Ishgana and talk to Renhai",
+      "optional": false,
+      "journal": [
+        "I must return to Ishgana and tell Renhai about the events that transpired in the ruin within the Shisivi."
+      ],
+      "people": [
+        {
+          "name": "Chief Renhai",
+          "page": {
+            "kind": "person",
+            "name": "Chief Renhai",
+            "address": "chief-renhai"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -258.3,
+          "y": 48.9,
+          "z": -394.8
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [
+                  "Your wizards were saved without a drop of blood lost. There is hope for peace."
+                ],
+                "label": "You are aware a change is needed. Perhaps a new law must be written, to ensure peace can occur.",
+                "then": [
+                  "You make a fine point. But a change.",
+                  "The world has changed. You must defend your lands yourself, without falling into the darkness."
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chief Renhai",
+                    "address": "chief-renhai"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": {
+              "title": "You are aware a change is needed. Perhaps a new law must be written, to ensure peace can occur.",
+              "way": [
+                "Your wizards were saved without a drop of blood lost. There is hope for peace.",
+                "You are aware a change is needed. Perhaps a new law must be written, to ensure peace can occur.",
+                "You make a fine point. But a change.",
+                "The world has changed. You must defend your lands yourself, without falling into the darkness."
+              ],
+              "rule": "You get this ending when at least as many of your replies count toward it as toward the other one. You also can't have killed more than 2 Crimson Serpents.",
+              "replies": [
+                {
+                  "text": "The Arakasha desire power, but not war. They pierce the sky not to kill, but to maintain peace in their own way.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "The Sazziad do not desire death. They desire wealth. They'd prefer peace and trade, not constant war.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "Many mercenaries would be happy to protect you. They'd prefer to scare off enemies rather than fight them head on.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "It is not your worth that determines this decision. It is your duty.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "You are aware a change is needed. Perhaps a new law must be written, to ensure peace can occur.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "I sense it in the air. Life's very essence feels... fuller now.",
+                  "conditions": [
+                    {
+                      "items": [],
+                      "factions": [],
+                      "quests": [],
+                      "people": [],
+                      "text": "Needs the Occultist trait.",
+                      "short": "Occultist trait",
+                      "kind": "needs",
+                      "ask": {
+                        "form": "has",
+                        "words": "the Occultist trait",
+                        "isEither": false
+                      },
+                      "until": null
+                    }
+                  ],
+                  "isDouble": false
+                }
+              ]
+            },
+            "answer": null,
+            "outcome": [
+              {
+                "text": "You get +50 reputation with Ishgana Wind Wizards instead of +30 if you've killed at least one Crimson Serpent.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Crimson Serpent Invoker",
+                    "address": "crimson-serpent-invoker"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Crimson Serpent Disciple",
+                    "address": "crimson-serpent-disciple"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Crimson Serpent Alchemist",
+                    "address": "crimson-serpent-alchemist"
+                  }
+                ],
+                "about": null
+              }
+            ],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "+30 reputation with Ishgana Wind Wizards",
+                "item": null,
+                "standing": {
+                  "faction": "Ishgana Wind Wizards",
+                  "by": 30
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [
+                  "What do you wish to do?"
+                ],
+                "label": "Ishgana himself did that too, didn't he? He didn't fight, he didn't kill. He ran away. And created the Wind Wizards.",
+                "then": [
+                  "You make a fine point. But a change.",
+                  "The world has changed. You must defend your lands yourself, without falling into the darkness."
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chief Renhai",
+                    "address": "chief-renhai"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": {
+              "title": "Ishgana himself did that too, didn't he? He didn't fight, he didn't kill. He ran away. And created the Wind Wizards.",
+              "way": [
+                "What do you wish to do?",
+                "Ishgana himself did that too, didn't he? He didn't fight, he didn't kill. He ran away. And created the Wind Wizards.",
+                "You make a fine point. But a change.",
+                "The world has changed. You must defend your lands yourself, without falling into the darkness."
+              ],
+              "rule": "You get this ending when your replies don't lead to the other one.",
+              "replies": []
+            },
+            "answer": null,
+            "outcome": [
+              {
+                "text": "You get +50 reputation with Ishgana Wind Wizards instead of +30 if you've killed at least one Crimson Serpent.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Crimson Serpent Invoker",
+                    "address": "crimson-serpent-invoker"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Crimson Serpent Disciple",
+                    "address": "crimson-serpent-disciple"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Crimson Serpent Alchemist",
+                    "address": "crimson-serpent-alchemist"
+                  }
+                ],
+                "about": null
+              }
+            ],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "+30 reputation with Ishgana Wind Wizards",
+                "item": null,
+                "standing": {
+                  "faction": "Ishgana Wind Wizards",
+                  "by": 30
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [
+                  "If you do not wish for more deaths, then you'll need to make sure no one can ever find you again.",
+                  "It was a necessary sacrifice, begotten by good, not ill desires.",
+                  "Sacrifices must be made, or your wizards will be picked off, one by one."
+                ],
+                "label": "Only you can keep these powers at bay. All others would fall into darkness, but you are different.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chief Renhai",
+                    "address": "chief-renhai"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": "Before that, kill at least 4 Crimson Serpents.",
+            "counted": {
+              "title": "Only you can keep these powers at bay. All others would fall into darkness, but you are different.",
+              "way": [
+                "If you do not wish for more deaths, then you'll need to make sure no one can ever find you again.",
+                "It was a necessary sacrifice, begotten by good, not ill desires.",
+                "Sacrifices must be made, or your wizards will be picked off, one by one.",
+                "Only you can keep these powers at bay. All others would fall into darkness, but you are different."
+              ],
+              "rule": "You get this ending when at least as many of your replies count toward it as toward the other one.",
+              "replies": [
+                {
+                  "text": "I barely survived that place - no normal magic can stop them.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "Ishgana gave you a gift. You now know its purpose.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "Only you can keep these powers at bay. All others would fall into darkness, but you are different.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "You are Renhai, grand leader of Ishgana. Lord Ishgana's blood of power flows through your veins.",
+                  "conditions": [],
+                  "isDouble": true
+                },
+                {
+                  "text": "You let me into camp, and I could have ended all of your lives. And yet you live. Think about it.",
+                  "conditions": [
+                    {
+                      "items": [],
+                      "factions": [],
+                      "quests": [],
+                      "people": [],
+                      "text": "Needs the Survivalist trait.",
+                      "short": "Survivalist trait",
+                      "kind": "needs",
+                      "ask": {
+                        "form": "has",
+                        "words": "the Survivalist trait",
+                        "isEither": false
+                      },
+                      "until": null
+                    }
+                  ],
+                  "isDouble": false
+                },
+                {
+                  "text": "The fog weighing upon us has lifted ever so slightly, has it not?",
+                  "conditions": [
+                    {
+                      "items": [],
+                      "factions": [],
+                      "quests": [],
+                      "people": [],
+                      "text": "Needs the Mystic trait.",
+                      "short": "Mystic trait",
+                      "kind": "needs",
+                      "ask": {
+                        "form": "has",
+                        "words": "the Mystic trait",
+                        "isEither": false
+                      },
+                      "until": null
+                    }
+                  ],
+                  "isDouble": false
+                },
+                {
+                  "text": "All I did was pull a weed from a beautiful garden. Do you weep for the Azishi that suckles your leg?",
+                  "conditions": [
+                    {
+                      "items": [],
+                      "factions": [],
+                      "quests": [],
+                      "people": [],
+                      "text": "Needs the Apothecary trait.",
+                      "short": "Apothecary trait",
+                      "kind": "needs",
+                      "ask": {
+                        "form": "has",
+                        "words": "the Apothecary trait",
+                        "isEither": false
+                      },
+                      "until": null
+                    }
+                  ],
+                  "isDouble": false
+                }
+              ]
+            },
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "+50 reputation with Ishgana Wind Wizards",
+                "item": null,
+                "standing": {
+                  "faction": "Ishgana Wind Wizards",
+                  "by": 50
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "kill",
+                "before": [],
+                "label": "Hunter Ninsei or Enchanter Kinji",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Hunter Ninsei",
+                    "address": "hunter-ninsei"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Enchanter Kinji",
+                    "address": "enchanter-kinji"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": true,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "The quest fails.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              }
+            ],
+            "changes": [
+              {
+                "text": "When you talk to Chief Renhai, the wrong reply leads to a fight. That costs you 300 reputation with Ishgana Wind Wizards.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chief Renhai",
+                    "address": "chief-renhai"
+                  }
+                ],
+                "about": null
+              },
+              {
+                "text": "If you kill Enchanter Kinji, Hunter Ninsei attacks you when you talk to him.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Enchanter Kinji",
+                    "address": "enchanter-kinji"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Hunter Ninsei",
+                    "address": "hunter-ninsei"
+                  }
+                ],
+                "about": null
+              }
+            ],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "-302 reputation with Ishgana Wind Wizards",
+                "item": null,
+                "standing": {
+                  "faction": "Ishgana Wind Wizards",
+                  "by": -302
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "400 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "250 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "Ishgana has found peace once more. The Children of the Crimson Serpent are driven out, their schemes undone. The Ori Tree shimmers strong again, its breath returned to the winds. The village endures. For now, that is enough."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Free two wizards from Ishgana who are held captive by a cult.",
+        "links": [
+          {
+            "text": "Ishgana",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Ishgana",
+              "address": "ishgana"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Shrinemaiden Tama in Ishgana, 6:00 to 18:00",
+          "links": [
+            {
+              "text": "Shrinemaiden Tama",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Tama",
+                "address": "shrinemaiden-tama"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "the-village-makes-peace",
+        "name": "The village makes peace",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Kill at most 2 cultists",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "the-village-goes-into-hiding",
+        "name": "The village goes into hiding",
+        "facts": [],
+        "services": []
+      },
+      {
+        "id": "the-village-uses-forbidden-magic",
+        "name": "The village uses forbidden magic",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Kill 4 or more cultists",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "Every ending gives 400 Diyuul and 250 XP.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "You also get +30 reputation with the Ishgana Wind Wizards, or +50 if you killed at least one cultist.",
+        "links": [
+          {
+            "text": "Ishgana Wind Wizards",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Ishgana Wind Wizards",
+              "address": "ishgana-wind-wizards"
+            },
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Shrinemaiden Tama, then to Chief Renhai",
+          "links": [
+            {
+              "text": "Shrinemaiden Tama",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Tama",
+                "address": "shrinemaiden-tama"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Chief Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-village-makes-peace",
+          "the-village-goes-into-hiding",
+          "the-village-uses-forbidden-magic"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "From 6:00 to 18:00 Tama is by the big tree in Ishgana.",
+            "links": [
+              {
+                "text": "Ishgana",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "She sends you to Renhai, who is in her yurt north of the tree from 12:00 to midnight.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Tell Renhai that Tama asked you to come, and she gives you the job.",
+            "links": []
+          }
+        ],
+        "picture": "people/shrinemaiden-tama",
+        "at": "people/shrinemaiden-tama",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask Trader Shono for supplies",
+          "links": [
+            {
+              "text": "Trader Shono",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Trader Shono",
+                "address": "trader-shono"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": true,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-village-makes-peace",
+          "the-village-goes-into-hiding",
+          "the-village-uses-forbidden-magic"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She gives you Antidote of Poison (3), Potion of Standard Restore Health (3), Ganura (10) and Lockpick (5) for free.",
+            "links": [
+              {
+                "text": "Antidote of Poison",
+                "item": {
+                  "name": "Antidote of Poison",
+                  "address": "antidote-of-poison"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Potion of Standard Restore Health",
+                "item": {
+                  "name": "Potion of Restore Health",
+                  "address": "potion-of-restore-health"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              },
+              {
+                "text": "Ganura",
+                "item": {
+                  "name": "Ganura",
+                  "address": "ganura"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Lockpick",
+                "item": {
+                  "name": "Lockpick",
+                  "address": "lockpick"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "With Marksman 10 you can also ask for Arohari Feather (30), and with Elemental Magic 10 for Potion of Standard Restore Mana (3).",
+            "links": [
+              {
+                "text": "Arohari Feather",
+                "item": {
+                  "name": "Arohari Feather",
+                  "address": "arohari-feather"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Potion of Standard Restore Mana",
+                "item": {
+                  "name": "Potion of Restore Mana",
+                  "address": "potion-of-restore-mana"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Free the two wizards",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "cell-key"
+        ],
+        "endings": [
+          "the-village-makes-peace",
+          "the-village-goes-into-hiding",
+          "the-village-uses-forbidden-magic"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The cult holds them under the Sharabyu Ruins, northeast of Ishgana.",
+            "links": [
+              {
+                "text": "Sharabyu Ruins",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sharabyu Ruins",
+                  "address": "sharabyu-ruins"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Ishgana",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "You can pick the lock of their cell (Hard) or open it with one of the two keys that you find down there.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Untie both wizards, and they walk home on their own.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "The number of cultists you kill decides which endings you can choose from:",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": 142.8,
+            "y": 66.8,
+            "z": -229.9
+          }
+        ],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "0 to 2 killed",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-village-makes-peace",
+              "the-village-goes-into-hiding"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "3 killed",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-village-goes-into-hiding"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "4 or more killed",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-village-goes-into-hiding",
+              "the-village-uses-forbidden-magic"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tell Renhai what to do",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-village-makes-peace",
+          "the-village-goes-into-hiding",
+          "the-village-uses-forbidden-magic"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Go back to her in Ishgana. She takes you to a spot with a view of the Ori Tree and speaks to you there.",
+            "links": [
+              {
+                "text": "Ishgana",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Ishgana",
+                  "address": "ishgana"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Give her one of three pieces of advice, and choose the replies in this order:",
+            "links": []
+          }
+        ],
+        "picture": "people/chief-renhai",
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Make peace",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-village-makes-peace"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": true,
+            "parts": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-makes-peace"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"There is hope for peace.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-makes-peace"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"Perhaps a new law must be written, to ensure peace can occur.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-makes-peace"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"You make a fine point. But a change.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-makes-peace"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"There are outsiders who can work with you, not against you.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-makes-peace"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Any of the three peoples she could work with",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              }
+            ],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Go into hiding",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-village-goes-into-hiding"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": true,
+            "parts": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-goes-into-hiding"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"What do you wish to do?\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-goes-into-hiding"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"He didn't fight, he didn't kill. He ran away.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-goes-into-hiding"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"You must ensure laws do not change frivolously.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-goes-into-hiding"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"Fade from this world, to ensure no one can ever hurt your people.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              }
+            ],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Use forbidden magic",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-village-uses-forbidden-magic"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": true,
+            "parts": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-uses-forbidden-magic"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"You'll need to make sure no one can ever find you again.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-uses-forbidden-magic"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"It was a necessary sacrifice, begotten by good, not ill desires.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-uses-forbidden-magic"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"Sacrifices must be made, or your wizards will be picked off, one by one.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": null,
+                "isOptional": false,
+                "losesQuest": false,
+                "gets": [],
+                "endings": [
+                  "the-village-uses-forbidden-magic"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"Only you can keep these powers at bay.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              }
+            ],
+            "folds": []
+          }
+        ],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Renhai turns you away",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-village-makes-peace",
+          "the-village-goes-into-hiding",
+          "the-village-uses-forbidden-magic"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Walk away from her. Tama then comes after you and gives you the job herself.",
+            "links": [
+              {
+                "text": "Tama",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Shrinemaiden Tama",
+                  "address": "shrinemaiden-tama"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You freed the wizards before you had the quest",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-village-makes-peace",
+          "the-village-goes-into-hiding",
+          "the-village-uses-forbidden-magic"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Go to Renhai, who asks you the same question and gives you the same reward.",
+            "links": [
+              {
+                "text": "Renhai",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Chief Renhai",
+                  "address": "chief-renhai"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "A wizard dies",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-village-makes-peace",
+          "the-village-goes-into-hiding",
+          "the-village-uses-forbidden-magic"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "If you kill one of them, the quest fails, and you lose 302 reputation with the Ishgana Wind Wizards. If others kill both, the quest fails too, but you only lose 2.",
+            "links": [
+              {
+                "text": "Ishgana Wind Wizards",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": {
+                  "name": "Ishgana Wind Wizards",
+                  "address": "ishgana-wind-wizards"
+                },
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "If you killed Enchanter Kinji, Hunter Ninsei attacks you when you talk to him.",
+            "links": [
+              {
+                "text": "Enchanter Kinji",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Enchanter Kinji",
+                  "address": "enchanter-kinji"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Hunter Ninsei",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Hunter Ninsei",
+                  "address": "hunter-ninsei"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "A wrong reply to Renhai then also starts a fight, and you lose another 300 reputation.",
+            "links": [
+              {
+                "text": "Renhai",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Chief Renhai",
+                  "address": "chief-renhai"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Renhai is dead",
+          "links": [
+            {
+              "text": "Renhai",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chief Renhai",
+                "address": "chief-renhai"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-village-makes-peace",
+          "the-village-goes-into-hiding",
+          "the-village-uses-forbidden-magic"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

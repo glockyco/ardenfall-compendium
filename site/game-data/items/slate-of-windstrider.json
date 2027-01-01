@@ -1,0 +1,206 @@
+{
+  "kind": "item",
+  "address": "slate-of-windstrider",
+  "name": "Slate of Windstrider",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Alteration Magic Slate",
+  "icon": {
+    "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+    "tint": null
+  },
+  "easiest": {
+    "text": "It is a reward for the quest \"Spirited Away\".",
+    "version": null,
+    "kind": "reward",
+    "page": null,
+    "place": null,
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": [],
+      "text": "When you complete the quest.",
+      "short": "On completion",
+      "kind": "reward",
+      "when": "success"
+    }
+  },
+  "versions": [
+    {
+      "name": "Slate of Windstrider",
+      "label": null,
+      "icon": {
+        "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 100,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 15,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Become one with the wandering winds, soaring through the boundless sky.",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Increases Movement Speed by 100% during Windy weather.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Windstrider",
+            "address": "windstrider"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "reward",
+          "from": "Spirited Away",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "When you complete the quest.",
+              "short": "On completion",
+              "kind": "reward",
+              "when": "success"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

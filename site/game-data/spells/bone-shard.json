@@ -1,0 +1,262 @@
+{
+  "kind": "spell",
+  "address": "bone-shard",
+  "name": "Bone Shard",
+  "addition": null,
+  "icon": {
+    "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
+    "tint": null
+  },
+  "skill": "Conjuring Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Standard Bone Shard",
+        "address": "stave-of-bone-shard"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts several bone shard projectiles.",
+          "grows": null
+        },
+        {
+          "text": "Applies 20 Planar Damage on impact. Reduces Maximum Stamina by 3% of the target for 5 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  14
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 14,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Bone Charmer",
+        "page": {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        },
+        "place": {
+          "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -221.8,
+            "y": 57.9,
+            "z": -813.5
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "a Bone Charmer",
+            "kind": "kill",
+            "text": "A Bone Charmer carries it. Kill him and take it from his body.",
+            "also": "You can also kill him and take it from his body.",
+            "short": "Kill them"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You get it by killing a Bone Charmer southwest of the Tsubaki Hold of Administrative Enforcement.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Bone Shard",
+        "address": "stave-of-bone-shard"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts several bone shard projectiles.",
+          "grows": null
+        },
+        {
+          "text": "Applies 24 Planar Damage on impact. Reduces Maximum Stamina by 3% of the target for 5 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  17
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 28,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Bone Charmer",
+        "page": {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        },
+        "place": {
+          "name": "South of the Yanaki Graveyard",
+          "address": "yanaki-graveyard",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -552.9,
+            "y": 52.3,
+            "z": -408.3
+          },
+          {
+            "map": "world",
+            "x": -545.9,
+            "y": 52.3,
+            "z": -406.5
+          },
+          {
+            "map": "world",
+            "x": -553.2,
+            "y": 52.3,
+            "z": -401.3
+          },
+          {
+            "map": "world",
+            "x": -563.3,
+            "y": 57,
+            "z": -388.9
+          }
+        ],
+        "count": 4,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "a Bone Charmer",
+            "kind": "take",
+            "text": "They carry it, and you can take it from their bodies.",
+            "also": "You can also take it from their bodies.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "A Bone Charmer south of the Yanaki Graveyard drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        },
+        "place": {
+          "kind": "place",
+          "name": "South of the Yanaki Graveyard",
+          "address": "yanaki-graveyard"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 2
+}

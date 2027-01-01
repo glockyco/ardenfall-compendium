@@ -1,0 +1,1074 @@
+{
+  "kind": "person",
+  "address": "zoa",
+  "name": "Zoa",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -204.2,
+          "y": 33.6,
+          "z": -1112
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Zoa",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Zoa heals you in Bisawa",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Bisawa"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [
+    {
+      "kind": "heal",
+      "price": 10,
+      "free": {
+        "quests": [
+          {
+            "name": "Between a rock and a hard place",
+            "isAnyEnd": false
+          }
+        ]
+      },
+      "from": null,
+      "upTo": null
+    }
+  ],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Potent Shell Amulet",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Zoa",
+          "kind": "kill",
+          "text": "Zoa wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Zoa",
+          "kind": "kill",
+          "text": "Zoa carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hair Rope",
+        "address": "yanaki-hair-rope"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Zoa",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fishing Pole",
+        "address": "fishing-pole"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Zoa",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Zoa",
+          "kind": "kill",
+          "text": "Zoa wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "Their ships came to us empty and sailed home laden with our fish. The Nayyar grew fat on the bounty of our reefs, whilst our people went hungry.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hm. A stranger... or a wretch birthed straight from the fog's own belly?",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Speak! The sea watches, and I must keep my words brief.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "replies",
+          "replies": [
+            {
+              "asks": [
+                {
+                  "text": "The fog didn't birth me. It only cast me onto these shores.",
+                  "needs": []
+                },
+                {
+                  "text": "If your spirits decide such things, then they have spared me. I rose from their depths alive.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The sea-spirits saw fit to spare you, stranger.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "He studies you a moment.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Whether they meant Bisawa a kindness by it... we shall see.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "What do you mean by 'The Sea Watches'?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The sea teems with spirits - from the painted colors of the reef, to the blackened deep.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Always peering, always whispering. They see what men hide, and they choose who prospers, and who drowns.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Then be brief. Which road leads out of Bisawa?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "East, beyond Sinang Hollow, lies the pass to Akaga. The sea-spirits have set a great beast there, barring the way.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "If you value your breath, make camp by the bay. As for the cliffs...",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "He shakes his head.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "I have known the sea to show mercy, stranger. Never the stones.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If you're a Dwarf",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Great dark depth! What a hideous countenance! Clearly something from the fog...",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Speak! The sea watches, and I must keep my words brief.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Tell me more about the sea-spirits.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "They are the reef and the deep, the tide and the storm. We honor them with offerings borne on small candlelit boats, each one a prayer on the water.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Yet of late, no gift is enough. Since the Nayyar arrived, their fury has been unceasing.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about Bisawa?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A village of silence and tradition, watched by the tide. We do not thrive, but survive with what the sea provides us.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "That is Bisawa. And strangers have no place in its keeping.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about the fog?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Mirk blames the Nayyar. But what mortal hand could draw so great a veil across the sea?",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Their ships came to us empty and sailed home laden with our fish. The Nayyar grew fat on the bounty of our reefs, whilst our people went hungry.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Did they think the spirits would suffer such greed forever?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Your ships came to us empty and sailed home laden with our fish. Your people grew fat on the bounty of our reefs, whilst ours went hungry.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Did you think the spirits would suffer such greed forever?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The fog is their answer.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Can you heal my wounds?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I may, for a price.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He chuckles.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "A Nayyar at the mercy of a Karu. How the tide turns.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The cost of healing is 10 coins of gold.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "[Pay 10 Diyuul]",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Very well.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "With your wounds sealed shut, you may let me be.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I have changed my mind.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A waste of time.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "A Lantern for the Sea",
+          "answers": [
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Zoa regards you for a long moment.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Chasa says an outsider sent a boat to the spirits beside her. Hm. Perhaps the fog does not birth only wretches.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "So you are the one who ate the spirits' offering.",
+                          "isAct": false
+                        },
+                        {
+                          "text": "His lip curls.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "The sea keeps count, outsider. It will collect.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quest": "Between a rock and a hard place",
+          "answers": [
+            {
+              "ask": "Tell me more about the sea-spirits.",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The spirits will not hear their names from me in your company. Go.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "Can you heal my wounds?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You showed mercy to a creature of the deep. Shall I show you less?",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Keep your gold, stranger. Let me see your wounds.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "There. May the spirits of tide and reef keep you whole.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "Can you heal my wounds?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "My hands will not mend what the sea should have claimed.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -236.7,
+          "y": 36.5,
+          "z": -1133
+        },
+        "ground": {
+          "x": -236.7,
+          "z": -1133,
+          "radius": null,
+          "corners": [
+            {
+              "x": -240.9,
+              "z": -1127.8
+            },
+            {
+              "x": -243.1,
+              "z": -1135
+            },
+            {
+              "x": -232.5,
+              "z": -1138.3
+            },
+            {
+              "x": -230.3,
+              "z": -1131.1
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "act": "rest",
+        "doing": "Leans against a wall and smokes",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -203.7,
+          "y": 32.9,
+          "z": -1112.1
+        },
+        "ground": null,
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "music",
+        "doing": "Plays the drum at the campfire on the beach",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -181.6,
+          "y": 32.1,
+          "z": -1108.1
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -236.7,
+      "z": -1133,
+      "radius": null,
+      "corners": [
+        {
+          "x": -240.9,
+          "z": -1127.8
+        },
+        {
+          "x": -243.1,
+          "z": -1135
+        },
+        {
+          "x": -232.5,
+          "z": -1138.3
+        },
+        {
+          "x": -230.3,
+          "z": -1131.1
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Bisawa Villager",
+        "called": "a Bisawa Villager"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

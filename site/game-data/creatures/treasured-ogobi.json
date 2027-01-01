@@ -1,0 +1,686 @@
+{
+  "kind": "creature",
+  "address": "treasured-ogobi",
+  "name": "Treasured Ogobi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2672.2,
+          "y": 34,
+          "z": -892.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3155,
+          "y": 18.4,
+          "z": 3746.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "forms": [
+        "Level 4"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "name": "Enforced Treasured Ogobi",
+      "level": 3,
+      "health": 120,
+      "physicalArmor": 5,
+      "magicArmor": 8,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 29.39,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Wet",
+              "level": 1,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Waking",
+          "damage": 22.61,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 14.7,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Wet",
+              "level": 1,
+              "seconds": 6,
+              "helps": false
+            },
+            {
+              "effect": "Mana Drain",
+              "level": 40,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 13.57,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        },
+        {
+          "against": "Physical",
+          "share": 0.15
+        }
+      ],
+      "effects": [
+        "Enforced",
+        "Weakened"
+      ]
+    },
+    {
+      "label": "Level 4",
+      "name": "Treasured Ogobi",
+      "level": 4,
+      "health": 120,
+      "physicalArmor": 5,
+      "magicArmor": 8,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 44.2,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Wet",
+              "level": 1,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 22.1,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Wet",
+              "level": 1,
+              "seconds": 6,
+              "helps": false
+            },
+            {
+              "effect": "Mana Drain",
+              "level": 50,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 20.4,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        },
+        {
+          "against": "Physical",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Treasured Ogobi lives in the Katsowa Coastal Cavern and in the Bubbledew Cavern.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 5 damage or a spell of 8 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Potion of Supreme Speed",
+        "address": "potion-of-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 90,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Bubble Sack",
+        "address": "bubble-sack"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 2
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Levitation",
+        "address": "potion-of-levitation"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Ogobi Legs",
+        "address": "ogobi-legs"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Ogobi Shell",
+        "address": "ogobi-shell"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Diyuul",
+        "address": "diyuul"
+      },
+      "version": null,
+      "type": "Money",
+      "value": 1,
+      "amount": {
+        "from": 68,
+        "to": 68
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 1
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Diyuul",
+            "address": "diyuul"
+          },
+          "version": null,
+          "type": "Money",
+          "value": 1,
+          "amount": {
+            "from": 68,
+            "to": 68
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Potion of Supreme Speed",
+            "address": "potion-of-speed"
+          },
+          "version": null,
+          "type": "Potion",
+          "value": 90,
+          "amount": {
+            "from": 4,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Potion of Standard Levitation",
+            "address": "potion-of-levitation"
+          },
+          "version": null,
+          "type": "Potion",
+          "value": 20,
+          "amount": {
+            "from": 4,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Throwing Potion of Standard Poison",
+            "address": "throwing-potion-of-poison"
+          },
+          "version": null,
+          "type": "Throwing potion",
+          "value": 8,
+          "amount": {
+            "from": 4,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "sleeps",
+    "wakes": 3,
+    "sees": 20
+  }
+}

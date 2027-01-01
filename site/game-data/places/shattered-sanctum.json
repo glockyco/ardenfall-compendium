@@ -1,0 +1,1322 @@
+{
+  "kind": "place",
+  "address": "shattered-sanctum",
+  "name": "Shattered Sanctum",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Shattered Sanctum is northwest of Bisawa in the Wahasi Forest.",
+  "whereabouts": "Northwest of Bisawa, in the Wahasi Forest",
+  "about": [
+    {
+      "mark": null,
+      "text": "A Crimson Serpent Invoker guards these ruins from inside a red dome that you can see from far away.",
+      "links": [
+        {
+          "text": "Crimson Serpent Invoker",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Crimson Serpent Invoker",
+            "address": "crimson-serpent-invoker"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Inside the dome, the Invoker keeps regaining Health.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The Skulls of Haste around the dome make the Invoker faster until you break them.",
+      "links": [
+        {
+          "text": "Skulls",
+          "item": {
+            "name": "Skull",
+            "address": "skull"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Wahasi Forest",
+    "address": "wahasi-forest"
+  },
+  "centre": {
+    "map": "world",
+    "x": -531.4,
+    "y": 50.9,
+    "z": -898
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Crimson Serpent Invoker",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -524.7,
+          "y": 39.9,
+          "z": -906.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Crimson Serpent Invoker",
+        "address": "crimson-serpent-invoker"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Outlaw",
+      "where": "South of the Shattered Sanctum",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -479.2,
+          "y": 73.3,
+          "z": -1076.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 1, without an effect, 125 health, up to 7 damage"
+      ]
+    },
+    {
+      "name": "Outlaw",
+      "where": "Southeast of the Shattered Sanctum",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -425.4,
+          "y": 77.9,
+          "z": -1018.5
+        },
+        {
+          "map": "world",
+          "x": -430.2,
+          "y": 73.7,
+          "z": -1025.7
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 3, up to 6 damage",
+        "Level 3, up to 7 damage"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Duno",
+      "where": "North of the Shattered Sanctum",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -530.2,
+          "y": 45.8,
+          "z": -818.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1,
+          "to": 0.1
+        },
+        "any": 0.1
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Duno",
+        "address": "duno"
+      },
+      "forms": [
+        "Level 6"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "North of the Shattered Sanctum",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -530.2,
+          "y": 45.8,
+          "z": -818.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 6, without an effect"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Stave of Standard Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "value": 100,
+      "kind": "person",
+      "from": "Crimson Serpent Invoker",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -524.7,
+          "y": 39.9,
+          "z": -906.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "A Crimson Serpent Invoker carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Boots",
+        "address": "boots-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 30,
+      "kind": "body",
+      "from": "Body of Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -522.9,
+          "y": 41.2,
+          "z": -876.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cuirass",
+        "address": "cuirass"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 70,
+      "kind": "body",
+      "from": "Body of Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -522.9,
+          "y": 41.2,
+          "z": -876.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "kind": "body",
+      "from": "Body of Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -522.9,
+          "y": 41.2,
+          "z": -876.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 40,
+      "kind": "body",
+      "from": "Body of Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -522.9,
+          "y": 41.2,
+          "z": -876.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "kind": "body",
+      "from": "Body of Outlaw",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -522.9,
+          "y": 41.2,
+          "z": -876.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Mask",
+        "address": "cultist-mask"
+      },
+      "version": "+40 Maximum Mana",
+      "type": "Mage Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Crimson Serpent Invoker",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -524.7,
+          "y": 39.9,
+          "z": -906.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "A Crimson Serpent Invoker wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Robes",
+        "address": "cultist-robes"
+      },
+      "version": "+120 Maximum Mana",
+      "type": "Mage Armor",
+      "value": 200,
+      "kind": "person",
+      "from": "Crimson Serpent Invoker",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -524.7,
+          "y": 39.9,
+          "z": -906.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "A Crimson Serpent Invoker wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -526.3,
+          "y": 39.6,
+          "z": -872.5
+        },
+        {
+          "map": "world",
+          "x": -506.7,
+          "y": 39.8,
+          "z": -887.8
+        },
+        {
+          "map": "world",
+          "x": -553,
+          "y": 39.9,
+          "z": -879.3
+        },
+        {
+          "map": "world",
+          "x": -504.5,
+          "y": 34.8,
+          "z": -868.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of the Shattered Sanctum",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -428.7,
+          "y": 73.5,
+          "z": -1017
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of the Shattered Sanctum",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -453.4,
+          "y": 73.8,
+          "z": -1045.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "South of the Shattered Sanctum",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -477.7,
+          "y": 73.6,
+          "z": -1042
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Shattered Sanctum",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -512.4,
+          "y": 32.5,
+          "z": -854.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Shattered Sanctum",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -464.5,
+          "y": 49.8,
+          "z": -863.3
+        },
+        {
+          "map": "world",
+          "x": -477.5,
+          "y": 47.5,
+          "z": -857.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "East of the Shattered Sanctum",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -485.8,
+          "y": 51.9,
+          "z": -886.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Shattered Sanctum",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -513.1,
+          "y": 45.6,
+          "z": -805.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 11,
+      "spots": [
+        {
+          "map": "world",
+          "x": -532.8,
+          "y": 40,
+          "z": -912.5
+        },
+        {
+          "map": "world",
+          "x": -545.4,
+          "y": 43.7,
+          "z": -902.1
+        },
+        {
+          "map": "world",
+          "x": -545.9,
+          "y": 43.7,
+          "z": -900.8
+        },
+        {
+          "map": "world",
+          "x": -546,
+          "y": 43.7,
+          "z": -901.6
+        },
+        {
+          "map": "world",
+          "x": -516.7,
+          "y": 43.8,
+          "z": -887.2
+        },
+        {
+          "map": "world",
+          "x": -516.1,
+          "y": 43.8,
+          "z": -886.4
+        },
+        {
+          "map": "world",
+          "x": -530.4,
+          "y": 39.8,
+          "z": -877.1
+        },
+        {
+          "map": "world",
+          "x": -531.8,
+          "y": 39.8,
+          "z": -877
+        },
+        {
+          "map": "world",
+          "x": -531.1,
+          "y": 39.8,
+          "z": -877.5
+        },
+        {
+          "map": "world",
+          "x": -535,
+          "y": 39.8,
+          "z": -882.8
+        },
+        {
+          "map": "world",
+          "x": -533.5,
+          "y": 39.8,
+          "z": -882.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -512.9,
+          "y": 40.1,
+          "z": -891.8
+        },
+        {
+          "map": "world",
+          "x": -516.3,
+          "y": 39.8,
+          "z": -887.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Outlaw",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -522.9,
+          "y": 41.2,
+          "z": -876.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Box",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -544,
+          "y": 44.1,
+          "z": -897.7
+        },
+        {
+          "map": "world",
+          "x": -511.7,
+          "y": 44.1,
+          "z": -892.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -524,
+          "y": 39.9,
+          "z": -908.4
+        },
+        {
+          "map": "world",
+          "x": -544.7,
+          "y": 44.6,
+          "z": -899.3
+        },
+        {
+          "map": "world",
+          "x": -534.3,
+          "y": 39.8,
+          "z": -883.3
+        },
+        {
+          "map": "world",
+          "x": -511,
+          "y": 44.6,
+          "z": -890.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 12,
+      "spots": [
+        {
+          "map": "world",
+          "x": -538.2,
+          "y": 40.4,
+          "z": -905.7
+        },
+        {
+          "map": "world",
+          "x": -543.2,
+          "y": 39.9,
+          "z": -892.9
+        },
+        {
+          "map": "world",
+          "x": -515.3,
+          "y": 44.5,
+          "z": -887.9
+        },
+        {
+          "map": "world",
+          "x": -515.3,
+          "y": 39.9,
+          "z": -887.6
+        },
+        {
+          "map": "world",
+          "x": -543.4,
+          "y": 40.6,
+          "z": -892.6
+        },
+        {
+          "map": "world",
+          "x": -543.6,
+          "y": 39.9,
+          "z": -892.2
+        },
+        {
+          "map": "world",
+          "x": -542,
+          "y": 43.8,
+          "z": -896.8
+        },
+        {
+          "map": "world",
+          "x": -515.3,
+          "y": 43.8,
+          "z": -887.5
+        },
+        {
+          "map": "world",
+          "x": -515.3,
+          "y": 43.8,
+          "z": -888.4
+        },
+        {
+          "map": "world",
+          "x": -542.9,
+          "y": 43.8,
+          "z": -897.1
+        },
+        {
+          "map": "world",
+          "x": -513.5,
+          "y": 40.1,
+          "z": -892.7
+        },
+        {
+          "map": "world",
+          "x": -542.4,
+          "y": 44.5,
+          "z": -897
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Dead body",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -512.4,
+          "y": 41,
+          "z": -882.5
+        },
+        {
+          "map": "world",
+          "x": -526.9,
+          "y": 39.6,
+          "z": -878.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Raised Elf Skeleton",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -525.8,
+          "y": 40,
+          "z": -905.5
+        },
+        {
+          "map": "world",
+          "x": -523.4,
+          "y": 40,
+          "z": -902.3
+        },
+        {
+          "map": "world",
+          "x": -526.2,
+          "y": 40.2,
+          "z": -881.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "South of the Shattered Sanctum",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -485.2,
+          "y": 73.3,
+          "z": -1076.7
+        },
+        {
+          "map": "world",
+          "x": -483.9,
+          "y": 73.3,
+          "z": -1076.2
+        },
+        {
+          "map": "world",
+          "x": -484.7,
+          "y": 73.3,
+          "z": -1076.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southeast of the Shattered Sanctum",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -426.4,
+          "y": 77.9,
+          "z": -1019.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Southeast of the Shattered Sanctum",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -426,
+          "y": 74,
+          "z": -1022.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "Northeast of the Shattered Sanctum",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -504.5,
+          "y": 34.6,
+          "z": -850.1
+        },
+        {
+          "map": "world",
+          "x": -508.5,
+          "y": 36.9,
+          "z": -866.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

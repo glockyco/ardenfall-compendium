@@ -2,18 +2,10 @@
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 import { aroundSpots, type Area } from "./area.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
-import { drawMarks, markSize, partOf, type MarkLook } from "./atlas.ts";
+import { drawMarks, partOf, type MarkLook } from "./atlas.ts";
 import { groundsOf, wholeOf, type Ground } from "./ground.ts";
 import { placeNear, visibilityAt } from "./labels.ts";
-import {
-  colourOf,
-  dots,
-  dotted,
-  paths,
-  signs as icons,
-  type Colour,
-  type Dot as Mark,
-} from "./layers.ts";
+import { colourOf, dots, dotted, paths, signs, type Colour, type Dot as Mark } from "./layers.ts";
 import type { GroundName, Inside } from "./place.ts";
 import { labelsOf } from "./numbers.ts";
 import { spread } from "./spread.ts";
@@ -40,13 +32,6 @@ export interface Dot {
   y: number;
   tone?: string | undefined;
 }
-/** Something that a text names and that has no number, such as a whirlpool. */
-export interface Sign {
-  /** The id of its kind, such as `whirlpools`. */
-  kind: string;
-  x: number;
-  y: number;
-}
 /** Everything that the map can show at one time. */
 export interface ShownSpots {
   /** Without it, the world. */
@@ -54,8 +39,6 @@ export interface ShownSpots {
   pins: readonly Numbered[];
   dots: readonly Dot[];
   ways: readonly Path[];
-  /** They keep the first view as it is, because some lie far from everything else. */
-  signs: readonly Sign[];
   /** How many of the highest layers of an interior are gone. */
   lifted: number;
 }
@@ -64,7 +47,7 @@ interface Options extends ShownSpots {
   map: WorldMap;
   tileUrl: (tile: string) => string;
   names: GroundName[];
-  /** How a way out of an interior and each kind of sign looks. */
+  /** How a way out of an interior looks. */
   looks: readonly MarkLook[];
   onPick: (label: string) => void;
   /** The pin under the mouse or with the focus. */
@@ -128,7 +111,6 @@ export async function mountSpots(options: Options) {
   /** The dots along the ways, which keep their distance at every zoom. */
   let along: { scale: number; dots: Mark[] } = { scale: 0, dots: [] };
   let shown: Area = map;
-  let signs: readonly Sign[] = [];
   const drawn = drawMarks(options.looks, css("--ground-deep"));
 
   /** The view with every mark. The buttons lie along the right side. */
@@ -153,10 +135,6 @@ export async function mountSpots(options: Options) {
       top: y - pinSize / 2,
       bottom: y + pinSize / 2,
     }));
-    for (const { x, y } of signs.map(at)) {
-      const half = markSize / 2;
-      taken.push({ left: x - half, right: x + half, top: y - half, bottom: y + half });
-    }
     if (still) taken.push(corner(size));
     const seen = free.map((spot) => visibilityAt(spot, pinSize / 2, size));
     for (const [index, { button }] of pins.entries()) {
@@ -209,12 +187,11 @@ export async function mountSpots(options: Options) {
       ...ground.layers(moment, lifted),
       paths("casing", ways.map(({ points }) => points), edge, 7), // prettier-ignore
       dots("ways", along.dots),
-      icons(
+      signs(
         "doors",
         (inside?.names ?? []).map(({ x, y }) => ({ x, y, part: partOf("ways") })),
         drawn,
       ),
-      icons("signs", signs.map(({ kind, x, y }) => ({ x, y, part: partOf(kind) })), drawn), // prettier-ignore
       // A pin fades at the edge, and its tie goes with it.
       paths("ties", ties, (_, { index }) => [red, green, blue, 255 * seen[index]!], 2),
       dots("spots", marks, edge),
@@ -273,8 +250,8 @@ export async function mountSpots(options: Options) {
       const isSame =
         isShown &&
         base === ground &&
-        JSON.stringify([next.pins, next.dots, next.ways, next.signs]) ===
-          JSON.stringify([current.pins, current.dots, current.ways, current.signs]);
+        JSON.stringify([next.pins, next.dots, next.ways]) ===
+          JSON.stringify([current.pins, current.dots, current.ways]);
       [current, isShown, lifted] = [next, true, next.lifted];
       if (isSame) {
         stage.refresh();
@@ -300,7 +277,6 @@ export async function mountSpots(options: Options) {
       }));
       ways = next.ways.map(({ points, tone }) => ({ points, fill: colour(tone) }));
       along = { scale: 0, dots: [] };
-      signs = next.signs;
       pins = next.pins.map((pin) => {
         const button = document.createElement("button");
         button.type = "button";

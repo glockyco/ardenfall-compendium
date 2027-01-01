@@ -1,0 +1,79 @@
+{
+  "kind": "item",
+  "address": "green-splint-helmet",
+  "name": "Green Splint Helmet",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Light Armor",
+  "icon": {
+    "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Green Splint Helmet",
+      "label": null,
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Head",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 6,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "light_armor",
+          "minimum": 15
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 6,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Light Armor",
+          "minimum": 15,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

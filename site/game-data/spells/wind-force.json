@@ -1,0 +1,670 @@
+{
+  "kind": "spell",
+  "address": "wind-force",
+  "name": "Wind Force",
+  "addition": null,
+  "icon": {
+    "sha256": "0e10494736df3bc89e669c954deb52bb476e6906994f41422d42dc0161067bba",
+    "tint": null
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 1296 Knockback on Touch.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  900
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 2,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Ishgana",
+          "address": "ishgana",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -268.9,
+            "y": 51.7,
+            "z": -359.2
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "kind": "theft",
+            "text": "Theft.",
+            "short": "Theft",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it in Ishgana, but taking it is stealing.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 1976 Knockback on Touch.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1300
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 2,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -534.3,
+            "y": 39.8,
+            "z": -883.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.01843,
+            "to": 0.01843
+          },
+          "any": 0.01843
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 2% chance to find it in a chest in the Shattered Sanctum.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.01843,
+            "to": 0.01843
+          },
+          "any": 0.01843
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 2924 Knockback on Touch.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 40
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1700
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 2,
+      "minimumSkill": 40,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "East of the Wisp Field",
+          "address": "wisp-field",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -333.7,
+            "y": 42.1,
+            "z": 98.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it east of the Wisp Field.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "East of the Wisp Field",
+          "address": "wisp-field"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Strong Winds",
+        "address": "scroll-of-strong-winds"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 2990 Knockback on Touch.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  2100
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 20,
+      "cooldown": 2,
+      "minimumSkill": null,
+      "source": {
+        "kind": "shop",
+        "from": "Hiamo",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -217.6,
+            "y": 35.3,
+            "z": -1122.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 3,
+          "to": 24
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5177,
+            "to": 0.5177
+          },
+          "any": 0.5177
+        },
+        "price": 31,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Hiamo sells it for 31 Diyuul in Bisawa, with a 52% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": 31,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5177,
+            "to": 0.5177
+          },
+          "any": 0.5177
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Hurricane",
+        "address": "scroll-of-hurricane"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 6408 Knockback on Touch.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  4500
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 2,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -164.4,
+            "y": 46.3,
+            "z": -48.8
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 5,
+          "to": 5
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+            "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+            "short": "Pickpocket or kill them"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from an Outlaw in the Haneyura Temple of the Flower.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 7547 Knockback on Touch.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  5300
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 2,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Mechanist Shunisa",
+        "page": {
+          "kind": "person",
+          "name": "Mechanist Shunisa",
+          "address": "mechanist-shunisa"
+        },
+        "place": {
+          "name": "Ishgana",
+          "address": "ishgana",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -301.8,
+            "y": 52.2,
+            "z": -494.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 3,
+          "to": 3
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "Mechanist Shunisa",
+            "kind": "take",
+            "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+            "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+            "short": "Pickpocket or kill them"
+          },
+          {
+            "kind": "bounty",
+            "text": "If anyone sees the kill, you get a bounty of 1,000.",
+            "short": "bounty of 1,000",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from Mechanist Shunisa in Ishgana.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Mechanist Shunisa",
+          "address": "mechanist-shunisa"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

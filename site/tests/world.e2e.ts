@@ -51,6 +51,10 @@ mapTest("a mark opens without moving the map, and the address keeps it", async (
   await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(crossing.name);
   await expect(page).toHaveURL(/mark=places/);
   expect(await spotOf(page, crossing.centre)).toEqual(before);
+  // A press on the ground is mostly a slip, and only the reader takes the choice back.
+  await map(page).click({ position: { x: before.x + 60, y: before.y + 60 } });
+  await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(crossing.name);
+  await expect(page).toHaveURL(/mark=places/);
   await page.reload();
   await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(crossing.name);
   await page.keyboard.press("Escape");

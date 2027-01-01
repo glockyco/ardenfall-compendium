@@ -1,0 +1,553 @@
+{
+  "kind": "person",
+  "address": "dirisa-of-bawasi-maro",
+  "name": "Dirisa of Bawasi-Maro",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bone Charmer Cave",
+        "address": "bone-charmer-cave"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1532.9,
+          "y": 2.9,
+          "z": 3653.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 9",
+      "name": "Dirisa of Bawasi-Maro",
+      "level": 9,
+      "health": 109,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 8,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bone Charmer Cave",
+      "address": "bone-charmer-cave"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Dirisa of Bawasi-Maro in the Bone Charmer Cave",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Maromaset Boots",
+        "address": "maromaset-boots"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Dirisa of Bawasi-Maro",
+          "kind": "kill",
+          "text": "Dirisa of Bawasi-Maro wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Bone Shard",
+        "address": "stave-of-bone-shard"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Dirisa of Bawasi-Maro",
+          "kind": "kill",
+          "text": "Dirisa of Bawasi-Maro carries it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Gloves",
+        "address": "maromaset-gloves"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Dirisa of Bawasi-Maro",
+          "kind": "kill",
+          "text": "Dirisa of Bawasi-Maro wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Cuirass",
+        "address": "maromaset-cuirass"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Dirisa of Bawasi-Maro",
+          "kind": "kill",
+          "text": "Dirisa of Bawasi-Maro wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Hood",
+        "address": "maromaset-hood"
+      },
+      "version": "Light Armor 10, more physical armor",
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Dirisa of Bawasi-Maro",
+          "kind": "kill",
+          "text": "Dirisa of Bawasi-Maro wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Maromaset Pants",
+        "address": "maromaset-pants"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Dirisa of Bawasi-Maro",
+          "kind": "kill",
+          "text": "Dirisa of Bawasi-Maro wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Spine's Reckoning",
+        "address": "slate-of-spines-reckoning"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Dirisa of Bawasi-Maro",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Dirisa of Bawasi-Maro",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "A Bone to Pick",
+      "stages": [
+        "before"
+      ]
+    }
+  ],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Pamak! Leave us be!",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Bone Charmers is Honored",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Greetings, friend of maromaset.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What's your problem?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Her eyes narrow",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Pamak have no respect. Always coming and going. No peace.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "This cavern seems quite dangerous. Why are you here?",
+              "needs": [
+                "Needs the Survivalist trait."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Her brow raises incredulously",
+                      "isAct": true
+                    },
+                    {
+                      "text": "We carve where we can. Nowhere else to go.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Danger is our life, our strength. The most powerful beast is also the most powerful prize.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "A smile flickers on her hardened expression.",
+                      "isAct": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "[Attack] Your charm will bring good money.",
+              "needs": [
+                "Needs the Mercenary trait."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Within an instant, the elf is on her feet, her eyes glowing with power",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Pamak! Aku pamak an kul!",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "effects",
+              "effects": [
+                {
+                  "text": "She attacks you",
+                  "item": null,
+                  "quest": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Bone Charmer Cave",
+          "address": "bone-charmer-cave"
+        },
+        "spot": {
+          "map": "interior",
+          "x": 1532.9,
+          "y": 2.9,
+          "z": 3653.2
+        },
+        "ground": {
+          "x": 1532.9,
+          "z": 3653.2,
+          "radius": 12,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

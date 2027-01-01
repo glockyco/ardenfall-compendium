@@ -1,0 +1,1894 @@
+{
+  "kind": "quest",
+  "address": "disenchanted",
+  "name": "Disenchanted",
+  "opening": "Eman qul Rasharut starts this quest in Akaga.",
+  "about": "Eman qul Rasharut, an agent of the Sazziad Empire, is hunting a dealer of illegal magic near Akaga. Yoichi, the general store owner, buys from this dealer and resells the goods - Eman believes Yoichi's room holds the key to finding them. He gave me a slip of paper bearing a password. Yoichi takes his break every day at noon.",
+  "starts": [
+    {
+      "name": "Eman qul Rasharut",
+      "page": {
+        "kind": "person",
+        "name": "Eman qul Rasharut",
+        "address": "eman-qul-rasharut"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Eman qul Rasharut dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Eman qul Rasharut",
+          "address": "eman-qul-rasharut"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Search Yoichi's room for clues",
+      "optional": true,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Where To Look",
+            "address": "where-to-look"
+          },
+          "count": 1,
+          "way": "You can find it in Akaga behind a door that is locked from midnight to 6:00, but taking it is stealing.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.8,
+          "y": 40.4,
+          "z": -1031.1
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Search the area described in the poem",
+      "optional": true,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "West of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -125.2,
+          "y": 58.7,
+          "z": -956.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Find the illegal magic shop",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Outlaw Guard Yorish",
+          "page": {
+            "kind": "person",
+            "name": "Outlaw Guard Yorish",
+            "address": "outlaw-guard-yorish"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Floating island northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -57.8,
+          "y": 170.1,
+          "z": -818.4
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [
+        {
+          "text": "If you go in without this talk, everyone there attacks you.",
+          "quest": null,
+          "pages": [],
+          "about": null
+        },
+        {
+          "text": "After the reply \"How about: 'Let me in before I kill the lot of you.'\" everyone there attacks you.",
+          "quest": null,
+          "pages": [],
+          "about": null
+        }
+      ]
+    },
+    {
+      "title": "Tell Eman what you found",
+      "optional": false,
+      "journal": [
+        "I found the illegal magic shop. Now I need to decide what to tell Eman."
+      ],
+      "people": [
+        {
+          "name": "Eman qul Rasharut",
+          "page": {
+            "kind": "person",
+            "name": "Eman qul Rasharut",
+            "address": "eman-qul-rasharut"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "They're on one of the floating isles - across a bridge that only appears at night. The password gets you in.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Eman qul Rasharut",
+                    "address": "eman-qul-rasharut"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Eman qul Rasharut, Magic Fence Kai-eja, Outlaw Guard Yorish, Outlaw, Outlaw Scout and Outlaw Guard Acantzi are gone for good.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Eman qul Rasharut",
+                    "address": "eman-qul-rasharut"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Magic Fence Kai-eja",
+                    "address": "magic-fence-kai-eja"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Guard Yorish",
+                    "address": "outlaw-guard-yorish"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw",
+                    "address": "outlaw"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Scout",
+                    "address": "outlaw-scout"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Guard Acantzi",
+                    "address": "outlaw-guard-acantzi"
+                  }
+                ],
+                "about": null
+              },
+              {
+                "text": "You can't trade with Magic Fence Kai-eja anymore.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Magic Fence Kai-eja",
+                    "address": "magic-fence-kai-eja"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Magic Fence Kai-eja",
+                  "service": "shop",
+                  "isLost": true
+                }
+              }
+            ],
+            "journal": [
+              "Eman has what he needs to find the shop. The Empire will see to what remains of it, and Yoichi will be fined for his part."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "300 Diyuul",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "+30 reputation with Sazziad Empire",
+                "item": null,
+                "standing": {
+                  "faction": "Sazziad Empire",
+                  "by": 30
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Lie] There's no shop. Whoever wrote that password was leading you on.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs Speech 30.",
+                    "short": "Speech 30",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "Speech 30",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Eman qul Rasharut",
+                    "address": "eman-qul-rasharut"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Eman qul Rasharut is gone for good.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Eman qul Rasharut",
+                    "address": "eman-qul-rasharut"
+                  }
+                ],
+                "about": null
+              }
+            ],
+            "journal": [
+              "I told Eman there was no shop. He has left Akaga with nothing, and Kai-eja's trade goes on above the village."
+            ],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Send him into the ambush] They're on one of the floating isles - across a bridge that only appears at night. The password gets you in.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Eman qul Rasharut",
+                    "address": "eman-qul-rasharut"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": "Before that, say \"[Warn] A Sazziad agent named Eman is hunting for this place.\" to Magic Fence Kai-eja.",
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "Eman qul Rasharut dies.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Eman qul Rasharut",
+                    "address": "eman-qul-rasharut"
+                  }
+                ],
+                "about": {
+                  "kind": "death",
+                  "whose": [
+                    "Eman qul Rasharut"
+                  ]
+                }
+              }
+            ],
+            "changes": [],
+            "journal": [
+              "I sent Eman across the night bridge knowing the outlaws lay in wait for him. He will not be coming back. Kai-eja's shop remains."
+            ],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "kill",
+                "before": [],
+                "label": "Magic Fence Kai-eja",
+                "then": [
+                  "I have updates about the illegal magic being sold around Akaga.",
+                  "The dealer's dead. I can't say the same for their guards."
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Magic Fence Kai-eja",
+                    "address": "magic-fence-kai-eja"
+                  }
+                ]
+              },
+              {
+                "kind": "kill",
+                "before": [],
+                "label": "Magic Fence Kai-eja and everyone with her",
+                "then": [
+                  "I have updates about the illegal magic being sold around Akaga.",
+                  "They're dead. I dealt with them myself."
+                ],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [
+                      "Outlaw Guard Yorish",
+                      "Outlaw",
+                      "Outlaw Scout",
+                      "Outlaw Guard Acantzi"
+                    ],
+                    "kind": "needs",
+                    "text": "Everyone with her: Outlaw Guard Yorish, Outlaw, Outlaw Scout and Outlaw Guard Acantzi.",
+                    "short": "Everyone with her: Outlaw Guard Yorish, Outlaw, Outlaw Scout and Outlaw Guard Acantzi.",
+                    "ask": null,
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Magic Fence Kai-eja",
+                    "address": "magic-fence-kai-eja"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Guard Yorish",
+                    "address": "outlaw-guard-yorish"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw",
+                    "address": "outlaw"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Scout",
+                    "address": "outlaw-scout"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Guard Acantzi",
+                    "address": "outlaw-guard-acantzi"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Eman qul Rasharut, Magic Fence Kai-eja, Outlaw Guard Yorish, Outlaw, Outlaw Scout and Outlaw Guard Acantzi are gone for good.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Eman qul Rasharut",
+                    "address": "eman-qul-rasharut"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Magic Fence Kai-eja",
+                    "address": "magic-fence-kai-eja"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Guard Yorish",
+                    "address": "outlaw-guard-yorish"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw",
+                    "address": "outlaw"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Scout",
+                    "address": "outlaw-scout"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Outlaw Guard Acantzi",
+                    "address": "outlaw-guard-acantzi"
+                  }
+                ],
+                "about": null
+              },
+              {
+                "text": "You can't trade with Magic Fence Kai-eja anymore.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Magic Fence Kai-eja",
+                    "address": "magic-fence-kai-eja"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Magic Fence Kai-eja",
+                  "service": "shop",
+                  "isLost": true
+                }
+              }
+            ],
+            "journal": [
+              "Eman has what he needs to find the shop. The Empire will see to what remains of it, and Yoichi will be fined for his part."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "300 Diyuul",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "+30 reputation with Sazziad Empire",
+                "item": null,
+                "standing": {
+                  "faction": "Sazziad Empire",
+                  "by": 30
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [
+    {
+      "people": [
+        {
+          "name": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Floating island northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -53.8,
+          "y": 171,
+          "z": -817.7
+        }
+      ],
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "An Imperial agent came asking after this place. I sent him away with nothing.",
+          "then": [],
+          "place": null,
+          "conditions": [],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Magic Fence Kai-eja",
+              "address": "magic-fence-kai-eja"
+            }
+          ]
+        }
+      ],
+      "after": [
+        "[Lie] There's no shop. Whoever wrote that password was leading you on."
+      ],
+      "rewards": [
+        {
+          "text": "Magic Fence Kai-eja pays you 20% less for what you sell",
+          "item": null,
+          "standing": null
+        }
+      ]
+    },
+    {
+      "people": [
+        {
+          "name": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Floating island northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -53.8,
+          "y": 171,
+          "z": -817.7
+        }
+      ],
+      "ways": [],
+      "after": [
+        "[Send him into the ambush] They're on one of the floating isles - across a bridge that only appears at night. The password gets you in."
+      ],
+      "rewards": [
+        {
+          "text": "200 Diyuul",
+          "item": null,
+          "standing": null
+        },
+        {
+          "text": "Magic Fence Kai-eja pays you 20% less for what you sell",
+          "item": null,
+          "standing": null
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": "places/akaga",
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Eman, an agent of the Empire, wants you to find a hidden shop that sells illegal magic.",
+        "links": [
+          {
+            "text": "Eman",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Eman qul Rasharut",
+              "address": "eman-qul-rasharut"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Eman qul Rasharut in Akaga, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Eman qul Rasharut",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Eman qul Rasharut",
+                "address": "eman-qul-rasharut"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Needs",
+        "value": {
+          "mark": null,
+          "text": "Strength 10, Intellect 10 or a Throwing Potion of Poison",
+          "links": [
+            {
+              "text": "Throwing Potion of Poison",
+              "item": {
+                "name": "Throwing Potion of Poison",
+                "address": "throwing-potion-of-poison"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "Speech 30",
+          "links": []
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "the-shop-closes",
+        "name": "The shop closes",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "300 Diyuul and +30 reputation with the Empire",
+              "links": [
+                {
+                  "text": "Empire",
+                  "item": null,
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": {
+                    "name": "Sazziad Empire",
+                    "address": "sazziad-empire"
+                  },
+                  "version": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Shop",
+            "value": {
+              "mark": null,
+              "text": "Closes for good, and everyone in it is gone",
+              "links": []
+            }
+          },
+          {
+            "label": "Eman",
+            "value": {
+              "mark": null,
+              "text": "Leaves",
+              "links": []
+            }
+          }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Magic Fence Kai-eja",
+            "service": "shop",
+            "isLost": true
+          }
+        ]
+      },
+      {
+        "id": "the-shop-stays",
+        "name": "The shop stays",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Speech 30",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "No reward",
+              "links": []
+            }
+          },
+          {
+            "label": "Shop",
+            "value": {
+              "mark": null,
+              "text": "Open",
+              "links": []
+            }
+          },
+          {
+            "label": "Eman",
+            "value": {
+              "mark": null,
+              "text": "Leaves",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "eman-walks-into-a-trap",
+        "name": "Eman walks into a trap",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Warn Kai-eja before you go back to Eman",
+              "links": [
+                {
+                  "text": "Kai-eja",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Magic Fence Kai-eja",
+                    "address": "magic-fence-kai-eja"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                },
+                {
+                  "text": "Eman",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Eman qul Rasharut",
+                    "address": "eman-qul-rasharut"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "200 Diyuul from Kai-eja",
+              "links": [
+                {
+                  "text": "Kai-eja",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Magic Fence Kai-eja",
+                    "address": "magic-fence-kai-eja"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Shop",
+            "value": {
+              "mark": null,
+              "text": "Open",
+              "links": []
+            }
+          },
+          {
+            "label": "Eman",
+            "value": {
+              "mark": null,
+              "text": "Dies",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "Every ending also gives 100 XP.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "If the shop stays open and you tell Kai-eja how it went, she pays you 20% less for what you sell.",
+        "links": [
+          {
+            "text": "Kai-eja",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Magic Fence Kai-eja",
+              "address": "magic-fence-kai-eja"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Take the job from Eman",
+          "links": [
+            {
+              "text": "Eman",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Eman qul Rasharut",
+                "address": "eman-qul-rasharut"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "password"
+        ],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is in Akaga and sleeps from midnight to 6:00.",
+            "links": [
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "He gives you a note with the password for the shop.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Open the vent",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The vent is next to a pond west of the Nasuke Homestead, and it is blocked.",
+            "links": [
+              {
+                "text": "Nasuke Homestead",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Nasuke Homestead",
+                  "address": "nasuke-homestead"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Investigate it, then blast it open with mana (Intellect 10) or smash it (Strength 10).",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can also open it with a Throwing Potion of Poison.",
+            "links": [
+              {
+                "text": "Throwing Potion of Poison",
+                "item": {
+                  "name": "Throwing Potion of Poison",
+                  "address": "throwing-potion-of-poison"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "quests/disenchanted/vent",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -125.2,
+            "y": 58.7,
+            "z": -956.6
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get up to the bridge at night",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The open vent releases big bubbles like the one in Bisawa. Let one carry you up to the floating isle and get off there. The bridge begins at the east side of the isle.",
+            "links": [
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The bridge to the shop only appears from 20:00 to 4:00.",
+            "links": []
+          }
+        ],
+        "picture": "quests/disenchanted/bridge",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -57.8,
+            "y": 170.1,
+            "z": -818.4
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tell the guard \"Moon Kissed\"",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "If you threaten him or walk past him, everyone in the shop attacks you.",
+            "links": []
+          }
+        ],
+        "picture": "people/outlaw-guard-yorish",
+        "at": "people/outlaw-guard-yorish",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Meet Kai-eja in her shop",
+          "links": [
+            {
+              "text": "Kai-eja",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Magic Fence Kai-eja",
+                "address": "magic-fence-kai-eja"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is at the counter.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If you want to buy something from her, do it before you go back to Eman.",
+            "links": [
+              {
+                "text": "Eman",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Eman qul Rasharut",
+                  "address": "eman-qul-rasharut"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "people/magic-fence-kai-eja",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -53.8,
+            "y": 171,
+            "z": -817.7
+          }
+        ],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Leave her alone",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-shop-closes",
+              "the-shop-stays"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You can still tell Eman the truth or lie to him.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Warn her",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-shop-stays",
+              "eman-walks-into-a-trap"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Tell her that Eman is hunting for the shop, and answer all her questions.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Kill her",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-shop-closes"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "After that, you can only tell Eman that she's dead.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Eman in Akaga",
+          "links": [
+            {
+              "text": "Eman",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Eman qul Rasharut",
+                "address": "eman-qul-rasharut"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Tell him the truth",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-shop-closes"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Say where the shop is. If you killed Kai-eja, say that she is dead.",
+                "links": [
+                  {
+                    "text": "Kai-eja",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Magic Fence Kai-eja",
+                      "address": "magic-fence-kai-eja"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Lie to him",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "the-shop-stays"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Say that there's no shop.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "This takes Speech 30. With less, he doesn't believe you. The quest then ends as if you had told him the truth, but you get nothing.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Do what Kai-eja asks",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "eman-walks-into-a-trap"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Choose \"Send him into the ambush\".",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "Then collect 200 Diyuul from Kai-eja.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You can't find the way",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "A poem in Yoichi's room, at the back of the Shuncho General Store in Akaga, describes how to get to the shop.",
+            "links": [
+              {
+                "text": "Yoichi",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Yoichi Shuncho",
+                  "address": "yoichi-shuncho"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Yoichi is out from 12:00 to 13:00.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You only have to read the poem, so leave it there, because taking it is theft.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": 18.8,
+            "y": 40.4,
+            "z": -1031.1
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Yoichi throws you out of his room",
+          "links": [
+            {
+              "text": "Yoichi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Yoichi Shuncho",
+                "address": "yoichi-shuncho"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Nothing else happens. Come back at noon, when he is out.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Everyone in the shop attacks you",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "They stay hostile, so you can't trade there or warn Kai-eja anymore.",
+            "links": [
+              {
+                "text": "Kai-eja",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Magic Fence Kai-eja",
+                  "address": "magic-fence-kai-eja"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "You can still tell Eman where the shop is or lie to him.",
+            "links": [
+              {
+                "text": "Eman",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Eman qul Rasharut",
+                  "address": "eman-qul-rasharut"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You found the shop before you met Eman",
+          "links": [
+            {
+              "text": "Eman",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Eman qul Rasharut",
+                "address": "eman-qul-rasharut"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell him about it, and he pays you the same.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can't lie to him or warn Kai-eja then.",
+            "links": [
+              {
+                "text": "Kai-eja",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Magic Fence Kai-eja",
+                  "address": "magic-fence-kai-eja"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Eman is dead",
+          "links": [
+            {
+              "text": "Eman",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Eman qul Rasharut",
+                "address": "eman-qul-rasharut"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "the-shop-closes",
+          "the-shop-stays",
+          "eman-walks-into-a-trap"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

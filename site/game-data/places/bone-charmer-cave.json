@@ -1,0 +1,740 @@
+{
+  "kind": "place",
+  "address": "bone-charmer-cave",
+  "name": "Bone Charmer Cave",
+  "addition": null,
+  "type": "Interior",
+  "isDungeon": true,
+  "opening": "The entrance is south of Ishgana.",
+  "whereabouts": "Entrance south of Ishgana",
+  "about": [
+    {
+      "mark": null,
+      "text": "Dirisa of Bawasi-Maro lives near the entrance and carves bones.",
+      "links": [
+        {
+          "text": "Dirisa of Bawasi-Maro",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Dirisa of Bawasi-Maro",
+            "address": "dirisa-of-bawasi-maro"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "She says that she has nowhere else to go.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "In \"A Bone to Pick\", you come to collect a tax from her.",
+      "links": [
+        {
+          "text": "A Bone to Pick",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "A Bone to Pick",
+            "address": "a-bone-to-pick"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Farther inside are the bodies of three Wisp Harvesters.",
+      "links": [
+        {
+          "text": "Wisp",
+          "item": {
+            "name": "Wisp",
+            "address": "wisp"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "A letter beside them tells where in Akaga their goods were meant to go.",
+      "links": [
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Arawasi Crags",
+    "address": "arawasi-crags"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from south of Ishgana.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "South of Ishgana",
+        "address": "ishgana"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": 1510.6,
+        "y": 1.1,
+        "z": 3633.2
+      },
+      "there": {
+        "map": "world",
+        "x": -194.4,
+        "y": 37.5,
+        "z": -587.4
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Bone Charmer Cave",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Gate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1581.5,
+          "y": 0,
+          "z": 3649.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy). From the inside, it opens without a key.",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy). From the inside, it opens without a key.",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Gate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1558.7,
+          "y": -0.6,
+          "z": 3661.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Dirisa of Bawasi-Maro",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1532.9,
+          "y": 2.9,
+          "z": 3653.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Dirisa of Bawasi-Maro",
+        "address": "dirisa-of-bawasi-maro"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Dunokuno",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1586.1,
+          "y": -0.3,
+          "z": 3633
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Very Easy).",
+          "short": "Behind a locked door (Very Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Red Ogobi",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1578.3,
+          "y": -1.8,
+          "z": 3656.4
+        },
+        {
+          "map": "interior",
+          "x": 1581.2,
+          "y": -1.5,
+          "z": 3663.9
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Snapper",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1564.8,
+          "y": -0.5,
+          "z": 3661.7
+        },
+        {
+          "map": "interior",
+          "x": 1563.1,
+          "y": -0.5,
+          "z": 3662.9
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Snapper",
+        "address": "snapper"
+      },
+      "forms": [
+        "Level 7, 20 health"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1621.1,
+          "y": -0.5,
+          "z": 3664.8
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Behemoth's Shard",
+        "address": "behemoths-shard"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 100,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1630.2,
+          "y": 4.2,
+          "z": 3668.2
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Crumpled Note",
+        "address": "crumpled-note"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "body",
+      "from": "Body of Wisp Harvester",
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1583.6,
+          "y": -1.2,
+          "z": 3656.2
+        },
+        {
+          "map": "interior",
+          "x": 1584.5,
+          "y": -1.7,
+          "z": 3663.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shipment Document",
+        "address": "shipment-document"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1584.5,
+          "y": -1.6,
+          "z": 3656.4
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Hollowhorn Fungus",
+        "address": "hollowhorn-fungus"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1523.1,
+          "y": -0.5,
+          "z": 3661.5
+        },
+        {
+          "map": "interior",
+          "x": 1522.2,
+          "y": -0.5,
+          "z": 3661.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Wisp",
+        "address": "wisp"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1582.2,
+          "y": -1.6,
+          "z": 3653.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1585.9,
+          "y": -1.8,
+          "z": 3657.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Red Ogobi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1539.9,
+          "y": 0.4,
+          "z": 3662.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Wisp Harvester",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1584.7,
+          "y": -3.1,
+          "z": 3656.8
+        },
+        {
+          "map": "interior",
+          "x": 1583.6,
+          "y": -1.2,
+          "z": 3656.2
+        },
+        {
+          "map": "interior",
+          "x": 1584.5,
+          "y": -1.7,
+          "z": 3663.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1583.1,
+          "y": -1.4,
+          "z": 3624.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Very Easy).",
+          "short": "Behind a locked door (Very Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1631.7,
+          "y": 4.7,
+          "z": 3673.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1584.9,
+          "y": -1.7,
+          "z": 3655.6
+        },
+        {
+          "map": "interior",
+          "x": 1585.3,
+          "y": -2.2,
+          "z": 3661.1
+        },
+        {
+          "map": "interior",
+          "x": 1585.4,
+          "y": -1.7,
+          "z": 3656.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Magically Reinforced Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1537.8,
+          "y": 2.5,
+          "z": 3649.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Alteration Magic 45.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Alteration Magic 45.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

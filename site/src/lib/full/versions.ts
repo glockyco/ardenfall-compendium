@@ -1,7 +1,6 @@
 import {
   type GrownText,
   type Scale,
-  type Share,
   textAt,
   written,
 } from "../../../../pipeline/src/rules/scaling.ts";
@@ -31,7 +30,7 @@ export const summonedBy = ({ summons }: Casts): Named[] =>
 /** The numbers of each version for the table, in columns that all share. Null when they do different things. */
 export function columnsOf(
   list: readonly Casts[],
-  shareFor: (scale: Scale) => Share,
+  shareFor: (scale: Scale) => number,
 ): Measure[][] | null {
   if (list.length === 0 || list.some(({ attacks }) => attacks.length > 1)) return null;
   const effects = list.map(({ attacks }) => attacks[0]!.effects);
@@ -79,7 +78,7 @@ export function hitsOf(measures: readonly Measure[], effects: readonly GrownText
 export function attackFact(
   { summons }: Casts,
   { effects }: Casts["attacks"][number],
-  shareFor: (scale: Scale) => Share,
+  shareFor: (scale: Scale) => number,
 ): Omit<Hit, "label"> | null {
   const [first] = hitsOf(columnsOf([{ summons, attacks: [{ effects }] }], shareFor)?.[0] ?? [], effects); // prettier-ignore
   return first
@@ -91,7 +90,7 @@ export function attackFact(
  */
 export function strengthOf(
   casts: Casts,
-  shareFor: (scale: Scale) => Share,
+  shareFor: (scale: Scale) => number,
 ): { text: string; damage: number; others: Measure[] } {
   const all = casts.attacks.map(
     (attack) => columnsOf([{ ...casts, attacks: [attack] }], shareFor)?.[0] ?? [],
@@ -124,7 +123,7 @@ export function strengthOf(
 export function effectOf(
   casts: Casts,
   does: string,
-  shareFor: (scale: Scale) => Share,
+  shareFor: (scale: Scale) => number,
 ): { text: string; damage: number } {
   const { text, damage, others } = strengthOf(casts, shareFor);
   if (damage > 0) return { text, damage };
@@ -137,7 +136,11 @@ export function effectOf(
 const longOf = (seconds: string) =>
   seconds.replace(/ s$/, seconds === "1 s" ? " second" : " seconds");
 /** The same as a sentence, for the few spells that a list explains. */
-export function sentenceFor(casts: Casts, does: string, shareFor: (scale: Scale) => Share): string {
+export function sentenceFor(
+  casts: Casts,
+  does: string,
+  shareFor: (scale: Scale) => number,
+): string {
   const [attack] = casts.attacks;
   const measures = columnsOf([{ ...casts, attacks: [attack!] }], shareFor)?.[0] ?? [];
   const words = does.replace(/\.$/, "");

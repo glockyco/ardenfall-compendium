@@ -1,0 +1,683 @@
+{
+  "kind": "person",
+  "address": "yurtkeeper-nori",
+  "name": "Yurtkeeper Nori",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -257.8,
+          "y": 47.9,
+          "z": -481.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -248.1,
+          "y": 44.6,
+          "z": -429.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Yurtkeeper Nori",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Yurtkeeper Nori rents you a bed in Ishgana and sells drinks",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Rasaki Koji",
+        "address": "rasaki-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8683,
+          "to": 0.8683
+        },
+        "any": 0.8683
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sunran Koji",
+        "address": "sunran-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8683,
+          "to": 0.8683
+        },
+        "any": 0.8683
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tusun Koji",
+        "address": "tusun-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8683,
+          "to": 0.8683
+        },
+        "any": 0.8683
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 500,
+    "share": 29,
+    "otherShare": null,
+    "takesStolen": false
+  },
+  "gives": [
+    {
+      "item": {
+        "name": "Rasaki Koji",
+        "address": "rasaki-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Festival of the Wandering Wind\", once the festival has started.",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "once",
+            "clause": "the festival has started",
+            "secret": null
+          },
+          "during": "Festival of the Wandering Wind"
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "services": [
+    {
+      "kind": "bed",
+      "price": 50,
+      "free": null,
+      "from": null,
+      "upTo": null
+    }
+  ],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Yurtkeeper Nori",
+          "kind": "kill",
+          "text": "Yurtkeeper Nori wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Yurtkeeper Nori",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Boots",
+        "address": "wind-wizard-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Yurtkeeper Nori",
+          "kind": "kill",
+          "text": "Yurtkeeper Nori wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "This is the Seven Thunders Inn, outsider. It is a place of joy, laughter, and drink, although these are grim times. Please, stay out of trouble. A bed and drink are available, if you so desire.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What food and drink is available?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "We have a fine assortment of meats and wines - take a look.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "When she isn't working",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "She shakes her head firmly.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "I'm only selling meals when I'm in the inn. Can't I have a moment of peace?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'd like a bed for the night.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Our pillowcases are plump with Itsaru feathers, you will have the finest sleep.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A bed costs 50 Diyuul.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Where the Wind Blows",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "This is the Seven Thunders Inn, outsider. It is a place of joy, laughter, and drink!",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Oh, hello again, welcome back to the Seven Thunders Inn! How can I help you, dear?",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -253,
+          "y": 59.7,
+          "z": -475.5
+        },
+        "ground": {
+          "x": -253,
+          "z": -475.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -247.4,
+              "z": -466.2
+            },
+            {
+              "x": -262.3,
+              "z": -470
+            },
+            {
+              "x": -258.6,
+              "z": -484.8
+            },
+            {
+              "x": -243.7,
+              "z": -481.1
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "shop",
+        "doing": "Keeps the shop",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -258.2,
+          "y": 47,
+          "z": -481.6
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -253,
+      "z": -475.5,
+      "radius": null,
+      "corners": [
+        {
+          "x": -247.4,
+          "z": -466.2
+        },
+        {
+          "x": -262.3,
+          "z": -470
+        },
+        {
+          "x": -258.6,
+          "z": -484.8
+        },
+        {
+          "x": -243.7,
+          "z": -481.1
+        }
+      ]
+    },
+    "others": [],
+    "empty": []
+  },
+  "closed": [
+    {
+      "from": 0,
+      "to": 6
+    }
+  ]
+}

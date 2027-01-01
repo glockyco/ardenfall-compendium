@@ -1,0 +1,313 @@
+{
+  "kind": "place",
+  "address": "outlaw-hideout",
+  "name": "Outlaw Hideout",
+  "addition": null,
+  "type": "Interior",
+  "isDungeon": true,
+  "opening": "The entrance is northeast of Shuko-Yan.",
+  "whereabouts": "Entrance northeast of Shuko-Yan",
+  "about": [
+    {
+      "mark": null,
+      "text": "A gang of outlaws lives below the ground here, between stairs and platforms that they have built into a ruin.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "A Cooking Pot and an Alchemy Bench are just inside the entrance.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The outlaws keep their loot at the bottom, most of it behind a gate with a lock that you have to pick.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from northeast of Shuko-Yan.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Northeast of Shuko-Yan",
+        "address": "shuko-yan"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -2323.9,
+        "y": 11.4,
+        "z": 3162.6
+      },
+      "there": {
+        "map": "world",
+        "x": -195.7,
+        "y": 41.1,
+        "z": -165.6
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Outlaw Hideout",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Gate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2329.6,
+          "y": -16.5,
+          "z": 3089
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium). From the inside, it opens without a key.",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium). From the inside, it opens without a key.",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2283.3,
+          "y": -20.5,
+          "z": 3112.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Gate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2334.1,
+          "y": 8.4,
+          "z": 3145.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Outlaw",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2332.7,
+          "y": 8.6,
+          "z": 3154.3
+        },
+        {
+          "map": "interior",
+          "x": -2340.1,
+          "y": 11.8,
+          "z": 3157.2
+        },
+        {
+          "map": "interior",
+          "x": -2340.8,
+          "y": 11.2,
+          "z": 3150.9
+        },
+        {
+          "map": "interior",
+          "x": -2343.1,
+          "y": 11.8,
+          "z": 3160.8
+        },
+        {
+          "map": "interior",
+          "x": -2283.6,
+          "y": -20.5,
+          "z": 3116
+        },
+        {
+          "map": "interior",
+          "x": -2328.2,
+          "y": -16.5,
+          "z": 3089
+        }
+      ],
+      "conditions": [],
+      "most": 6,
+      "level": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 1, Wisped, 187 health, up to 12 damage",
+        "Level 1, Wisped, 187 health, up to 13 damage",
+        "Level 1, Wisped, 187 health, up to 16 damage",
+        "Level 1, without an effect, 156 health, up to 9 damage",
+        "Level 2"
+      ]
+    }
+  ],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2282.2,
+          "y": -20.5,
+          "z": 3114
+        },
+        {
+          "map": "interior",
+          "x": -2282.8,
+          "y": -20.5,
+          "z": 3113.3
+        },
+        {
+          "map": "interior",
+          "x": -2321.2,
+          "y": 11.2,
+          "z": 3147.4
+        },
+        {
+          "map": "interior",
+          "x": -2345.9,
+          "y": 11.2,
+          "z": 3147.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2281.8,
+          "y": -20.3,
+          "z": 3115.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2333.9,
+          "y": -16.5,
+          "z": 3086.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Medium).",
+          "short": "Behind a locked door (Medium)",
+          "of": "door",
+          "where": "Behind a locked door (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2333.8,
+          "y": -15.7,
+          "z": 3085.9
+        },
+        {
+          "map": "interior",
+          "x": -2333.8,
+          "y": -16.4,
+          "z": 3085.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Medium).",
+          "short": "Behind a locked door (Medium)",
+          "of": "door",
+          "where": "Behind a locked door (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

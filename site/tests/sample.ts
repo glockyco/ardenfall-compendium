@@ -21,7 +21,7 @@ function partsIn(build: string, origin: string): [address: string, parts: Set<st
 
 /**
  * As few pages as show every kind of page and every component, so that a new one is among them by itself. The invented
- * documents come first, and the Demo adds what only it has, such as its written pages.
+ * documents come first, and the game adds what only it has.
  */
 export function sample(): string[] {
   const taken: string[] = [];

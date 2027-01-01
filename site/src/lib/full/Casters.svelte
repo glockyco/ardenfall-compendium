@@ -22,7 +22,7 @@
       href: href ?? undefined,
       cells: [
         ...(hasEffect ? [strengthOf(casts, shareFor).text] : []),
-        `${mana.spent}`,
+        `${mana}`,
         { text: skill === null ? "No skill" : `${skill}`, note: lacks, isLack: lacks !== null },
         { text: way, note: more },
       ],

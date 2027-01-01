@@ -1,0 +1,6722 @@
+{
+  "kind": "place",
+  "address": "ishgana",
+  "name": "Ishgana",
+  "addition": null,
+  "type": "Settlement",
+  "isDungeon": false,
+  "opening": "Ishgana is a settlement in the Plains of Gan, northwest of Akaga.",
+  "whereabouts": "Settlement in the Plains of Gan, northwest of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "Wind Wizards live in the yurts around the Ori Tree, and a young guard there tells you how Lord Ishgana planted it and swore never to take a life.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Two of the wizards have disappeared, and the others blame a blood cult.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Talk to Shrinemaiden Tama under the tree by day to begin \"Where the Wind Blows\".",
+      "links": [
+        {
+          "text": "Shrinemaiden Tama",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Shrinemaiden Tama",
+            "address": "shrinemaiden-tama"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Where the Wind Blows",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Where the Wind Blows",
+            "address": "where-the-wind-blows"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "After you complete it, most other people in the village have a quest for you, too.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -254.4,
+    "y": 68.3,
+    "z": -424.8
+  },
+  "places": [
+    {
+      "kind": "place",
+      "name": "Silver Stream",
+      "address": "silver-stream"
+    }
+  ],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Bone Charmer Cave",
+        "address": "bone-charmer-cave"
+      },
+      "where": "South of Ishgana",
+      "here": {
+        "map": "world",
+        "x": -194.4,
+        "y": 37.5,
+        "z": -587.4
+      },
+      "there": {
+        "map": "interior",
+        "x": 1510.6,
+        "y": 1.1,
+        "z": 3633.2
+      },
+      "out": {
+        "door": "Bone Charmer Cave",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Small Cavern",
+        "address": "small-cavern-in-plains-of-gan"
+      },
+      "where": "Southwest of Ishgana",
+      "here": {
+        "map": "world",
+        "x": -427.7,
+        "y": 40.9,
+        "z": -586.7
+      },
+      "there": {
+        "map": "interior",
+        "x": -2916.2,
+        "y": 51.5,
+        "z": 3644.9
+      },
+      "out": {
+        "door": "Small Cavern",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Wazumo Ruin",
+        "address": "wazumo-ruin"
+      },
+      "where": "West of Ishgana",
+      "here": {
+        "map": "world",
+        "x": -492.2,
+        "y": 46.8,
+        "z": -413.4
+      },
+      "there": {
+        "map": "interior",
+        "x": -2844.2,
+        "y": 28.3,
+        "z": 3105.1
+      },
+      "out": {
+        "door": "Wazumo Ruin",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "who": "Stranger",
+      "page": null,
+      "spot": {
+        "map": "world",
+        "x": -376.5,
+        "y": 38.4,
+        "z": -626.5
+      },
+      "price": 25,
+      "arrival": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-north-of-hakiya-wazumo-plantation"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "who": "Roku Takamaro",
+      "page": {
+        "kind": "person",
+        "name": "Roku Takamaro",
+        "address": "roku-takamaro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -524,
+        "y": 42.5,
+        "z": -12.1
+      },
+      "price": 30,
+      "arrival": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -281.2,
+        "y": 44.5,
+        "z": -438.4
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -248.1,
+        "y": 44.6,
+        "z": -429.6
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-akaga"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "who": "Kijuro Tetsune",
+      "page": {
+        "kind": "person",
+        "name": "Kijuro Tetsune",
+        "address": "kijuro-tetsune"
+      },
+      "spot": {
+        "map": "world",
+        "x": 77.2,
+        "y": 44.9,
+        "z": -951.6
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs Strength 9. You don't need that once you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp.",
+          "short": "Strength 9, or after you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "ask": null,
+          "until": null
+        }
+      ],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -281.2,
+        "y": 44.5,
+        "z": -438.4
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -248.1,
+        "y": 44.6,
+        "z": -429.6
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -281.2,
+        "y": 44.5,
+        "z": -438.4
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "who": "Flyer Mochihiro",
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -248.1,
+        "y": 44.6,
+        "z": -429.6
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    }
+  ],
+  "doors": [],
+  "people": [
+    {
+      "name": "Alchemist Kazuki",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -252,
+          "y": 47.9,
+          "z": -482.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Alchemist Kazuki",
+        "address": "alchemist-kazuki"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Chief Renhai",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Chief Renhai",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -252.9,
+          "y": 43.4,
+          "z": -423.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "A Breath of Fresh Air"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have told Renhai that you are ready in the quest \"A Breath of Fresh Air\".",
+          "short": "Quest: A Breath of Fresh Air",
+          "moment": {
+            "relation": "until",
+            "clause": "you have told Renhai that you are ready in the quest \"A Breath of Fresh Air\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Clayformer Eri",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -236.5,
+          "y": 46.9,
+          "z": -405.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Clayformer Eri",
+        "address": "clayformer-eri"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Enchanter Kinji",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -227.1,
+          "y": 45.6,
+          "z": -386.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Enchanter Kinji",
+        "address": "enchanter-kinji"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Enchanter Kinji",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -262.3,
+          "y": 43.3,
+          "z": -430.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Enchanter Kinji",
+        "address": "enchanter-kinji"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Flamemaker Hidari",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Flamemaker Hidari",
+        "address": "flamemaker-hidari"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Flamemaker Hidari",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -272,
+          "y": 43.2,
+          "z": -423.8
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Flamemaker Hidari",
+        "address": "flamemaker-hidari"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Flyer Mochihiro",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.2,
+          "y": 44.5,
+          "z": -438.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Flyer Mochihiro",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -248.1,
+          "y": 44.6,
+          "z": -429.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Flyer Mochihiro",
+        "address": "flyer-mochihiro"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Hunter Ninsei",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -220.9,
+          "y": 43.6,
+          "z": -404.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Hunter Ninsei",
+        "address": "hunter-ninsei"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Hunter Ninsei",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.8,
+          "y": 43.5,
+          "z": -424.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Hunter Ninsei",
+        "address": "hunter-ninsei"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Hutsa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -268,
+          "y": 53.6,
+          "z": -544.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.75
+      },
+      "page": {
+        "kind": "person",
+        "name": "Hutsa",
+        "address": "hutsa"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Mechanist Shunisa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -301.8,
+          "y": 52.2,
+          "z": -494.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Mechanist Shunisa",
+        "address": "mechanist-shunisa"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Mechanist Shunisa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -248.1,
+          "y": 44.6,
+          "z": -429.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Mechanist Shunisa",
+        "address": "mechanist-shunisa"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Shrinemaiden Tama",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Shrinemaiden Tama",
+        "address": "shrinemaiden-tama"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Shrinemaiden Tama",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -251.7,
+          "y": 43.7,
+          "z": -426.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "A Breath of Fresh Air"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have told Renhai that you are ready in the quest \"A Breath of Fresh Air\".",
+          "short": "Quest: A Breath of Fresh Air",
+          "moment": {
+            "relation": "until",
+            "clause": "you have told Renhai that you are ready in the quest \"A Breath of Fresh Air\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Shrinemaiden Tama",
+        "address": "shrinemaiden-tama"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Tillmaster Motoshi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -184.8,
+          "y": 44.6,
+          "z": -424.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Tillmaster Motoshi",
+        "address": "tillmaster-motoshi"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Tillmaster Motoshi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -248.1,
+          "y": 44.6,
+          "z": -429.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Tillmaster Motoshi",
+        "address": "tillmaster-motoshi"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Trader Shono",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -246,
+          "y": 47.9,
+          "z": -473.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Trader Shono",
+        "address": "trader-shono"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Treefeller Narihari",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -240.5,
+          "y": 45.2,
+          "z": -394.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Treefeller Narihari",
+        "address": "treefeller-narihari"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Treefeller Narihari",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -266.6,
+          "y": 43.2,
+          "z": -418.8
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Treefeller Narihari",
+        "address": "treefeller-narihari"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Watcher Keitaro",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -244.8,
+          "y": 47.2,
+          "z": -436.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Watcher Keitaro",
+        "address": "watcher-keitaro"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Watcher Tetsuya",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -182.8,
+          "y": 47.2,
+          "z": -416.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Watcher Tetsuya",
+        "address": "watcher-tetsuya"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Watcher Tetsuya",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -248.1,
+          "y": 44.6,
+          "z": -429.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Watcher Tetsuya",
+        "address": "watcher-tetsuya"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Weaver Ume",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.7,
+          "y": 48.6,
+          "z": -390.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Weaver Ume",
+        "address": "weaver-ume"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Weaver Ume",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -262.5,
+          "y": 43.3,
+          "z": -415.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Weaver Ume",
+        "address": "weaver-ume"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Wind Wizard",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -222.3,
+          "y": 44.9,
+          "z": -451.9
+        },
+        {
+          "map": "world",
+          "x": -208.1,
+          "y": 44.8,
+          "z": -425.6
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Wind Wizard",
+        "address": "wind-wizard"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Yan Herder",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -409.3,
+          "y": 45.8,
+          "z": -543.5
+        },
+        {
+          "map": "world",
+          "x": -411.1,
+          "y": 45.9,
+          "z": -543.4
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Yan Herder",
+        "address": "yan-herder"
+      },
+      "forms": [
+        "Level 1, 187 health",
+        "Level 1, 94 health"
+      ]
+    },
+    {
+      "name": "Yurtkeeper Nori",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -257.8,
+          "y": 47.9,
+          "z": -481.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Yurtkeeper Nori",
+        "address": "yurtkeeper-nori"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Yurtkeeper Nori",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -248.1,
+          "y": 44.6,
+          "z": -429.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Yurtkeeper Nori",
+        "address": "yurtkeeper-nori"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Pilgrim",
+      "where": "West of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -477.2,
+          "y": 59.7,
+          "z": -490.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 14 m above the paths there.",
+          "short": "about 14 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 14,
+          "to": 14
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Pilgrim",
+        "address": "pilgrim"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Pilgrim",
+      "where": "Northwest of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Pilgrim",
+        "address": "pilgrim"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Pilgrim",
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Pilgrim",
+        "address": "pilgrim"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Northwest of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 7, up to 12 damage",
+        "Level 7, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Northwest of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 7, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Northeast of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 7, up to 12 damage",
+        "Level 7, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 7, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Nobleman",
+      "where": "Northwest of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Sazziad Nobleman",
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Stranger",
+      "where": "Northwest of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger",
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Arakasha Otsoboro)",
+      "where": "Northwest of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Arakasha Otsoboro)",
+      "where": "Southwest of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -443.9,
+          "y": 47.5,
+          "z": -538
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3333,
+          "to": 0.3333
+        },
+        "any": 0.3333
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Arakasha Otsoboro)",
+      "where": "Northeast of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Tsubaki Otsoboro)",
+      "where": "Northwest of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Tsubaki Otsoboro)",
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Alpha Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -394.2,
+          "y": 51.2,
+          "z": -392.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Gouging Itsaru",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -268,
+          "y": 53.6,
+          "z": -544.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "25% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "25% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "25%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Gouging Itsaru",
+        "address": "gouging-itsaru"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -375.9,
+          "y": 52.2,
+          "z": -345
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 7, 60 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -378.9,
+          "y": 51.5,
+          "z": -339.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 7, Poisonous, 102 health",
+        "Level 7, Swift, 102 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -268,
+          "y": 53.6,
+          "z": -544.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "25% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "25% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "25%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 7, 65 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -394.2,
+          "y": 51.2,
+          "z": -392.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -268,
+          "y": 53.6,
+          "z": -544.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "25% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "25% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "25%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Snapper",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -377.4,
+          "y": 45.5,
+          "z": -436.4
+        },
+        {
+          "map": "world",
+          "x": -379.5,
+          "y": 45.5,
+          "z": -434.9
+        },
+        {
+          "map": "world",
+          "x": -374.9,
+          "y": 45.5,
+          "z": -435.2
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Snapper",
+        "address": "snapper"
+      },
+      "forms": [
+        "Level 7, 30 health"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -413.1,
+          "y": 48.2,
+          "z": -512.4
+        },
+        {
+          "map": "world",
+          "x": -354.5,
+          "y": 47.3,
+          "z": -412.2
+        },
+        {
+          "map": "world",
+          "x": -364.9,
+          "y": 47.3,
+          "z": -407.8
+        },
+        {
+          "map": "world",
+          "x": -357.5,
+          "y": 47.2,
+          "z": -405.6
+        }
+      ],
+      "conditions": [],
+      "most": 4,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Tame Yanaki Baby",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -417.3,
+          "y": 48.2,
+          "z": -513.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki Baby",
+        "address": "tame-yanaki-baby"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "Southwest of Ishgana",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -437.5,
+          "y": 39.9,
+          "z": -580.9
+        },
+        {
+          "map": "world",
+          "x": -325.5,
+          "y": 48.2,
+          "z": -557.6
+        },
+        {
+          "map": "world",
+          "x": -427,
+          "y": 40.2,
+          "z": -578.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "Southeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -119.3,
+          "y": 44.2,
+          "z": -579.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 5, attacks with strikes and leaps"
+      ]
+    },
+    {
+      "name": "Arohari",
+      "where": "West of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.7,
+          "y": 40.2,
+          "z": -413.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Arohari",
+        "address": "arohari"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Gorash",
+      "where": "West of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -448.7,
+          "y": 23.8,
+          "z": -410.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Gorash",
+        "address": "gorash"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "Southeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -161.6,
+          "y": 37.8,
+          "z": -551.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 7, 55 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "West of Ishgana",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.5,
+          "y": 44.6,
+          "z": -369
+        },
+        {
+          "map": "world",
+          "x": -471.8,
+          "y": 44.5,
+          "z": -377.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 6,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 7, without an effect, 102 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "West of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.5,
+          "y": 44.6,
+          "z": -369
+        },
+        {
+          "map": "world",
+          "x": -471.8,
+          "y": 44.5,
+          "z": -377.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 7, Poisonous, 96 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "East of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -125.4,
+          "y": 47.6,
+          "z": -416.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 5, without an effect, 102 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "East of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -125.4,
+          "y": 47.6,
+          "z": -416.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 5, Poisonous, 96 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "South of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -226.6,
+          "y": 45.3,
+          "z": -579.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 7, 58 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Southeast of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -160.3,
+          "y": 39.4,
+          "z": -543.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 7, 58 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Northeast of Ishgana",
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": -132.1,
+          "y": 49.6,
+          "z": -283.5
+        },
+        {
+          "map": "world",
+          "x": -134.6,
+          "y": 47.9,
+          "z": -273.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 8,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Southwest of Ishgana",
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": -437.5,
+          "y": 39.9,
+          "z": -580.9
+        },
+        {
+          "map": "world",
+          "x": -325.5,
+          "y": 48.2,
+          "z": -557.6
+        },
+        {
+          "map": "world",
+          "x": -427,
+          "y": 40.2,
+          "z": -578.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 6,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Southeast of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -119.3,
+          "y": 44.2,
+          "z": -579.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 5, 85 health"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "Southwest of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -420.4,
+          "y": 48.4,
+          "z": -509.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "Northwest of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Tanayu",
+      "where": "West of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -466,
+          "y": 44.2,
+          "z": -502.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tanayu",
+        "address": "tanayu"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Wazumo",
+      "where": "West of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -498.3,
+          "y": 45.9,
+          "z": -471.7
+        },
+        {
+          "map": "world",
+          "x": -531.4,
+          "y": 47.7,
+          "z": -446.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo",
+        "address": "wazumo"
+      },
+      "forms": [
+        "Level 7, attacks with teleports, strikes and shots"
+      ]
+    },
+    {
+      "name": "Wazumo",
+      "where": "West of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -477.6,
+          "y": 45.1,
+          "z": -436.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo",
+        "address": "wazumo"
+      },
+      "forms": [
+        "Level 7, attacks with a blow when it wakes, teleports, strikes and shots"
+      ]
+    },
+    {
+      "name": "Wazumo Larvae",
+      "where": "West of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -498.3,
+          "y": 45.9,
+          "z": -471.7
+        },
+        {
+          "map": "world",
+          "x": -531.4,
+          "y": 47.7,
+          "z": -446.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo Larvae",
+        "address": "wazumo-larvae"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Wazumo Larvae",
+      "where": "West of Ishgana",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -479.5,
+          "y": 48.7,
+          "z": -419.3
+        },
+        {
+          "map": "world",
+          "x": -481.8,
+          "y": 50.1,
+          "z": -423
+        },
+        {
+          "map": "world",
+          "x": -477,
+          "y": 47,
+          "z": -432.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "Hatches from an egg when you get close.",
+          "short": "Hatches nearby",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": null
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo Larvae",
+        "address": "wazumo-larvae"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "South of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -199.9,
+          "y": 37,
+          "z": -590
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "quest": "A Breath of Fresh Air",
+      "from": "Chief Renhai",
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Cleaned Up",
+      "from": "Flamemaker Hidari",
+      "page": {
+        "kind": "person",
+        "name": "Flamemaker Hidari",
+        "address": "flamemaker-hidari"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.4,
+          "y": 47.9,
+          "z": -462.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Festival of the Wandering Wind",
+      "from": "Chief Renhai",
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Snooping Around",
+      "from": "Clayformer Eri",
+      "page": {
+        "kind": "person",
+        "name": "Clayformer Eri",
+        "address": "clayformer-eri"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -236.5,
+          "y": 46.9,
+          "z": -405.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Spirited Away",
+      "from": "Shrinemaiden Tama",
+      "page": {
+        "kind": "person",
+        "name": "Shrinemaiden Tama",
+        "address": "shrinemaiden-tama"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "To The Slaughter",
+      "from": "Tillmaster Motoshi",
+      "page": {
+        "kind": "person",
+        "name": "Tillmaster Motoshi",
+        "address": "tillmaster-motoshi"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -184.8,
+          "y": 44.6,
+          "z": -424.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Where the Wind Blows",
+      "from": "Shrinemaiden Tama",
+      "page": {
+        "kind": "person",
+        "name": "Shrinemaiden Tama",
+        "address": "shrinemaiden-tama"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Where the Wind Blows",
+      "from": "Chief Renhai",
+      "page": {
+        "kind": "person",
+        "name": "Chief Renhai",
+        "address": "chief-renhai"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [
+    {
+      "merchant": "Alchemist Kazuki",
+      "page": {
+        "kind": "person",
+        "name": "Alchemist Kazuki",
+        "address": "alchemist-kazuki"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -252,
+          "y": 47.9,
+          "z": -482.7
+        }
+      ],
+      "sells": [
+        "Potions",
+        "Throwing potions"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Enchanter Kinji",
+      "page": {
+        "kind": "person",
+        "name": "Enchanter Kinji",
+        "address": "enchanter-kinji"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -227.1,
+          "y": 45.6,
+          "z": -386.7
+        }
+      ],
+      "sells": [
+        "Armor",
+        "Weapons",
+        "Jewelry",
+        "Arrows",
+        "Throwing weapons"
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [
+            "Enchanter Kinji",
+            "Hunter Ninsei"
+          ],
+          "kind": "later",
+          "text": "Appears once you have freed the captive wizards in the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": {
+            "relation": "until",
+            "clause": "you have freed the captive wizards in the quest \"Where the Wind Blows\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "merchant": "Hunter Ninsei",
+      "page": {
+        "kind": "person",
+        "name": "Hunter Ninsei",
+        "address": "hunter-ninsei"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.8,
+          "y": 43.5,
+          "z": -424.7
+        }
+      ],
+      "sells": [
+        "Food",
+        "Drinks"
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Festival of the Wandering Wind\", once the festival has started.",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "once",
+            "clause": "the festival has started",
+            "secret": null
+          },
+          "during": "Festival of the Wandering Wind"
+        }
+      ]
+    },
+    {
+      "merchant": "Merchant",
+      "page": null,
+      "where": "Northwest of Ishgana",
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "merchant": "Merchant",
+      "page": null,
+      "where": "Northeast of Ishgana",
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "merchant": "Merchant",
+      "page": null,
+      "where": "Southwest of Ishgana",
+      "spots": [
+        {
+          "map": "world",
+          "x": -429.7,
+          "y": 40.8,
+          "z": -587.9
+        }
+      ],
+      "sells": [
+        "Jewelry",
+        "Scrolls",
+        "Miscellaneous",
+        "Potions",
+        "Recipes",
+        "Slates"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Sazziad Nobleman",
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "where": "Northwest of Ishgana",
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "merchant": "Sazziad Nobleman",
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "where": "Northeast of Ishgana",
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "merchant": "Trader Shono",
+      "page": {
+        "kind": "person",
+        "name": "Trader Shono",
+        "address": "trader-shono"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -246,
+          "y": 47.9,
+          "z": -473.1
+        }
+      ],
+      "sells": [
+        "Miscellaneous",
+        "Slates",
+        "Armor",
+        "Jewelry",
+        "Staves"
+      ],
+      "conditions": []
+    },
+    {
+      "merchant": "Yurtkeeper Nori",
+      "page": {
+        "kind": "person",
+        "name": "Yurtkeeper Nori",
+        "address": "yurtkeeper-nori"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -257.8,
+          "y": 47.9,
+          "z": -481.6
+        }
+      ],
+      "sells": [
+        "Drinks"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "Masters of Clay",
+        "address": "masters-of-clay"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.5,
+          "y": 45.1,
+          "z": -409.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Of Depths and Demons",
+        "address": "of-depths-and-demons"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -301.4,
+          "y": 47.9,
+          "z": -418.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Silver Grasses",
+        "address": "silver-grasses"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -262.3,
+          "y": 50.9,
+          "z": -363.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Chief Wind Wizard Hat",
+        "address": "chief-wind-wizard-hat"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 400,
+      "kind": "person",
+      "from": "Chief Renhai",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 49.7,
+          "z": -377.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Chief Renhai",
+          "kind": "kill",
+          "text": "Chief Renhai wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Hat",
+        "address": "wind-wizard-hat"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 150,
+      "kind": "person",
+      "from": "Mechanist Shunisa",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -301.8,
+          "y": 52.2,
+          "z": -494.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Mechanist Shunisa",
+          "kind": "kill",
+          "text": "Mechanist Shunisa wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Raise Dead",
+        "address": "slate-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "kind": "lying",
+      "from": null,
+      "where": "South of Ishgana",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -229.5,
+          "y": 45.2,
+          "z": -581
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 300,
+      "kind": "lying",
+      "from": null,
+      "where": "Northwest of Ishgana",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -361.1,
+          "y": 41.8,
+          "z": -306.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yan Herder Hat",
+        "address": "yan-herder-hat"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 34,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -246,
+          "y": 46.2,
+          "z": -474.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Renhai's Wind Wizard Robes",
+        "address": "renhais-wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Weaver Ume",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.7,
+          "y": 48.6,
+          "z": -390.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Weaver Ume",
+          "kind": "kill",
+          "text": "Weaver Ume wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Inn Note",
+        "address": "inn-note"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -222.5,
+          "y": 46.6,
+          "z": -449.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Note",
+        "address": "note"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -207.5,
+          "y": 47.3,
+          "z": -474.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Carved Figurine",
+        "address": "carved-figurine"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": "Alchemist Kazuki",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -252,
+          "y": 47.9,
+          "z": -482.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs the Aristocrat trait.",
+          "short": "Aristocrat trait",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "the Aristocrat trait",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Snooping Around"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Snooping Around\".",
+          "short": "Quest: Snooping Around",
+          "moment": null,
+          "during": "Snooping Around"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ishgana Holy Water",
+        "address": "ishgana-holy-water"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": "Shrinemaiden Tama",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -251.7,
+          "y": 43.7,
+          "z": -426.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": null,
+          "during": "Festival of the Wandering Wind"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wish Charm",
+        "address": "wish-charm"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": "Weaver Ume",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -262.5,
+          "y": 43.3,
+          "z": -415.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Festival of the Wandering Wind\", once the festival has started.",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "once",
+            "clause": "the festival has started",
+            "secret": null
+          },
+          "during": "Festival of the Wandering Wind"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Brightcap",
+        "address": "brightcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -333.3,
+          "y": 59,
+          "z": -363.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 3 days.",
+          "short": "Back after 3 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Cotton",
+        "address": "cotton"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 13,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -364.5,
+          "y": 52.2,
+          "z": -484.8
+        },
+        {
+          "map": "world",
+          "x": -353.9,
+          "y": 52.2,
+          "z": -480.3
+        },
+        {
+          "map": "world",
+          "x": -352.6,
+          "y": 52.2,
+          "z": -485
+        },
+        {
+          "map": "world",
+          "x": -372.3,
+          "y": 52.2,
+          "z": -479.2
+        },
+        {
+          "map": "world",
+          "x": -379.2,
+          "y": 52.2,
+          "z": -473.1
+        },
+        {
+          "map": "world",
+          "x": -354.2,
+          "y": 55.5,
+          "z": -509.5
+        },
+        {
+          "map": "world",
+          "x": -384.2,
+          "y": 52.2,
+          "z": -482.4
+        },
+        {
+          "map": "world",
+          "x": -381.9,
+          "y": 55.5,
+          "z": -495.3
+        },
+        {
+          "map": "world",
+          "x": -371,
+          "y": 55.5,
+          "z": -500.6
+        },
+        {
+          "map": "world",
+          "x": -354.8,
+          "y": 55.5,
+          "z": -499.9
+        },
+        {
+          "map": "world",
+          "x": -376.1,
+          "y": 55.5,
+          "z": -500.7
+        },
+        {
+          "map": "world",
+          "x": -378.6,
+          "y": 52.2,
+          "z": -478.7
+        },
+        {
+          "map": "world",
+          "x": -357.7,
+          "y": 55.5,
+          "z": -507.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Cotton",
+        "address": "cotton"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 10,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -374.5,
+          "y": 52.2,
+          "z": -473.3
+        },
+        {
+          "map": "world",
+          "x": -384.9,
+          "y": 52.2,
+          "z": -479.2
+        },
+        {
+          "map": "world",
+          "x": -359.2,
+          "y": 52.2,
+          "z": -488.4
+        },
+        {
+          "map": "world",
+          "x": -385.6,
+          "y": 55.5,
+          "z": -498.7
+        },
+        {
+          "map": "world",
+          "x": -362.7,
+          "y": 55.5,
+          "z": -506.5
+        },
+        {
+          "map": "world",
+          "x": -367.1,
+          "y": 55.5,
+          "z": -502
+        },
+        {
+          "map": "world",
+          "x": -378,
+          "y": 55.5,
+          "z": -493.7
+        },
+        {
+          "map": "world",
+          "x": -368.1,
+          "y": 52.2,
+          "z": -488.7
+        },
+        {
+          "map": "world",
+          "x": -358.9,
+          "y": 52.2,
+          "z": -483.7
+        },
+        {
+          "map": "world",
+          "x": -370.6,
+          "y": 52.2,
+          "z": -483.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 3 days.",
+          "short": "Back after 3 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -388.7,
+          "y": 52.7,
+          "z": -373.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Brightcap",
+        "address": "brightcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of Ishgana",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -250.4,
+          "y": 55,
+          "z": -307.1
+        },
+        {
+          "map": "world",
+          "x": -252.1,
+          "y": 54.8,
+          "z": -304.7
+        },
+        {
+          "map": "world",
+          "x": -244.3,
+          "y": 53.5,
+          "z": -306.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 3 days.",
+          "short": "Back after 3 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Brightcap",
+        "address": "brightcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Ishgana",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -403.8,
+          "y": 48.5,
+          "z": -330.3
+        },
+        {
+          "map": "world",
+          "x": -403,
+          "y": 48.7,
+          "z": -330.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 3 days.",
+          "short": "Back after 3 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of Ishgana",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -303.3,
+          "y": 55.2,
+          "z": -304
+        },
+        {
+          "map": "world",
+          "x": -299.8,
+          "y": 55.3,
+          "z": -302.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of Ishgana",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.1,
+          "y": 42.1,
+          "z": -390.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.9,
+          "y": 47.8,
+          "z": -280
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -139.5,
+          "y": 47.9,
+          "z": -278.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of Ishgana",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -119.8,
+          "y": 44.9,
+          "z": -600.6
+        },
+        {
+          "map": "world",
+          "x": -149.9,
+          "y": 36.5,
+          "z": -536.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of Ishgana",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -126.8,
+          "y": 43.2,
+          "z": -485.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Isani Mushroom",
+        "address": "isani-mushroom"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 35,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Ishgana",
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -363.8,
+          "y": 38.9,
+          "z": -305
+        },
+        {
+          "map": "world",
+          "x": -364.8,
+          "y": 38.9,
+          "z": -305.7
+        },
+        {
+          "map": "world",
+          "x": -365,
+          "y": 38.9,
+          "z": -305.4
+        },
+        {
+          "map": "world",
+          "x": -364.2,
+          "y": 38.9,
+          "z": -305.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Longcap",
+        "address": "longcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Ishgana",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -328.8,
+          "y": 55.7,
+          "z": -315.5
+        },
+        {
+          "map": "world",
+          "x": -330.4,
+          "y": 56,
+          "z": -316
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Neru Pod",
+        "address": "neru-pod"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Ishgana",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -359.9,
+          "y": 39,
+          "z": -303.1
+        },
+        {
+          "map": "world",
+          "x": -356.2,
+          "y": 38.8,
+          "z": -305.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of Ishgana",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -500.3,
+          "y": 45.8,
+          "z": -464.2
+        },
+        {
+          "map": "world",
+          "x": -458.7,
+          "y": 51.9,
+          "z": -366.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of Ishgana",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -437,
+          "y": 39.8,
+          "z": -580.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of Ishgana",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -301.3,
+          "y": 55.3,
+          "z": -304.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Whistlethorn",
+        "address": "whistlethorn"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Ishgana",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -386,
+          "y": 38.2,
+          "z": -312.7
+        },
+        {
+          "map": "world",
+          "x": -383,
+          "y": 38.3,
+          "z": -310.6
+        },
+        {
+          "map": "world",
+          "x": -386.7,
+          "y": 38.3,
+          "z": -310
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 23,
+      "spots": [
+        {
+          "map": "world",
+          "x": -316.4,
+          "y": 46.8,
+          "z": -467.8
+        },
+        {
+          "map": "world",
+          "x": -315.2,
+          "y": 46.8,
+          "z": -468.1
+        },
+        {
+          "map": "world",
+          "x": -416.2,
+          "y": 46.6,
+          "z": -537.9
+        },
+        {
+          "map": "world",
+          "x": -417.3,
+          "y": 46.3,
+          "z": -537.7
+        },
+        {
+          "map": "world",
+          "x": -416.5,
+          "y": 46.3,
+          "z": -537.4
+        },
+        {
+          "map": "world",
+          "x": -417.2,
+          "y": 46.3,
+          "z": -540.2
+        },
+        {
+          "map": "world",
+          "x": -301.8,
+          "y": 47.2,
+          "z": -413.5
+        },
+        {
+          "map": "world",
+          "x": -301.5,
+          "y": 47.2,
+          "z": -414.4
+        },
+        {
+          "map": "world",
+          "x": -253.3,
+          "y": 47,
+          "z": -466.9
+        },
+        {
+          "map": "world",
+          "x": -284.8,
+          "y": 44.7,
+          "z": -464.3
+        },
+        {
+          "map": "world",
+          "x": -252.4,
+          "y": 47,
+          "z": -466.9
+        },
+        {
+          "map": "world",
+          "x": -261,
+          "y": 47,
+          "z": -472
+        },
+        {
+          "map": "world",
+          "x": -259.9,
+          "y": 47,
+          "z": -471.2
+        },
+        {
+          "map": "world",
+          "x": -260.7,
+          "y": 47,
+          "z": -471.3
+        },
+        {
+          "map": "world",
+          "x": -192.1,
+          "y": 45.8,
+          "z": -414.2
+        },
+        {
+          "map": "world",
+          "x": -269.3,
+          "y": 49.7,
+          "z": -365.1
+        },
+        {
+          "map": "world",
+          "x": -244.2,
+          "y": 45.5,
+          "z": -394.1
+        },
+        {
+          "map": "world",
+          "x": -261.6,
+          "y": 49.8,
+          "z": -362.8
+        },
+        {
+          "map": "world",
+          "x": -263.3,
+          "y": 49.9,
+          "z": -358.1
+        },
+        {
+          "map": "world",
+          "x": -216.7,
+          "y": 43,
+          "z": -400.8
+        },
+        {
+          "map": "world",
+          "x": -269.9,
+          "y": 49.7,
+          "z": -364.3
+        },
+        {
+          "map": "world",
+          "x": -190.9,
+          "y": 45.9,
+          "z": -413.6
+        },
+        {
+          "map": "world",
+          "x": -215.7,
+          "y": 43,
+          "z": -400.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 8,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260.3,
+          "y": 42.9,
+          "z": -436.2
+        },
+        {
+          "map": "world",
+          "x": -250.5,
+          "y": 43.1,
+          "z": -435.7
+        },
+        {
+          "map": "world",
+          "x": -245.3,
+          "y": 42.9,
+          "z": -431.2
+        },
+        {
+          "map": "world",
+          "x": -245.9,
+          "y": 42.8,
+          "z": -421.7
+        },
+        {
+          "map": "world",
+          "x": -250.9,
+          "y": 42.9,
+          "z": -417
+        },
+        {
+          "map": "world",
+          "x": -259.9,
+          "y": 42.8,
+          "z": -416.6
+        },
+        {
+          "map": "world",
+          "x": -265,
+          "y": 42.8,
+          "z": -421.8
+        },
+        {
+          "map": "world",
+          "x": -265.7,
+          "y": 42.9,
+          "z": -431.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -219.8,
+          "y": 44.6,
+          "z": -376.5
+        },
+        {
+          "map": "world",
+          "x": -240.3,
+          "y": 46.7,
+          "z": -369
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -280.9,
+          "y": 43.9,
+          "z": -439.5
+        },
+        {
+          "map": "world",
+          "x": -281.9,
+          "y": 43.9,
+          "z": -439.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -238.6,
+          "y": 43.7,
+          "z": -402.9
+        },
+        {
+          "map": "world",
+          "x": -236.2,
+          "y": 46.8,
+          "z": -368.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -398.6,
+          "y": 47.5,
+          "z": -402
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -224.2,
+          "y": 45.4,
+          "z": -375.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Confiscation Lockbox",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -197.8,
+          "y": 45.7,
+          "z": -400.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 12,
+      "spots": [
+        {
+          "map": "world",
+          "x": -318.1,
+          "y": 46.8,
+          "z": -463.5
+        },
+        {
+          "map": "world",
+          "x": -417,
+          "y": 46.8,
+          "z": -539.5
+        },
+        {
+          "map": "world",
+          "x": -416.9,
+          "y": 46.3,
+          "z": -539.2
+        },
+        {
+          "map": "world",
+          "x": -213.2,
+          "y": 46.8,
+          "z": -474.6
+        },
+        {
+          "map": "world",
+          "x": -244.3,
+          "y": 47,
+          "z": -477.6
+        },
+        {
+          "map": "world",
+          "x": -233.9,
+          "y": 46.7,
+          "z": -372
+        },
+        {
+          "map": "world",
+          "x": -233.3,
+          "y": 46.7,
+          "z": -371.3
+        },
+        {
+          "map": "world",
+          "x": -222.4,
+          "y": 43.7,
+          "z": -394.3
+        },
+        {
+          "map": "world",
+          "x": -245,
+          "y": 45.4,
+          "z": -385.5
+        },
+        {
+          "map": "world",
+          "x": -221.3,
+          "y": 44,
+          "z": -393.6
+        },
+        {
+          "map": "world",
+          "x": -219.5,
+          "y": 43,
+          "z": -396.4
+        },
+        {
+          "map": "world",
+          "x": -219.5,
+          "y": 43,
+          "z": -397.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Public Storage Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -251,
+          "y": 48.1,
+          "z": -461.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Javak",
+      "where": "South of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -229.9,
+          "y": 45.4,
+          "z": -580
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "West of Ishgana",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -503,
+          "y": 53.7,
+          "z": -422.8
+        },
+        {
+          "map": "world",
+          "x": -481.1,
+          "y": 50.3,
+          "z": -421
+        },
+        {
+          "map": "world",
+          "x": -423.2,
+          "y": 55.2,
+          "z": -488.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southwest of Ishgana",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -447.7,
+          "y": 49.3,
+          "z": -602.5
+        },
+        {
+          "map": "world",
+          "x": -329.1,
+          "y": 48.5,
+          "z": -555.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "South of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -227.6,
+          "y": 44.9,
+          "z": -581.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -172.7,
+          "y": 38.2,
+          "z": -561.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Northeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -131.2,
+          "y": 48.5,
+          "z": -277
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "West of Ishgana",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -482,
+          "y": 46.3,
+          "z": -424.1
+        },
+        {
+          "map": "world",
+          "x": -482.5,
+          "y": 46.3,
+          "z": -423.3
+        },
+        {
+          "map": "world",
+          "x": -494.7,
+          "y": 46.5,
+          "z": -434.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Southeast of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -124.3,
+          "y": 44.2,
+          "z": -602.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "South of Ishgana",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -228.8,
+          "y": 45.2,
+          "z": -580.8
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

@@ -1,0 +1,858 @@
+{
+  "kind": "quest",
+  "address": "a-lantern-for-the-sea",
+  "name": "A Lantern for the Sea",
+  "opening": "Chasa starts this quest in Bisawa.",
+  "about": "Chasa, a fisherwoman from Bisawa, asked me to bring her a glowing jellyfish that dwells in a cave near her village. This cavern is within the northern coral forest at the western edge.",
+  "starts": [
+    {
+      "name": "Chasa",
+      "page": {
+        "kind": "person",
+        "name": "Chasa",
+        "address": "chasa"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -170.3,
+          "y": 31.9,
+          "z": -1104.6
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Chasa dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Chasa",
+          "address": "chasa"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Find the Glowing Jellyfish in the coral forest cavern",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3235.6,
+          "y": 19.3,
+          "z": 3748.7
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to Chasa",
+      "optional": false,
+      "journal": [
+        "I have collected the glowing jelly. I should return to Chasa."
+      ],
+      "people": [
+        {
+          "name": "Chasa",
+          "page": {
+            "kind": "person",
+            "name": "Chasa",
+            "address": "chasa"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -170.3,
+          "y": 31.9,
+          "z": -1104.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Push the boat to the sea",
+      "optional": false,
+      "journal": [
+        "Chasa gave me the honor of pushing one of the offering boats out to sea.",
+        "Chasa has prepared a offering to the sea spirits, and has given me the honor to send one off."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -168.9,
+          "y": 29.8,
+          "z": -1111.1
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[...wish for wealth]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": []
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[...wish for power]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": []
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[...wish for wisdom]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": []
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": "As your hand reaches for the little boat, you...",
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[...grab the food and put it in your mouth]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": []
+              }
+            ],
+            "ends": false,
+            "fails": true,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "The quest fails.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              },
+              {
+                "text": "You get a Steam achievement.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              }
+            ],
+            "changes": [
+              {
+                "text": "Chasa no longer has a bed for you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": true
+                }
+              }
+            ],
+            "journal": [
+              "The jellyfish was too appetizing not to eat."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "50 XP",
+                "item": null,
+                "standing": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+30 reputation with Bisawa",
+      "item": null,
+      "standing": {
+        "faction": "Bisawa",
+        "by": 30
+      }
+    },
+    {
+      "text": "+30 reputation with Chasa",
+      "item": null,
+      "standing": {
+        "faction": "Chasa",
+        "by": 30
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [
+    {
+      "text": "Chasa lets you sleep for free.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Chasa",
+          "address": "chasa"
+        }
+      ],
+      "about": {
+        "kind": "service",
+        "who": "Chasa",
+        "service": "bed",
+        "isLost": false
+      }
+    }
+  ],
+  "early": [],
+  "ending": [
+    "I gave an offering to the sea-spirits and asked for their blessing."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits.",
+        "links": [
+          {
+            "text": "Chasa",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Chasa",
+              "address": "chasa"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Chasa in Bisawa, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "a-gift-to-the-sea",
+        "name": "A Gift to the Sea",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "100 XP and +30 reputation with Bisawa and with Chasa",
+              "links": [
+                {
+                  "text": "Bisawa",
+                  "item": null,
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": {
+                    "name": "Bisawa",
+                    "address": "bisawa"
+                  },
+                  "version": null
+                },
+                {
+                  "text": "Chasa",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Chasa",
+            "value": {
+              "mark": null,
+              "text": "Lets you sleep in her house for free",
+              "links": []
+            }
+          }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": false
+          }
+        ]
+      },
+      {
+        "id": "a-salty-snack",
+        "name": "A Salty Snack",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "50 XP, and the quest fails",
+              "links": []
+            }
+          },
+          {
+            "label": "Chasa",
+            "value": {
+              "mark": null,
+              "text": "No longer lets you sleep in her house",
+              "links": []
+            }
+          }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": true
+          }
+        ]
+      }
+    ],
+    "shared": [],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Chasa in Bisawa",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "a-gift-to-the-sea",
+          "a-salty-snack"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is looking for a glowing jellyfish, and you can offer to bring her one.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can talk to her from 6:00 to midnight.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If you already have the jellyfish, you can hand it over right away.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": "A blue jellyfish with bright white arms floats at the surface of the water in the cave",
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Grab a jellyfish in the Bubbledew Cavern",
+          "links": [
+            {
+              "text": "Bubbledew Cavern",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bubbledew Cavern",
+                "address": "bubbledew-cavern"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "glowing-cave-jellyfish"
+        ],
+        "endings": [
+          "a-gift-to-the-sea",
+          "a-salty-snack"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The cave is at the western edge of the forest north of Bisawa.",
+            "links": [
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The jellyfish floats on the water. Swim to it and choose \"Grab a jellyfish\".",
+            "links": []
+          }
+        ],
+        "picture": "quests/a-lantern-for-the-sea/stop-jellyfish",
+        "at": null,
+        "spots": [
+          {
+            "map": "interior",
+            "x": -3235.6,
+            "y": 19.3,
+            "z": 3748.7
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Bring it to Chasa",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "a-gift-to-the-sea",
+          "a-salty-snack"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "When you give her the jellyfish, she takes you to the beach.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "She sends her own boat out to sea there and leaves the second one to you.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go to the second boat",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "a-gift-to-the-sea",
+          "a-salty-snack"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Choose \"Push it out to sea\", then decide what happens to the offering.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -168.9,
+            "y": 29.8,
+            "z": -1111.1
+          }
+        ],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Make a wish",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "a-gift-to-the-sea"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You can wish for wealth, power or wisdom.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Eat the offering",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "a-salty-snack"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Choose \"Grab the food and put it in your mouth\" instead of a wish.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You didn't make a wish",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [
+          "a-gift-to-the-sea",
+          "a-salty-snack"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The quest fails if you choose \"Grab the food and put it in your mouth\" at the second boat.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Chasa is dead",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "a-gift-to-the-sea",
+          "a-salty-snack"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

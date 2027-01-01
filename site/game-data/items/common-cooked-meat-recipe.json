@@ -1,0 +1,95 @@
+{
+  "kind": "item",
+  "address": "common-cooked-meat-recipe",
+  "name": "Common Cooked Meat Recipe",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Recipe",
+  "icon": {
+    "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Common Cooked Meat Recipe",
+      "label": null,
+      "icon": {
+        "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "You can learn this recipe, adding it to your recipe book.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 100,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "from": null,
+            "text": "Restores 50 Health over 30 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": {
+          "name": "Common Cooked Meat",
+          "craft": "Cooking",
+          "skill": "Alchemy",
+          "products": [
+            {
+              "item": {
+                "name": "Common Cooked Meat",
+                "address": "cooked-meat"
+              },
+              "skill": null
+            }
+          ],
+          "ingredients": [
+            {
+              "count": 1,
+              "name": "Common Raw Meat",
+              "items": [
+                {
+                  "name": "Common Raw Meat",
+                  "address": "raw-meat"
+                }
+              ]
+            }
+          ]
+        },
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

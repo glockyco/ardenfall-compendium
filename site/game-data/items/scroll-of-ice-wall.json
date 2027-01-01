@@ -1,0 +1,138 @@
+{
+  "kind": "item",
+  "address": "scroll-of-ice-wall",
+  "name": "Scroll of Ice Wall",
+  "addition": null,
+  "alsoCalled": [
+    "Scroll of Standard Ice Wall",
+    "Scroll of Greater Ice Wall"
+  ],
+  "type": "Elemental Magic Scroll",
+  "icon": {
+    "sha256": "0d1142c83a6d15b385f7c3991d150b42a5aadd28fef2a7531a8368a859dce864",
+    "tint": "#72cfffff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Scroll of Standard Ice Wall",
+      "label": "Standard",
+      "icon": {
+        "sha256": "0d1142c83a6d15b385f7c3991d150b42a5aadd28fef2a7531a8368a859dce864",
+        "tint": "#72cfffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 20,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forms an Ice Wall at the place you aim at.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Ice Wall",
+            "address": "ice-wall"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Scroll of Greater Ice Wall",
+      "label": "Greater",
+      "icon": {
+        "sha256": "0d1142c83a6d15b385f7c3991d150b42a5aadd28fef2a7531a8368a859dce864",
+        "tint": "#72cfffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forms an Ice Wall at the place you aim at.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Ice Wall",
+            "address": "ice-wall"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

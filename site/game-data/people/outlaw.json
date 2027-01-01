@@ -1,0 +1,6835 @@
+{
+  "kind": "person",
+  "address": "outlaw",
+  "name": "Outlaw",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -48.5,
+          "y": 171,
+          "z": -817.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1, without an effect, 125 health, up to 12 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Outlaw Hideout",
+        "address": "outlaw-hideout"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2332.7,
+          "y": 8.6,
+          "z": 3154.3
+        },
+        {
+          "map": "interior",
+          "x": -2340.1,
+          "y": 11.8,
+          "z": 3157.2
+        },
+        {
+          "map": "interior",
+          "x": -2340.8,
+          "y": 11.2,
+          "z": 3150.9
+        },
+        {
+          "map": "interior",
+          "x": -2343.1,
+          "y": 11.8,
+          "z": 3160.8
+        },
+        {
+          "map": "interior",
+          "x": -2283.6,
+          "y": -20.5,
+          "z": 3116
+        },
+        {
+          "map": "interior",
+          "x": -2328.2,
+          "y": -16.5,
+          "z": 3089
+        }
+      ],
+      "count": 6,
+      "most": 6,
+      "level": {
+        "from": 1,
+        "to": 2
+      },
+      "forms": [
+        "Level 1, Wisped, 187 health, up to 12 damage",
+        "Level 1, Wisped, 187 health, up to 13 damage",
+        "Level 1, Wisped, 187 health, up to 16 damage",
+        "Level 1, without an effect, 156 health, up to 9 damage",
+        "Level 2"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Shattered Sanctum",
+        "address": "shattered-sanctum"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -479.2,
+          "y": 73.3,
+          "z": -1076.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1, without an effect, 125 health, up to 7 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Suromi Southern Coast",
+        "address": "suromi-southern-coast"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -483.4,
+          "y": 73.4,
+          "z": -1080.8
+        },
+        {
+          "map": "world",
+          "x": -478.3,
+          "y": 70.2,
+          "z": -1098.1
+        },
+        {
+          "map": "world",
+          "x": -471.4,
+          "y": 70,
+          "z": -1097.2
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1, without an effect, 125 health, up to 6 damage",
+        "Level 1, without an effect, 125 health, up to 7 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -309.9,
+          "y": 72.1,
+          "z": -1048.7
+        },
+        {
+          "map": "world",
+          "x": -317.7,
+          "y": 71.9,
+          "z": -1034.7
+        },
+        {
+          "map": "world",
+          "x": -405,
+          "y": 73.7,
+          "z": -1013.4
+        },
+        {
+          "map": "world",
+          "x": -310.4,
+          "y": 72.1,
+          "z": -1043.8
+        },
+        {
+          "map": "world",
+          "x": -414.8,
+          "y": 73.8,
+          "z": -1034
+        },
+        {
+          "map": "world",
+          "x": -310.1,
+          "y": 77.8,
+          "z": -1034.3
+        },
+        {
+          "map": "world",
+          "x": -408.6,
+          "y": 73.8,
+          "z": -1010.9
+        }
+      ],
+      "count": 7,
+      "most": 7,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, up to 6 damage",
+        "Level 3, up to 7 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -298.9,
+          "y": 69.8,
+          "z": -1032.2
+        },
+        {
+          "map": "world",
+          "x": -296.2,
+          "y": 70,
+          "z": -1032.4
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, up to 7 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Shattered Sanctum",
+        "address": "shattered-sanctum"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -425.4,
+          "y": 77.9,
+          "z": -1018.5
+        },
+        {
+          "map": "world",
+          "x": -430.2,
+          "y": 73.7,
+          "z": -1025.7
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, up to 6 damage",
+        "Level 3, up to 7 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -430.6,
+          "y": 73.8,
+          "z": -1031.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, up to 6 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -47.7,
+          "y": 38.2,
+          "z": -558.2
+        }
+      ],
+      "count": 1,
+      "most": 6,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6296,
+          "to": 0.9259
+        },
+        "any": 0.9726
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -2,
+          "y": 57.2,
+          "z": -529.5
+        },
+        {
+          "map": "world",
+          "x": 15.4,
+          "y": 62.7,
+          "z": -583.9
+        },
+        {
+          "map": "world",
+          "x": 45.2,
+          "y": 58.3,
+          "z": -534
+        },
+        {
+          "map": "world",
+          "x": 24,
+          "y": 58.3,
+          "z": -540
+        },
+        {
+          "map": "world",
+          "x": 13,
+          "y": 58,
+          "z": -556.6
+        },
+        {
+          "map": "world",
+          "x": -17.4,
+          "y": 66.9,
+          "z": -565.8
+        },
+        {
+          "map": "world",
+          "x": 23.7,
+          "y": 58,
+          "z": -556.4
+        },
+        {
+          "map": "world",
+          "x": 18.4,
+          "y": 62.7,
+          "z": -586.6
+        },
+        {
+          "map": "world",
+          "x": 38.7,
+          "y": 58.1,
+          "z": -561.7
+        }
+      ],
+      "count": 9,
+      "most": 9,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 125 health, up to 7 damage",
+        "Level 7, 140 health, up to 13 damage",
+        "Level 7, 140 health, up to 8 damage",
+        "Level 7, 140 health, up to 9 damage",
+        "Level 7, 156 health, up to 9 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -173,
+          "y": 45.7,
+          "z": -77.5
+        },
+        {
+          "map": "world",
+          "x": -159,
+          "y": 47.6,
+          "z": -118.7
+        },
+        {
+          "map": "world",
+          "x": -164,
+          "y": 47.1,
+          "z": -117
+        },
+        {
+          "map": "world",
+          "x": -168,
+          "y": 45.7,
+          "z": -61
+        },
+        {
+          "map": "world",
+          "x": -164.4,
+          "y": 46.3,
+          "z": -48.8
+        },
+        {
+          "map": "world",
+          "x": -133.5,
+          "y": 49.6,
+          "z": -90.5
+        },
+        {
+          "map": "world",
+          "x": -139.5,
+          "y": 48.4,
+          "z": -88
+        },
+        {
+          "map": "world",
+          "x": -142.9,
+          "y": 72.9,
+          "z": -122.7
+        },
+        {
+          "map": "world",
+          "x": -147.2,
+          "y": 73.1,
+          "z": -44.6
+        },
+        {
+          "map": "world",
+          "x": -148,
+          "y": 70,
+          "z": -88
+        }
+      ],
+      "count": 10,
+      "most": 10,
+      "level": {
+        "from": 8,
+        "to": 9
+      },
+      "forms": [
+        "Level 8, 156 health, up to 10 damage",
+        "Level 8, 156 health, up to 15 damage",
+        "Level 8, 156 health, up to 9 damage",
+        "Level 8, 187 health, up to 13 damage",
+        "Level 9, 156 health, up to 10 damage",
+        "Level 9, 187 health, up to 12 damage",
+        "Level 9, 187 health, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Korsa Niru Temple Ruins",
+        "address": "korsa-niru-temple-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -468.6,
+          "y": 34.1,
+          "z": 98.6
+        },
+        {
+          "map": "world",
+          "x": -472.8,
+          "y": 33.1,
+          "z": 100.8
+        },
+        {
+          "map": "world",
+          "x": -452.4,
+          "y": 36.2,
+          "z": 70
+        },
+        {
+          "map": "world",
+          "x": -458.5,
+          "y": 34.7,
+          "z": 112.9
+        },
+        {
+          "map": "world",
+          "x": -462,
+          "y": 34.6,
+          "z": 113.4
+        },
+        {
+          "map": "world",
+          "x": -455.9,
+          "y": 36.2,
+          "z": 75.6
+        },
+        {
+          "map": "world",
+          "x": -465.5,
+          "y": 34.7,
+          "z": 89.7
+        },
+        {
+          "map": "world",
+          "x": -461.4,
+          "y": 35.6,
+          "z": 60.3
+        },
+        {
+          "map": "world",
+          "x": -471,
+          "y": 33.2,
+          "z": 102.1
+        },
+        {
+          "map": "world",
+          "x": -460.6,
+          "y": 34.6,
+          "z": 117.4
+        },
+        {
+          "map": "world",
+          "x": -462.5,
+          "y": 35,
+          "z": 87.2
+        },
+        {
+          "map": "world",
+          "x": -459.2,
+          "y": 35.5,
+          "z": 57.7
+        },
+        {
+          "map": "world",
+          "x": -456.6,
+          "y": 49.1,
+          "z": 69.9
+        },
+        {
+          "map": "world",
+          "x": -462.6,
+          "y": 35.9,
+          "z": 71.7
+        },
+        {
+          "map": "world",
+          "x": -448.2,
+          "y": 36.2,
+          "z": 75.6
+        },
+        {
+          "map": "world",
+          "x": -443.5,
+          "y": 35.9,
+          "z": 103.3
+        },
+        {
+          "map": "world",
+          "x": -440.8,
+          "y": 35.9,
+          "z": 94.1
+        },
+        {
+          "map": "world",
+          "x": -427.9,
+          "y": 35.7,
+          "z": 101.2
+        },
+        {
+          "map": "world",
+          "x": -410.1,
+          "y": 36.1,
+          "z": 57.2
+        },
+        {
+          "map": "world",
+          "x": -448.6,
+          "y": 49.5,
+          "z": 70.3
+        },
+        {
+          "map": "world",
+          "x": -427.9,
+          "y": 35.7,
+          "z": 97.2
+        },
+        {
+          "map": "world",
+          "x": -446.7,
+          "y": 35.9,
+          "z": 97.7
+        },
+        {
+          "map": "world",
+          "x": -449.5,
+          "y": 36.2,
+          "z": 61.6
+        },
+        {
+          "map": "world",
+          "x": -410.5,
+          "y": 40.1,
+          "z": 54.9
+        },
+        {
+          "map": "world",
+          "x": -420.2,
+          "y": 34.8,
+          "z": 114.7
+        }
+      ],
+      "count": 25,
+      "most": 25,
+      "level": {
+        "from": 8,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, up to 11 damage",
+        "Level 10, up to 12 damage",
+        "Level 10, up to 13 damage",
+        "Level 10, up to 16 damage",
+        "Level 8, 187 health, up to 11 damage",
+        "Level 8, 187 health, up to 12 damage",
+        "Level 8, 187 health, up to 13 damage",
+        "Level 8, 187 health, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -233,
+          "y": 45,
+          "z": 102.3
+        },
+        {
+          "map": "world",
+          "x": -232.4,
+          "y": 45.2,
+          "z": 109.5
+        },
+        {
+          "map": "world",
+          "x": -243.3,
+          "y": 45.1,
+          "z": 95.5
+        },
+        {
+          "map": "world",
+          "x": -242.3,
+          "y": 45.7,
+          "z": 106.7
+        },
+        {
+          "map": "world",
+          "x": -224.2,
+          "y": 45.5,
+          "z": 109.5
+        }
+      ],
+      "count": 5,
+      "most": 5,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 125 health, up to 7 damage",
+        "Level 8, 156 health, up to 10 damage",
+        "Level 8, 187 health, up to 12 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Wisp Field",
+        "address": "wisp-field"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -405.1,
+          "y": 37,
+          "z": 121.6
+        },
+        {
+          "map": "world",
+          "x": -404.8,
+          "y": 37,
+          "z": 117.5
+        },
+        {
+          "map": "world",
+          "x": -414.4,
+          "y": 57.3,
+          "z": 114.1
+        },
+        {
+          "map": "world",
+          "x": -406.8,
+          "y": 49.4,
+          "z": 117.7
+        },
+        {
+          "map": "world",
+          "x": -417.5,
+          "y": 35.1,
+          "z": 107.3
+        },
+        {
+          "map": "world",
+          "x": -406.1,
+          "y": 35.6,
+          "z": 60.6
+        },
+        {
+          "map": "world",
+          "x": -400.2,
+          "y": 57.3,
+          "z": 113.8
+        },
+        {
+          "map": "world",
+          "x": -404,
+          "y": 41.8,
+          "z": 123.1
+        },
+        {
+          "map": "world",
+          "x": -405.5,
+          "y": 49.5,
+          "z": 123.2
+        }
+      ],
+      "count": 9,
+      "most": 9,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 187 health, up to 11 damage",
+        "Level 8, 187 health, up to 12 damage",
+        "Level 8, 187 health, up to 13 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Falanas-Maro Settlement",
+        "address": "falanas-maro-settlement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 12.6,
+          "y": 34.4,
+          "z": -76.8
+        },
+        {
+          "map": "world",
+          "x": 31.4,
+          "y": 36.9,
+          "z": -51.8
+        },
+        {
+          "map": "world",
+          "x": 34.9,
+          "y": 36.7,
+          "z": -53.8
+        },
+        {
+          "map": "world",
+          "x": 13.1,
+          "y": 34.4,
+          "z": -72
+        },
+        {
+          "map": "world",
+          "x": 9.7,
+          "y": 34.6,
+          "z": -74
+        },
+        {
+          "map": "world",
+          "x": 24.1,
+          "y": 34.4,
+          "z": -67.8
+        }
+      ],
+      "count": 6,
+      "most": 6,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, 156 health, up to 10 damage",
+        "Level 9, 156 health, up to 11 damage"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1, without an effect, 125 health, up to 12 damage",
+      "name": "Outlaw",
+      "level": 1,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 1, without an effect, 125 health, up to 7 damage",
+      "name": "Outlaw",
+      "level": 1,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 7,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 1, without an effect, 125 health, up to 6 damage",
+      "name": "Outlaw",
+      "level": 1,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 6,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 1, without an effect, 156 health, up to 9 damage",
+      "name": "Outlaw",
+      "level": 1,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 1, Wisped, 187 health, up to 16 damage",
+      "name": "Outlaw",
+      "level": 1,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Wisped"
+      ]
+    },
+    {
+      "label": "Level 1, Wisped, 187 health, up to 12 damage",
+      "name": "Outlaw",
+      "level": 1,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Wisped"
+      ]
+    },
+    {
+      "label": "Level 1, Wisped, 187 health, up to 13 damage",
+      "name": "Outlaw",
+      "level": 1,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Wisped"
+      ]
+    },
+    {
+      "label": "Level 2",
+      "name": "Outlaw",
+      "level": 2,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3, up to 7 damage",
+      "name": "Outlaw",
+      "level": 3,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 7,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3, up to 6 damage",
+      "name": "Outlaw",
+      "level": 3,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 6,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5",
+      "name": "Outlaw",
+      "level": 5,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 125 health, up to 7 damage",
+      "name": "Outlaw",
+      "level": 7,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 7,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 140 health, up to 8 damage",
+      "name": "Outlaw",
+      "level": 7,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 8,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 140 health, up to 9 damage",
+      "name": "Outlaw",
+      "level": 7,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 140 health, up to 13 damage",
+      "name": "Outlaw",
+      "level": 7,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 156 health, up to 9 damage",
+      "name": "Outlaw",
+      "level": 7,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 125 health, up to 7 damage",
+      "name": "Outlaw",
+      "level": 8,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 7,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 156 health, up to 10 damage",
+      "name": "Outlaw",
+      "level": 8,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 156 health, up to 9 damage",
+      "name": "Outlaw",
+      "level": 8,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 156 health, up to 15 damage",
+      "name": "Outlaw",
+      "level": 8,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 15,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 187 health, up to 13 damage",
+      "name": "Outlaw",
+      "level": 8,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 187 health, up to 11 damage",
+      "name": "Outlaw",
+      "level": 8,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 187 health, up to 12 damage",
+      "name": "Outlaw",
+      "level": 8,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 187 health, up to 16 damage",
+      "name": "Outlaw",
+      "level": 8,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, 156 health, up to 10 damage",
+      "name": "Outlaw",
+      "level": 9,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, 156 health, up to 11 damage",
+      "name": "Outlaw",
+      "level": 9,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, 187 health, up to 12 damage",
+      "name": "Outlaw",
+      "level": 9,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, 187 health, up to 16 damage",
+      "name": "Outlaw",
+      "level": 9,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, up to 16 damage",
+      "name": "Outlaw",
+      "level": 10,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, up to 12 damage",
+      "name": "Outlaw",
+      "level": 10,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, up to 11 damage",
+      "name": "Outlaw",
+      "level": 10,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, up to 13 damage",
+      "name": "Outlaw",
+      "level": 10,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 45,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Outlaw Hideout",
+      "address": "outlaw-hideout"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 93 Outlaws",
+    "others": [
+      "You meet them on the floating island northwest of the Nasuke Homestead, in the Outlaw Hideout and in 13 other places."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": {
+    "level": {
+      "from": 1,
+      "to": 10
+    },
+    "health": {
+      "from": 125,
+      "to": 187
+    },
+    "hit": 65
+  },
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Blazing Sun Robes",
+        "address": "blazing-sun-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Emerald Wing Dagger",
+        "address": "emerald-wing-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from her body.",
+          "also": "You can also take it from her body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Emerald Wing Greataxe",
+        "address": "emerald-wing-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Emerald Wing Greatsword",
+        "address": "emerald-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Emerald Wing Katana",
+        "address": "emerald-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Robes",
+        "address": "arohari-woven-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Forceful Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Robes",
+        "address": "suromi-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Kumiho Shortbow",
+        "address": "kumiho-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 120,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Helm",
+        "address": "arohari-plate-helm"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Blazing Sun Shoes",
+        "address": "blazing-sun-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Greatsword",
+        "address": "steel-wing-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Katana",
+        "address": "steel-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cuirass",
+        "address": "cuirass"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cuirass",
+        "address": "cuirass"
+      },
+      "version": "Light Armor 15",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cuirass",
+        "address": "cuirass"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Katana of Resolve",
+        "address": "rusted-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Gloves",
+        "address": "arohari-feather-gloves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Boots",
+        "address": "arohari-plate-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Shoes",
+        "address": "arohari-woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fleetstring Tsaru Root Shortbow",
+        "address": "tsaru-root-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Keen Tsaru Root Shortbow",
+        "address": "tsaru-root-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Light Cuirass",
+        "address": "light-cuirass"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Cuirass",
+        "address": "reinforced-cuirass"
+      },
+      "version": "Heavy Armor 5",
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "kill",
+          "text": "An Outlaw wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Cuirass",
+        "address": "reinforced-cuirass"
+      },
+      "version": "Heavy Armor 10",
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Cuirass",
+        "address": "reinforced-cuirass"
+      },
+      "version": "Heavy Armor 15",
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Cuirass",
+        "address": "reinforced-cuirass"
+      },
+      "version": "Heavy Armor 20",
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Serrated Tsaru Root Shortbow",
+        "address": "tsaru-root-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Hood",
+        "address": "suromi-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Woven Mage Robes",
+        "address": "woven-mage-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Berserk Rusted Greataxe",
+        "address": "rusted-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 45,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "kill",
+          "text": "An Outlaw carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fleetstring Old Shortbow",
+        "address": "old-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 45,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Keen Old Shortbow",
+        "address": "old-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 45,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Serrated Old Shortbow",
+        "address": "old-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 45,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from her body.",
+          "also": "You can also take it from her body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Elder Wisp",
+        "address": "elder-wisp"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 40,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Elder Wisp",
+        "address": "elder-wisp"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 40,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-light-armor"
+      },
+      "version": "Light Armor 5",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-light-armor"
+      },
+      "version": "Light Armor 15",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-light-armor"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Greaves",
+        "address": "reinforced-greaves"
+      },
+      "version": "Heavy Armor 5",
+      "type": "Heavy Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "kill",
+          "text": "An Outlaw wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Greaves",
+        "address": "reinforced-greaves"
+      },
+      "version": "Heavy Armor 10",
+      "type": "Heavy Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Greaves",
+        "address": "reinforced-greaves"
+      },
+      "version": "Heavy Armor 15",
+      "type": "Heavy Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Greaves",
+        "address": "reinforced-greaves"
+      },
+      "version": "Heavy Armor 20",
+      "type": "Heavy Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Boots",
+        "address": "boots-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Boots",
+        "address": "boots-light-armor"
+      },
+      "version": "Light Armor 15",
+      "type": "Light Armor",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Boots",
+        "address": "boots-light-armor"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Supreme Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 30,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Supreme Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 30,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 15",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "Light Armor 5",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "Light Armor 15",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "Light Armor 20",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Hood",
+        "address": "reinforced-hood"
+      },
+      "version": "Heavy Armor 5",
+      "type": "Heavy Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "kill",
+          "text": "An Outlaw wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Hood",
+        "address": "reinforced-hood"
+      },
+      "version": "Heavy Armor 10",
+      "type": "Heavy Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Hood",
+        "address": "reinforced-hood"
+      },
+      "version": "Heavy Armor 15",
+      "type": "Heavy Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Hood",
+        "address": "reinforced-hood"
+      },
+      "version": "Heavy Armor 20",
+      "type": "Heavy Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger of Frost",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-mage-armor"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Woven Gloves",
+        "address": "woven-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Woven Hood",
+        "address": "woven-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Hurricane",
+        "address": "scroll-of-hurricane"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Shoes",
+        "address": "suromi-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Woven Shoes",
+        "address": "woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 5",
+      "type": "Light Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Heavy Gloves",
+        "address": "heavy-gloves"
+      },
+      "version": "Heavy Armor 5",
+      "type": "Heavy Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "kill",
+          "text": "An Outlaw wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Heavy Gloves",
+        "address": "heavy-gloves"
+      },
+      "version": "Heavy Armor 10",
+      "type": "Heavy Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Heavy Gloves",
+        "address": "heavy-gloves"
+      },
+      "version": "Heavy Armor 15",
+      "type": "Heavy Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Heavy Gloves",
+        "address": "heavy-gloves"
+      },
+      "version": "Heavy Armor 20",
+      "type": "Heavy Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Light Boots",
+        "address": "light-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Boots",
+        "address": "reinforced-boots"
+      },
+      "version": "Heavy Armor 5",
+      "type": "Heavy Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "kill",
+          "text": "An Outlaw wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Boots",
+        "address": "reinforced-boots"
+      },
+      "version": "Heavy Armor 10",
+      "type": "Heavy Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Boots",
+        "address": "reinforced-boots"
+      },
+      "version": "Heavy Armor 15",
+      "type": "Heavy Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Reinforced Boots",
+        "address": "reinforced-boots"
+      },
+      "version": "Heavy Armor 20",
+      "type": "Heavy Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 13,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Katana",
+        "address": "rusted-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 13,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Recall",
+        "address": "scroll-of-recall"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Raise Nearby Dead",
+        "address": "scroll-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wisp Pipe",
+        "address": "wisp-pipe"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ember Emerald Wing Arrow",
+        "address": "emerald-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 8,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Emerald Wing Arrow",
+        "address": "emerald-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rime Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Burning",
+        "address": "throwing-potion-of-burning"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Frost",
+        "address": "throwing-potion-of-frost"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Frost",
+        "address": "throwing-potion-of-frost"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Shock",
+        "address": "throwing-potion-of-shock"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ember Rusted Arrow",
+        "address": "rusted-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 3,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 3,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "away",
+          "text": "Look up, about 6 m above the paths there.",
+          "short": "about 6 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 6,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Arrow",
+        "address": "rusted-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 1,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cuirass",
+        "address": "cuirass"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6296,
+          "to": 0.9259
+        },
+        "any": 0.9726
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6296,
+          "to": 0.9259
+        },
+        "any": 0.9726
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Boots",
+        "address": "boots-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6296,
+          "to": 0.9259
+        },
+        "any": 0.9726
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.9259,
+          "to": 0.9259
+        },
+        "any": 0.9259
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.9259,
+          "to": 0.9259
+        },
+        "any": 0.9259
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5556,
+          "to": 0.5556
+        },
+        "any": 0.5556
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Kumiho Shortbow",
+        "address": "kumiho-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 120,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5397,
+          "to": 0.5397
+        },
+        "any": 0.5397
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 2,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5247,
+          "to": 0.5247
+        },
+        "any": 0.5247
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "Take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3148,
+          "to": 0.463
+        },
+        "any": 0.632
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3704,
+          "to": 0.3704
+        },
+        "any": 0.3704
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1049,
+          "to": 0.1543
+        },
+        "any": 0.2431
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1049,
+          "to": 0.1543
+        },
+        "any": 0.2431
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1049,
+          "to": 0.1543
+        },
+        "any": 0.2431
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Deadeye Kumiho Shortbow",
+        "address": "kumiho-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02998,
+          "to": 0.02998
+        },
+        "any": 0.02998
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fleetstring Kumiho Shortbow",
+        "address": "kumiho-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02998,
+          "to": 0.02998
+        },
+        "any": 0.02998
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hunter's Kumiho Shortbow",
+        "address": "kumiho-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 360,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02998,
+          "to": 0.02998
+        },
+        "any": 0.02998
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "An Outlaw carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ember Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02623,
+          "to": 0.02623
+        },
+        "any": 0.02623
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "Take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rime Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02623,
+          "to": 0.02623
+        },
+        "any": 0.02623
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "Take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spark Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02623,
+          "to": 0.02623
+        },
+        "any": 0.02623
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "Take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Venom Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 4,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.02623,
+          "to": 0.02623
+        },
+        "any": 0.02623
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "Take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Dropped when killed"
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": null,
+  "home": null,
+  "closed": []
+}

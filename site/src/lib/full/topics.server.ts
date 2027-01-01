@@ -1,24 +1,6 @@
-import type { Icon } from "../../../../contract/generated/snapshot.ts";
-import type { NotePicture, TopicText } from "../guide/topics.ts";
+import type { TopicText } from "../guide/topics.ts";
 import type { MenuArt } from "../menu.ts";
-import type { CardItem } from "./cards.ts";
-import { pictureOf } from "./cast.server.ts";
 import { linked, type Piece } from "./links.ts";
-import { iconUrl } from "./pictures.ts";
-import { sure } from "./rules.server.ts";
-
-/** What stands for a topic at the top and in the search: an item or a symbol of the game. */
-export type Emblem = Pick<CardItem, "kind" | "picture" | "isCutout" | "icon">;
-export const thing = (address: string): Emblem => {
-  return { kind: "finds", picture: sure(pictureOf(address), `a picture of ${address}`), isCutout: true }; // prettier-ignore
-};
-export const symbol = (icon: Icon | null | undefined, what: string): Emblem => ({
-  kind: "finds",
-  icon: iconUrl(sure(icon, `the symbol of ${what}`)),
-});
-/** The same as a small circle. */
-const artOf = ({ picture: cutout, icon }: Emblem): MenuArt =>
-  cutout ? { cutout, sun: "thing" } : { symbol: icon!, sun: "thing" };
 
 export interface ShownTopic {
   id: string;
@@ -26,14 +8,15 @@ export interface ShownTopic {
   short: string;
   advice: Piece[];
   lead: Piece[];
-  notes: { id: string; title: string; pieces: Piece[]; pictures: readonly NotePicture[] }[];
-  emblem: Emblem;
+  notes: { id: string; title: string; pieces: Piece[] }[];
+  /** The symbol of the game that stands for it at the top and in the search. */
+  icon: string;
   art: MenuArt;
 }
 /** The topics as the page shows them. Each links a name where it stands first. */
 export const shownTopics = <Id extends string>(
   texts: readonly TopicText<Id>[],
-  emblems: Record<Id, () => Emblem>,
+  icons: Readonly<Record<Id, string>>,
   links: Readonly<Record<string, string>>,
 ): ShownTopic[] =>
   texts.map(({ id, title, short = title, advice, lead, notes }) => {
@@ -43,15 +26,14 @@ export const shownTopics = <Id extends string>(
       for (const { text: name, href } of found) if (href) left.delete(name);
       return found;
     };
-    const emblem = emblems[id]();
     return {
       id,
       title,
       short,
       advice: pieces(advice),
       lead: pieces(lead),
-      notes: notes.map(({ id: note, title: name, text, pictures = [] }) => ({ id: note, title: name, pieces: pieces(text), pictures })), // prettier-ignore
-      emblem,
-      art: artOf(emblem),
+      notes: notes.map(({ id: note, title: name, text }) => ({ id: note, title: name, pieces: pieces(text) })), // prettier-ignore
+      icon: icons[id],
+      art: { symbol: icons[id], sun: "thing" },
     };
   });

@@ -1,0 +1,62 @@
+{
+  "kind": "spell",
+  "address": "tempests-teeth",
+  "name": "Tempest's Teeth",
+  "addition": null,
+  "icon": {
+    "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+    "tint": null
+  },
+  "skill": "Elemental Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Tempest's Teeth",
+        "address": "slate-of-tempests-teeth"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts a chaotic wind projectile.",
+          "grows": null
+        },
+        {
+          "text": "Applies 207 Damage on impact. Knocks back the target with 1 Force.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  144
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 2,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

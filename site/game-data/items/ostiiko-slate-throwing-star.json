@@ -1,0 +1,337 @@
+{
+  "kind": "item",
+  "address": "ostiiko-slate-throwing-star",
+  "name": "Ostiiko Slate Throwing Star",
+  "addition": null,
+  "alsoCalled": [
+    "Rime Ostiiko Slate Throwing Star",
+    "Spark Ostiiko Slate Throwing Star"
+  ],
+  "type": "Throwing Star",
+  "icon": {
+    "sha256": "809d93ca238cf5093cc2acf6a25226e56d1dbd8ec2aefa651dee1bda70c3fe4b",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Ostiiko Slate Throwing Star",
+      "label": "Plain",
+      "icon": {
+        "sha256": "809d93ca238cf5093cc2acf6a25226e56d1dbd8ec2aefa651dee1bda70c3fe4b",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fast-flying weapon that often breaks upon impact",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 4,
+        "weight": 0,
+        "damage": 13,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "50%",
+            "note": "3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Range",
+            "value": "12 m",
+            "note": "full damage up to 10 m",
+            "remark": null
+          },
+          {
+            "label": "Chance to pick it up again",
+            "value": "20%",
+            "note": "never from a dead enemy",
+            "remark": null
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Rime Ostiiko Slate Throwing Star",
+      "label": "Rime Ostiiko Slate Throwing Star",
+      "icon": {
+        "sha256": "809d93ca238cf5093cc2acf6a25226e56d1dbd8ec2aefa651dee1bda70c3fe4b",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fast-flying weapon that often breaks upon impact",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 18,
+        "weight": 0,
+        "damage": 13,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "50%",
+            "note": "3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Range",
+            "value": "12 m",
+            "note": "full damage up to 10 m",
+            "remark": null
+          },
+          {
+            "label": "Chance to pick it up again",
+            "value": "20%",
+            "note": "never from a dead enemy",
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": "Frost",
+            "text": "Slows down and applies 2.1 Frost Damage over 4 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    5
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Frost"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Spark Ostiiko Slate Throwing Star",
+      "label": "Spark Ostiiko Slate Throwing Star",
+      "icon": {
+        "sha256": "809d93ca238cf5093cc2acf6a25226e56d1dbd8ec2aefa651dee1bda70c3fe4b",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fast-flying weapon that often breaks upon impact",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 18,
+        "weight": 0,
+        "damage": 13,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "50%",
+            "note": "3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Range",
+            "value": "12 m",
+            "note": "full damage up to 10 m",
+            "remark": null
+          },
+          {
+            "label": "Chance to pick it up again",
+            "value": "20%",
+            "note": "never from a dead enemy",
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": "Shock",
+            "text": "Applies 2.1 Shock Damage and reduces Stamina by 0.6 over 0.5 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    5
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    -0.5556,
+                    2.7778
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Shock"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

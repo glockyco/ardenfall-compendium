@@ -1,0 +1,1885 @@
+{
+  "kind": "person",
+  "address": "watcher-keitaro",
+  "name": "Watcher Keitaro",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -244.8,
+          "y": 47.2,
+          "z": -436.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Watcher Keitaro",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Watcher Keitaro in Ishgana",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Arohari Feather Helmet",
+        "address": "arohari-feather-helmet"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Watcher Keitaro",
+          "kind": "kill",
+          "text": "Watcher Keitaro wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Watcher Keitaro",
+          "kind": "kill",
+          "text": "Watcher Keitaro carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Watcher Keitaro",
+          "kind": "kill",
+          "text": "Watcher Keitaro wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Watcher Keitaro",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "Our family was ordained to be the guards for the tribe. For many generations we have staunchly protected our kin.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Stop! -er, Halt! You've wandered into Ishgana, realm of many Wind Wizards - you are now bound by our law.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ishgana's folk are peace-minded, ever welcoming - lately though, a fiendish Blood Cult stalks our land, and trust grows thin.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "You'll forgive our caution, but you'll be watched closely - it's my job - er, duty, that is.",
+                  "isAct": false
+                },
+                {
+                  "text": "The guard stiffens and clears his throat.",
+                  "isAct": true
+                },
+                {
+                  "text": "If this finds you agreeable, be on your way.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "replies",
+          "replies": [
+            {
+              "asks": [
+                {
+                  "text": "Your vigilance does you credit. I'll keep to your laws.",
+                  "needs": [
+                    "Needs the Mercenary trait."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "effects",
+                  "effects": [
+                    {
+                      "text": "+30 reputation with Watcher Keitaro",
+                      "item": null,
+                      "quest": null
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Thanks!",
+                          "isAct": false
+                        },
+                        {
+                          "text": "The guard exclaims in a higher voice than he'd greeted you with.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "I mean -",
+                          "isAct": false
+                        },
+                        {
+                          "text": "His voice suddenly drops once more.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "- your courtesy is noted, viasha, though I'll keep from pleasantries until our troubles are laid to rest.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Still... I'm glad we share an understanding... You may be on your way - unless you had more to say?",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Understood.",
+                  "needs": []
+                },
+                {
+                  "text": "I understand your concern. I will mind myself while I stay in Ishgana.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Good. Be on your way then - unless you've more to say?",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "I am subject to mine own law, not yours. I'll not bend the knee to fear and suspicion.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "effects",
+                  "effects": [
+                    {
+                      "text": "-30 reputation with Watcher Keitaro",
+                      "item": null,
+                      "quest": null
+                    }
+                  ]
+                },
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You have leapt high upon my list, viasha. I will not spill your blood here - no, not by the law I keep.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Yet mark me: you shall not draw a single breath in Ishgana that I do not witness.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Ishgana Wind Wizards is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hail traveler.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I've been watching you mingle with our tribe lately. You have my respect for helping us and appreciating our values.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "He lets out a relieved sigh and rests his otherwise stern posture for a moment.",
+                  "isAct": true
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Was there anything you needed?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Ishgana Wind Wizards is Disliked or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "You bother me again? I will have to watch you carefully while you skulk about our camp.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "If there is any good in you viasha, I await proof but as it stands, all I see in you is a dishonorable vagrant.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Prove me wrong or I will imprison you myself.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When it's cloudy and your reputation with Ishgana Wind Wizards is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah traveler, stop a moment to feel the blessed winds.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "There is no greater serenity than these moments ...",
+                  "isAct": false
+                },
+                {
+                  "text": "He pauses for quiet reflection before speaking again.",
+                  "isAct": true
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Was there something troubling you?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hello again. State your business.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Is this the way all newcomers are treated?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "As I have spoken, Ishgana is a haven of peace, a village that delights in life. But so long as danger stalks those under my protection, I will meet all newcomers with due caution.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Tell me more about Ishgana, the man.",
+              "needs": []
+            }
+          ],
+          "after": "Why does your Chief keep herself shut away?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Lord Ishgana - the Whisperer of the Silver Grass.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "The young guard straightens, as though reciting a lesson learned in childhood.",
+                      "isAct": true
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He came to this valley long ago, alone, bearing naught but a sapling. He planted it here and swore upon it that his hands would never take a life. That sapling became the Ori Tree.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "In time, lost travelers wandered into the valley and found him. Together they raised the first yurts of cloth and timber, and he took three wives - Sarashi the Warden, Haru the Bright, and Ooshui the Wise. Every soul in Ishgana carries their blood.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "When at last he grew ancient, his spirit joined the Everwind. His body was burned upon a branch of the Ori, and the wind carried his ashes across the Ingihoto.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Of his life before this valley, I know not. Such things are written only in the Black Book, and that is for the eyes of the Chief's line alone.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Why does your Chief keep herself shut away?",
+              "needs": []
+            }
+          ],
+          "after": "What can you tell me about this settlement?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "She has decreed that no Wind Wizard may depart Ishgana while the Blood Cult yet lingers. It has sown no small measure of division among our people.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "She stays in her yurt to seek clarity - reading her black book of law, and meditating on Ishgana himself, the first of our line.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You are the guard of this village then? Do you work alone?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Aye, I serve alone now. It was not always so.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "What laws and customs should I be aware of?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Our laws are simple. Do not commit any crimes against us and you should be fine.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "As for our customs though...",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Take a moment to look around, what do you feel?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "Wasted opportunity. You should attract more travelers to visit Ishgana. More coin and appreciation for your tribe can't hurt.",
+                              "needs": [
+                                "Needs the Capitalist trait."
+                              ]
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Hmm, you raise an interesting idea. I had never considered such things.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Many more people would have the opportunity to learn our ways.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Maybe with some increased trade profits we can fortify ourselves better, too. I will mention your suggestion to Renhai.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "I see easy targets. There are gaps in your walls and everyone's homes are wide open.",
+                              "needs": [
+                                "Needs the Vagabond trait."
+                              ]
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "His eyes narrow and the grip on his holstered weapon tightens.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "A fair observation, though not one to boast of, wanderer. I shall see to our defenses at once.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "But mind yourself - I'll be watching just as close.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "Harmony.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "He takes a deep breath and closes his eyes. A gentle breeze blows through the surrounding trees and lifts edges of nearby yurts.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Yes, this is one of our values. We often stop what we are doing to appreciate even the smallest of breezes.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "In appreciating the wind, we create moments of harmony in our lives.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Enjoy the wind with us, traveler.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "Stagnation.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Stagnation you say?",
+                                      "isAct": false
+                                    },
+                                    {
+                                      "text": "He looks around the camp, almost as if he was seeing it for the first time.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "It troubles me if you genuinely feel that traveler.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "I hope that you speak to others around the camp. I am sure you will feel their spirit and joy for life itself.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "I don't feel anything.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Truly? Do you not feel the bonds of our community? The duty to our people and ancestors? The celebrations of life and wind?",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "I urge you to explore our camp, there is much to learn from our ways.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "If there is only one thing you do here, I hope you find a nice hill and gaze out to the plains. If you stay still long enough, you'll be graced by a gentle breeze. It's almost like listening to the world speak.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Let the wind punctuate the moment... let it flow through you. Not your person but through your mind.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "In that moment, when you look to the shimmering leaves of the Ori Tree, all of your woes will be carried away. I promise you.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "You seem quite young to be a guard.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Aye, I have been newly appointed.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Do not fear, traveler, I have been trained since birth for this duty. As the Ori Tree ordains.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I am ready to serve, with a strong arm and vigilant spirit, I endeavor to uphold the law.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You needn't concern yourself with matters of the guard.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It was simply time for me to replace the previous guard captain.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "What happened to the previous guard?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "It's a private matter. If you wish to learn more about our culture, I suggest you consort with one of the tribe elders.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "If I recall correctly, the Ori Tree ordained professions to each Ishgana family, so I assume you've replaced a sibling or parent?",
+                              "needs": [
+                                "Needs the Scholar trait."
+                              ]
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "He pauses for a moment and you notice a break in his otherwise staunch countenance.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "You ... I see you have an astute understanding of our ways.",
+                                      "isAct": false
+                                    },
+                                    {
+                                      "text": "He takes a forced breath before speaking again, it is clear you have discerned something he did not wish to disclose.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Our family was ordained to be the guards for the tribe. For many generations we have staunchly protected our kin.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "That is until my ... father ... decided that peace was too difficult to maintain.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "And now he spends his days toiling on rebuilding our defenses. No doubt grumbling and blaming everyone for his actions but himself.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Speak to him if you wish, traveler - though be warned, he is a stern man. I only ask that you keep this matter between us.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Now I must return to my duties. We will speak of it no more.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "I understand, I won't push it further.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "effects",
+                              "effects": [
+                                {
+                                  "text": "+5 reputation with Watcher Keitaro",
+                                  "item": null,
+                                  "quest": null
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "A sigh of relief washes over his face. It is clear that the topic is painful to him and most likely unresolved.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "Thank you. You have my respect, traveler.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "So... no thievery, debauchery or brawling then?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "effects",
+                      "effects": [
+                        {
+                          "text": "-5 reputation with Watcher Keitaro",
+                          "item": null,
+                          "quest": null
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "As you list a litany of offenses, he grimaces, but you seem to awaken a surge of contempt at the mention of brawling.",
+                              "isAct": true
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Brawling?! Violence in our camp?!",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Do not test my patience viasha, if I see you being violent toward anyone here, I shall personally see to throwing you in jail myself.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The young guard takes a deep breath before returning to his original stoic-self.",
+                              "isAct": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I can tell that you'd be the life of the party.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I am what I am so that others may enjoy their celebrations and live in peace.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You could say that I exist so that the party can happen.",
+                              "isAct": false
+                            },
+                            {
+                              "text": "He stands even more proudly at saying this.",
+                              "isAct": true
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Some day I suspect you will be a part of something bigger than yourself. When that day comes, I hope you choose duty over your personal goals.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about this settlement?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "What specifically would you like to know about?",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "What is there to see?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Ishgana offers much to the weary traveler.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You can find our local fireworks maker, he's quite the eccentric fellow.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "We have our own goods trade area. As expected, you won't find better wind magics available anywhere else.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Nori runs the local inn. Stop by for all the local food and drink you can stomach.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "On the hill near the windsurfers you'll find our shrine to the Twelve Winds. Be sure to stop by and pay your respects in peace.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Who is in charge?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Chief Renhai governs Ishgana - a woman of courage and sound judgment. She abides within her yurt for the present, yet should you succeed in gaining audience, she will receive you honorably.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You may find her up the path to the north of Ishgana.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The path lies through the trade district; ascend the stone stair, and you'll find her dwelling upon the hill, marked by a smoking pit.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "What is the huge tree in the middle of town?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "That is our most sacred Ori Tree.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Our professions were decided by the will of its spirit long ago. Our ancestors have honored this custom for generations.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It is the symbol of our people and we worship it with celebration and prayer.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I will guard it faithfully for as long as I draw breath.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Where the Wind Blows",
+          "answers": [
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You there - viasha! I've heard of you. Chief Renhai has permitted you to aid us in our troubles, yes?",
+                          "isAct": false
+                        },
+                        {
+                          "text": "The young guard straightens his posture.",
+                          "isAct": true
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Then you have my thanks for offering your aid. Still, until this business is settled, I ask that you respect our laws and conduct yourself properly within Ishgana.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I am Keitaro Saburo, guard of this village. Should you require anything concerning the peace, you may speak with me.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You - wait. You are [your name], the one who brought our Wind Wizards home, aren't you?",
+                          "isAct": false
+                        },
+                        {
+                          "text": "The young guard's stern expression breaks for a moment before he quickly straightens himself.",
+                          "isAct": true
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Then I am honored to finally meet you. Word of what you did has traveled quickly through Ishgana. Ninsei and Kinji are home because of your courage, and our people owe you a great debt.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I am Keitaro Saburo, guard of this village. You have my thanks, [your name] - and my respect.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You there - viasha! I've heard of you. Tama has enlisted you to aid us in our troubles, yes?",
+                          "isAct": false
+                        },
+                        {
+                          "text": "The young guard straightens his posture.",
+                          "isAct": true
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Then you have my thanks for offering your aid. Still, until this business is settled, I ask that you respect our laws and conduct yourself properly within Ishgana.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I am Keitaro Saburo, guard of this village. Should you require anything concerning the peace, you may speak with me.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Ah, viasha. I heard Chief Renhai has accepted your aid. Good.",
+                          "isAct": false
+                        },
+                        {
+                          "text": "He gives you a firm nod.",
+                          "isAct": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "[your name]! I heard the news - Ninsei and Kinji have returned safely.",
+                          "isAct": false
+                        },
+                        {
+                          "text": "His stern expression softens with visible relief.",
+                          "isAct": true
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You did our people a great service. Truly. You have my thanks - and my respect.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Ah, viasha. I heard Tama has enlisted your aid. Good.",
+                          "isAct": false
+                        },
+                        {
+                          "text": "He gives you a firm nod.",
+                          "isAct": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -194.4,
+          "y": 48.9,
+          "z": -399.4
+        },
+        "ground": {
+          "x": -194.4,
+          "z": -399.4,
+          "radius": null,
+          "corners": [
+            {
+              "x": -200.3,
+              "z": -394.1
+            },
+            {
+              "x": -199.7,
+              "z": -405.2
+            },
+            {
+              "x": -188.5,
+              "z": -404.7
+            },
+            {
+              "x": -189.1,
+              "z": -393.6
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "act": "guard",
+        "doing": "Stands guard",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -244.8,
+          "y": 47.2,
+          "z": -436.7
+        },
+        "ground": {
+          "x": -244.8,
+          "z": -436.7,
+          "radius": 54,
+          "corners": []
+        },
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -253,
+          "y": 52,
+          "z": -475.5
+        },
+        "ground": {
+          "x": -253,
+          "z": -475.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -243.9,
+              "z": -460.4
+            },
+            {
+              "x": -268.2,
+              "z": -466.4
+            },
+            {
+              "x": -262.1,
+              "z": -490.7
+            },
+            {
+              "x": -237.8,
+              "z": -484.6
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -194.4,
+      "z": -399.4,
+      "radius": null,
+      "corners": [
+        {
+          "x": -200.3,
+          "z": -394.1
+        },
+        {
+          "x": -199.7,
+          "z": -405.2
+        },
+        {
+          "x": -188.5,
+          "z": -404.7
+        },
+        {
+          "x": -189.1,
+          "z": -393.6
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

@@ -1,0 +1,708 @@
+{
+  "kind": "place",
+  "address": "falanas-maro-settlement",
+  "name": "Falanas-Maro Settlement",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Falanas-Maro Settlement is northeast of Ishgana in the Plains of Gan.",
+  "whereabouts": "Northeast of Ishgana, in the Plains of Gan",
+  "about": [],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -33.4,
+    "y": 78.3,
+    "z": 13.9
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Gate",
+      "where": "North of the Falanas-Maro Settlement",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -29.9,
+          "y": 59.6,
+          "z": 58.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Bone Charmer",
+      "where": "Southwest of the Falanas-Maro Settlement",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -79.9,
+          "y": 60.4,
+          "z": -11.1
+        },
+        {
+          "map": "world",
+          "x": -78.8,
+          "y": 60.2,
+          "z": -6.4
+        },
+        {
+          "map": "world",
+          "x": -81,
+          "y": 60.2,
+          "z": -10.4
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer",
+        "address": "bone-charmer"
+      },
+      "forms": [
+        "Level 9, 187 health, up to 9 damage",
+        "Level 9, 203 health, up to 10 damage"
+      ]
+    },
+    {
+      "name": "Outlaw",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": 12.6,
+          "y": 34.4,
+          "z": -76.8
+        },
+        {
+          "map": "world",
+          "x": 31.4,
+          "y": 36.9,
+          "z": -51.8
+        },
+        {
+          "map": "world",
+          "x": 34.9,
+          "y": 36.7,
+          "z": -53.8
+        },
+        {
+          "map": "world",
+          "x": 13.1,
+          "y": 34.4,
+          "z": -72
+        },
+        {
+          "map": "world",
+          "x": 9.7,
+          "y": 34.6,
+          "z": -74
+        },
+        {
+          "map": "world",
+          "x": 24.1,
+          "y": 34.4,
+          "z": -67.8
+        }
+      ],
+      "conditions": [],
+      "most": 6,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 9, 156 health, up to 10 damage",
+        "Level 9, 156 health, up to 11 damage"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Bunayu",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -25.8,
+          "y": 70.8,
+          "z": 24.5
+        },
+        {
+          "map": "world",
+          "x": -35.3,
+          "y": 71.8,
+          "z": 3.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Bunayu",
+        "address": "bunayu"
+      },
+      "forms": [
+        "Level 8, 203 health"
+      ]
+    },
+    {
+      "name": "Dusk Arohari",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -33.9,
+          "y": 71.2,
+          "z": -25
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dusk Arohari",
+        "address": "dusk-arohari"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -35.3,
+          "y": 71.2,
+          "z": -6.3
+        },
+        {
+          "map": "world",
+          "x": -40.8,
+          "y": 70.9,
+          "z": 17
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 8, 65 health",
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Tanayu",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -25.8,
+          "y": 70.8,
+          "z": 24.5
+        },
+        {
+          "map": "world",
+          "x": -35.3,
+          "y": 71.8,
+          "z": 3.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tanayu",
+        "address": "tanayu"
+      },
+      "forms": [
+        "Level 8, 150 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Stave of Supreme Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "value": 400,
+      "kind": "body",
+      "from": "Body of Crimson Serpent Invoker",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 12.8,
+          "y": 34,
+          "z": -74.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 15",
+      "type": "Light Armor",
+      "value": 25,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 12.6,
+          "y": 34.4,
+          "z": -76.8
+        },
+        {
+          "map": "world",
+          "x": 13.1,
+          "y": 34.4,
+          "z": -72
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hood",
+        "address": "hood-light-armor"
+      },
+      "version": "Light Armor 15",
+      "type": "Light Armor",
+      "value": 25,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 12.6,
+          "y": 34.4,
+          "z": -76.8
+        },
+        {
+          "map": "world",
+          "x": 13.1,
+          "y": 34.4,
+          "z": -72
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "South of the Falanas-Maro Settlement",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.2,
+          "y": 39.2,
+          "z": -106
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": 35.1,
+          "y": 36.6,
+          "z": -51.5
+        },
+        {
+          "map": "world",
+          "x": 36.4,
+          "y": 36.6,
+          "z": -55
+        },
+        {
+          "map": "world",
+          "x": 37.4,
+          "y": 36.6,
+          "z": -53.6
+        },
+        {
+          "map": "world",
+          "x": 29.3,
+          "y": 36.6,
+          "z": -51.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 11.7,
+          "y": 34.8,
+          "z": -74.4
+        },
+        {
+          "map": "world",
+          "x": 14.7,
+          "y": 34.3,
+          "z": -73
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Crimson Serpent Disciple",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 22.8,
+          "y": 34.5,
+          "z": -66.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Crimson Serpent Invoker",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 12.8,
+          "y": 34,
+          "z": -74.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Tame Yanaki",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.3,
+          "y": 34.3,
+          "z": -75.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "West of the Falanas-Maro Settlement",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -72,
+          "y": 57.6,
+          "z": 18.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": 12,
+          "y": 34.6,
+          "z": -73.2
+        },
+        {
+          "map": "world",
+          "x": 15.2,
+          "y": 34.4,
+          "z": -72.9
+        },
+        {
+          "map": "world",
+          "x": 13,
+          "y": 34.5,
+          "z": -73.8
+        },
+        {
+          "map": "world",
+          "x": 10,
+          "y": 34.4,
+          "z": -74.7
+        },
+        {
+          "map": "world",
+          "x": 14.7,
+          "y": 34.4,
+          "z": -73.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Reinforced Chest",
+      "where": "Southeast of the Falanas-Maro Settlement",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 37.6,
+          "y": 36.8,
+          "z": -58.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard). You can also open it with Strength 9 or Athletics 40.",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard), Strength 9 or Athletics 40.",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

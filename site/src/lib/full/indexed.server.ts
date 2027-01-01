@@ -1,32 +1,27 @@
-import { character, isDemo } from "#lib/build.ts";
-import { demoPages, guessPath, pages } from "#lib/site.ts";
-import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
-import { achievements, listPath, withGuides } from "./achievementlinks.server.ts";
+import { character } from "#lib/build.ts";
+import { guessPath, pages } from "#lib/site.ts";
+import { listPath } from "./achievementlinks.server.ts";
 import {
   creatures,
   factions,
-  guesses,
   items,
   people,
   placeDocuments,
   quests,
   spells,
-  words,
 } from "./documents.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { wordsPath } from "./glossary.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { lorePath, loreUrl, questions } from "./lore.server.ts";
-import { hasIslands } from "./placeviews.server.ts";
 
 /** Every page that search engines may index, for the sitemap. The complete lists behind a page aren't in it. */
 export const indexed: string[] = [
-  ...pages.filter((page) => isDemo || !demoPages.includes(page)),
+  ...pages,
   "/quests",
   ...[...quests.keys()].map((address) => `/quests/${address}`),
-  ...(achievements.length > 0 ? [listPath] : []),
-  ...withGuides.map((address) => `${listPath}/${address}`),
+  listPath,
   "/map",
   "/items",
   ...kindsWith([...items.values()].map(({ type }) => type)).map(listUrl),
@@ -34,16 +29,16 @@ export const indexed: string[] = [
   ...[...items.keys()].map((address) => `/items/${address}`),
   "/places",
   ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
-  ...(hasIslands ? [islandsPath, cavernPath] : []),
-  ...(guesses.length > 0 ? [guessPath] : []),
+  guessPath,
   "/people",
   ...[...people.keys()].map((address) => `/people/${address}`),
   "/creatures",
   ...[...creatures.keys()].map((address) => `/creatures/${address}`),
   "/factions",
-  ...[...factions.keys()].map(factionUrl).filter((path) => path !== "/factions"),
-  ...(words.length > 0 ? [wordsPath] : []),
-  ...(questions.size > 0 ? [lorePath, ...[...questions.keys()].map(loreUrl)] : []),
+  ...[...factions.keys()].map(factionUrl),
+  wordsPath,
+  lorePath,
+  ...[...questions.keys()].map(loreUrl),
   "/spells",
   ...[...spells.keys()].map((address) => `/spells/${address}`),
   "/character",

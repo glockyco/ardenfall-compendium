@@ -1,0 +1,438 @@
+{
+  "kind": "place",
+  "address": "gunozabyu-temple",
+  "name": "Gunozabyu Temple",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Gunozabyu Temple is in the southeast of Akaga.",
+  "whereabouts": "In the southeast of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "People from Akaga bring offerings to Gunozabyu, the Great Ogobi, at this shrine.",
+      "links": [
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Ogobi",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Ogobi",
+            "address": "ogobi"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Ask Shrine Maiden Noriko about him, and she tells you how he broke apart when he defended the village against raiders.",
+      "links": [
+        {
+          "text": "Shrine Maiden Noriko",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Shrine Maiden Noriko",
+            "address": "shrine-maiden-noriko"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Offerings keep disappearing, and you look for the thief in \"Plates Left Bare\".",
+      "links": [
+        {
+          "text": "Plates Left Bare",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Plates Left Bare",
+            "address": "plates-left-bare"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": {
+    "map": "world",
+    "x": 74.9,
+    "y": 42.8,
+    "z": -1022.6
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Noriko's Home",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 82.4,
+          "y": 41.8,
+          "z": -1027.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy). From the inside, it opens without a key.",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy). From the inside, it opens without a key.",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "name": "Pilgrim Shihan",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Pilgrim Shihan",
+        "address": "pilgrim-shihan"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Shrine Maiden Noriko",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Shrine Maiden Noriko",
+        "address": "shrine-maiden-noriko"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [],
+  "quests": [
+    {
+      "quest": "Plates Left Bare",
+      "from": "Shrine Maiden Noriko",
+      "page": {
+        "kind": "person",
+        "name": "Shrine Maiden Noriko",
+        "address": "shrine-maiden-noriko"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Ogobi Amulet",
+        "address": "ogobi-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "kind": "person",
+      "from": "Shrine Maiden Noriko",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Shrine Maiden Noriko",
+          "kind": "kill",
+          "text": "Shrine Maiden Noriko wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Beruto Flower",
+        "address": "beruto-flower"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 63.2,
+          "y": 39.8,
+          "z": -1029.8
+        },
+        {
+          "map": "world",
+          "x": 57.1,
+          "y": 40,
+          "z": -1018.8
+        },
+        {
+          "map": "world",
+          "x": 60.6,
+          "y": 40,
+          "z": -1017.9
+        },
+        {
+          "map": "world",
+          "x": 61.7,
+          "y": 39.9,
+          "z": -1031.4
+        },
+        {
+          "map": "world",
+          "x": 63.2,
+          "y": 40.5,
+          "z": -1017
+        },
+        {
+          "map": "world",
+          "x": 59.9,
+          "y": 39.9,
+          "z": -1030.8
+        },
+        {
+          "map": "world",
+          "x": 59.9,
+          "y": 40.3,
+          "z": -1032.1
+        },
+        {
+          "map": "world",
+          "x": 55.3,
+          "y": 40.2,
+          "z": -1017.6
+        },
+        {
+          "map": "world",
+          "x": 59.2,
+          "y": 39.8,
+          "z": -1018
+        },
+        {
+          "map": "world",
+          "x": 69.4,
+          "y": 37.9,
+          "z": -1030.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 86.1,
+          "y": 41.8,
+          "z": -1034.8
+        },
+        {
+          "map": "world",
+          "x": 87,
+          "y": 41.8,
+          "z": -1034.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Very Easy). Opening it is a crime.",
+          "short": "Behind a locked door (Very Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Very Easy)",
+          "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

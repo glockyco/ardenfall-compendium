@@ -1,0 +1,311 @@
+{
+  "kind": "item",
+  "address": "crimsonflower-greaves",
+  "name": "Crimsonflower Greaves",
+  "addition": null,
+  "alsoCalled": [
+    "Dunestrider Crimsonflower Greaves",
+    "Spymaster's Crimsonflower Greaves"
+  ],
+  "type": "Heavy Armor",
+  "icon": {
+    "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimsonflower Greaves",
+      "label": "Plain",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Legs",
+        "twoHanded": false,
+        "value": 450,
+        "weight": 12,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Dunestrider Crimsonflower Greaves",
+      "label": "Dunestrider Crimsonflower Greaves",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Legs",
+        "twoHanded": false,
+        "value": 450,
+        "weight": 12,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Dunestrider",
+            "text": "Increases Speed by 1.9%. Increases Stamina by 3.7.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_armor",
+                "minimum": 30
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Dunestrider"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Spymaster's Crimsonflower Greaves",
+      "label": "Spymaster's Crimsonflower Greaves",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Legs",
+        "twoHanded": false,
+        "value": 450,
+        "weight": 12,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 7,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": "While Sneaking",
+            "from": "Spymaster's Hush",
+            "text": "Enhances the Stealth skill by 3. Muffles footsteps by 6.2%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_armor",
+                "minimum": 30
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                {
+                  "by": [
+                    0,
+                    50
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "stealth",
+            "points": {
+              "by": [
+                0,
+                20
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "enchantment",
+              "attribute": "strength",
+              "skill": "heavy_armor",
+              "minimum": 30
+            },
+            "seconds": null
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Spymaster's Hush"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

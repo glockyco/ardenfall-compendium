@@ -1,0 +1,611 @@
+{
+  "kind": "place",
+  "address": "waterlogged-cavern",
+  "name": "Waterlogged Cavern",
+  "addition": null,
+  "type": "Interior",
+  "isDungeon": true,
+  "opening": "The entrance is in Lucentmere.",
+  "whereabouts": "Entrance in Lucentmere",
+  "about": [
+    {
+      "mark": null,
+      "text": "You have to dive to get in, because the entrance is at the bottom of the pool around the red tree.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The lower tunnels are flooded until you remove a pile of stones, which lets the water run off.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "You can smash the pile with Strength 10, or find a red rock in it with Alteration Magic 10 and pull that out.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "A Fallen Star lies at the lowest point of the cave.",
+      "links": [
+        {
+          "text": "Fallen Star",
+          "item": {
+            "name": "Fallen Star",
+            "address": "fallen-star"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Wahasi Forest",
+    "address": "wahasi-forest"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from Lucentmere.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Lucentmere",
+        "address": "lucentmere"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": 2482.8,
+        "y": 34.6,
+        "z": 126.6
+      },
+      "there": {
+        "map": "world",
+        "x": -357.7,
+        "y": 24,
+        "z": -836.7
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Waterlogged Cavern",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Hollow Horn",
+      "where": null,
+      "count": 5,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2471.3,
+          "y": 36.2,
+          "z": 78.6
+        },
+        {
+          "map": "interior",
+          "x": 2481.5,
+          "y": 36.4,
+          "z": 93.2
+        },
+        {
+          "map": "interior",
+          "x": 2463.1,
+          "y": 27.9,
+          "z": 35.4
+        },
+        {
+          "map": "interior",
+          "x": 2474.2,
+          "y": 25.2,
+          "z": 58.1
+        },
+        {
+          "map": "interior",
+          "x": 2481,
+          "y": 36.1,
+          "z": 80
+        }
+      ],
+      "conditions": [],
+      "most": 5,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 10, 55 health"
+      ]
+    },
+    {
+      "name": "Kawamoku",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2477.2,
+          "y": 27.2,
+          "z": 20.5
+        },
+        {
+          "map": "interior",
+          "x": 2474.9,
+          "y": 27.3,
+          "z": 17.3
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Kawamoku",
+        "address": "kawamoku"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Red Ogobi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2470.7,
+          "y": 20.8,
+          "z": 28.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 10, 120 health"
+      ]
+    },
+    {
+      "name": "Snapper",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2470.3,
+          "y": 21.1,
+          "z": 40.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Snapper",
+        "address": "snapper"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Fallen Star",
+        "address": "fallen-star"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 2000,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2461.8,
+          "y": 13.1,
+          "z": 24.6
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Hollowhorn Fungus",
+        "address": "hollowhorn-fungus"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 9,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2470.9,
+          "y": 35.9,
+          "z": 72.3
+        },
+        {
+          "map": "interior",
+          "x": 2483.8,
+          "y": 36.6,
+          "z": 91.6
+        },
+        {
+          "map": "interior",
+          "x": 2484.5,
+          "y": 36.7,
+          "z": 92.6
+        },
+        {
+          "map": "interior",
+          "x": 2471.1,
+          "y": 35.9,
+          "z": 73.6
+        },
+        {
+          "map": "interior",
+          "x": 2477.6,
+          "y": 28.5,
+          "z": 32.9
+        },
+        {
+          "map": "interior",
+          "x": 2478.8,
+          "y": 28.7,
+          "z": 31.9
+        },
+        {
+          "map": "interior",
+          "x": 2477.1,
+          "y": 27.3,
+          "z": 16.8
+        },
+        {
+          "map": "interior",
+          "x": 2476.6,
+          "y": 27.3,
+          "z": 17.7
+        },
+        {
+          "map": "interior",
+          "x": 2478.1,
+          "y": 27.3,
+          "z": 18.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Hosu Pod",
+        "address": "hosu-pod"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2472.1,
+          "y": 26.9,
+          "z": 85.9
+        },
+        {
+          "map": "interior",
+          "x": 2474.7,
+          "y": 26.9,
+          "z": 73.8
+        },
+        {
+          "map": "interior",
+          "x": 2474.9,
+          "y": 20.7,
+          "z": 29.1
+        },
+        {
+          "map": "interior",
+          "x": 2466.3,
+          "y": 20.7,
+          "z": 22.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Isani Mushroom",
+        "address": "isani-mushroom"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 35,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 9,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2470.1,
+          "y": 35.9,
+          "z": 74.2
+        },
+        {
+          "map": "interior",
+          "x": 2485.2,
+          "y": 36.7,
+          "z": 90.7
+        },
+        {
+          "map": "interior",
+          "x": 2484.1,
+          "y": 36.6,
+          "z": 92.2
+        },
+        {
+          "map": "interior",
+          "x": 2484.6,
+          "y": 36.6,
+          "z": 90.7
+        },
+        {
+          "map": "interior",
+          "x": 2470.3,
+          "y": 36,
+          "z": 71.8
+        },
+        {
+          "map": "interior",
+          "x": 2469.6,
+          "y": 35.9,
+          "z": 73.9
+        },
+        {
+          "map": "interior",
+          "x": 2477.9,
+          "y": 28.6,
+          "z": 31.6
+        },
+        {
+          "map": "interior",
+          "x": 2478.1,
+          "y": 28.7,
+          "z": 33.2
+        },
+        {
+          "map": "interior",
+          "x": 2476.5,
+          "y": 27.3,
+          "z": 18.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Koru Pod",
+        "address": "koru-pod"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 8,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2466.8,
+          "y": 27,
+          "z": 95.2
+        },
+        {
+          "map": "interior",
+          "x": 2476.2,
+          "y": 27,
+          "z": 86.1
+        },
+        {
+          "map": "interior",
+          "x": 2478.6,
+          "y": 26.9,
+          "z": 91.8
+        },
+        {
+          "map": "interior",
+          "x": 2468.6,
+          "y": 27,
+          "z": 79.3
+        },
+        {
+          "map": "interior",
+          "x": 2468.4,
+          "y": 20.8,
+          "z": 20.1
+        },
+        {
+          "map": "interior",
+          "x": 2467.3,
+          "y": 20.7,
+          "z": 40.3
+        },
+        {
+          "map": "interior",
+          "x": 2472.6,
+          "y": 20.6,
+          "z": 34.6
+        },
+        {
+          "map": "interior",
+          "x": 2477.5,
+          "y": 20.8,
+          "z": 28.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [],
+  "nothing": null
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "item",
+  "address": "karuntak-tail",
+  "name": "Karuntak Tail",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Food",
+  "icon": {
+    "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+    "tint": "#77cbe0ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Karuntak Tail",
+      "label": null,
+      "icon": {
+        "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": "A rare energy-packed delicacy",
+        "slot": null,
+        "twoHanded": false,
+        "value": 30,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "from": null,
+            "text": "Increases Jump Speed by 50 for 10 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Jump",
+            "level": 50,
+            "seconds": 10
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

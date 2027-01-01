@@ -6,7 +6,7 @@
 </script>
 
 <span class="case">
-  {#each icons as icon (icon)}<Medallion {icon} tone="step" isPlain />{/each}
+  {#each icons as icon (icon)}<Medallion {icon} />{/each}
 </span>
 
 <style>

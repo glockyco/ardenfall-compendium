@@ -1,0 +1,180 @@
+{
+  "kind": "item",
+  "address": "scroll-of-summon-decoy",
+  "name": "Scroll of Summon Decoy",
+  "addition": null,
+  "alsoCalled": [
+    "Scroll of Standard Summon Decoy",
+    "Scroll of Greater Summon Decoy"
+  ],
+  "type": "Conjuring Magic Scroll",
+  "icon": {
+    "sha256": "7b99beacedb055ecedd1301eb29d3369fca372c47e5cfc0d5299c9cac794e35c",
+    "tint": null
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Scroll of Standard Summon Decoy",
+      "label": "Standard",
+      "icon": {
+        "sha256": "7b99beacedb055ecedd1301eb29d3369fca372c47e5cfc0d5299c9cac794e35c",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 20,
+        "cooldown": 20,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Summons a Decoy with 171 Health that will trick enemies for 10 seconds",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    100,
+                    50
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Summon Decoy",
+            "address": "summon-decoy"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Scroll of Greater Summon Decoy",
+      "label": "Greater",
+      "icon": {
+        "sha256": "7b99beacedb055ecedd1301eb29d3369fca372c47e5cfc0d5299c9cac794e35c",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 20,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Summons a Decoy with 242 Health that will trick enemies for 10 seconds",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    100,
+                    100
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Summon Decoy",
+            "address": "summon-decoy"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

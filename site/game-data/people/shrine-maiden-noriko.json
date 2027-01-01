@@ -1,0 +1,849 @@
+{
+  "kind": "person",
+  "address": "shrine-maiden-noriko",
+  "name": "Shrine Maiden Noriko",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Gunozabyu Temple",
+        "address": "gunozabyu-temple"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Shrine Maiden Noriko",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Gunozabyu Temple",
+      "address": "gunozabyu-temple"
+    },
+    "quests": [
+      "Plates Left Bare"
+    ],
+    "tells": [],
+    "first": "Shrine Maiden Noriko starts the quest \"Plates Left Bare\" in the Gunozabyu Temple",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Plates Left Bare",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Ogobi Amulet",
+        "address": "ogobi-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Shrine Maiden Noriko",
+          "kind": "kill",
+          "text": "Shrine Maiden Noriko wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Robes",
+        "address": "robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Shrine Maiden Noriko",
+          "kind": "kill",
+          "text": "Shrine Maiden Noriko wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "Plates Left Bare",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [],
+      "others": [
+        {
+          "when": "If your reputation with Akaga is Disliked",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Be careful where you tread, viasha. Hallowed ground welcomes not the wicked.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Hated or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Leave my sight at once, you who walk with wickedness. Your feet spread vice wherever they tread.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If you're a Nayyar Elf (Sand Elf)",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Show humility or direct your footsteps elsewhere, Nayyar.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If you're a Dwarf",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Why do you return? This is no place for you.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What's your problem with me?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": "If you're a Dwarf",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You don't belong here, dwarf. Aruden is elven land. It's bad enough that the Nayyar are imposing their foreign rule on us, but at least they have elven blood in their veins.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You come here from far-off lands and bring your troubles along, as if we don't have enough of our own. You worship strange gods and have not the faintest connection to the spirits of our land. I don't know what one of your kind would seek from a Karu shrine, but you will not find it. Go away.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "What do you think? Your people invaded our lands and now lord over us as if we were your subjects. Aruden belongs to the Karu, and our spirits want you gone. As a maiden of their shrines, I concur with them.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What do you worship at your shrine?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The Great Ogobi Gunozabyu, who protected our people in the hour of greatest need. His spirit watches over Akaga, and unlike the devices of the invaders, his vigilance never breaks.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "What did Gunozabyu protect you from?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Many years ago, over two hundred they are now in number, raiders from the Mai Ri islands came to Akaga with savage violence in their hearts. Their hands slaughtered until blood stained them to the elbows, their boats were laden with loot so heavy that they sank.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Those Akagans who survived rescued what little possessions they could and took shelter under Gunozabyu's rock. Sensing their plight, his spirit arose to protect them. Thousands of raiders fell to the Great Ogobi's claws, yet still they came, insatiable in their lust for Karu blood.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "They assailed Gunozabyu's body with their weapons, cracking stone and slashing limbs until he collapsed from exhaustion. His great rock fell upon the invaders and crushed them under its weight; its echo can still be heard in the wind during a storm.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Gunozabyu's body fell, yet his spirit remains as vigilant as it has always been. Should our people be in need, he will rise again and expel the invaders thirsting for Karu blood.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "The devices of the invaders?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "The Sazziad lighthouse. Its Beacon guides their ships through the mist, but it has broken down and ceased its function. Just so, their Empire will one day break while our people's spirits remain unbroken.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Dwarf",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Nothing one of your foreign blood would understand. Go away.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You don't seem to have a high opinion of the Sazziad Empire.",
+              "needs": []
+            }
+          ],
+          "after": "What do you worship at your shrine?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Their dusty feet have no place on our holy ground - by which I mean all of Aruden, the sacred land that belonged to our forefathers and shall be inherited by our descendants. A man belongs where the spirits of his ancestors dwell. Theirs dwell not here.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I fear the inner turmoil they will bring unto our people. Some of ours already entered unions with Nayyar.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "She lets out a deep sigh.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "It isn't right.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "What's wrong with marrying Nayyar?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Two feet that walk out of step will stumble. Karu and Nayyar follow different traditions, different gods. Their spirits go to different places when they die. If a child is born of their union, where does it go? Where is its home?",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Yoichi, the owner of our general store, married a Sazziad woman. He fell in love with her nobility, she with his wealth. But did either think about their children, how they would be born with a soul split in two, their father's blood pulling one way and their mother's another?",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "One's blood, soil, and spirit should be in harmony. When your soul knows not where it belongs, when your ancestors speak in different voices, how can you be at peace with yourself?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "I disagree - love can do no wrong, no matter who it brings together.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "cases",
+                              "cases": [
+                                {
+                                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                                  "beats": [
+                                    {
+                                      "kind": "effects",
+                                      "effects": [
+                                        {
+                                          "text": "-5 reputation with Shrine Maiden Noriko",
+                                          "item": null,
+                                          "quest": null
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "says",
+                                      "lines": [
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "Of course a Nayyar would support more of his/her kind moving into our beloved home and diluting our sacred blood with their own. Your reply doesn't surprise me, though I hoped at least some of you would realize the error of your ways.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "when": "If you're a Karu Elf",
+                                  "beats": [
+                                    {
+                                      "kind": "says",
+                                      "lines": [
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "She sighs.",
+                                              "isAct": true
+                                            },
+                                            {
+                                              "text": "It's sad to see so many of our own blind to the consequences of severing their roots. I hope one day you will see the error of your ways and think beyond your own pleasures and desires.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "I agree - neither Karu nor Nayyar will benefit from diluting their blood and forgetting their roots.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "effects",
+                              "effects": [
+                                {
+                                  "text": "+5 reputation with Shrine Maiden Noriko",
+                                  "item": null,
+                                  "quest": null
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Yes, precisely. It does them as much harm as it does us. I wish more understood as well as you, but alas. Much sorrow will be brought upon our children by those who care only for their own desires.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Now the Nayyar know the strength of Gunozabyu. In the years ahead, I will gladly watch the reef swallow what remains of the Beacon below the waves.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quest": "Beneath the Beacon's Glow",
+          "answers": [
+            {
+              "ask": "The devices of the invaders?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The Sazziad lighthouse. Their sailors put much hope in it, yet now it lies in ruin. What can a pile of rubble do when you are lost at sea? Only a guardian spirit's benign breath can blow you safely back to shore.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "The devices of the invaders?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The Sazziad lighthouse. You should be all too familiar with its fragility. After all, wasn't it you who helped repair it? What if it breaks again and no one comes to repair it? Unlike their structures, our guardian spirit's watchful eye never shuts.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Gunozabyu Temple",
+          "address": "gunozabyu-temple"
+        },
+        "spot": {
+          "map": "world",
+          "x": 82.1,
+          "y": 46.9,
+          "z": -1032.6
+        },
+        "ground": {
+          "x": 82.1,
+          "z": -1032.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": 73.7,
+              "z": -1028.3
+            },
+            {
+              "x": 76.9,
+              "z": -1040.5
+            },
+            {
+              "x": 90.5,
+              "z": -1036.9
+            },
+            {
+              "x": 87.3,
+              "z": -1024.8
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Gunozabyu Temple",
+          "address": "gunozabyu-temple"
+        },
+        "spot": {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        },
+        "ground": {
+          "x": 75.4,
+          "z": -1020.7,
+          "radius": null,
+          "corners": [
+            {
+              "x": 53.9,
+              "z": -1036.2
+            },
+            {
+              "x": 101.8,
+              "z": -1023
+            },
+            {
+              "x": 97,
+              "z": -1005.3
+            },
+            {
+              "x": 49,
+              "z": -1018.5
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 82.1,
+      "z": -1032.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": 73.7,
+          "z": -1028.3
+        },
+        {
+          "x": 76.9,
+          "z": -1040.5
+        },
+        {
+          "x": 90.5,
+          "z": -1036.9
+        },
+        {
+          "x": 87.3,
+          "z": -1024.8
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

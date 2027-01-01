@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { described, game, titled } from "#lib/build.ts";
+  import { game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
@@ -68,13 +68,11 @@
 
 <Head
   title={titled(title)}
-  description={described(
-    [
-      // The entrance of a cave stands there without the name of the cave.
-      ...(data.description.includes(data.name) ? [] : [`${title} is a place in ${game}.`]),
-      data.description,
-    ].join(" "),
-  )}
+  description={[
+    // The entrance of a cave stands there without the name of the cave.
+    ...(data.description.includes(data.name) ? [] : [`${title} is a place in ${game}.`]),
+    data.description,
+  ].join(" ")}
   path="/places/{data.address}"
 />
 

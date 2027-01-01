@@ -1,0 +1,3043 @@
+{
+  "kind": "place",
+  "address": "sharabyu-ruins",
+  "name": "Sharabyu Ruins",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Sharabyu Ruins are northeast of Ishgana in Shisivi Wood.",
+  "whereabouts": "Northeast of Ishgana, in Shisivi Wood",
+  "about": [
+    {
+      "mark": null,
+      "text": "The Children of the Crimson Serpent, a blood cult, hold two wizards from Ishgana captive under these ruins, and you free them in \"Where the Wind Blows\".",
+      "links": [
+        {
+          "text": "Ishgana",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Ishgana",
+            "address": "ishgana"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Where the Wind Blows",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Where the Wind Blows",
+            "address": "where-the-wind-blows"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "You can see the red dome over the ruins from far away.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Inside it, the cultists keep regaining Health.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The Skulls of Haste around the dome make the cultists faster until you break the skulls.",
+      "links": [
+        {
+          "text": "Skulls",
+          "item": {
+            "name": "Skull",
+            "address": "skull"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Shisivi Wood",
+    "address": "shisivi-wood"
+  },
+  "centre": {
+    "map": "world",
+    "x": 126.3,
+    "y": 70.3,
+    "z": -217.2
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Cell Door",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 142.8,
+          "y": 66.8,
+          "z": -229.9
+        },
+        {
+          "map": "world",
+          "x": 119.5,
+          "y": 66.8,
+          "z": -205.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Cell Key",
+              "address": "cell-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard). The Cell Key opens it too. From the inside, it opens without a key.",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need the Cell Key or a lockpick (Hard). From the inside, it opens without a key.",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Cell Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 121.1,
+          "y": 66.8,
+          "z": -211
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Hard). From the inside, it opens without a key.",
+          "short": "Locked (Very Hard)",
+          "of": "itself",
+          "where": "Locked (Very Hard)",
+          "opens": "You need a lockpick (Very Hard). From the inside, it opens without a key.",
+          "level": "Very Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 133.5,
+          "y": 67,
+          "z": -205
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Door Key",
+              "address": "door-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium). The Door Key opens it too.",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need the Door Key or a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 127.4,
+          "y": 67,
+          "z": -202.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Crimson Serpent Alchemist",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 123.6,
+          "y": 66.9,
+          "z": -221.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Crimson Serpent Alchemist",
+        "address": "crimson-serpent-alchemist"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Crimson Serpent Disciple",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": 146.8,
+          "y": 66.9,
+          "z": -188.8
+        },
+        {
+          "map": "world",
+          "x": 133.8,
+          "y": 66.6,
+          "z": -189.7
+        },
+        {
+          "map": "world",
+          "x": 85.7,
+          "y": 62.1,
+          "z": -214
+        },
+        {
+          "map": "world",
+          "x": 102.4,
+          "y": 65.2,
+          "z": -187.9
+        },
+        {
+          "map": "world",
+          "x": 92.7,
+          "y": 62.2,
+          "z": -223.3
+        },
+        {
+          "map": "world",
+          "x": 98.7,
+          "y": 64.6,
+          "z": -234.8
+        }
+      ],
+      "conditions": [],
+      "most": 6,
+      "level": {
+        "from": 1,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Crimson Serpent Disciple",
+        "address": "crimson-serpent-disciple"
+      },
+      "forms": [
+        "Level 1",
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Crimson Serpent Invoker",
+      "where": null,
+      "count": 8,
+      "spots": [
+        {
+          "map": "world",
+          "x": 88.7,
+          "y": 65.8,
+          "z": -178.4
+        },
+        {
+          "map": "world",
+          "x": 91.2,
+          "y": 65.7,
+          "z": -176.6
+        },
+        {
+          "map": "world",
+          "x": 130.9,
+          "y": 66.8,
+          "z": -187.2
+        },
+        {
+          "map": "world",
+          "x": 90.6,
+          "y": 68.4,
+          "z": -210.9
+        },
+        {
+          "map": "world",
+          "x": 85.7,
+          "y": 62.1,
+          "z": -220
+        },
+        {
+          "map": "world",
+          "x": 125.7,
+          "y": 66.9,
+          "z": -220.5
+        },
+        {
+          "map": "world",
+          "x": 152.5,
+          "y": 69,
+          "z": -177.8
+        },
+        {
+          "map": "world",
+          "x": 155,
+          "y": 69,
+          "z": -177.5
+        }
+      ],
+      "conditions": [],
+      "most": 8,
+      "level": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Crimson Serpent Invoker",
+        "address": "crimson-serpent-invoker"
+      },
+      "forms": [
+        "Level 1",
+        "Level 10",
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Cult Leader Hebichi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 161.5,
+          "y": 69.1,
+          "z": -216
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Cult Leader Hebichi",
+        "address": "cult-leader-hebichi"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Bone Charmer",
+      "where": "South of the Sharabyu Ruins",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": 92.4,
+          "y": 44.1,
+          "z": -347.9
+        },
+        {
+          "map": "world",
+          "x": 76,
+          "y": 44.1,
+          "z": -358.6
+        },
+        {
+          "map": "world",
+          "x": 93.4,
+          "y": 44.1,
+          "z": -351.9
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer",
+        "address": "bone-charmer"
+      },
+      "forms": [
+        "Level 9, 187 health, up to 10 damage",
+        "Level 9, 187 health, up to 11 damage"
+      ]
+    },
+    {
+      "name": "Bone Charmer Bondservant",
+      "where": "South of the Sharabyu Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 71.6,
+          "y": 44.1,
+          "z": -359.8
+        },
+        {
+          "map": "world",
+          "x": 66.5,
+          "y": 44.1,
+          "z": -365.2
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer Bondservant",
+        "address": "bone-charmer-bondservant"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Bone Charmer Bondservant",
+      "where": "Southwest of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 43.9,
+          "y": 52.8,
+          "z": -388.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bone Charmer Bondservant",
+        "address": "bone-charmer-bondservant"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Crimson Serpent Invoker",
+      "where": "West of the Sharabyu Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -4.1,
+          "y": 43.7,
+          "z": -211.2
+        },
+        {
+          "map": "world",
+          "x": 0.5,
+          "y": 43.8,
+          "z": -205.5
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Crimson Serpent Invoker",
+        "address": "crimson-serpent-invoker"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Armored Dunokuno",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 122.9,
+          "y": 75.3,
+          "z": -208.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 8 m above the paths there.",
+          "short": "about 8 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 8,
+          "to": 8
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Armored Dunokuno",
+        "address": "armored-dunokuno"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 141.7,
+          "y": 75.4,
+          "z": -226.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 6 m above the paths there.",
+          "short": "about 6 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 6,
+          "to": 6
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Rotvine",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 132.3,
+          "y": 75.3,
+          "z": -204.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 8 m above the paths there.",
+          "short": "about 8 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 8,
+          "to": 8
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Rotvine",
+        "address": "rotvine"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "North of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 106.1,
+          "y": 49.6,
+          "z": -120
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 9, 120 health"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "Northwest of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 72.2,
+          "y": 46.6,
+          "z": -115.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 9, 120 health"
+      ]
+    },
+    {
+      "name": "Armored Wazumo",
+      "where": "South of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 115.6,
+          "y": 50.1,
+          "z": -279.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Armored Wazumo",
+        "address": "armored-wazumo"
+      },
+      "forms": [
+        "Level 9, attacks with teleports, strikes and shots"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "Northwest of the Sharabyu Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 40.7,
+          "y": 48.3,
+          "z": -166.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 9, without an effect"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "Northwest of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 40.7,
+          "y": 48.3,
+          "z": -166.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 9, Poisonous"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Southwest of the Sharabyu Ruins",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": 59.8,
+          "y": 41.3,
+          "z": -304.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Kimashi",
+      "where": "North of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 141.1,
+          "y": 61.8,
+          "z": -68.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Kimashi",
+        "address": "kimashi"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "North of the Sharabyu Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 106.1,
+          "y": 49.6,
+          "z": -120
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 9, 100 health"
+      ]
+    },
+    {
+      "name": "Niko",
+      "where": "Southwest of the Sharabyu Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 22.3,
+          "y": 48.9,
+          "z": -271.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Niko",
+        "address": "niko"
+      },
+      "forms": [
+        "Level 9, attacks with shots, strikes and leaps, 90 health",
+        "Level 9, attacks with strikes, 50 health"
+      ]
+    },
+    {
+      "name": "Red Ogobi",
+      "where": "Northwest of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.9,
+          "y": 48.9,
+          "z": -138.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Rotvine",
+      "where": "North of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 137.3,
+          "y": 62.2,
+          "z": -61.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Rotvine",
+        "address": "rotvine"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Wazumo",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 16.5,
+          "y": 51.5,
+          "z": -218.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo",
+        "address": "wazumo"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Wazumo",
+      "where": "North of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 128.4,
+          "y": 58,
+          "z": -128.8
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Wazumo",
+        "address": "wazumo"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Slate of Standard Fling",
+        "address": "slate-of-fling"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 158.9,
+          "y": 61.9,
+          "z": -244.2
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "value": 200,
+      "kind": "body",
+      "from": "Body of Crimson Serpent Invoker",
+      "where": "North of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 139.7,
+          "y": 62.1,
+          "z": -64.8
+        }
+      ],
+      "conditions": [],
+      "more": 4,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tsukasan Journal",
+        "address": "tsukasan-journal"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 200,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 163.6,
+          "y": 69.1,
+          "z": -214.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cell Key",
+        "address": "cell-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 114.2,
+          "y": 67.4,
+          "z": -227.5
+        },
+        {
+          "map": "world",
+          "x": 136.8,
+          "y": 67.4,
+          "z": -225.5
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Door Key",
+        "address": "door-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 133.9,
+          "y": 68.9,
+          "z": -204.8
+        },
+        {
+          "map": "world",
+          "x": 132.2,
+          "y": 67.3,
+          "z": -192.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tsaru Root Longbow",
+        "address": "tsaru-root-longbow"
+      },
+      "version": null,
+      "type": "Longbow",
+      "value": 30,
+      "kind": "container",
+      "from": "Chest",
+      "where": "South of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 121.4,
+          "y": 50.7,
+          "z": -281.1
+        }
+      ],
+      "conditions": [],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Carved Longbow",
+        "address": "wind-carved-longbow"
+      },
+      "version": null,
+      "type": "Longbow",
+      "value": 100,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 114.3,
+          "y": 67.4,
+          "z": -227
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Mask",
+        "address": "cultist-mask"
+      },
+      "version": "No added mana",
+      "type": "Mage Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Cult Leader Hebichi",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 161.5,
+          "y": 69.1,
+          "z": -216
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "Cult Leader Hebichi wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Mask",
+        "address": "cultist-mask"
+      },
+      "version": "+60 Maximum Mana",
+      "type": "Mage Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Crimson Serpent Invoker",
+      "where": "West of the Sharabyu Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -4.1,
+          "y": 43.7,
+          "z": -211.2
+        },
+        {
+          "map": "world",
+          "x": 0.5,
+          "y": 43.8,
+          "z": -205.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 3,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Robes",
+        "address": "cultist-robes"
+      },
+      "version": "No added mana",
+      "type": "Mage Armor",
+      "value": 200,
+      "kind": "person",
+      "from": "Cult Leader Hebichi",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 161.5,
+          "y": 69.1,
+          "z": -216
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Cult Leader Hebichi",
+          "kind": "take",
+          "text": "Cult Leader Hebichi wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Robes",
+        "address": "cultist-robes"
+      },
+      "version": "+180 Maximum Mana",
+      "type": "Mage Armor",
+      "value": 200,
+      "kind": "person",
+      "from": "Crimson Serpent Invoker",
+      "where": "West of the Sharabyu Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -4.1,
+          "y": 43.7,
+          "z": -211.2
+        },
+        {
+          "map": "world",
+          "x": 0.5,
+          "y": 43.8,
+          "z": -205.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 4,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-mage-armor"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 25,
+      "kind": "body",
+      "from": "Body of Outlaw",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -6.5,
+          "y": 46,
+          "z": -215
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Hood",
+        "address": "suromi-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "kind": "body",
+      "from": "Body of Outlaw",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -6.5,
+          "y": 46,
+          "z": -215
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Shoes",
+        "address": "suromi-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "kind": "body",
+      "from": "Body of Outlaw",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -6.5,
+          "y": 46,
+          "z": -215
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Serene Whispers",
+        "address": "scroll-of-serene-whispers"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 20,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 161.8,
+          "y": 70.1,
+          "z": -222.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Undying Terror",
+        "address": "scroll-of-undying-terror"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 20,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 161.5,
+          "y": 70.1,
+          "z": -212.5
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Invisibility",
+        "address": "slate-of-invisibility"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 40,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 123.3,
+          "y": 76.6,
+          "z": -217.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 10 m above the paths there.",
+          "short": "about 10 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 10,
+          "to": 10
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 94.9,
+          "y": 64.2,
+          "z": -184
+        },
+        {
+          "map": "world",
+          "x": 149.8,
+          "y": 66.5,
+          "z": -192.6
+        },
+        {
+          "map": "world",
+          "x": 124.4,
+          "y": 62.5,
+          "z": -248.1
+        },
+        {
+          "map": "world",
+          "x": 104.9,
+          "y": 65.6,
+          "z": -223.1
+        },
+        {
+          "map": "world",
+          "x": 125.8,
+          "y": 66.1,
+          "z": -194.8
+        },
+        {
+          "map": "world",
+          "x": 137.2,
+          "y": 64.7,
+          "z": -244.5
+        },
+        {
+          "map": "world",
+          "x": 104.5,
+          "y": 65.3,
+          "z": -206
+        },
+        {
+          "map": "world",
+          "x": 112.4,
+          "y": 65.9,
+          "z": -238
+        },
+        {
+          "map": "world",
+          "x": 161,
+          "y": 62.7,
+          "z": -178.1
+        },
+        {
+          "map": "world",
+          "x": 166.2,
+          "y": 65.6,
+          "z": -183
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Sharabyu Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 18.9,
+          "y": 50.7,
+          "z": -327.1
+        },
+        {
+          "map": "world",
+          "x": 46.8,
+          "y": 49.5,
+          "z": -275.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -3.3,
+          "y": 48,
+          "z": -240.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 53.9,
+          "y": 48.5,
+          "z": -145.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 103.5,
+          "y": 49.2,
+          "z": -85.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Longcap",
+        "address": "longcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Sharabyu Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -25.3,
+          "y": 37.5,
+          "z": -296.9
+        },
+        {
+          "map": "world",
+          "x": -29.2,
+          "y": 37.4,
+          "z": -296.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sweetleaf",
+        "address": "sweetleaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Sharabyu Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 79.5,
+          "y": 42.5,
+          "z": -312.4
+        },
+        {
+          "map": "world",
+          "x": 6.2,
+          "y": 55.7,
+          "z": -278.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sweetleaf",
+        "address": "sweetleaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of the Sharabyu Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 66.6,
+          "y": 58,
+          "z": -221.6
+        },
+        {
+          "map": "world",
+          "x": 22,
+          "y": 53.7,
+          "z": -243.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sweetleaf",
+        "address": "sweetleaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of the Sharabyu Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 54.8,
+          "y": 51.1,
+          "z": -173.9
+        },
+        {
+          "map": "world",
+          "x": 86.1,
+          "y": 49,
+          "z": -134.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sweetleaf",
+        "address": "sweetleaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Sharabyu Ruins",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 119.6,
+          "y": 57.6,
+          "z": -99.3
+        },
+        {
+          "map": "world",
+          "x": 110.3,
+          "y": 49.8,
+          "z": -108.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sweetleaf",
+        "address": "sweetleaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 49.5,
+          "y": 49.8,
+          "z": -350.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sweetleaf",
+        "address": "sweetleaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "South of the Sharabyu Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 97.6,
+          "y": 52,
+          "z": -287.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 10,
+      "spots": [
+        {
+          "map": "world",
+          "x": 115.6,
+          "y": 66.8,
+          "z": -222.2
+        },
+        {
+          "map": "world",
+          "x": 127,
+          "y": 66.8,
+          "z": -218.8
+        },
+        {
+          "map": "world",
+          "x": 124.6,
+          "y": 66.8,
+          "z": -231.6
+        },
+        {
+          "map": "world",
+          "x": 123.4,
+          "y": 67,
+          "z": -203.2
+        },
+        {
+          "map": "world",
+          "x": 122.5,
+          "y": 67,
+          "z": -203.3
+        },
+        {
+          "map": "world",
+          "x": 141.9,
+          "y": 66.2,
+          "z": -236.5
+        },
+        {
+          "map": "world",
+          "x": 140.5,
+          "y": 64.8,
+          "z": -239.7
+        },
+        {
+          "map": "world",
+          "x": 145.4,
+          "y": 65.7,
+          "z": -179
+        },
+        {
+          "map": "world",
+          "x": 155.4,
+          "y": 68.9,
+          "z": -177.8
+        },
+        {
+          "map": "world",
+          "x": 153.1,
+          "y": 68.9,
+          "z": -177.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 114,
+          "y": 67.4,
+          "z": -225.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": 161.9,
+          "y": 69.1,
+          "z": -223.5
+        },
+        {
+          "map": "world",
+          "x": 151.8,
+          "y": 70.4,
+          "z": -226.7
+        },
+        {
+          "map": "world",
+          "x": 144.8,
+          "y": 71.3,
+          "z": -195.5
+        },
+        {
+          "map": "world",
+          "x": 136.2,
+          "y": 75.3,
+          "z": -204.2
+        },
+        {
+          "map": "world",
+          "x": 163.6,
+          "y": 69.1,
+          "z": -214.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 143.6,
+          "y": 75.3,
+          "z": -211.3
+        },
+        {
+          "map": "world",
+          "x": 154.5,
+          "y": 70.2,
+          "z": -208.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 14,
+      "spots": [
+        {
+          "map": "world",
+          "x": 102.6,
+          "y": 64.7,
+          "z": -233.7
+        },
+        {
+          "map": "world",
+          "x": 89.8,
+          "y": 68.6,
+          "z": -212.3
+        },
+        {
+          "map": "world",
+          "x": 90.7,
+          "y": 68.6,
+          "z": -211.7
+        },
+        {
+          "map": "world",
+          "x": 94,
+          "y": 62.1,
+          "z": -221.6
+        },
+        {
+          "map": "world",
+          "x": 124.5,
+          "y": 66.8,
+          "z": -225
+        },
+        {
+          "map": "world",
+          "x": 131.7,
+          "y": 66.2,
+          "z": -191.4
+        },
+        {
+          "map": "world",
+          "x": 131.6,
+          "y": 67.3,
+          "z": -191.3
+        },
+        {
+          "map": "world",
+          "x": 132.2,
+          "y": 66.2,
+          "z": -192.6
+        },
+        {
+          "map": "world",
+          "x": 132.6,
+          "y": 66.1,
+          "z": -195.1
+        },
+        {
+          "map": "world",
+          "x": 132.2,
+          "y": 66.8,
+          "z": -213
+        },
+        {
+          "map": "world",
+          "x": 132.8,
+          "y": 68.3,
+          "z": -213.6
+        },
+        {
+          "map": "world",
+          "x": 89.8,
+          "y": 65.2,
+          "z": -199
+        },
+        {
+          "map": "world",
+          "x": 90.4,
+          "y": 65.2,
+          "z": -198.3
+        },
+        {
+          "map": "world",
+          "x": 120.7,
+          "y": 66.8,
+          "z": -230.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Dead body",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 80.1,
+          "y": 63.4,
+          "z": -221.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 132.2,
+          "y": 74.3,
+          "z": -204.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 7 m above the paths there.",
+          "short": "about 7 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 7,
+          "to": 7
+        }
+      ]
+    },
+    {
+      "name": "Tonii",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 117,
+          "y": 66.5,
+          "z": -203.7
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Cell Key",
+              "address": "cell-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Hard). The Cell Key opens it too.",
+          "short": "Behind a locked door (Hard)",
+          "of": "door",
+          "where": "Behind a locked door (Hard)",
+          "opens": "You need the Cell Key or a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": "West of the Sharabyu Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 16,
+          "y": 53.5,
+          "z": -252.6
+        },
+        {
+          "map": "world",
+          "x": 16.3,
+          "y": 53.9,
+          "z": -251.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Crimson Serpent Invoker",
+      "where": "North of the Sharabyu Ruins",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 139.7,
+          "y": 62.1,
+          "z": -64.8
+        },
+        {
+          "map": "world",
+          "x": 137.5,
+          "y": 61.5,
+          "z": -61.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Outlaw",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -6.5,
+          "y": 46,
+          "z": -215
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Box",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -3.3,
+          "y": 43.7,
+          "z": -208.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Easy).",
+          "short": "Locked (Easy)",
+          "of": "itself",
+          "where": "Locked (Easy)",
+          "opens": "You need a lockpick (Easy).",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "Southwest of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 29.8,
+          "y": 58.3,
+          "z": -349.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "South of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 89.2,
+          "y": 44.3,
+          "z": -347.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "South of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 121.4,
+          "y": 50.7,
+          "z": -281.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 35.8,
+          "y": 51.3,
+          "z": -215.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Only there from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 54.1,
+          "y": 59.7,
+          "z": -246.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Dead body",
+      "where": "West of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -1.8,
+          "y": 46,
+          "z": -202.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "Northwest of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 72.1,
+          "y": 47.7,
+          "z": -117.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Magically Reinforced Chest",
+      "where": "North of the Sharabyu Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 139.8,
+          "y": 62.2,
+          "z": -61.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Alteration Magic 45.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Alteration Magic 45.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

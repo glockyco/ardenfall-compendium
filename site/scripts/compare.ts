@@ -2,7 +2,7 @@
 // build when a link of a page leads to no page or to no part of it, or when a picture of a page is missing. It doesn't
 // see the addresses that only scripts read, and it doesn't know what the pages have to say.
 //
-//   bun run --cwd site compare <documents> [build]
+// `build.ts` runs it on every site.
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type {
@@ -11,18 +11,13 @@ import type {
   QuestDocument,
 } from "../../pipeline/src/publish/document.ts";
 import type { CastData } from "../src/lib/full/castlist.ts";
-import type { Thing } from "../../pipeline/src/publish/things.ts";
 import { type Inside, type MarkRow, slug } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideUrl, reportUrl } from "../src/lib/site.ts";
 import { isWithout, tipAt, tipIn, type Tips } from "../src/lib/full/tips.ts";
 import { mixedDesigns } from "./designs.ts";
 import { drops, pairs } from "./pairs.ts";
-import { releaseOf } from "./release.ts";
 import { senseless } from "./sense.ts";
-import { untold } from "./things.ts";
-
-const site = join(import.meta.dirname, "..");
 
 async function under(folder: string) {
   const files = await readdir(folder, { recursive: true, withFileTypes: true });
@@ -33,12 +28,11 @@ async function under(folder: string) {
 
 /** The kinds of documents that have a page each. */
 const kinds = ["items", "places", "people", "creatures", "spells", "factions", "quests"];
-/** The page of each document. The only faction of a game stands on the page of all factions. */
+/** The page of each document. */
 async function pagesFor(documents: string): Promise<string[]> {
   const pages = await Promise.all(
     kinds.map(async (kind) => {
       const files = (await readdir(join(documents, kind))).filter((file) => file.endsWith(".json"));
-      if (kind === "factions" && files.length === 1) return ["factions.html"];
       return files.map((file) => `${kind}/${file.replace(".json", ".html")}`);
     }),
   );
@@ -86,7 +80,6 @@ async function oneWay(
   documents: string,
 ): Promise<string[]> {
   const found: string[] = [];
-  const isDemo = releaseOf(documents).game === "demo";
   for (const path of [...files].filter((each) => /^quests\/[^/]+\.html$/.test(each))) {
     const own = `/${path.slice(0, -5)}`;
     const main = (await load(path)).split("<main")[1]?.split("</main>")[0] ?? "";
@@ -97,12 +90,8 @@ async function oneWay(
     );
     // A written text names other quests in passing, such as one that a player can do first.
     const { guide } = JSON.parse(await readFile(join(documents, `${path.slice(0, -5)}.json`), "utf8")) as QuestDocument; // prettier-ignore
-    // The texts of the Demo tell all roles, and the other ones only those that need more words.
-    const roles = new Set(isDemo ? guide?.roles.map((role) => role.page) : []);
     for (const page of pages) {
       if (guide !== null && page.startsWith("quests/")) continue;
-      // Where the text tells the roles, everything else in it only stands along the way.
-      if (roles.size > 0 && !roles.has(page)) continue;
       if (`/${page}` === own || !files.has(`${page}.html`)) continue;
       // Nearly every quest pays money, which would list them all.
       const item = page.startsWith("items/") ? (JSON.parse(await readFile(join(documents, `${page}.json`), "utf8")) as ItemDocument) : null; // prettier-ignore
@@ -131,7 +120,11 @@ function withoutTip(path: string, html: string, data: ReadonlyMap<string, unknow
 }
 
 /** Everything in a build that a reader would stumble over. */
-export async function compare(build: string, documents: string): Promise<string[]> {
+export async function compare(
+  build: string,
+  documents: string,
+  isPublic: boolean,
+): Promise<string[]> {
   const files = new Set(await under(build));
   const load = (path: string) => readFile(join(build, path), "utf8");
   const found = (await pagesFor(documents))
@@ -186,7 +179,7 @@ export async function compare(build: string, documents: string): Promise<string[
   for (const [path, html] of pages) for (const fault of senseless(path, html)) found.push(`${path} ${fault}`); // prettier-ignore
   for (const [path, html] of pages) found.push(...withoutTip(path, html, data));
   // What someone reports about a site behind a password must not end up where everyone reads it.
-  if (releaseOf(documents).audience === "protected")
+  if (!isPublic)
     for (const [path, html] of pages)
       for (const url of [reportUrl, guideUrl])
         if (html.includes(url.replaceAll("&", "&amp;"))) found.push(`${path} leads to ${url}, which is public`); // prettier-ignore
@@ -195,22 +188,5 @@ export async function compare(build: string, documents: string): Promise<string[
   found.push(...(await oneWay(files, async (path) => pages.get(path)!, documents)));
   const [creatures] = (data.get("creatures.html") as Partial<CastData>[]).filter((node) => node?.shelves); // prettier-ignore
   found.push(...pairs(pages, creatures as CastData));
-  // The full game gets this list with its next export.
-  if (releaseOf(documents).game === "demo") {
-    const things = JSON.parse(await readFile(join(documents, "things.json"), "utf8")) as Thing[];
-    found.push(...untold(things, world, insides, pages));
-  }
   return [...new Set(found)];
-}
-
-if (import.meta.main) {
-  const [documents, build = join(site, "build")] = process.argv.slice(2);
-  if (!documents) throw new Error("usage: compare <documents> [build]");
-  const found = await compare(build, documents);
-  if (found.length > 0) {
-    console.error(found.slice(0, 60).join("\n"));
-    console.error(`${found.length} faults that a reader would meet`);
-    process.exit(1);
-  }
-  console.warn("Every address leads somewhere, and no page contradicts itself or another one.");
 }

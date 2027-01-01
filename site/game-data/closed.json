@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Garkai",
+    "address": "garkai",
+    "opening": null,
+    "beside": null
+  },
+  {
+    "name": "Miraisho Bamboo Forest",
+    "address": "miraisho-bamboo-forest",
+    "opening": "The Miraisho Bamboo Forest is northeast of Akaga.",
+    "beside": "akaga"
+  }
+]

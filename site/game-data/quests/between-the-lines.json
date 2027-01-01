@@ -1,0 +1,782 @@
+{
+  "kind": "quest",
+  "address": "between-the-lines",
+  "name": "Between The Lines",
+  "opening": "Officer Ajashi starts this quest at the Utsu-Ara Watchtower.",
+  "about": "Officer Ajashi of the Arakasha Clan has revealed a certain Sazziad Agreement is hidden somewhere in Shoksu Osoga's Estate in Akaga. I am to retrieve this document, and deliver it to Ajashi, so his Clan can gain intelligence against the Empire.",
+  "starts": [
+    {
+      "name": "Officer Ajashi",
+      "page": {
+        "kind": "person",
+        "name": "Officer Ajashi",
+        "address": "officer-ajashi"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -356.9,
+          "y": 42.3,
+          "z": -164.6
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Complete the quest \"Dying Light\" first.",
+      "quest": {
+        "name": "Dying Light",
+        "address": "dying-light"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "complete",
+        "isForSome": false
+      }
+    }
+  ],
+  "closes": [
+    {
+      "text": "You can't start it anymore once you complete the quest \"Beneath the Beacon's Glow\".",
+      "quest": {
+        "name": "Beneath the Beacon's Glow",
+        "address": "beneath-the-beacons-glow"
+      },
+      "pages": [],
+      "about": null
+    },
+    {
+      "text": "If Officer Ajashi dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Officer Ajashi",
+          "address": "officer-ajashi"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Place the Bone Charmer's Mark in Osoga's Home",
+      "optional": true,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Bone Amulet",
+            "address": "bone-amulet"
+          },
+          "count": 1,
+          "way": "You can find it in 2 places south of the Yanaki Graveyard.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 10.8,
+          "y": 50.6,
+          "z": -990
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Steal the Sazziad Document from Shoksu Osoga's home",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Navarakanlu Land Rights Treaty",
+            "address": "navarakanlu-land-rights-treaty"
+          },
+          "count": 1,
+          "way": "You can find it in Akaga behind two doors, but taking it is stealing. One is only locked from midnight to 6:00. The other one is always locked (Medium). Shoksu's Key opens it too.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 10.9,
+          "y": 36.1,
+          "z": -988.9
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return the Sazziad Document to Officer Ajashi",
+      "optional": false,
+      "journal": [
+        "I have collected the Sazziad Agreement. I should return it to Officer Ajashi, who is stationed in the Arakasha Watchtower."
+      ],
+      "people": [
+        {
+          "name": "Officer Ajashi",
+          "page": {
+            "kind": "person",
+            "name": "Officer Ajashi",
+            "address": "officer-ajashi"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -356.9,
+          "y": 42.3,
+          "z": -164.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "300 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+50 reputation with Arakasha Otsoboro",
+      "item": null,
+      "standing": {
+        "faction": "Arakasha Otsoboro",
+        "by": 50
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "I successfully obtained and delivered the Sazziad Agreement. It is unclear what information is hidden within its pages, but for now I have gained some trust in the Arakasha Clan, and some coin."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [
+      {
+        "page": "people/officer-ajashi",
+        "text": {
+          "mark": null,
+          "text": "At the start he gives you the Bone Amulet of Shadows, which you can leave upstairs in the house as a false trail. Bring him the Navarakanlu Land Rights Treaty from there.",
+          "links": [
+            {
+              "text": "Bone Amulet of Shadows",
+              "item": {
+                "name": "Bone Amulet",
+                "address": "bone-amulet"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": "Bone Amulet of Shadows"
+            },
+            {
+              "text": "Navarakanlu Land Rights Treaty",
+              "item": {
+                "name": "Navarakanlu Land Rights Treaty",
+                "address": "navarakanlu-land-rights-treaty"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "fight": null
+      }
+    ],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Steal a document for Officer Ajashi of the Arakasha from the house of Shoksu Osoga in Akaga.",
+        "links": [
+          {
+            "text": "Officer Ajashi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Officer Ajashi",
+              "address": "officer-ajashi"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Officer Ajashi at the Utsu-Ara Watchtower, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Officer Ajashi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Officer Ajashi",
+                "address": "officer-ajashi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Utsu-Ara Watchtower",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Utsu-Ara Watchtower",
+                "address": "utsu-ara-watchtower"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Unlocked by",
+        "value": {
+          "mark": null,
+          "text": "\"Dying Light\"",
+          "links": [
+            {
+              "text": "Dying Light",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Dying Light",
+                "address": "dying-light"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 300 Diyuul, 100 XP and +50 reputation with Arakasha Otsoboro.",
+        "links": [
+          {
+            "text": "Arakasha Otsoboro",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Arakasha Otsoboro",
+              "address": "arakasha-otsoboro"
+            },
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Officer Ajashi",
+          "links": [
+            {
+              "text": "Officer Ajashi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Officer Ajashi",
+                "address": "officer-ajashi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is at the Utsu-Ara Watchtower from 6:00 to midnight.",
+            "links": [
+              {
+                "text": "Utsu-Ara Watchtower",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Utsu-Ara Watchtower",
+                  "address": "utsu-ara-watchtower"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "He only has work for you after you complete \"Dying Light\", so tell him what you did there.",
+            "links": [
+              {
+                "text": "Dying Light",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Dying Light",
+                  "address": "dying-light"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Steal the Navarakanlu Land Rights Treaty",
+          "links": [
+            {
+              "text": "Navarakanlu Land Rights Treaty",
+              "item": {
+                "name": "Navarakanlu Land Rights Treaty",
+                "address": "navarakanlu-land-rights-treaty"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "navarakanlu-land-rights-treaty"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The treaty is in the cellar of the Osoga Residence, the big house on the hill in Akaga.",
+            "links": [
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The front door is open from 6:00 to midnight.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "The trapdoor to the cellar lies under the dining table.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "It is always locked (Medium). Shoksu's Key opens it too.",
+            "links": [
+              {
+                "text": "Shoksu's Key",
+                "item": {
+                  "name": "Shoksu's Key",
+                  "address": "shoksus-key"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The key is in the next room, in the shelf with the bottles, behind the three red ones, so take those out first.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If you leave the Bone Amulet of Shadows from Ajashi upstairs in the house, the Osogas blame the Bone Charmers for the theft. In the cellar it doesn't count.",
+            "links": [
+              {
+                "text": "Bone Amulet of Shadows",
+                "item": {
+                  "name": "Bone Amulet",
+                  "address": "bone-amulet"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Bone Amulet of Shadows"
+              },
+              {
+                "text": "Ajashi",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Officer Ajashi",
+                  "address": "officer-ajashi"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "This is optional and changes nothing for you.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": 11.1,
+            "y": 36.1,
+            "z": -988.3
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Bring the treaty to Ajashi",
+          "links": [
+            {
+              "text": "treaty",
+              "item": {
+                "name": "Navarakanlu Land Rights Treaty",
+                "address": "navarakanlu-land-rights-treaty"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ajashi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Officer Ajashi",
+                "address": "officer-ajashi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell him that you have the document and hand it over.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You repaired the Beacon",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start this quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You told Ajashi that you won't serve the Arakasha",
+          "links": [
+            {
+              "text": "Ajashi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Officer Ajashi",
+                "address": "officer-ajashi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He never offers you the quest again.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ajashi is dead",
+          "links": [
+            {
+              "text": "Ajashi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Officer Ajashi",
+                "address": "officer-ajashi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { height, width, type Area } from "#lib/map/area.ts";
-  import type { Dot, Numbered, Path, Sign } from "#lib/map/spots.ts";
+  import type { Dot, Numbered, Path } from "#lib/map/spots.ts";
   import type { PlaceMark } from "#lib/map/place.ts";
   import type { Trace } from "#lib/map/traces.ts";
   import { spread } from "#lib/map/spread.ts";
@@ -12,7 +12,6 @@
     pins: readonly Numbered[];
     dots: readonly Dot[];
     ways: readonly Path[];
-    signs?: readonly Sign[];
     /** Where a pin leads. Undefined when the page tells nothing more about it. */
     hrefOf: (label: string) => string | undefined;
     /** The marks of rows, each a link to its row. */
@@ -20,7 +19,7 @@
     /** What the marks keep to, see or walk along. */
     traces?: readonly Trace[];
   }
-  const { ground, pins, dots, ways, signs = [], hrefOf, marks = [], traces = [] }: Props = $props();
+  const { ground, pins, dots, ways, hrefOf, marks = [], traces = [] }: Props = $props();
 
   const { area, tiles } = $derived(ground);
   /** Shares of the width and the height, so that everything keeps its place at every size. */
@@ -69,11 +68,6 @@
         style:top="{down(y)}%"
         style:--tone={tone && `var(${tone})`}
       ></span>
-    {/each}
-    {#each signs as { kind, x, y }, index (index)}
-      <span class="sign" style:left="{right(x)}%" style:top="{down(y)}%">
-        <KindIcon id={kind} />
-      </span>
     {/each}
     {#each marks as { row, name, kind, x, y }, index (index)}
       <a
@@ -149,11 +143,6 @@
     position: absolute;
     border: 2px solid var(--ground-deep);
     border-radius: 50%;
-    translate: -50% -50%;
-  }
-  .sign {
-    position: absolute;
-    display: grid;
     translate: -50% -50%;
   }
   .dot {

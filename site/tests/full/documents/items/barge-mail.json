@@ -57,10 +57,8 @@
         "addsToBow": false,
         "physicalArmor": 4,
         "magicArmor": 1,
-        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
-        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -161,10 +159,8 @@
         "addsToBow": false,
         "physicalArmor": 6,
         "magicArmor": 2,
-        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
-        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {

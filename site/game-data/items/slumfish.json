@@ -1,0 +1,76 @@
+{
+  "kind": "item",
+  "address": "slumfish",
+  "name": "Slumfish",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Food",
+  "icon": {
+    "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+    "tint": "#77cbe0ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slumfish",
+      "label": null,
+      "icon": {
+        "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": "A rather skinny looking fish found in small ponds across the Garako Wetlands.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 15,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "from": null,
+            "text": "Restores 180 Health over 30 seconds.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Restore Health",
+            "level": 180,
+            "seconds": 30
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -45,7 +45,7 @@ function versionFacts(versions: ReturnType<typeof aboutOf>["versions"]): TipFact
 }
 
 function itemTip(data: Extract<TipData, { of: "item" }>): Tip {
-  const { type, about: versions, name, kind, look, lines: written, facts: given, note } = data;
+  const { type, about: versions, name, kind, look, lines: written, facts: given } = data;
   const about = aboutOf(type, versions, shareFor, paidFor);
   const scales = scalesOf(versions);
   const lack = scales.find((scale) => scale.minimum > 1 && lackOf(scale) !== null);
@@ -67,7 +67,7 @@ function itemTip(data: Extract<TipData, { of: "item" }>): Tip {
     name,
     kind,
     look,
-    lines: [...lines, ...(note ? [note] : says || !about.description ? [] : [about.description])],
+    lines: [...lines, ...(says || !about.description ? [] : [about.description])],
     facts: [
       ...own,
       ...rows,

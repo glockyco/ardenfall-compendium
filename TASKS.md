@@ -12,18 +12,17 @@ When the studio publishes its next large update, section 10 comes first.
 ## 2. Make sure that nothing can get lost
 
 - [ ] Wait until the first backup of the projects to Google Drive has finished, and then restore one picture from it as a test. Until then, the pictures and exports of the full game exist only on one Mac.
-- [ ] Record which steps we have played, with the version of the game. After an update, only the changed steps then have to be played again.
 - [ ] Move the scripts for exports, pictures and films that we need for every update from the ignored folder `spikes/` into the repository.
 
 ## 3. Build the way to publish the full game
 
 At the moment, `main` can publish the preview but not the real site.
 
-- [ ] Let `deploy` build and publish the full game. It refuses today, and its commands only know the Demo.
-- [ ] Store the published documents and pictures where GitHub and a second computer can get them, once the place is decided.
+- [x] Let `deploy` build and publish the full game. It refuses today, and its commands only know the Demo.
+- [x] Store the published documents and pictures where GitHub and a second computer can get them, once the place is decided.
 - [ ] Prepare the release day: the site goes online with the last version that we have checked, and each page names it. The new version follows as soon as it is exported and compared.
-- [ ] Accept a new name of the game. Our tools only accept "Ardenfall Alpha".
-- [ ] Lead the 35 addresses that only the Demo has to the closest page. Our Steam guide links to one of them, `/demo-guide`.
+- [x] Accept a new name of the game. Our tools only accept "Ardenfall Alpha".
+- [x] Lead the 35 addresses that only the Demo has to the closest page. Our Steam guide links to one of them, `/demo-guide`.
 - [ ] Compare each page of the live Demo with the full game, so that nothing else gets lost in the switch.
 - [ ] Practice the release and the way back to the old site, after permission.
 
@@ -31,7 +30,7 @@ At the moment, `main` can publish the preview but not the real site.
 
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Tell nobody to open a lock for a quest when the quest can't notice it. The cage in "An Unlikely Unlocking" stays without effect, because the quest's link to its door is deleted in the game. The export has such links without an object and a position.
-- [ ] Name the game's version on every page.
+- [x] Name the game's version on every page.
 
 ## 5. Play the full game
 
@@ -82,10 +81,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 
 ## 7. Improve the weakest pages
 
-- [ ] Shorten the long lists of sources on item pages.
 - [ ] Find better pictures for the items that still show a shared symbol. Recipes show what they make. The 16 quest items without a picture, such as the Vine of Chaos, show the sign of a quest, and only the picture of its step shows where it grows.
-- [ ] Keep the selected mark on the map when someone clicks beside it.
-- [ ] Give "Casting spells" and "How spells work" names that tell them apart.
 - [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
 - [ ] Let VoiceOver in Safari read a page with thirty links that have hover cards.
 
@@ -107,8 +103,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 ## 10. Be ready for the next update of the game
 
 - [ ] Notice when Steam has a new version of the game.
-- [ ] Set up Diffodil. A trial with the last update took under a minute. It named each changed value of the items and the places in our code that depend on a changed rule.
-- [ ] Make the page about an update from the list of changed values that Diffodil writes.
+- [ ] Make a page `/updates` that tells players what an update changed, from the first version after the release on. It has a part for each version, the newest on top, and "About" and the version number link to it. Each part says in a sentence which kinds of weapons, armor and spells became stronger or weaker and by how much, with the full list in a fold, and which quests and people changed, without endings. The numbers come from the two exports and are those of the game's inventory, which the page has to say. Somebody writes the sentences about quests by hand.
 - [ ] Export the game again after the studio's large update, and play what changed.
 - [ ] Read the mini quests and the quests written as code, once the game uses them.
 
@@ -116,10 +111,10 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 
 The branch `demo` keeps the live site, so nothing on `main` has to work for the Demo. This starts now, beside the other sections, because every leftover makes other work slower.
 
-- [ ] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
+- [x] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
 - [ ] With the next export, take `gaps` out of the contract. Only the Demo had members that it couldn't export. Then the members marked `[NullOnlyForGap]` can no longer be null, and the checks for them go. `Stacking.addedLevel` and `SpellAction.eachProjectile` go too, because they never differ in the full game.
-- [ ] Remove the check that searches the public site for beta content, once the full game is public.
-- [ ] Update the README, the agent instructions and the skills.
+- [x] Remove the check that searches the public site for beta content, once the full game is public.
+- [x] Update the README, the agent instructions and the skills.
 
 ## 12. Before and on the release day
 

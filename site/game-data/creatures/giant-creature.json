@@ -1,0 +1,155 @@
+{
+  "kind": "creature",
+  "address": "giant-creature",
+  "name": "Giant Creature",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -78.5,
+          "y": 42.9,
+          "z": -1078.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Underground Preservium",
+        "address": "underground-preservium"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3412.3,
+          "y": 42.6,
+          "z": -704.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 12,
+        "to": 12
+      },
+      "forms": [
+        "Level 12"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Between a rock and a hard place"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears after a choice in the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "moment": {
+            "relation": "until",
+            "clause": "a choice in the quest \"Between a rock and a hard place\"",
+            "secret": "you choose \"Break the Beam\""
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 10",
+      "name": "Giant Creature",
+      "level": 10,
+      "health": 300,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 450,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 12",
+      "name": "Giant Creature",
+      "level": 12,
+      "health": 300,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 450,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Giant Creature is southwest of Akaga and in the Underground Preservium.",
+  "isPlaced": true,
+  "boss": false,
+  "armor": null,
+  "armorAt": [],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

@@ -1,0 +1,662 @@
+{
+  "kind": "item",
+  "address": "slate-of-raise-dead",
+  "name": "Slate of Raise Dead",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Lesser Raise Dead",
+    "Slate of Standard Raise Dead"
+  ],
+  "type": "Conjuring Magic Slate",
+  "icon": {
+    "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+    "tint": "#9f62c5ff"
+  },
+  "easiest": {
+    "text": "You can find a Slate of Lesser Raise Dead south of Ishgana.",
+    "version": "Slate of Lesser Raise Dead",
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "South of Ishgana",
+      "address": "ishgana"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Slate of Lesser Raise Dead",
+      "label": "Lesser",
+      "icon": {
+        "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+        "tint": "#9f62c5ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Raises targeted corpse that will live for 1 second",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    1
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Raise Dead",
+            "address": "raise-dead"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "South of Ishgana",
+            "address": "ishgana",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -229.5,
+              "y": 45.2,
+              "z": -581
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 62,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "Magic Fence Kai-eja",
+              "kind": "take",
+              "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+              "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Hiamo",
+          "page": {
+            "kind": "person",
+            "name": "Hiamo",
+            "address": "hiamo"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -217.6,
+              "y": 35.3,
+              "z": -1122.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 4
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5177,
+              "to": 0.5177
+            },
+            "any": 0.5177
+          },
+          "price": 62,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "display",
+              "text": "You can steal a few of the goods from Trade Goods (locked, Easy or Medium). Every new stock changes them, and then it is locked again.",
+              "short": "Some on display",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Slate of Standard Raise Dead",
+      "label": "Standard",
+      "icon": {
+        "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+        "tint": "#9f62c5ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 100,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 15,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Raises targeted corpse that will live for 3 seconds",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    2
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Raise Dead",
+            "address": "raise-dead"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Merchant",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -429.7,
+              "y": 40.8,
+              "z": -587.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 125,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Magic Fence Kai-eja",
+          "page": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -53.8,
+              "y": 171,
+              "z": -817.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 2,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 125,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Disenchanted"
+              ],
+              "people": [
+                "Outlaw Guard Yorish"
+              ],
+              "kind": "quest",
+              "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+              "short": "Quest: Disenchanted",
+              "moment": {
+                "relation": "once",
+                "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Floating island northwest of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -52.2,
+              "y": 172.6,
+              "z": -817.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

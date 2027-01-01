@@ -1,0 +1,437 @@
+{
+  "kind": "place",
+  "address": "twisted-hollow",
+  "name": "Twisted Hollow",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "Twisted Hollow is northeast of Ishgana in the Plains of Gan.",
+  "whereabouts": "Northeast of Ishgana, in the Plains of Gan",
+  "about": [],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -56.7,
+    "y": 41.5,
+    "z": -104
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Kimashi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -57.7,
+          "y": 38.6,
+          "z": -112.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 11,
+        "to": 11
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Kimashi",
+        "address": "kimashi"
+      },
+      "forms": [
+        "Level 11"
+      ]
+    },
+    {
+      "name": "Bunayu",
+      "where": "South of Twisted Hollow",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -46.4,
+          "y": 37.7,
+          "z": -197.2
+        },
+        {
+          "map": "world",
+          "x": -49.6,
+          "y": 37.6,
+          "z": -188.9
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Bunayu",
+        "address": "bunayu"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Southeast of Twisted Hollow",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -19.1,
+          "y": 43.7,
+          "z": -168.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    },
+    {
+      "name": "Kimashi",
+      "where": "Southeast of Twisted Hollow",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -55.5,
+          "y": 38.5,
+          "z": -105.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 11,
+        "to": 11
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Kimashi",
+        "address": "kimashi"
+      },
+      "forms": [
+        "Level 11"
+      ]
+    },
+    {
+      "name": "Red Ogobi",
+      "where": "South of Twisted Hollow",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -47.5,
+          "y": 38.3,
+          "z": -238.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 9"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [
+    {
+      "item": {
+        "name": "Aori Berry",
+        "address": "aori-berry"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of Twisted Hollow",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -19.6,
+          "y": 45.8,
+          "z": -191.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sweetleaf",
+        "address": "sweetleaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "South of Twisted Hollow",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -30.7,
+          "y": 44.4,
+          "z": -211.6
+        },
+        {
+          "map": "world",
+          "x": -77.2,
+          "y": 39.7,
+          "z": -206.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sweetleaf",
+        "address": "sweetleaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of Twisted Hollow",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -1.3,
+          "y": 45,
+          "z": -154.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Body of Crimson Serpent Disciple",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -63,
+          "y": 38.9,
+          "z": -116.9
+        },
+        {
+          "map": "world",
+          "x": -66.9,
+          "y": 38.4,
+          "z": -113
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 7,
+      "spots": [
+        {
+          "map": "world",
+          "x": -62.1,
+          "y": 39.7,
+          "z": -116.2
+        },
+        {
+          "map": "world",
+          "x": -61.7,
+          "y": 39,
+          "z": -116.7
+        },
+        {
+          "map": "world",
+          "x": -62.5,
+          "y": 39.1,
+          "z": -116.1
+        },
+        {
+          "map": "world",
+          "x": -72,
+          "y": 38.9,
+          "z": -112.6
+        },
+        {
+          "map": "world",
+          "x": -71.1,
+          "y": 38.7,
+          "z": -112.4
+        },
+        {
+          "map": "world",
+          "x": -71.8,
+          "y": 38.7,
+          "z": -111.9
+        },
+        {
+          "map": "world",
+          "x": -61.8,
+          "y": 39,
+          "z": -115.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "South of Twisted Hollow",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -43.6,
+          "y": 60.4,
+          "z": -192.6
+        },
+        {
+          "map": "world",
+          "x": -54.6,
+          "y": 37.5,
+          "z": -199.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southeast of Twisted Hollow",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -50.7,
+          "y": 40.4,
+          "z": -108.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

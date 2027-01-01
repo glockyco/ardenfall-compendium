@@ -1,0 +1,1760 @@
+{
+  "kind": "place",
+  "address": "lucentmere",
+  "name": "Lucentmere",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "Lucentmere is northwest of Bisawa in the Wahasi Forest.",
+  "whereabouts": "Northwest of Bisawa, in the Wahasi Forest",
+  "about": [
+    {
+      "mark": null,
+      "text": "The entrance of the Waterlogged Cavern is under water in this pool.",
+      "links": [
+        {
+          "text": "Waterlogged Cavern",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Waterlogged Cavern",
+            "address": "waterlogged-cavern"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Dive on the west side of the island with the red tree to reach it. A chest lies on the bottom of the pool.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Wahasi Forest",
+    "address": "wahasi-forest"
+  },
+  "centre": {
+    "map": "world",
+    "x": -350.2,
+    "y": 34,
+    "z": -845.3
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Waterlogged Cavern",
+        "address": "waterlogged-cavern"
+      },
+      "where": null,
+      "here": {
+        "map": "world",
+        "x": -357.7,
+        "y": 24,
+        "z": -836.7
+      },
+      "there": {
+        "map": "interior",
+        "x": 2482.8,
+        "y": 34.6,
+        "z": 126.6
+      },
+      "out": {
+        "door": "Waterlogged Cavern",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": "Northeast of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -283.8,
+          "y": 33.1,
+          "z": -767.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. No key or lockpick opens it.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "No key or lockpick opens it.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "name": "House of Wisdom Member",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -371.2,
+          "y": 31.3,
+          "z": -829.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "House of Wisdom Member",
+        "address": "house-of-wisdom-member"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Alpha Laiken",
+      "where": "South of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -331.7,
+          "y": 37,
+          "z": -905.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 3, attacks with strikes and leaps"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "North of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -363.9,
+          "y": 34.2,
+          "z": -777.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 6, 100 health"
+      ]
+    },
+    {
+      "name": "Duno",
+      "where": "Southwest of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -406.4,
+          "y": 32.6,
+          "z": -884.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1,
+          "to": 0.1
+        },
+        "any": 0.1
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Duno",
+        "address": "duno"
+      },
+      "forms": [
+        "Level 6"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "Southwest of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -406.4,
+          "y": 32.6,
+          "z": -884.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 6, without an effect"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "East of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -318.4,
+          "y": 32.7,
+          "z": -850.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 6, Strengthened",
+        "Level 6, without an effect"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "East of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -318.4,
+          "y": 32.7,
+          "z": -850.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 6, Burning"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "Southwest of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -404,
+          "y": 32.1,
+          "z": -881.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 6, 55 health"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "Northeast of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -302.5,
+          "y": 32.7,
+          "z": -807.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 6, without an effect"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "Northeast of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -302.5,
+          "y": 32.7,
+          "z": -807.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 6, Poisonous"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "East of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -261.9,
+          "y": 42.1,
+          "z": -837.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 3, Poisonous, 96 health"
+      ]
+    },
+    {
+      "name": "Kimashi",
+      "where": "Southwest of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -393.2,
+          "y": 50.5,
+          "z": -941.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Kimashi",
+        "address": "kimashi"
+      },
+      "forms": [
+        "Level 3, 125 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "South of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -331.7,
+          "y": 37,
+          "z": -905.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 3, 85 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "North of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -363.9,
+          "y": 34.2,
+          "z": -777.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 6, 85 health"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "East of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.1,
+          "y": 42.1,
+          "z": -802.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "Northeast of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -291.7,
+          "y": 32.8,
+          "z": -771
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Bound Journal",
+        "address": "bound-journal"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 0,
+      "kind": "person",
+      "from": "House of Wisdom Member",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -371.2,
+          "y": 31.3,
+          "z": -829.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "the House of Wisdom Member",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 6,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -332.6,
+          "y": 32.7,
+          "z": -861.6
+        },
+        {
+          "map": "world",
+          "x": -351.2,
+          "y": 31.5,
+          "z": -820.2
+        },
+        {
+          "map": "world",
+          "x": -346.8,
+          "y": 31.1,
+          "z": -845.5
+        },
+        {
+          "map": "world",
+          "x": -362.3,
+          "y": 31.2,
+          "z": -868
+        },
+        {
+          "map": "world",
+          "x": -348.5,
+          "y": 30.8,
+          "z": -843
+        },
+        {
+          "map": "world",
+          "x": -351.2,
+          "y": 31.2,
+          "z": -844.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "South of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -330.2,
+          "y": 73,
+          "z": -965.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -393.9,
+          "y": 32,
+          "z": -882.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "East of Lucentmere",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -270.6,
+          "y": 42.7,
+          "z": -836.6
+        },
+        {
+          "map": "world",
+          "x": -269.2,
+          "y": 42.6,
+          "z": -818.5
+        },
+        {
+          "map": "world",
+          "x": -286.7,
+          "y": 42.3,
+          "z": -832.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -299.7,
+          "y": 36.9,
+          "z": -823.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of Lucentmere",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -406.5,
+          "y": 31.8,
+          "z": -863.8
+        },
+        {
+          "map": "world",
+          "x": -421.5,
+          "y": 33.6,
+          "z": -823.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of Lucentmere",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -338.9,
+          "y": 36.1,
+          "z": -777.9
+        },
+        {
+          "map": "world",
+          "x": -358.1,
+          "y": 34.4,
+          "z": -798.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -425.6,
+          "y": 34.5,
+          "z": -883.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -300.8,
+          "y": 41.9,
+          "z": -871
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "East of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -274.2,
+          "y": 40.5,
+          "z": -851
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -383.4,
+          "y": 33,
+          "z": -805.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -300.1,
+          "y": 32,
+          "z": -800.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of Lucentmere",
+      "count": 6,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -437,
+          "y": 39.1,
+          "z": -857.5
+        },
+        {
+          "map": "world",
+          "x": -430.5,
+          "y": 37.8,
+          "z": -840.7
+        },
+        {
+          "map": "world",
+          "x": -432,
+          "y": 32.9,
+          "z": -830.3
+        },
+        {
+          "map": "world",
+          "x": -403.4,
+          "y": 32.1,
+          "z": -844.1
+        },
+        {
+          "map": "world",
+          "x": -431.1,
+          "y": 37.8,
+          "z": -842.4
+        },
+        {
+          "map": "world",
+          "x": -428.9,
+          "y": 37.8,
+          "z": -842.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of Lucentmere",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -308.5,
+          "y": 34.4,
+          "z": -795.5
+        },
+        {
+          "map": "world",
+          "x": -314,
+          "y": 39.3,
+          "z": -788.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Lucentmere",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -403.1,
+          "y": 38.8,
+          "z": -808.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -348.9,
+          "y": 30.9,
+          "z": -846.7
+        },
+        {
+          "map": "world",
+          "x": -362.8,
+          "y": 15.2,
+          "z": -847.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -378.2,
+          "y": 32,
+          "z": -838.4
+        },
+        {
+          "map": "world",
+          "x": -378.9,
+          "y": 32.1,
+          "z": -841
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "South of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -387.2,
+          "y": 50.6,
+          "z": -941
+        },
+        {
+          "map": "world",
+          "x": -387.9,
+          "y": 50.3,
+          "z": -942.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "Southwest of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -397.4,
+          "y": 50.8,
+          "z": -941
+        },
+        {
+          "map": "world",
+          "x": -400.2,
+          "y": 50.4,
+          "z": -942
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "East of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -280.7,
+          "y": 42.6,
+          "z": -829.6
+        },
+        {
+          "map": "world",
+          "x": -259.8,
+          "y": 42.3,
+          "z": -846.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southwest of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -397.6,
+          "y": 50.3,
+          "z": -940.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "South of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -326,
+          "y": 39.2,
+          "z": -904.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Northeast of Lucentmere",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -283.6,
+          "y": 33.1,
+          "z": -772.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Southwest of Lucentmere",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -398.6,
+          "y": 50.4,
+          "z": -940.8
+        },
+        {
+          "map": "world",
+          "x": -398.8,
+          "y": 51.2,
+          "z": -941.1
+        },
+        {
+          "map": "world",
+          "x": -399,
+          "y": 50.4,
+          "z": -941.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "South of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -387.9,
+          "y": 50.4,
+          "z": -943.8
+        },
+        {
+          "map": "world",
+          "x": -387.5,
+          "y": 50.1,
+          "z": -941.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "West of Lucentmere",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -423.4,
+          "y": 36.6,
+          "z": -848
+        },
+        {
+          "map": "world",
+          "x": -423.5,
+          "y": 36.8,
+          "z": -849.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

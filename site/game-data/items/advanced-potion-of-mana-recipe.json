@@ -1,0 +1,1996 @@
+{
+  "kind": "item",
+  "address": "advanced-potion-of-mana-recipe",
+  "name": "Advanced Potion of Mana Recipe",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Recipe",
+  "icon": {
+    "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "There is up to a 15% chance to find it in the 3 chests in the Haneyura Temple of the Flower. Two of them are only there from 20:00 to 4:00, and one is locked (Hard).",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Haneyura Temple of the Flower",
+      "address": "haneyura-temple-of-the-flower"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.05217,
+        "to": 0.05217
+      },
+      "any": 0.1485
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Advanced Potion of Mana Recipe",
+      "label": null,
+      "icon": {
+        "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "You can learn this recipe, adding it to your recipe book.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 300,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": null,
+            "text": "Restores Mana.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": {
+          "name": "Advanced Potion of Mana",
+          "craft": "Alchemy",
+          "skill": "Alchemy",
+          "products": [
+            {
+              "item": {
+                "name": "Potion of Greater Restore Mana",
+                "address": "potion-of-restore-mana"
+              },
+              "skill": {
+                "from": 20,
+                "to": 39
+              }
+            },
+            {
+              "item": {
+                "name": "Potion of Supreme Restore Mana",
+                "address": "potion-of-restore-mana"
+              },
+              "skill": {
+                "from": 40,
+                "to": null
+              }
+            }
+          ],
+          "ingredients": [
+            {
+              "count": 3,
+              "name": "Magic",
+              "items": [
+                {
+                  "name": "Hollowhorn Fungus",
+                  "address": "hollowhorn-fungus"
+                },
+                {
+                  "name": "Kimashi Strips",
+                  "address": "kimashi-strips"
+                },
+                {
+                  "name": "Seashell",
+                  "address": "seashell"
+                },
+                {
+                  "name": "Suromi Barnacle",
+                  "address": "suromi-barnacle"
+                }
+              ]
+            }
+          ]
+        },
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Haneyura Temple of the Flower",
+            "address": "haneyura-temple-of-the-flower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -171.2,
+              "y": 46.3,
+              "z": -48.9
+            },
+            {
+              "map": "world",
+              "x": -149.8,
+              "y": 73.1,
+              "z": -40.7
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.1016
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "appears",
+              "text": "Only there from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
+              "hours": "20:00 to 4:00",
+              "share": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -524,
+              "y": 39.9,
+              "z": -908.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Northwest of the Pagitulo Aquafields",
+            "address": "pagitulo-aquafields",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -332,
+              "y": 28.2,
+              "z": -611.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1631.7,
+              "y": 4.7,
+              "z": 3673.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -503,
+              "y": 53.7,
+              "z": -422.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Wazumo Ruin",
+            "address": "wazumo-ruin",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -492.2,
+                  "y": 46.8,
+                  "z": -413.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -2839.5,
+              "y": -1.3,
+              "z": 3174.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -535.5,
+              "y": 37.5,
+              "z": -254
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Arakasha Stronghold",
+            "address": "arakasha-stronghold",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Utsu-Ara Watchtower",
+                "address": "utsu-ara-watchtower",
+                "spot": {
+                  "map": "world",
+                  "x": -362.8,
+                  "y": 48.9,
+                  "z": -226.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -1679.4,
+              "y": 10.4,
+              "z": 3679.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "South of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 121.4,
+              "y": 50.7,
+              "z": -281.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Haneyura Temple of the Flower",
+            "address": "haneyura-temple-of-the-flower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -269,
+              "y": 37.9,
+              "z": -86.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 163.6,
+              "y": 69.1,
+              "z": -214.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Southeast of Twisted Hollow",
+            "address": "twisted-hollow",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -50.7,
+              "y": 40.4,
+              "z": -108.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "North of the Korsa Niru Temple Ruins",
+            "address": "korsa-niru-temple-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -472.9,
+              "y": 102.2,
+              "z": 203.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Wazumo Ruin",
+            "address": "wazumo-ruin",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -492.2,
+                  "y": 46.8,
+                  "z": -413.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -2832.2,
+              "y": 9.4,
+              "z": 3306.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Medium).",
+              "short": "Locked (Medium)",
+              "of": "itself",
+              "where": "Locked (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "South of the Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -563.4,
+              "y": 57,
+              "z": -386.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Medium).",
+              "short": "Locked (Medium)",
+              "of": "itself",
+              "where": "Locked (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "South of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 89.2,
+              "y": 44.3,
+              "z": -347.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Medium).",
+              "short": "Locked (Medium)",
+              "of": "itself",
+              "where": "Locked (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Outlaw Hideout",
+            "address": "outlaw-hideout",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Northeast of Shuko-Yan",
+                "address": "shuko-yan",
+                "spot": {
+                  "map": "world",
+                  "x": -195.7,
+                  "y": 41.1,
+                  "z": -165.6
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -2333.9,
+              "y": -16.5,
+              "z": 3086.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door (Medium).",
+              "short": "Behind a locked door (Medium)",
+              "of": "door",
+              "where": "Behind a locked door (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 35.8,
+              "y": 51.3,
+              "z": -215.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "appears",
+              "text": "Only there from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
+              "hours": "20:00 to 4:00",
+              "share": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Haneyura Temple of the Flower",
+            "address": "haneyura-temple-of-the-flower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -144.1,
+              "y": 70.3,
+              "z": -92.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Hard).",
+              "short": "Locked (Hard)",
+              "of": "itself",
+              "where": "Locked (Hard)",
+              "opens": "You need a lockpick (Hard).",
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 143.6,
+              "y": 75.3,
+              "z": -211.3
+            },
+            {
+              "map": "world",
+              "x": 154.5,
+              "y": 70.2,
+              "z": -208.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.0937
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Medium).",
+              "short": "Locked (Medium)",
+              "of": "itself",
+              "where": "Locked (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Reinforced Chest",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 37.6,
+              "y": 36.8,
+              "z": -58.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Hard). You can also open it with Strength 9 or Athletics 40.",
+              "short": "Locked (Hard)",
+              "of": "itself",
+              "where": "Locked (Hard)",
+              "opens": "You need a lockpick (Hard), Strength 9 or Athletics 40.",
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Chasm",
+            "address": "chasm",
+            "region": null,
+            "entrances": [
+              {
+                "place": "East of the Merchant Camp",
+                "address": "merchant-camp",
+                "spot": {
+                  "map": "world",
+                  "x": -151.8,
+                  "y": 39.8,
+                  "z": 50.8
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 83.2,
+              "y": 11.2,
+              "z": -1065.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [
+                {
+                  "name": "Merchant's key",
+                  "address": "merchants-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Very Hard). The Merchant's key opens it too.",
+              "short": "Locked (Very Hard)",
+              "of": "itself",
+              "where": "Locked (Very Hard)",
+              "opens": "You need the Merchant's key or a lockpick (Very Hard).",
+              "level": "Very Hard",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Korsa Niru Temple Ruins",
+            "address": "korsa-niru-temple-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -468.6,
+              "y": 34.5,
+              "z": 96
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Hard).",
+              "short": "Locked (Hard)",
+              "of": "itself",
+              "where": "Locked (Hard)",
+              "opens": "You need a lockpick (Hard).",
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Korsa Niru Temple Ruins",
+            "address": "korsa-niru-temple-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -460.8,
+              "y": 34.9,
+              "z": 111.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Medium).",
+              "short": "Locked (Medium)",
+              "of": "itself",
+              "where": "Locked (Medium)",
+              "opens": "You need a lockpick (Medium).",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Reinforced Chest",
+          "page": null,
+          "place": {
+            "name": "Wisp Field",
+            "address": "wisp-field",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -405.6,
+              "y": 57.2,
+              "z": 114.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05217,
+              "to": 0.05217
+            },
+            "any": 0.05217
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked. You need Strength 11 or Athletics 55.",
+              "short": "Locked",
+              "of": "itself",
+              "where": "Locked",
+              "opens": "You need Strength 11 or Athletics 55.",
+              "level": null,
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Utsu-Ara Watchtower",
+            "address": "utsu-ara-watchtower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -365.5,
+              "y": 49.7,
+              "z": -231.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -248.9,
+              "y": 41.8,
+              "z": -198
+            },
+            {
+              "map": "world",
+              "x": -249.2,
+              "y": 42.3,
+              "z": -197.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.0937
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 19,
+              "y": 41,
+              "z": -1030.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a door that is locked from midnight to 6:00.",
+              "short": "Behind a door that is locked from midnight to 6:00",
+              "of": "door",
+              "where": "Behind a door that is locked from midnight to 6:00",
+              "opens": null,
+              "level": "Medium",
+              "isByHours": true,
+              "isCrime": false
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 24.2,
+              "y": 42.2,
+              "z": -1013.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Hard).",
+              "short": "Locked (Hard)",
+              "of": "itself",
+              "where": "Locked (Hard)",
+              "opens": "You need a lockpick (Hard).",
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind two locked doors (Medium, then Very Hard). Opening them is a crime.",
+              "short": "Behind two locked doors (Medium, then Very Hard)",
+              "of": "door",
+              "where": "Behind two locked doors (Medium, then Very Hard)",
+              "opens": "Opening them is a crime.",
+              "level": "Very Hard",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Southwest of Ishgana",
+            "address": "ishgana",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -447.7,
+              "y": 49.3,
+              "z": -602.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 8 m above the paths there.",
+              "short": "about 8 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 8,
+              "to": 8
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -533.8,
+              "y": 72.2,
+              "z": -318.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 19 m above the paths there.",
+              "short": "about 19 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 19,
+              "to": 19
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Southeast of the Kawasi Plantation",
+            "address": "kawasi-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -411.2,
+              "y": 171.1,
+              "z": -268.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 130 m above the paths there.",
+              "short": "about 130 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 130,
+              "to": 130
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Kawasi Plantation",
+            "address": "kawasi-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -500.6,
+              "y": 195.2,
+              "z": -222.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 145 m above the paths there.",
+              "short": "about 145 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 145,
+              "to": 145
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Northeast of the Kawasi Plantation",
+            "address": "kawasi-plantation",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -417.3,
+              "y": 204,
+              "z": -190.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 155 m above the paths there.",
+              "short": "about 155 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 155,
+              "to": 155
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "East of Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -170.9,
+              "y": 79.2,
+              "z": -208
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 18 m above the paths there.",
+              "short": "about 18 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 18,
+              "to": 18
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "South of Twisted Hollow",
+            "address": "twisted-hollow",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -43.6,
+              "y": 60.4,
+              "z": -192.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 17 m above the paths there.",
+              "short": "about 17 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 17,
+              "to": 17
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Chasm",
+            "address": "chasm",
+            "region": null,
+            "entrances": [
+              {
+                "place": "East of the Merchant Camp",
+                "address": "merchant-camp",
+                "spot": {
+                  "map": "world",
+                  "x": -151.8,
+                  "y": 39.8,
+                  "z": 50.8
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 82.6,
+              "y": 41.2,
+              "z": -1082.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.048,
+              "to": 0.048
+            },
+            "any": 0.048
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 17 m above the paths there.",
+              "short": "about 17 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 17,
+              "to": 17
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

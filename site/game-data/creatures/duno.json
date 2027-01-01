@@ -1,0 +1,538 @@
+{
+  "kind": "creature",
+  "address": "duno",
+  "name": "Duno",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.8,
+          "y": 44.6,
+          "z": -819.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -99.7,
+          "y": 46.5,
+          "z": -878.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Small Cavern",
+        "address": "small-cavern-in-arawasi-crags"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -3.7,
+          "y": 37.6,
+          "z": -698.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1,
+          "to": 0.1
+        },
+        "any": 0.1
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Shattered Sanctum",
+        "address": "shattered-sanctum"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -530.2,
+          "y": 45.8,
+          "z": -818.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1,
+          "to": 0.1
+        },
+        "any": 0.1
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -406.4,
+          "y": 32.6,
+          "z": -884.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1,
+          "to": 0.1
+        },
+        "any": 0.1
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "name": "Duno",
+      "level": 3,
+      "health": 40,
+      "physicalArmor": 2,
+      "magicArmor": 4,
+      "experience": 2,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5",
+      "name": "Duno",
+      "level": 5,
+      "health": 45,
+      "physicalArmor": 4,
+      "magicArmor": 5,
+      "experience": 3,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 6",
+      "name": "Duno",
+      "level": 6,
+      "health": 45,
+      "physicalArmor": 4,
+      "magicArmor": 5,
+      "experience": 3,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Duno lives northwest and west of the Nasuke Homestead, west of the Small Cavern, north of the Shattered Sanctum, and southwest of Lucentmere.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 2 to 4 damage or a spell of 4 to 5 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 3"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 2 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 5 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 5 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Dunokuno Spicules",
+        "address": "dunokuno-spicules"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 5
+    },
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 5
+    },
+    {
+      "item": {
+        "name": "Dunokuno Shell Plates",
+        "address": "dunokuno-shell-plates"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3333,
+          "to": 0.3333
+        },
+        "any": 0.3333
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 5
+    }
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

@@ -26,7 +26,7 @@
 {#snippet above()}
   <div class="top">
     <div>
-      <Title name="Language" kind={data.isInLore ? kind : undefined} />
+      <Title name="Language" {kind} />
       <Opening>
         <p>Hover over a colored word in a conversation to see what it means.</p>
       </Opening>

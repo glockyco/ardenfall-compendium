@@ -1,0 +1,3653 @@
+{
+  "kind": "place",
+  "address": "bisawa",
+  "name": "Bisawa",
+  "addition": null,
+  "type": "Settlement",
+  "isDungeon": false,
+  "opening": "Bisawa is a settlement on the Suromi Southern Coast, west of Akaga. You first get there through the Katsowa Coastal Cavern.",
+  "whereabouts": "Settlement on the Suromi Southern Coast, west of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "Iago the Old would rather see you leave this fishing village, but the Giant Creature is stuck in the pass to Akaga and blocks the road.",
+      "links": [
+        {
+          "text": "Iago the Old",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Giant Creature",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Giant Creature",
+            "address": "giant-creature"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "He sends you to Hermit Yogek, who may know how to move it.",
+      "links": [
+        {
+          "text": "Hermit Yogek",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Hermit Yogek",
+            "address": "hermit-yogek"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "The Katsowa Coastal Cavern leads back to the beach where you started.",
+      "links": [
+        {
+          "text": "Katsowa Coastal Cavern",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Four islands float in the sky around Bisawa. Unblock the vent at the northeast edge of the village, and a bubble carries you up to the first one.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": {
+    "map": "world",
+    "x": -229.7,
+    "y": 36.1,
+    "z": -1114.4
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "where": null,
+      "here": {
+        "map": "world",
+        "x": -284.2,
+        "y": 31.2,
+        "z": -1086.7
+      },
+      "there": {
+        "map": "interior",
+        "x": 2705.4,
+        "y": 42.4,
+        "z": -890.1
+      },
+      "out": {
+        "door": "Katsowa Coastal Cavern",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "where": "Near the start of the game",
+      "here": {
+        "map": "world",
+        "x": -372.5,
+        "y": 36.5,
+        "z": -1098.2
+      },
+      "there": {
+        "map": "interior",
+        "x": 2616.7,
+        "y": 33.1,
+        "z": -702.4
+      },
+      "out": {
+        "door": "Katsowa Coastal Cavern",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Underground Preservium",
+        "address": "underground-preservium"
+      },
+      "where": "East of Bisawa",
+      "here": {
+        "map": "world",
+        "x": -95,
+        "y": 43.3,
+        "z": -1065
+      },
+      "there": {
+        "map": "interior",
+        "x": -3411.5,
+        "y": 41.1,
+        "z": -681.3
+      },
+      "out": {
+        "door": "Underground Preservium",
+        "conditions": [
+          {
+            "items": [
+              {
+                "name": "Food Store Key",
+                "address": "food-store-key"
+              }
+            ],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Locked (Very Easy). The Food Store Key opens it too.",
+            "short": "Locked (Very Easy)",
+            "of": "itself",
+            "where": "Locked (Very Easy)",
+            "opens": "You need the Food Store Key or a lockpick (Very Easy).",
+            "level": "Very Easy",
+            "isByHours": false,
+            "isCrime": false
+          }
+        ]
+      },
+      "in": {
+        "door": "Ladder to Bisawa",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Underground Preservium",
+        "address": "underground-preservium"
+      },
+      "where": "East of Bisawa",
+      "here": {
+        "map": "world",
+        "x": -95,
+        "y": 43.3,
+        "z": -1065
+      },
+      "there": {
+        "map": "interior",
+        "x": -3408.9,
+        "y": 51.4,
+        "z": -679.4
+      },
+      "out": null,
+      "in": {
+        "door": "Hole to Bisawa",
+        "conditions": []
+      },
+      "oneWay": "You can get in through it, but not out again."
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -195.7,
+          "y": 34.3,
+          "z": -1071.5
+        },
+        {
+          "map": "world",
+          "x": -145.8,
+          "y": 36.2,
+          "z": -1062.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -199.9,
+          "y": 33.5,
+          "z": -1116.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Hiamo's Key",
+              "address": "hiamos-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Easy). Hiamo's Key opens it too.",
+          "short": "Locked (Easy)",
+          "of": "itself",
+          "where": "Locked (Easy)",
+          "opens": "You need Hiamo's Key or a lockpick (Easy).",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime, even with the key.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -220.9,
+          "y": 37,
+          "z": -1082.8
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Iago's Key",
+              "address": "iagos-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Easy). Iago's Key opens it too.",
+          "short": "Locked (Easy)",
+          "of": "itself",
+          "where": "Locked (Easy)",
+          "opens": "You need Iago's Key or a lockpick (Easy).",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime, even with the key.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.7,
+          "y": 33.5,
+          "z": -1131.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Bisawa Villager",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -159,
+          "y": 32.8,
+          "z": -1100.9
+        },
+        {
+          "map": "world",
+          "x": -197.8,
+          "y": 32.5,
+          "z": -1140.4
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bisawa Villager",
+        "address": "bisawa-villager"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Chasa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -170.3,
+          "y": 31.9,
+          "z": -1104.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Chasa",
+        "address": "chasa"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Delver Nisa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -214.3,
+          "y": 33.9,
+          "z": -1088.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Delver Nisa",
+        "address": "delver-nisa"
+      },
+      "forms": [
+        "Level 6"
+      ]
+    },
+    {
+      "name": "Hiamo",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.6,
+          "y": 35.3,
+          "z": -1122.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Hiamo",
+        "address": "hiamo"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Iago the Old",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -216.8,
+          "y": 37.6,
+          "z": -1085.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Iago the Old",
+        "address": "iago-the-old"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Mirk",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -209,
+          "y": 33.8,
+          "z": -1117.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Mirk",
+        "address": "mirk"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Zoa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -204.2,
+          "y": 33.6,
+          "z": -1112
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Zoa",
+        "address": "zoa"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Gekki",
+      "where": "Near the start of the game",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -394.9,
+          "y": 30.6,
+          "z": -1128.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Gekki",
+        "address": "gekki"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Outlaw",
+      "where": "Northwest of Bisawa",
+      "count": 7,
+      "spots": [
+        {
+          "map": "world",
+          "x": -309.9,
+          "y": 72.1,
+          "z": -1048.7
+        },
+        {
+          "map": "world",
+          "x": -317.7,
+          "y": 71.9,
+          "z": -1034.7
+        },
+        {
+          "map": "world",
+          "x": -405,
+          "y": 73.7,
+          "z": -1013.4
+        },
+        {
+          "map": "world",
+          "x": -310.4,
+          "y": 72.1,
+          "z": -1043.8
+        },
+        {
+          "map": "world",
+          "x": -414.8,
+          "y": 73.8,
+          "z": -1034
+        },
+        {
+          "map": "world",
+          "x": -310.1,
+          "y": 77.8,
+          "z": -1034.3
+        },
+        {
+          "map": "world",
+          "x": -408.6,
+          "y": 73.8,
+          "z": -1010.9
+        }
+      ],
+      "conditions": [],
+      "most": 7,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 3, up to 6 damage",
+        "Level 3, up to 7 damage"
+      ]
+    },
+    {
+      "name": "Outlaw",
+      "where": "West of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -430.6,
+          "y": 73.8,
+          "z": -1031.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 3, up to 6 damage"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Coratiba",
+      "where": "Floating island northeast of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -167.6,
+          "y": 112.3,
+          "z": -1063.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Coratiba",
+        "address": "coratiba"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "Floating island southeast of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -105.1,
+          "y": 121.7,
+          "z": -1239
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 1, without an effect"
+      ]
+    },
+    {
+      "name": "Kawamoku",
+      "where": "Floating island south of Bisawa",
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": -193.9,
+          "y": 157.1,
+          "z": -1250.1
+        },
+        {
+          "map": "world",
+          "x": -203.6,
+          "y": 157.3,
+          "z": -1257.6
+        },
+        {
+          "map": "world",
+          "x": -198.5,
+          "y": 157.1,
+          "z": -1246.6
+        },
+        {
+          "map": "world",
+          "x": -206.6,
+          "y": 157.2,
+          "z": -1247.4
+        },
+        {
+          "map": "world",
+          "x": -195.4,
+          "y": 155.8,
+          "z": -1257.8
+        }
+      ],
+      "conditions": [],
+      "most": 5,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Kawamoku",
+        "address": "kawamoku"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Kimashi",
+      "where": "Floating island southwest of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -259.7,
+          "y": 98,
+          "z": -1195.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Kimashi",
+        "address": "kimashi"
+      },
+      "forms": [
+        "Level 3, 120 health"
+      ]
+    },
+    {
+      "name": "Overburdened Treasured Ogobi",
+      "where": "Floating island southeast of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -114.9,
+          "y": 123.1,
+          "z": -1236.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Overburdened Treasured Ogobi",
+        "address": "overburdened-treasured-ogobi"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Red Ogobi",
+      "where": "Floating island southeast of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -104.6,
+          "y": 123.1,
+          "z": -1229.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 1, without an effect"
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "quest": "A Lantern for the Sea",
+      "from": "Chasa",
+      "page": {
+        "kind": "person",
+        "name": "Chasa",
+        "address": "chasa"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -170.3,
+          "y": 31.9,
+          "z": -1104.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Between a rock and a hard place",
+      "from": "Iago the Old",
+      "page": {
+        "kind": "person",
+        "name": "Iago the Old",
+        "address": "iago-the-old"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -216.8,
+          "y": 37.6,
+          "z": -1085.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [
+    {
+      "merchant": "Hiamo",
+      "page": {
+        "kind": "person",
+        "name": "Hiamo",
+        "address": "hiamo"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.6,
+          "y": 35.3,
+          "z": -1122.1
+        }
+      ],
+      "sells": [
+        "Potions",
+        "Armor",
+        "Weapons",
+        "Scrolls",
+        "Slates",
+        "Throwing potions",
+        "Drinks",
+        "Arrows",
+        "Books"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "Amulet of Leaping",
+        "address": "amulet-of-leaping"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "kind": "body",
+      "from": "Elf Skeleton",
+      "where": "Floating island southwest of Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -259.2,
+          "y": 100.2,
+          "z": -1190.4
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Amulet of The Kawamoku",
+        "address": "amulet-of-the-kawamoku"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "kind": "container",
+      "from": "Chest",
+      "where": "Floating island south of Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -203.2,
+          "y": 158.5,
+          "z": -1254
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "The Threes, Book II",
+        "address": "the-threes-book-ii"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -200.5,
+          "y": 34.3,
+          "z": -1117.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Hiamo's Key",
+              "address": "hiamos-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Easy). Opening it is a crime. Hiamo's Key opens it too.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Easy)",
+          "opens": "You need Hiamo's Key or a lockpick (Easy). Opening it is a crime.",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Food Store Key",
+        "address": "food-store-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "gift",
+      "from": "Mirk",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -209,
+          "y": 33.8,
+          "z": -1117.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs Speech 10.",
+          "short": "Speech 10",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "Speech 10",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Between a rock and a hard place"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "moment": null,
+          "during": "Between a rock and a hard place"
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hiamo's Key",
+        "address": "hiamos-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "person",
+      "from": "Hiamo",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.6,
+          "y": 35.3,
+          "z": -1122.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Hiamo",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Iago's Key",
+        "address": "iagos-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "person",
+      "from": "Iago the Old",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -216.8,
+          "y": 37.6,
+          "z": -1085.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Iago the Old",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 13,
+      "kind": "lying",
+      "from": null,
+      "where": "Near the start of the game",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -374.9,
+          "y": 32.1,
+          "z": -1086.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Katana",
+        "address": "rusted-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 13,
+      "kind": "lying",
+      "from": null,
+      "where": "Near the start of the game",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -372.3,
+          "y": 37.6,
+          "z": -1098.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Charming",
+        "address": "scroll-of-charming"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "kind": "container",
+      "from": "Gekki's Cache",
+      "where": "Near the start of the game",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -400,
+          "y": 32.8,
+          "z": -1104.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Blossom of Serenity",
+        "address": "blossom-of-serenity"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "plant",
+      "from": null,
+      "where": "Floating island northeast of Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -154.6,
+          "y": 108.5,
+          "z": -1057.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Worker's Tea Recipe",
+        "address": "workers-tea-recipe"
+      },
+      "version": null,
+      "type": "Recipe",
+      "value": 100,
+      "kind": "lying",
+      "from": null,
+      "where": "Near the start of the game",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -418,
+          "y": 30.3,
+          "z": -1150.6
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Magic Isn't Real",
+        "address": "magic-isnt-real"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 200,
+      "kind": "creature",
+      "from": "Overburdened Treasured Ogobi",
+      "where": "Floating island southeast of Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -114.9,
+          "y": 123.1,
+          "z": -1236.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "an Overburdened Treasured Ogobi",
+          "kind": "take",
+          "text": "Take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 6,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -242.6,
+          "y": 30.3,
+          "z": -1166.1
+        },
+        {
+          "map": "world",
+          "x": -154.2,
+          "y": 30.8,
+          "z": -1142.4
+        },
+        {
+          "map": "world",
+          "x": -175.8,
+          "y": 30.4,
+          "z": -1166.1
+        },
+        {
+          "map": "world",
+          "x": -273.9,
+          "y": 71.7,
+          "z": -1064.1
+        },
+        {
+          "map": "world",
+          "x": -252,
+          "y": 30.1,
+          "z": -1167.5
+        },
+        {
+          "map": "world",
+          "x": -262.2,
+          "y": 30.8,
+          "z": -1119.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -298.3,
+          "y": 71.3,
+          "z": -1059
+        },
+        {
+          "map": "world",
+          "x": -161.1,
+          "y": 31,
+          "z": -1140.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen",
+        "address": "pearl-lichen"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 5,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -268.3,
+          "y": 30,
+          "z": -1126.4
+        },
+        {
+          "map": "world",
+          "x": -260.9,
+          "y": 29.8,
+          "z": -1141.6
+        },
+        {
+          "map": "world",
+          "x": -174.1,
+          "y": 29.8,
+          "z": -1178.5
+        },
+        {
+          "map": "world",
+          "x": -244,
+          "y": 29.9,
+          "z": -1173.2
+        },
+        {
+          "map": "world",
+          "x": -144.9,
+          "y": 30.1,
+          "z": -1163.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sargitsu Jelly",
+        "address": "sargitsu-jelly"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -250,
+          "y": 30.6,
+          "z": -1170.4
+        },
+        {
+          "map": "world",
+          "x": -255.7,
+          "y": 30.2,
+          "z": -1121.3
+        },
+        {
+          "map": "world",
+          "x": -174.9,
+          "y": 30.9,
+          "z": -1169.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 6 days.",
+          "short": "Back after 6 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Seashell",
+        "address": "seashell"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 21,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -184.7,
+          "y": 32.2,
+          "z": -1098.1
+        },
+        {
+          "map": "world",
+          "x": -186.6,
+          "y": 32.2,
+          "z": -1081.6
+        },
+        {
+          "map": "world",
+          "x": -152.7,
+          "y": 30.8,
+          "z": -1161.7
+        },
+        {
+          "map": "world",
+          "x": -228.2,
+          "y": 32,
+          "z": -1122.4
+        },
+        {
+          "map": "world",
+          "x": -266.6,
+          "y": 30.3,
+          "z": -1124.2
+        },
+        {
+          "map": "world",
+          "x": -272.2,
+          "y": 29.9,
+          "z": -1146.2
+        },
+        {
+          "map": "world",
+          "x": -276.6,
+          "y": 30,
+          "z": -1106.6
+        },
+        {
+          "map": "world",
+          "x": -208.8,
+          "y": 31.2,
+          "z": -1125
+        },
+        {
+          "map": "world",
+          "x": -200.7,
+          "y": 30.8,
+          "z": -1123.7
+        },
+        {
+          "map": "world",
+          "x": -173.7,
+          "y": 30.4,
+          "z": -1105.8
+        },
+        {
+          "map": "world",
+          "x": -193.9,
+          "y": 32.2,
+          "z": -1104.4
+        },
+        {
+          "map": "world",
+          "x": -152.7,
+          "y": 34.1,
+          "z": -1065.7
+        },
+        {
+          "map": "world",
+          "x": -187.1,
+          "y": 34,
+          "z": -1067.3
+        },
+        {
+          "map": "world",
+          "x": -240.9,
+          "y": 30.4,
+          "z": -1169.5
+        },
+        {
+          "map": "world",
+          "x": -275.1,
+          "y": 30.4,
+          "z": -1135.3
+        },
+        {
+          "map": "world",
+          "x": -192.4,
+          "y": 30.3,
+          "z": -1120.8
+        },
+        {
+          "map": "world",
+          "x": -158.3,
+          "y": 30.3,
+          "z": -1092.9
+        },
+        {
+          "map": "world",
+          "x": -255.6,
+          "y": 30.3,
+          "z": -1128.3
+        },
+        {
+          "map": "world",
+          "x": -221.4,
+          "y": 30.3,
+          "z": -1134.9
+        },
+        {
+          "map": "world",
+          "x": -250.7,
+          "y": 30,
+          "z": -1106.3
+        },
+        {
+          "map": "world",
+          "x": -162.7,
+          "y": 30.1,
+          "z": -1108.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 5,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -202.8,
+          "y": 29.9,
+          "z": -1135.2
+        },
+        {
+          "map": "world",
+          "x": -191.6,
+          "y": 29.9,
+          "z": -1139.4
+        },
+        {
+          "map": "world",
+          "x": -199,
+          "y": 29.8,
+          "z": -1143
+        },
+        {
+          "map": "world",
+          "x": -195.5,
+          "y": 30,
+          "z": -1150.6
+        },
+        {
+          "map": "world",
+          "x": -204.1,
+          "y": 27.9,
+          "z": -1174
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -213.3,
+          "y": 27.7,
+          "z": -1184.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -208.7,
+          "y": 27.2,
+          "z": -1180.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Blossom of Serenity",
+        "address": "blossom-of-serenity"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "plant",
+      "from": null,
+      "where": "Floating island northeast of Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -154.6,
+          "y": 108.5,
+          "z": -1057.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "West of Bisawa",
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -392.7,
+          "y": 69.5,
+          "z": -1065.2
+        },
+        {
+          "map": "world",
+          "x": -389.8,
+          "y": 69.5,
+          "z": -1064.8
+        },
+        {
+          "map": "world",
+          "x": -442.6,
+          "y": 73.4,
+          "z": -1060.4
+        },
+        {
+          "map": "world",
+          "x": -444.7,
+          "y": 73.4,
+          "z": -1058.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -338.1,
+          "y": 70.2,
+          "z": -1062.1
+        },
+        {
+          "map": "world",
+          "x": -328,
+          "y": 73,
+          "z": -966.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Floating island south of Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -202.3,
+          "y": 156.7,
+          "z": -1269.4
+        },
+        {
+          "map": "world",
+          "x": -201.1,
+          "y": 156.5,
+          "z": -1265.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of Bisawa",
+      "count": 7,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -363.7,
+          "y": 70.6,
+          "z": -1053.7
+        },
+        {
+          "map": "world",
+          "x": -356.8,
+          "y": 73.6,
+          "z": -1021.4
+        },
+        {
+          "map": "world",
+          "x": -345.7,
+          "y": 73.8,
+          "z": -992.2
+        },
+        {
+          "map": "world",
+          "x": -381.5,
+          "y": 73.8,
+          "z": -1017.9
+        },
+        {
+          "map": "world",
+          "x": -390.5,
+          "y": 73.7,
+          "z": -1037.2
+        },
+        {
+          "map": "world",
+          "x": -310.4,
+          "y": 70.7,
+          "z": -1029.3
+        },
+        {
+          "map": "world",
+          "x": -321.1,
+          "y": 72.7,
+          "z": -979.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "West of Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -457.2,
+          "y": 69.9,
+          "z": -1085.6
+        },
+        {
+          "map": "world",
+          "x": -421,
+          "y": 73.8,
+          "z": -1035.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Floating island south of Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -201.9,
+          "y": 157.8,
+          "z": -1253.2
+        },
+        {
+          "map": "world",
+          "x": -201.5,
+          "y": 157,
+          "z": -1244.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Floating island northeast of Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -168.4,
+          "y": 111.5,
+          "z": -1074.1
+        },
+        {
+          "map": "world",
+          "x": -173.2,
+          "y": 112,
+          "z": -1063.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Floating island southeast of Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -111.4,
+          "y": 122.6,
+          "z": -1223.2
+        },
+        {
+          "map": "world",
+          "x": -115.9,
+          "y": 122.9,
+          "z": -1248.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "East of Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -103.1,
+          "y": 41.4,
+          "z": -1070.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Floating island southwest of Bisawa",
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -262.2,
+          "y": 97.7,
+          "z": -1198.6
+        },
+        {
+          "map": "world",
+          "x": -252.5,
+          "y": 98,
+          "z": -1195.3
+        },
+        {
+          "map": "world",
+          "x": -263.3,
+          "y": 98.1,
+          "z": -1187.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Seashell",
+        "address": "seashell"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Near the start of the game",
+      "count": 8,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -426.8,
+          "y": 29.8,
+          "z": -1167.2
+        },
+        {
+          "map": "world",
+          "x": -386.6,
+          "y": 30.6,
+          "z": -1120.1
+        },
+        {
+          "map": "world",
+          "x": -437.6,
+          "y": 30.1,
+          "z": -1174.4
+        },
+        {
+          "map": "world",
+          "x": -397.3,
+          "y": 29.9,
+          "z": -1146
+        },
+        {
+          "map": "world",
+          "x": -351.5,
+          "y": 30.5,
+          "z": -1136.3
+        },
+        {
+          "map": "world",
+          "x": -428.5,
+          "y": 30.5,
+          "z": -1153.3
+        },
+        {
+          "map": "world",
+          "x": -413.8,
+          "y": 30.5,
+          "z": -1121.6
+        },
+        {
+          "map": "world",
+          "x": -377.3,
+          "y": 30.1,
+          "z": -1142.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Seashell",
+        "address": "seashell"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "East of Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -123.2,
+          "y": 30.2,
+          "z": -1102.3
+        },
+        {
+          "map": "world",
+          "x": -132.8,
+          "y": 36.5,
+          "z": -1087.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -194.6,
+          "y": 34.3,
+          "z": -1071.7
+        },
+        {
+          "map": "world",
+          "x": -143.9,
+          "y": 36.2,
+          "z": -1063.8
+        },
+        {
+          "map": "world",
+          "x": -144.9,
+          "y": 36.2,
+          "z": -1063.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Very Easy). Opening it is a crime.",
+          "short": "Behind a locked door (Very Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Very Easy)",
+          "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -174.3,
+          "y": 31.2,
+          "z": -1153.6
+        },
+        {
+          "map": "world",
+          "x": -200.4,
+          "y": 32.9,
+          "z": -1119.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.5,
+          "y": 33.2,
+          "z": -1116.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -213.9,
+          "y": 33.2,
+          "z": -1125.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -218.9,
+          "y": 37.1,
+          "z": -1081.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Iago's Key",
+              "address": "iagos-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Easy)",
+          "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Confiscation Lockbox",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -220,
+          "y": 37.1,
+          "z": -1083
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 14,
+      "spots": [
+        {
+          "map": "world",
+          "x": -199.9,
+          "y": 31.6,
+          "z": -1142
+        },
+        {
+          "map": "world",
+          "x": -173.6,
+          "y": 31.8,
+          "z": -1153
+        },
+        {
+          "map": "world",
+          "x": -154.8,
+          "y": 29.5,
+          "z": -1166.1
+        },
+        {
+          "map": "world",
+          "x": -173.9,
+          "y": 29.7,
+          "z": -1172
+        },
+        {
+          "map": "world",
+          "x": -200.9,
+          "y": 31.6,
+          "z": -1142.5
+        },
+        {
+          "map": "world",
+          "x": -174,
+          "y": 31.8,
+          "z": -1154.2
+        },
+        {
+          "map": "world",
+          "x": -225.1,
+          "y": 29.4,
+          "z": -1191.8
+        },
+        {
+          "map": "world",
+          "x": -195,
+          "y": 29.5,
+          "z": -1147.2
+        },
+        {
+          "map": "world",
+          "x": -254.1,
+          "y": 29.6,
+          "z": -1164.1
+        },
+        {
+          "map": "world",
+          "x": -261.3,
+          "y": 29.4,
+          "z": -1135.1
+        },
+        {
+          "map": "world",
+          "x": -224.3,
+          "y": 29.4,
+          "z": -1191.3
+        },
+        {
+          "map": "world",
+          "x": -252.3,
+          "y": 29.6,
+          "z": -1134.9
+        },
+        {
+          "map": "world",
+          "x": -254.1,
+          "y": 29.6,
+          "z": -1165.1
+        },
+        {
+          "map": "world",
+          "x": -172,
+          "y": 29.5,
+          "z": -1172.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -193.4,
+          "y": 34.4,
+          "z": -1071
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Very Easy). Opening it is a crime.",
+          "short": "Behind a locked door (Very Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Very Easy)",
+          "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Public Storage Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -210.8,
+          "y": 34.2,
+          "z": -1123.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Trade Goods",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -198.5,
+          "y": 33.5,
+          "z": -1118
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [
+            {
+              "name": "Hiamo's Key",
+              "address": "hiamos-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Easy). Opening it is a crime. Hiamo's Key opens it too.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Easy)",
+          "opens": "You need Hiamo's Key or a lockpick (Easy). Opening it is a crime.",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "display",
+          "text": "Shop stock, so taking it is stealing.",
+          "short": "Shop goods, theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Trade Goods",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -198.5,
+          "y": 34.2,
+          "z": -1118
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Easy).",
+          "short": "Locked (Easy)",
+          "of": "itself",
+          "where": "Locked (Easy)",
+          "opens": "You need a lockpick (Easy).",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "items": [
+            {
+              "name": "Hiamo's Key",
+              "address": "hiamos-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door (Easy). Opening it is a crime. Hiamo's Key opens it too.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door (Easy)",
+          "opens": "You need Hiamo's Key or a lockpick (Easy). Opening it is a crime.",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
+        },
+        {
+          "kind": "display",
+          "text": "Shop stock, so taking it is stealing.",
+          "short": "Shop goods, theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": "Near the start of the game",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -448.7,
+          "y": 30.1,
+          "z": -1181.1
+        },
+        {
+          "map": "world",
+          "x": -381.7,
+          "y": 30.2,
+          "z": -1144.2
+        },
+        {
+          "map": "world",
+          "x": -418,
+          "y": 30,
+          "z": -1154.9
+        },
+        {
+          "map": "world",
+          "x": -402.6,
+          "y": 30.6,
+          "z": -1123.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "Northwest of Bisawa",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -313.3,
+          "y": 72.1,
+          "z": -1050.3
+        },
+        {
+          "map": "world",
+          "x": -313.9,
+          "y": 72.1,
+          "z": -1049
+        },
+        {
+          "map": "world",
+          "x": -312,
+          "y": 72.1,
+          "z": -1052.3
+        },
+        {
+          "map": "world",
+          "x": -307,
+          "y": 72.1,
+          "z": -1046.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southwest of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -404.7,
+          "y": 19.7,
+          "z": -1304.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Near the start of the game",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -373.4,
+          "y": 43.7,
+          "z": -1095.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look down, about 7 m below the paths there.",
+          "short": "about 7 m below the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "below",
+          "from": 7,
+          "to": 7
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "Floating island south of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -203.2,
+          "y": 158.5,
+          "z": -1254
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
+          "of": "itself",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "Floating island northeast of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -174.2,
+          "y": 112.3,
+          "z": -1065.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Northwest of Bisawa",
+      "count": 13,
+      "spots": [
+        {
+          "map": "world",
+          "x": -425.1,
+          "y": 74,
+          "z": -1022.8
+        },
+        {
+          "map": "world",
+          "x": -416.3,
+          "y": 74,
+          "z": -1026.2
+        },
+        {
+          "map": "world",
+          "x": -411.3,
+          "y": 73.6,
+          "z": -1010.2
+        },
+        {
+          "map": "world",
+          "x": -417,
+          "y": 74,
+          "z": -1025.5
+        },
+        {
+          "map": "world",
+          "x": -410.6,
+          "y": 73.6,
+          "z": -1010.9
+        },
+        {
+          "map": "world",
+          "x": -416.7,
+          "y": 74.7,
+          "z": -1026.1
+        },
+        {
+          "map": "world",
+          "x": -410.9,
+          "y": 74.3,
+          "z": -1010.3
+        },
+        {
+          "map": "world",
+          "x": -311.5,
+          "y": 71.5,
+          "z": -1032.4
+        },
+        {
+          "map": "world",
+          "x": -310.3,
+          "y": 77.8,
+          "z": -1035.6
+        },
+        {
+          "map": "world",
+          "x": -311.4,
+          "y": 71.5,
+          "z": -1033.2
+        },
+        {
+          "map": "world",
+          "x": -309.9,
+          "y": 77.8,
+          "z": -1036.3
+        },
+        {
+          "map": "world",
+          "x": -311.5,
+          "y": 72.1,
+          "z": -1032.9
+        },
+        {
+          "map": "world",
+          "x": -310.2,
+          "y": 78.4,
+          "z": -1036
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Southwest of Bisawa",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -405.6,
+          "y": 24.8,
+          "z": -1306.5
+        },
+        {
+          "map": "world",
+          "x": -406.8,
+          "y": 24.5,
+          "z": -1307.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Near the start of the game",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -448.6,
+          "y": 29.4,
+          "z": -1182.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "Floating island northeast of Bisawa",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -172.9,
+          "y": 110.8,
+          "z": -1071
+        },
+        {
+          "map": "world",
+          "x": -169.9,
+          "y": 111.9,
+          "z": -1072
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "Floating island south of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -204.4,
+          "y": 156.6,
+          "z": -1252.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "Floating island southwest of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -259.2,
+          "y": 100.2,
+          "z": -1190.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Gekki's Cache",
+      "where": "Near the start of the game",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -400,
+          "y": 32.8,
+          "z": -1104.8
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}
