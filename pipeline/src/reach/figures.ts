@@ -60,6 +60,17 @@ const ALWAYS: Presence = { chance: 1, least: 1, most: 1 };
 export const sceneKey = (encounterId: string, scene: number) =>
   `scene ${scene} of encounter ${encounterId}`;
 
+/**
+ * Adds the weapon that stands in for the fists. `CharacterBase.CreateState` puts it into the inventory beside the
+ * rolled items, so the body holds it too. Outlaw Guard Acantzi had hers in the game.
+ */
+function withFists(carries: Carried, { fists }: CharacterFacts): Carried {
+  if (fists === null) return carries;
+  return "items" in carries
+    ? { items: [...carries.items, { item: fists, count: 1, durability: null }] }
+    : { ...carries, always: [...carries.always, { ref: fists, count: 1 }] };
+}
+
 /** Everyone whom the export puts somewhere, whether or not a player ever gets there. */
 export function figuresOf(loaded: LoadedSnapshot): Figure[] {
   const { snapshot, rows } = loaded;
@@ -98,7 +109,7 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
         position: at,
         level: levelAt(rows, facts.level, at),
         effects: facts.effects,
-        carries: { items: carries },
+        carries: withFists({ items: carries }, facts),
         presence: ALWAYS,
         shop: keptBy === null ? facts.shop : null,
         dialogues: keptBy === null ? facts.dialogues.map((ref) => ref.id) : [],
@@ -132,14 +143,15 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
           position,
           level: levelAt(rows, spawner.level, position),
           effects: [...facts.effects, ...(additions?.effects ?? [])],
-          carries: drawsItems
-            ? {
-                lists: [...facts.lootLists, ...(additions?.lootLists ?? [])],
-                always: [...facts.items, ...(additions?.items ?? [])],
-              }
-            : {
-                items: carries ?? character.carries,
-              },
+          carries: withFists(
+            drawsItems
+              ? {
+                  lists: [...facts.lootLists, ...(additions?.lootLists ?? [])],
+                  always: [...facts.items, ...(additions?.items ?? [])],
+                }
+              : { items: carries ?? character.carries },
+            facts,
+          ),
           presence,
           shop: facts.shop,
           dialogues: [...facts.dialogues, ...(additions?.dialogues ?? [])].map((ref) => ref.id),
@@ -167,9 +179,12 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
           position,
           level: levelAt(rows, level, position),
           effects: facts.effects,
-          carries: drawsItems
-            ? { lists: facts.lootLists, always: facts.items }
-            : { items: character.carries },
+          carries: withFists(
+            drawsItems
+              ? { lists: facts.lootLists, always: facts.items }
+              : { items: character.carries },
+            facts,
+          ),
           presence: { chance: weight / total, least: 1, most: 1 },
           shop: shop ?? facts.shop,
           dialogues: [...facts.dialogues, ...dialogues].map((one) => one.id),

@@ -284,6 +284,22 @@ describe("people and creatures", () => {
     ]);
   });
 
+  test("the weapon that stands in for the fists is on the body, whether or not the rest is drawn", () => {
+    const armed = facts({ name: "Imp", fists: itemRef("gem") });
+    for (const drawsItems of [true, false]) {
+      const [row] = sources({
+        characters: [imp({ facts: armed, carries: [] })],
+        spawners: [
+          spawner("s", {
+            drawsItems,
+            stages: [{ weight: null, during: null, size: null, spawns: [spawn(null)] }],
+          }),
+        ],
+      });
+      expect(row).toMatchObject({ from: "Imp", count: 1, chance: { kind: "certain" } });
+    }
+  });
+
   test("a creature whose spawner draws items rolls its list each time, and any other keeps its roll", () => {
     const chances = (drawsItems: boolean) => {
       const lists = facts({ name: "Imp", lootLists: [count(listRef("flip"))] });

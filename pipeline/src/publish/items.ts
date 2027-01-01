@@ -22,7 +22,7 @@ import { type SpellPage, spellPages } from "./spell-pages.ts";
 import { merchantsOf } from "./merchants.ts";
 import { dealersIn } from "./trade.ts";
 import { liveStories, stepsOf, type Story } from "./stories.ts";
-import { capitalized, listed, shownText, slug } from "./text.ts";
+import { capitalized, shownText, slug } from "./text.ts";
 import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
 import { World } from "./world.ts";
 
@@ -312,13 +312,7 @@ function whyNot({ snapshot }: LoadedSnapshot, { rows }: GroupedVersion): string 
   const { demoRewards } = snapshot.balance.characterCreation;
   if (demoRewards?.some(({ item }) => ids.has(item.ref.id)) === true)
     return "It's meant as a gift for people who played the Demo, but even they don't get it.";
-  // `CharacterData.fistItem` is what someone hits with, and it never comes into their inventory.
-  const fighters = snapshot.people.flatMap(({ facts }) =>
-    facts.fists !== null && ids.has(facts.fists.id) ? (shownText(facts.name) ?? []) : [],
-  );
-  return fighters.length === 0
-    ? null
-    : `${listed([...new Set(fighters)], "and")} ${fighters.length === 1 ? "fights" : "fight"} with it but ${fighters.length === 1 ? "doesn't" : "don't"} drop it.`;
+  return null;
 }
 
 function typeOf(page: GroupedPage, facts: FactReader): string {
