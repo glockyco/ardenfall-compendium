@@ -18,6 +18,10 @@ const NOTES: Record<string, readonly Piece[]> = {
     ...(bowNote ?? []),
   ], // prettier-ignore
 };
+/** Said only while it is true of every ingredient. */
+const isSold = [...items.values()].some(({ type, obtainable, versions }) =>
+  type === "Ingredient" && obtainable && versions.some(({ sources }) => sources.some(({ kind }) => kind === "shop"))); // prettier-ignore
+if (!isSold) NOTES.ingredients = [{ text: "Merchants don't sell ingredients." }];
 /** The page that says more about the things of a list. */
 const MORE: Record<string, Named> = {
   ...Object.fromEntries(

@@ -97,6 +97,8 @@ export const lists: readonly Listed[] = [
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
   { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement trophy trophies" }, // prettier-ignore
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore
+  { name: "Where to buy the game", href: `${aboutPath}#buy`, kind: "About this site", words: "gog steam buy store drm price download" }, // prettier-ignore
+  { name: "Languages of the game", href: `${aboutPath}#languages`, kind: "About this site", words: "translation translations translated localization localisation language languages german french spanish portuguese russian chinese polish" }, // prettier-ignore
   { name: galleryName, href: galleryPath, kind: "Gallery", words: "gallery picture image photo screenshot screenshots wallpaper wallpapers background art" }, // prettier-ignore
   { name: guessName, href: guessPath, kind: "Game", words: "guess guessing game minigame quiz geoguessr picture pictures screenshot where is this play" }, // prettier-ignore
   { name: "Version of the game", href: `${aboutPath}#game`, kind: "About this site", words: "version patch notes update updates changelog changes changed new build date current data full game" }, // prettier-ignore
@@ -278,6 +280,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   "/quests/between-a-rock-and-a-hard-place#yogek-is-dead": "hermit alchemist died",
   "/quests/between-a-rock-and-a-hard-place":
     "guide walkthrough leave unlock different ending endings crushing serene violent chaotic mysterious end",
+  "/quests/dying-light": "blow up destroy explode beacon lighthouse bomb",
   "/quests/a-lantern-for-the-sea": "jellyfish boat",
   "/places/katsowa-coastal-cavern": "start starting beginning beginner tutorial first cave",
   "/items/potion-of-restore-health": "heal healing",

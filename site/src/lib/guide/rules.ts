@@ -1,7 +1,7 @@
 // The page "Game Mechanics". rules-sources.md beside this file names the evidence. Every number and
 // every name of a person or an item comes in through `RuleFacts`, so new documents change the page without a change here.
 import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
-import { REACHLESS, WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
+import { GONGS, REACHLESS, WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
 import { and, atPlace } from "../full/words.ts";
 import type { TopicText } from "./topics.ts";
 
@@ -129,6 +129,9 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     throw new Error("the page gives these kinds one cost of a block, and they differ");
   const { heavyAttacks, sight, hearing, night } = n;
   const shot = and(n.shots.map(({ name, stamina }, at) => `${stamina}${at === 0 ? " Stamina" : ""} with a ${name}`)); // prettier-ignore
+  const gongs = and(
+    GONGS.at.map(([place, number], at) => `${["one", "two", "three", "four"][number - 1]}${at > 0 ? "" : " gongs"} ${atPlace(place)}`),
+  ); // prettier-ignore
   const known = n.brewing.known.map(({ item }) => item.name);
   return [
     {
@@ -164,7 +167,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "healing",
       title: "Healing",
-      advice: "You don't get health back over time.",
+      advice: "Your health doesn't come back over time. Your inventory calls it Vitality.",
       lead: `Drink a potion, eat something, cast a healing spell or let someone heal you. ${resting.supplies.name} heal you completely while you rest.`,
       notes: [
         {
@@ -289,6 +292,16 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           text: `Once your hits have taken ${stagger.health}% of an enemy's full health, your next heavy attack or arrow stuns it for ${stagger.seconds} seconds. After that, the count starts again.`,
         },
         {
+          id: "gongs",
+          title: "Gongs",
+          text: `There are ${gongs}. An enemy can ring a gong to call allies within ${GONGS.metres} m of it to the fight. If you ring one, people near it attack your enemies.`,
+        },
+        {
+          id: "journal-creatures",
+          title: "Creatures in the journal",
+          text: `Kill creatures yourself to learn more about them in your journal. ${n.journal.map(({ kills, names }) => `For ${and(names)}, you get a new entry after every ${kills} kills of the same kind.`).join(" ")} Some entries name a weakness or a resistance. The page of each creature on this site lists them too.`,
+        },
+        {
           id: "inventory-numbers",
           title: "Damage and armor in the inventory",
           text: "Your inventory shows the same damage and armor of an item to every character. What a hit really deals and how much armor you really have depend on your skills, so the numbers on this site can differ from those in the game. The page of each weapon and armor shows both.",
@@ -398,8 +411,9 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "moving",
       title: "Moving",
-      advice: "Running and jumping cost no Stamina, but it doesn't refill while you run.",
-      lead: `${athletics} makes you run faster and jump higher.`,
+      advice:
+        "If you wear light or heavy armor, running with a drawn weapon costs Stamina, so put your weapon away first.",
+      lead: `In all other cases, running and jumping cost no Stamina, but it doesn't refill while you run. ${athletics} makes you run faster and jump higher.`,
       notes: [
         {
           id: "falling",
@@ -599,7 +613,8 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     },
     {
       id: "controls",
-      title: "Controls",
+      title: "Controls and settings",
+      short: "Controls",
       advice: "These are the keys at the start.",
       lead: "You can change them in the options.",
       notes: [
@@ -624,9 +639,14 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           text: "Hover over an item in your inventory and press a number to put it on that quickslot. With a controller, select the item and hold Y.",
         },
         {
+          id: "mods",
+          title: "Mods",
+          text: 'Put the mod into the "Mods" folder inside the folder of the game. Then open "Mods" in the main menu, activate the mod and apply the change. Mods from the Steam Workshop appear in the same menu after you subscribe to them. The developers have also announced that the mod manager of Nexus Mods will support Ardenfall.',
+        },
+        {
           id: "steam-deck",
           title: "Steam Deck",
-          text: "Spellcast Studios plans to officially support the Steam Deck in Early Access. The Demo already runs on it, but some of the text is small.",
+          text: "The game runs on the Steam Deck, but it isn't officially verified yet. Some of the text is small. Spellcast Studios plans to improve that and the frame rate during Early Access.",
         },
       ],
     },
