@@ -452,5 +452,13 @@
     "wakes": 3,
     "sees": 20
   },
+  "notes": {
+    "texts": [
+      "The snorfblatt hums to its eggs until they hum back.",
+      "It eats its own hat when it rains."
+    ],
+    "kills": 4,
+    "others": [{ "kind": "creature", "name": "Burrow Snorfblatt", "address": "burrow-snorfblatt" }]
+  },
   "isPlaced": false
 }

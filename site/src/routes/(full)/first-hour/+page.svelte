@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Chips from "#lib/full/Chips.svelte";
   import { inOne, textOf } from "#lib/full/links.ts";
   import Opening from "#lib/full/Opening.svelte";
@@ -14,7 +14,7 @@
 </script>
 
 <Head
-  title={titled(data.name)}
+  title={data.name}
   description="Walkthrough for the start of {game}. {textOf(inOne(data.intro))}"
   path={firstHourPath}
 />

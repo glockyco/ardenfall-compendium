@@ -740,6 +740,7 @@ export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
   kind: code,
   ...someone,
   opening: ours,
+  notes: fields({ texts: list(game), kills: value, others: list(castLink("concerns")) } as const),
   isPlaced: value,
   boss: value,
   armor: ours,

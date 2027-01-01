@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
-  import { titled } from "#lib/build.ts";
   import { galleryName, galleryPath, guessName, guessPath } from "#lib/site.ts";
   import Cards from "./Cards.svelte";
   import Chips from "./Chips.svelte";
@@ -60,7 +59,7 @@
 </script>
 
 <Head
-  title={titled(galleryName)}
+  title={galleryName}
   description="{all.length} pictures of the places, creatures and people of Ardenfall, each also as a wallpaper."
   path={galleryPath}
 />

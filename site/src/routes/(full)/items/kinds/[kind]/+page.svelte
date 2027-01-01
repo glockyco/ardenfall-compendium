@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Chips from "#lib/full/Chips.svelte";
   import ItemList from "#lib/full/ItemList.svelte";
   import Page from "#lib/full/Page.svelte";
@@ -12,7 +12,7 @@
 </script>
 
 <Head
-  title={titled(data.title)}
+  title={data.title}
   description="{data.title} in {game}, and where to get each one."
   path="/items/kinds/{data.id}"
 />

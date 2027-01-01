@@ -6,12 +6,22 @@
 export class Wording {
   readonly #asked = new Map<string, boolean>();
   readonly #deeds = new Set<string>();
+  readonly #places = new Set<string>();
 
   constructor(
     private readonly said: ReadonlyMap<string, string>,
     /** The same for what a quest remembers, such as `FreedGoose in the quest "Lost Goose"`. */
     private readonly done: ReadonlyMap<string, string> = new Map(),
+    /** What a player calls a spot of a quest, such as `in the mill` for `Spot 2 in the quest "Lost Goose"`. */
+    private readonly spots: ReadonlyMap<string, string> = new Map(),
   ) {}
+
+  /** Where a spot of a quest is. One without words keeps the name that the game gives it, and `problems` tells. */
+  where(spot: string, quest: string): string {
+    const clause = `${spot} in the quest "${quest}"`;
+    this.#places.add(clause);
+    return this.spots.get(clause) ?? `at ${spot}`;
+  }
 
   /**
    * What a player has done, by what a quest remembers of it. Two of them that differ only for the game, such as
@@ -50,13 +60,15 @@ export class Wording {
 
   /** What the list has to say after an update of the game. Nothing without a list. */
   problems(): string[] {
-    if (this.said.size + this.done.size === 0) return [];
+    if (this.said.size + this.done.size + this.spots.size === 0) return [];
     const untold = [...this.#asked].filter(([clause, isTask]) => isTask && !this.said.has(clause));
     const old = [...this.said.keys()].filter((clause) => !this.#asked.has(clause));
     return [
       ...untold.map(([clause]) => `moments: nothing says how a player calls "moment: ${clause}"`),
       ...old.map((clause) => `moments: no page needs "moment: ${clause}" anymore`),
       ...[...this.#deeds].filter((clause) => !this.done.has(clause)).map((clause) => `moments: nothing says how a player calls "deed: ${clause}"`), // prettier-ignore
+      ...[...this.#places].filter((clause) => !this.spots.has(clause)).map((clause) => `moments: nothing says how a player calls "spot: ${clause}"`), // prettier-ignore
+      ...[...this.spots.keys()].filter((clause) => !this.#places.has(clause)).map((clause) => `moments: no page needs "spot: ${clause}" anymore`), // prettier-ignore
       ...[...this.done.keys()].filter((clause) => !this.#deeds.has(clause)).map((clause) => `moments: no page needs "deed: ${clause}" anymore`), // prettier-ignore
     ];
   }

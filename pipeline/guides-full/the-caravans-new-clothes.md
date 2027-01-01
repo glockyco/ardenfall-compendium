@@ -24,7 +24,7 @@ Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family w
 
 **After the quest**
 
-- Yugen and Toyoshi, who drives his caravan, leave Akaga for good after you kill the Beast Breakers north of the town and go away from Akaga. <!-- G: played in 0.8.3.22 --> <!-- talk 7b17c367 #1: I drive the caravan for Yugen. --> <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #79: despawn Yugen the Silk --> <!-- rule #80: despawn Toyoshi Seiesnsui --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->
+- Yugen and Toyoshi, who works for him, leave Akaga for good after you kill the Beast Breakers north of the town and go away from Akaga. <!-- G: played in 0.8.3.22 --> <!-- talk 745950f2 #6: I help weave and spin fabrics for Yugen the Silk. --> <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #79: despawn Yugen the Silk --> <!-- rule #80: despawn Toyoshi Seiesnsui --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->
 
 ## Way
 
@@ -50,4 +50,4 @@ Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family w
 ## Roles
 
 - **people/yugen-the-silk:** After the quest, he leaves Akaga for good once you have killed the Beast Breakers north of the town and are far enough away from Akaga. You can't buy from him anymore then. <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #79: despawn Yugen the Silk --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->
-- **people/toyoshi-seiesnsui:** He drives Yugen's caravan. After the quest, both of them leave Akaga for good once you have killed the Beast Breakers north of the town and are far enough away from Akaga. <!-- talk 7b17c367 #1: I drive the caravan for Yugen. --> <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #80: despawn Toyoshi Seiesnsui --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->
+- **people/toyoshi-seiesnsui:** He makes fabrics for Yugen. After the quest, both of them leave Akaga for good once you have killed the Beast Breakers north of the town and are far enough away from Akaga. <!-- talk 745950f2 #6: I help weave and spin fabrics for Yugen the Silk. --> <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #80: despawn Toyoshi Seiesnsui --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->

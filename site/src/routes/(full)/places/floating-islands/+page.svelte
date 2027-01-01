@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Head from "#lib/components/Head.svelte";
   import type { IslandsPage } from "#lib/full/islands.server.ts";
   import { textOf } from "#lib/full/links.ts";
@@ -27,7 +27,7 @@
 </script>
 
 <Head
-  title={titled(data.name)}
+  title={data.name}
   description="How to get up to the floating islands of {game} and what you find there. {textOf(
     data.intro,
   )}"

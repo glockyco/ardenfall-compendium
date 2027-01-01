@@ -1,10 +1,11 @@
-import type { Person, RequiredPerson } from "../../../contract/generated/snapshot.ts";
+import type { Person, Ref, RequiredPerson } from "../../../contract/generated/snapshot.ts";
 import { Contents } from "../rules/contents.ts";
 import { nameOfCharacter, type CastPage } from "./cast.ts";
 import type {
   CastItem,
   Condition,
   CreatureDocument,
+  CreatureNotes,
   Drop,
   Habitat,
   Household,
@@ -33,13 +34,15 @@ import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { shownText, capitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { inSteps, pricesAfterQuests, pricesOf, purchasesOf, traderOf } from "./trade.ts";
-import { publishedTalks, type TalkPerson } from "./talks.ts";
+import { publishedTalks, type TalkPerson, type Untold } from "./talks.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
 export interface PublishedCast {
   readonly people: readonly PersonDocument[];
   readonly creatures: readonly CreatureDocument[];
+  /** The lines of the people with a page that no page tells. */
+  readonly untold: readonly Untold[];
 }
 
 /** The pages of people and creatures. What the pages of items and places know is taken from there. */
@@ -55,6 +58,7 @@ export function publishCast(items: PublishedItems, places: PublishedPlaces): Pub
     creatures: pages
       .filter(({ link }) => link.kind === "creature")
       .map((page) => publisher.creature(page)),
+    untold: publisher.untold,
   };
 }
 
@@ -64,6 +68,7 @@ class CastPublisher {
   readonly #steps: readonly Step[];
   readonly #contents: Contents;
   readonly #voices: Voices;
+  readonly untold: Untold[] = [];
   /** What sets a place with a page apart from its namesakes, by its address. */
   readonly #places: ReadonlyMap<string, string | null>;
 
@@ -166,6 +171,7 @@ class CastPublisher {
       kind: "creature",
       ...someone,
       opening: creatureOpening(this.#toldApart(someone), isPlaced),
+      notes: this.#notes(page),
       isPlaced,
       boss: page.appearances.some(({ facts }) => facts.boss),
       armor: armorOf(someone.forms),
@@ -173,6 +179,47 @@ class CastPublisher {
       drops: this.#drops(page.appearances),
       dropsAt: this.#dropsAt(page),
       rest: this.#rest(page),
+    };
+  }
+
+  /**
+   * `KnowledgeManager.OnCharacterKill` counts the kills of a player and begins again at zero with each note. The notes
+   * stand on the page of the creature that they name and not on those of the others that count, such as its variants.
+   */
+  #notes({ link, appearances }: CastPage): CreatureNotes | null {
+    const { context } = this.items;
+    const { snapshot, rows } = context.loaded;
+    const isOf = (characterId: string, refs: readonly Ref[]) => {
+      for (let id: string | undefined = characterId; id !== undefined;) {
+        if (refs.some((one) => one.id === id)) return true;
+        id = rows.character.get(id)?.parent?.id;
+      }
+      return false;
+    };
+    const about = snapshot.knowledge.filter(({ unlockedByDefeating }) =>
+      unlockedByDefeating.some(({ id }) => {
+        const name = shownText(rows.character.get(id)?.facts.name ?? null);
+        const isHere = appearances.some(({ figure }) => isOf(figure.characterId, [{ kind: "character", id }])); // prettier-ignore
+        return name === link.name && isHere;
+      }),
+    );
+    const [only] = about;
+    if (only === undefined) return null;
+    if (about.length > 1) throw new Error(`The journal has two sets of notes about ${link.name}.`);
+    const { entries, defeatsNeeded, unlockedByDefeating, exceptDefeating } = only;
+    if (defeatsNeeded === null)
+      throw new Error(`Nothing says what unlocks the notes about ${link.name}.`);
+    const counts = ({ figure: { characterId } }: CastPage["appearances"][number]) =>
+      isOf(characterId, unlockedByDefeating) && !isOf(characterId, exceptDefeating);
+    return {
+      texts: entries.flatMap((text) => shownText(text) ?? []),
+      kills: defeatsNeeded,
+      others: context.cast.pages
+        .filter(
+          (page) =>
+            page.link !== link && page.link.kind === "creature" && page.appearances.some(counts),
+        ) // prettier-ignore
+        .map((page) => page.link),
     };
   }
 
@@ -461,6 +508,7 @@ class CastPublisher {
       talks: publishedTalks(
         this.items.context,
         this.#speakers(people, appearances, isOne ? link.name : null, group),
+        this.untold,
       ),
       day: isOne
         ? dayOf(world, person, new Set(this.#places.keys()), loaded.snapshot.usableObjects)

@@ -2,7 +2,7 @@
   import { afterNavigate, replaceState } from "$app/navigation";
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
@@ -162,9 +162,9 @@
 </script>
 
 <Head
-  title={titled(
-    endings.length > 2 ? `${data.name}: all ${endings.length} endings` : `${data.name} walkthrough`,
-  )}
+  title={endings.length > 2
+    ? `${data.name}: all ${endings.length} endings`
+    : `${data.name} walkthrough`}
   description="Walkthrough for the quest {data.name} in {game}. {textOf(inOne(guide.intro))}"
   {path}
 />

@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/creatures/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { titled } from "#lib/build.ts";
   import Banner from "./Banner.svelte";
   import CreatureHero from "./CreatureHero.svelte";
   import CastPage from "./CastPage.svelte";
@@ -12,6 +11,7 @@
   import More from "./More.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
+  import Quote from "./Quote.svelte";
   import type { Row } from "./rows.ts";
   import Rows from "./Rows.svelte";
   import Sayings from "./Sayings.svelte";
@@ -62,19 +62,30 @@
         : []),
       ...(data.quests.length > 0 ? [{ id: "quests", title: data.quests.length === 1 ? "Quest" : "Quests" }] : []), // prettier-ignore
       ...(data.callers.length > 0 ? [{ id: "callers", title: "Summoned by" }] : []),
+      ...(data.notes ? [{ id: "notes", title: "Journal notes" }] : []),
       ...(data.sayings.length > 0 ? [{ id: "sayings", title: "In books and on items" }] : []),
     ];
   });
 </script>
 
 <Head
-  title={titled(data.name)}
+  title={data.name}
   description={[textOf(data.opening), `${data.numbers}.`].join(" ").trim()}
   path="/creatures/{data.address}"
 />
 
-{#snippet sayings()}
-  <Part id="sayings" title="In books and on items"><Sayings sayings={data.sayings} /></Part>
+{#snippet lore()}
+  {#if data.notes}
+    <Part id="notes" title="Journal notes">
+      <p><Pieces pieces={data.notes.intro} /></p>
+      {#each data.notes.notes as { text, kills } (kills)}
+        <Quote {text}>After {kills} kills</Quote>
+      {/each}
+    </Part>
+  {/if}
+  {#if data.sayings.length > 0}
+    <Part id="sayings" title="In books and on items"><Sayings sayings={data.sayings} /></Part>
+  {/if}
 {/snippet}
 {#snippet top({ chosen }: MapTie<Row>)}
   {#if data.figure}
@@ -152,7 +163,7 @@
   data.quests.length + data.callers.length > 0
     ? spoils
     : undefined}
-  below={data.sayings.length > 0 ? sayings : undefined}
+  below={data.notes || data.sayings.length > 0 ? lore : undefined}
 >
   {#snippet children({ chosen })}
     {@const { advice, armor, attacks } = viewAt(chosen)}

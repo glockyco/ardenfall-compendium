@@ -2,15 +2,17 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { addressOf } from "../scripts/files.ts";
+import { isCard } from "../src/lib/guess.ts";
 
 /** Every document in a folder. */
 export const documentsIn = <T>(folder: string): T[] =>
   readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as T);
 
-/** The text of each page of a finished site by its address. */
+/** The text of each page of a finished site by its address, without the cards for a round of the game. */
 export async function pagesOf(build: string): Promise<Map<string, string>> {
-  const files = (await readdir(build, { recursive: true })).filter((file) =>
-    file.endsWith(".html"),
+  const files = (await readdir(build, { recursive: true })).filter(
+    (file) => file.endsWith(".html") && !isCard(addressOf(`/${file}`)),
   );
   const read = async (file: string) =>
     [

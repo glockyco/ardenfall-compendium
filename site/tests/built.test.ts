@@ -23,7 +23,8 @@ import type { MarkRow } from "../src/lib/full/marks.ts";
 import { wordsOf } from "../src/lib/full/plainwords.ts";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
-import { origin } from "../src/lib/site.ts";
+import { MOST } from "../src/lib/guess.ts";
+import { guessPath, origin } from "../src/lib/site.ts";
 import { documentsIn, pagesOf, partOf, saidIn, some } from "./pages.ts";
 
 const site = join(import.meta.dirname, "..");
@@ -187,12 +188,30 @@ test("no two pages have the same title or description in a search engine", async
     }
 });
 
+test("the card of a round names its points and stays out of every search", async () => {
+  const sitemap = await readFile(join(publicSite, "sitemap.xml"), "utf8");
+  expect(sitemap).not.toContain(`${guessPath}/`);
+  for (let points = 0; points <= MOST; points++) {
+    const text = await readFile(join(publicSite, `${guessPath}/${points}.html`), "utf8");
+    expect(text).toContain(
+      `og:title" content="Your friend got ${points} of ${MOST} points. ${points === MOST ? "Can you do it too?" : "Can you beat it?"}"`,
+    );
+    expect(text).toContain('<meta name="robots" content="noindex"');
+    // An app that follows such an address would link to the game without the round.
+    expect(text).not.toMatch(/canonical|og:url/);
+    // It is on the screen for a moment only, so it waits for no other file.
+    expect(text).not.toMatch(/<link|<img|src=/);
+  }
+});
+
 test("a link to a page shows a picture in a chat, its own where the page has one", async () => {
   for (const [address, text] of await openPages()) {
     const preview = new URL(/<meta property="og:image" content="([^"]*)"/.exec(text)![1]!).pathname;
     // Not every chat can read AVIF or WebP, and each of them expects this size.
     const { format, width, height } = await sharp(join(publicSite, preview)).metadata();
     expect({ format, width, height }, address).toEqual({ format: "jpeg", width: 1200, height: 630 }); // prettier-ignore
+    // The card has the name of the site above the title already.
+    if (address !== "/") expect(text, address).not.toMatch(/og:title" content="[^"]* - Ardenfall Compendium"/); // prettier-ignore
     if (text.includes(`"/photos${address}/`)) expect(preview).toBe(`/previews${address}.jpg`);
   }
 });
