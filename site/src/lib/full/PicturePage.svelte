@@ -5,7 +5,7 @@
   import { galleryName, galleryPath } from "#lib/site.ts";
   import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
-  import { choices } from "./gallery.ts";
+  import { choiceIn, choices, queryOf } from "./gallery.ts";
   import type { PicturePageData } from "./gallery.server.ts";
   import { tieMap } from "./maptie.svelte.ts";
   import Page from "./Page.svelte";
@@ -20,14 +20,14 @@
   let copied = $state<"yes" | "failed">();
   let isReady = $state(false);
   const choice = $derived(choices.find(({ id }) => id === show));
-  const query = $derived(choice ? `?show=${choice.id}` : "");
+  const query = $derived(queryOf(show));
   const order = $derived(data.order.filter(([, kind]) => !choice || kind === choice.id));
   const at = $derived(order.findIndex(([address]) => address === data.address));
   const neighbour = (step: number) => order[(at + step + order.length) % order.length]![0];
   const to = (step: number) => `${galleryPath}/${neighbour(step)}${query}`;
 
   onMount(() => {
-    const asked = new URLSearchParams(location.search).get("show") ?? "";
+    const asked = choiceIn(location.search).show;
     // Someone can write a choice into the address that this picture isn't part of.
     if (data.order.some(([address, kind]) => address === data.address && kind === asked)) show = asked; // prettier-ignore
     isReady = true;
@@ -72,7 +72,7 @@
       copied = "failed";
     }
   }
-  const row = $derived(data.row ? [data.row] : []);
+  const row = $derived(data.row ? [{ ...data.row, kind: "pictures" }] : []);
   tieMap({ rows: () => row });
 </script>
 
