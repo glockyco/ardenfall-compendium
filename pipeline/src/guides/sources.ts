@@ -126,6 +126,9 @@ export class GuideSources {
     // Nobody holds the text of a sign or of a jellyfish.
     if (story === undefined && holders.get(id)?.some(({ figure }) => figure !== null))
       throw new Error(`nobody whom a player can meet holds talk ${rest}`);
+    const reach = this.site.items.context.world.spoken(id, Number(number));
+    if (reach.kind === "unavailable")
+      throw new Error(`no player can hear talk ${rest}: ${reach.cut.reason}`);
     return this.#nodeLines(graph.nodes, number, story?.speakers?.[0]?.level ?? 1, null);
   }
 

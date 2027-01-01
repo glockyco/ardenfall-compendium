@@ -9,7 +9,7 @@ const word = (name: string, ...meanings: string[]): WordDocument => ({ name, oth
 const enchantment = (name: string, when: string | null): EnchantmentDocument => ({ name, when, called: [], icon: null, group: null }); // prettier-ignore
 const site = {
   ...publishedSite({
-    people: [person("ada", "Old Ada")],
+    people: [person("ada", "Old Ada", { dialogues: [{ kind: "dialogue", id: "aa11.7755" }] })],
     dialogues: [talk("aa11.7755", [{ lines: ["Honka, stranger!"] }])],
   }),
   words: [word("Honka", "'Hello'", "'Hello' or 'Goodbye'"), word("Plimbo", "'Goose'")],

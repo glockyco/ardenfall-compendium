@@ -13,11 +13,11 @@ Guards [Akaga](/places/akaga) for the [Tsubaki](/factions/tsubaki-otsoboro) <!--
 
 ---
 
-### [Officer Ajashi](/people/officer-ajashi)
+### [Tai Abaza](/people/tai-abaza)
 
-Guard of the [Arakasha](/factions/arakasha-otsoboro) <!-- talk 33617959 #1: This is Utsu-Ara, the tower that watches over the land -->
+Lives in the lands of the [Arakasha](/factions/arakasha-otsoboro) and is married to a Sand Elf <!-- talk d98e344c.4427 #23: Technically the Arakasha --> <!-- talk d98e344c.4427 #24: My husband is a Nayyar. -->
 
-> When Lord Arakasha signed the Treaty of Akaga, he did so knowing that despite our defeat, we triumphed in spirit. The Sazziad Empire has no true claim to these lands. We uphold the law they imposed on us because an Arakasha always keeps his word. <!-- talk 33617959 #12 --> <!-- during: places/utsu-ara-watchtower -->
+> The Arakasha and the Empire are both relentless in their own pursuits. Arakasha currently holds the land, but the Empire wants it dearly, as they want all of Aruden [Ardenfall]. Arakasha believes they are the rightful lords of this entire land [...] <!-- talk d98e344c.4427 #29 --> <!-- during: quests/out-of-their-hands -->
 
 ### [Bone Charmer Bondservant](/people/bone-charmer-bondservant)
 
