@@ -57,9 +57,16 @@ export const conditionText = (condition: Condition, text = told(condition)): Pie
   ...secretsOf(condition),
 ];
 
-/** The first of some sources in a few words, as `easiest` says it, with links to who has it and where. */
-export function wayBy(sources: readonly Source[], version: string | null = null): Piece[] {
-  const text = easiest(sources, version);
+/**
+ * The first of some sources in a few words, as `easiest` says it, with links to who has it and where. `isBrief` is for
+ * a row of a long list.
+ */
+export function wayBy(
+  sources: readonly Source[],
+  version: string | null = null,
+  isBrief = false,
+): Piece[] {
+  const text = easiest(sources, version, false, isBrief);
   const [source] = sources;
   if (!source) return [{ text }];
   return linked(text, [

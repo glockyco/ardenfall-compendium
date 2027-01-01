@@ -4,6 +4,7 @@ import type {
   Condition,
   CreatureDocument,
   Habitat,
+  ItemDocument,
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { sharedConditions } from "../../../../pipeline/src/publish/hints.ts";
@@ -92,8 +93,18 @@ export function pictureOf(address: string | null): Photo | undefined {
 export function lookOf(address: string | null): Look | undefined {
   const item = address === null ? undefined : items.get(address);
   if (item === undefined) return undefined;
-  return thumbOf(pictureOf(address)) ?? (item.icon ? iconUrl(item.icon) : undefined);
+  const made = madeBy(item);
+  return (
+    thumbOf(pictureOf(address)) ??
+    (made === null ? undefined : lookOf(made)) ??
+    // The game has three dots for these, which look like a picture that is missing.
+    (item.type === "Quest item" ? QUEST_ITEM : item.icon ? iconUrl(item.icon) : undefined)
+  );
 }
+const QUEST_ITEM = "/quest-item.svg";
+/** The address of what a recipe makes. All recipes have the same symbol, so a list tells them apart by that. */
+export const madeBy = ({ versions }: ItemDocument): string | null =>
+  versions[0]?.facts.teaches?.products.find(({ item }) => item.address !== null && items.has(item.address))?.item.address ?? null; // prettier-ignore
 
 const placeCalled = new Map([...placeDocuments].map(([address, { name }]) => [name, address]));
 /** The names of the places where someone is, for a text that names them, and of those that they are near or north of. */
