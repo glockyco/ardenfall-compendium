@@ -1,6 +1,6 @@
 // Builds the site from `game-data` and publishes it for everyone, then compares what is live with the build. It publishes
-// only a commit whose checks have passed on GitHub. Nothing else asks for them, because `main` is no
-// protected branch.
+// only a commit whose checks have passed on GitHub. Nothing else asks for them, because the
+// owner can push to `main` without them.
 //
 //   bun run --cwd site deploy --dry-run   does everything except publishing
 //   bun run --cwd site deploy             replaces the live site

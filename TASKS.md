@@ -81,7 +81,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Ask Google to index the main pages, and hand in the new list of addresses.
 - [ ] Post a short update for players, without spoilers.
 - [ ] Remove old branches and worktrees.
-- [ ] Ask for permission, then replace the Demo's site, protect `main`, and update the Steam guide and the Discord posts.
+- [ ] Ask for permission, then replace the Demo's site, and update the Steam guide and the Discord posts.
 
 ## Not planned
 
