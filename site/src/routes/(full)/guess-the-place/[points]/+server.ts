@@ -13,7 +13,9 @@ export const entries = () =>
  * link to that one, and the round would be lost. `replace` keeps the page out of the way back in the browser.
  */
 export function GET({ params: { points } }: { params: { points: string } }) {
-  const title = `Your friend got ${points} of ${MOST} points. Can you beat it?`;
+  // Nobody can beat a full score.
+  const question = Number(points) === MOST ? "Can you do it too?" : "Can you beat it?";
+  const title = `Your friend got ${points} of ${MOST} points. ${question}`;
   const text = "Guess where the same five pictures of Ardenfall were taken.";
   const page = `<!doctype html>
 <html lang="en">

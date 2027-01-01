@@ -193,7 +193,9 @@ test("the card of a round names its points and stays out of every search", async
   expect(sitemap).not.toContain(`${guessPath}/`);
   for (let points = 0; points <= MOST; points++) {
     const text = await readFile(join(publicSite, `${guessPath}/${points}.html`), "utf8");
-    expect(text).toContain(`og:title" content="Your friend got ${points} of ${MOST} points.`);
+    expect(text).toContain(
+      `og:title" content="Your friend got ${points} of ${MOST} points. ${points === MOST ? "Can you do it too?" : "Can you beat it?"}"`,
+    );
     expect(text).toContain('<meta name="robots" content="noindex"');
     // An app that follows such an address would link to the game without the round.
     expect(text).not.toMatch(/canonical|og:url/);
