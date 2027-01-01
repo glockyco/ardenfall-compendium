@@ -6,7 +6,7 @@
 <!-- search: absorb health leech lifesteal life steal heal bonedrain -->
 <!-- name: Bonedrain Greataxe = items/crimson-marrow-greataxe -->
 
-A heavy attack with the Bonedrain Greataxe takes health from the enemy and gives it to you for 1 second. <!-- G: played in 0.8.3.22 --> If the attack kills the enemy, you get almost nothing. <!-- G: played in 0.8.3.22 --> We don't know whether this is on purpose. <!-- I: the game doesn't say it -->
+A heavy attack with the Bonedrain Greataxe takes health from the enemy and gives it to you for 1 second. <!-- G: played in 0.8.3.22 --> If the attack kills the enemy, you get almost nothing. <!-- G: played in 0.8.3.22 --> I don't know whether this is on purpose. <!-- I: the game doesn't say it -->
 
 ## What to do
 

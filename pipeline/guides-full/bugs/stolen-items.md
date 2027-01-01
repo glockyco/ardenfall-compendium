@@ -9,7 +9,7 @@ When you go to jail, the guards take your stolen items. <!-- talk 22c6 #14: We w
 
 ## What to do
 
-Before you go to jail or pay your bounty, put your stolen items into a chest, such as the Public Storage Chest in Bisawa, Akaga or Ishgana. <!-- D: the text of Game Mechanics about the three chests --> What you put into a chest stays in it. <!-- D: the text of Game Mechanics, containers don't refill -->
+Before you go to jail or pay your bounty, put your stolen items into a chest, such as the Public Storage Chest in Bisawa, Akaga or Ishgana. <!-- D: the text of Game Mechanics about the three chests -->
 
 ## How to see it
 

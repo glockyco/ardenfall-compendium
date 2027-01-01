@@ -1,4 +1,4 @@
-# Magic Fence Kai-eja pays less after she promises better prices
+# Magic Fence Kai-eja doesn't keep her word about prices
 
 <!-- seen: 0.8.3.22 -->
 <!-- again: play bug-kai-eja -->
@@ -7,7 +7,7 @@
 
 One choice in "Disenchanted" changes the prices of Magic Fence Kai-eja, but not in the way that she says. <!-- G: played in 0.8.3.22 -->
 
-- **Spoiler: what she promises** <!-- folded --> If you warn her about Eman, she says: "From now on, you'll find my prices kinder than most." <!-- talk 6e2a #27: From now on, you'll find my prices kinder than most. --> She then asks the same as before for her goods and pays you 20% less for yours. <!-- G: played in 0.8.3.22, 7 goods at the same price, and 42 instead of 52 Diyuul for the Crimson Marrow Greataxe -->
+- **Show what happens** <!-- folded --> If you warn her about Eman, she says: "From now on, you'll find my prices kinder than most." <!-- talk 6e2a #27: From now on, you'll find my prices kinder than most. --> She then asks the same as before for her goods and pays you 20% less for yours. <!-- G: played in 0.8.3.22, 7 goods at the same price, and 42 instead of 52 Diyuul for the Crimson Marrow Greataxe -->
 
 ## What to do
 
