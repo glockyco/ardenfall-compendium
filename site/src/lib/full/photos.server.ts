@@ -14,6 +14,7 @@ const folders = {
   item: "items",
   spell: "spells",
   race: "races",
+  faction: "factions",
   kind: "kinds",
   menu: "menu",
   guess: "guesses",
