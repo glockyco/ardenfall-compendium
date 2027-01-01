@@ -30,5 +30,6 @@
   "address": "sunken-gribble",
   "name": "Sunken Gribble",
   "opening": "Sunken Gribble lies northeast of Zorbleton in Invented Fens.",
-  "about": []
+  "whereabouts": "Northeast of Zorbleton, in Invented Fens",
+  "about": [{ "mark": null, "text": "Only the roof still sticks out of the mud.", "links": [] }]
 }

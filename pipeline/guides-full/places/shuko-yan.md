@@ -1,0 +1,3 @@
+# Shuko-Yan
+
+These yurts belong to herders who follow their yanaki through the plains, and the Master of the Herd says that they will move on when the grass no longer tastes good to the animals. <!-- talk 1b8e #9: We'll remain here until our yanaki lose their taste for the grass. --> <!-- G: the picture of the place --> They sell yanaki milk and a liquor made from honey and flowers. <!-- talk 6be6 #3: We have the finest yanaki milk --> <!-- talk 5c78 #17: A liquor made from honey and flower petals. --> Something is disturbing the graveyard of their herd, and the Master asks you to look into it in "Restless Spirits". <!-- talk 53d2.1412 #0: Something is amiss at the great yanaki graveyard, but we know not what. -->

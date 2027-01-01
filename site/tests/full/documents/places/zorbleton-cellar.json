@@ -560,6 +560,7 @@
   "address": "zorbleton-cellar",
   "name": "Zorbleton Cellar",
   "opening": "The entrance is in Zorbleton. It is locked and opens with Gloamgate Key or a lockpick (Easy).",
+  "whereabouts": "Entrance in Zorbleton",
   "about": [
     {
       "mark": null,

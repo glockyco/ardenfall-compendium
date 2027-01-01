@@ -4,7 +4,7 @@ import { insideOf } from "#lib/full/insides.server.ts";
 import { regionOf } from "#lib/full/regions.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
 import { piecesOf } from "#lib/full/guidetext.server.ts";
-import { joined, type Piece, textOf } from "#lib/full/links.ts";
+import { joined, textOf } from "#lib/full/links.ts";
 import { entranceOf, photosOf } from "#lib/full/photos.server.ts";
 import {
   contentOf,
@@ -29,19 +29,18 @@ export function load({ params: { address } }: { params: { address: string } }) {
 
 function listed(address: string, rest: ReturnType<typeof restOf>) {
   const place = placeAt(address);
-  const { name, addition, type, region, centre, opening, about, access } = place;
+  const { name, addition, type, region, centre, opening, whereabouts, about, access } = place;
   // The sentence about an interior already says how to get in.
   const sentence = withPlaces(opening ?? access ?? "", address, keysTo(place));
-  const isSaid = region
+  const namesRegion = region
     ? sentence.some(({ href }) => href === placeUrl(region.address))
     : type === "Region" && opening !== null;
   const content = contentOf(place);
   /** The list beside the map names every entrance, so the sentence about them stands only in search results. */
   const isListed = content.lists.some(({ id, rows }) => id === "entrances" && rows.length > 0);
-  const shown = isListed ? [] : sentence;
-  // The sentence about where it is can lead to the same page already.
-  const isNew = ({ href }: Piece) => !shown.some((piece) => piece.href === href);
-  const texts = about.map(piecesOf).map((pieces) => pieces.map((piece) => (isNew(piece) ? piece : { text: piece.text }))); // prettier-ignore
+  const texts = about.map(piecesOf);
+  // A written text begins the page, so the line below the title says where the place is.
+  const line = texts.length > 0 && !isListed ? withPlaces(whereabouts ?? "", address, []) : [];
   const spots = [...content.lists, ...content.below, ...rest]
     .flatMap(({ rows }) => rows)
     .concat(content.unlisted)
@@ -53,11 +52,12 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     addition,
     type: typeOf(place),
     /** What the sentence leaves open: the kind of place and the region around it. */
-    isSaid,
+    isSaid: namesRegion || (line.length > 0 && type !== "Interior"),
+    whereabouts: line,
     region: region && { name: region.name, href: placeUrl(region.address) },
     danger: dangerOf(place),
     centre,
-    opening: joined([shown, ...texts]),
+    opening: joined([isListed || line.length > 0 ? [] : sentence, ...texts]),
     /** Search engines cut off anything longer. */
     description: textOf(joined([sentence, ...texts.slice(0, 1)])),
     /** The places behind invisible walls that a player sees from here. */

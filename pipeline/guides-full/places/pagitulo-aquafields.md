@@ -1,0 +1,3 @@
+# Pagitulo Aquafields
+
+In the fenced pond of this farm, a family raises Ogobi. The Ogobi Farmer says that they add salt to the water until it tastes like the sea. <!-- talk e82a #9: You are standing on my family's Aquafields. --> <!-- talk e82a #11: we bring the salt to them --> <!-- G: the picture of the place --> A few nights ago, outlaws broke in and took the Queen, and the family can't breed more Ogobi without her. <!-- talk 4104 #3: Without the Queen, we cannot breed new Ogobi --> Offer the farmer your help to begin "The Stolen Queen" and go after the outlaws. <!-- talk 4104 #6: I may be able to find your Queen. -->
