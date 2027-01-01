@@ -39,6 +39,22 @@ describe("a list that sorts what the game doesn't", () => {
     expect(quote("Honka, friend!", "Honka, friend!").problems).not.toEqual([]);
   });
 
+  test("quotes the version of a line that fits the speaker", () => {
+    const line = 'Honka at <npc_age = adult ? "my pond" : "an old bird\'s pond">!';
+    const site = (age: string) => ({
+      ...publishedSite({
+        people: [
+          person("ada", "Old Ada", { age, dialogues: [{ kind: "dialogue", id: "aa11.7755" }] }),
+        ],
+        dialogues: [talk("aa11.7755", [{ lines: [line] }])],
+      }),
+      words: [word("Honka", "'Hello'")],
+    });
+    const problems = (age: string) => checkTexts({}, site(age), { words: { "list.md": list("Words", "- **Greetings**\n  - **Honka** Honka at my pond! <!-- page people/old-ada: Old Ada --> <!-- talk 7755 #1: Honka at my pond! -->") } }).problems; // prettier-ignore
+    expect(problems("Adult")).toEqual([]);
+    expect(problems("Elder").join()).toContain("an old bird's pond");
+  });
+
   test("takes the meaning that says more only when the game gives it", () => {
     const meant = (value: string) => words(`- **Greetings**\n  - **Honka** <!-- word Honka: ${value} -->\n  - **Plimbo**`); // prettier-ignore
     expect(meant("'Hello' or 'Goodbye'").words?.[0]?.meanings).toEqual(["'Hello' or 'Goodbye'"]);

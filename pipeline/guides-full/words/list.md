@@ -24,7 +24,7 @@
 - **Food, drink and shelter** <!-- id: daily-life -->
   - **Ganura** The beast's droppings also ensure our Ganura is of the highest quality. <!-- page people/ogobi-farmer: Ogobi Farmer --> <!-- talk e82a9739 #9: The beast's droppings also ensure our Ganura is of the highest quality. -->
   - **Arani** Here, take an Arani, on me. <!-- page people/ein-yoshihaida: Ein Yoshihaida --> <!-- talk 17f452ad #32: Here, take an Arani, on me. -->
-  - **Den**
+  - **Den** What are you doing at my Den? <!-- page people/hutsa: Hutsa --> <!-- talk 295e69c3 #18: What are you doing at my Den? -->
   - **Anza** Anza viaru, stranger, and again, welcome! <!-- page people/nanami-osoga: Nanami Osoga --> <!-- talk ff39ee29 #5: Anza viaru, stranger, and again, welcome! -->
 - **Peoples and powers**
   - **Karu** I am Karu, part of my people. Together, we all form a great body, and each of us is an organ that fulfills a purpose. <!-- page people/shrinemaiden-norie: Shrinemaiden Norie --> <!-- talk 54bb1c9b #8: I am Karu, part of my people. Together, we all form a great body, and each of us is an organ that fulfills a purpose. -->
