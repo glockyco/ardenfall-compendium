@@ -74,6 +74,9 @@ export function refusals(
   const problems = new Set<string>();
   const { loaded, world } = items.context;
   const { rows } = loaded;
+  for (const { name, dialogue, node, line, why } of published.cast.untold)
+    if (why === "unread")
+      problems.add(`conversation ${dialogue} #${node}: nobody has words for what it takes until ${name ?? "someone"} says "${line}"`); // prettier-ignore
   for (const id of items.shown) {
     if (!world.isShown(fact(itemKey(id))))
       problems.add(`${rows.item.get(id)?.assetName}: its class keeps it off the site`);

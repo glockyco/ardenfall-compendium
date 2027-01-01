@@ -2,11 +2,11 @@ import { expect, test } from "bun:test";
 import type { Dialogue, Edge, Node } from "../../../contract/generated/snapshot.ts";
 import type { QuestDocument } from "../../src/publish/document.ts";
 import { refusals } from "../../src/publish/refusals.ts";
-import { linesOf, talkOf } from "../../src/publish/talks.ts";
+import { linesOf, talkOf, type Untold } from "../../src/publish/talks.ts";
 import { Wording } from "../../src/publish/wording.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
-import { check, quest, snapshotOf } from "../snapshot/support.ts";
-import { action, part, person, publishedSite, reply, talk, village } from "./support.ts";
+import { check, quest, questObject, snapshotOf } from "../snapshot/support.ts";
+import { action, at, part, person, publishedSite, reply, talk, village } from "./support.ts";
 
 const greeting = (line: string): Partial<Node> => ({
   gameClass: "Ardenfall.Dialog.Nodes.GreetingFlowNode",
@@ -23,11 +23,17 @@ const to = (from: number, next: number, port: string | null = null): Edge => ({ 
 
 const cup = quest("cup", { name: "The Cup and the Mill" });
 const loaded = indexSnapshot(snapshotOf({ quests: [cup] }));
-const told = (dialogue: Dialogue, wording = new Wording(new Map())) =>
+const told = (
+  dialogue: Dialogue,
+  wording = new Wording(new Map()),
+  untold: Untold[] = [],
+  world = loaded,
+) =>
   talkOf(
-    { loaded, questName: (one) => one?.name ?? null, itemLink: () => null, wording },
+    { loaded: world, questName: (one) => one?.name ?? null, itemLink: () => null, wording, canHear: () => true }, // prettier-ignore
     { name: "Ada", gender: "Female", group: null, level: 1 },
     dialogue,
+    untold,
   )!;
 const linesIn = (dialogue: Dialogue) => linesOf(told(dialogue)).map(({ text }) => text);
 
@@ -239,4 +245,27 @@ test("a talk that gives the end of a quest away stops the publication", () => {
     refusals({ ...site, quests: { ...site.quests, documents: quests } }).filter((one) => one.startsWith("person ada")); // prettier-ignore
   expect(about([])).toEqual([]);
   expect(about([lost]).join()).toContain("gives a quest away");
+});
+
+test("a question that only a place opens says where, and one that nothing here reads gets reported", () => {
+  const mill = { ...quest("mill", { name: "The Mill" }), objects: [questObject({ number: 3, name: "Spot 3", places: [{ objectId: null, objectName: null, who: null, position: { ...at(0), cell: null } }] })] }; // prettier-ignore
+  const inMill = check({ kind: "atQuestLocation", value: "Inside", questPart: { ...part("mill"), questObject: 3 } }); // prettier-ignore
+  const dialogue = talk(
+    "ada",
+    [
+      greeting("Good day."),
+      question("What turns the wheel?", { condition: inMill }),
+      says("The stream does."),
+      question("Who are you really?", { condition: check({ kind: "script", name: "Moonphase" }) }),
+      says("The miller's ghost."),
+    ],
+    [to(2, 3, "out"), to(4, 5, "out")],
+  );
+  const untold: Untold[] = [];
+  const wording = new Wording(new Map(), new Map(), new Map([['Spot 3 in the quest "The Mill"', "in the mill"]])); // prettier-ignore
+  const { topics } = told(dialogue, wording, untold, indexSnapshot(snapshotOf({ quests: [cup, mill] }))); // prettier-ignore
+  expect(topics.map(({ asks }) => asks)).toEqual([
+    [{ text: "What turns the wheel?", needs: ["Only when you talk to her in the mill."] }],
+  ]);
+  expect(untold.map(({ line, why }) => [line, why])).toEqual([["The miller's ghost.", "unread"]]);
 });

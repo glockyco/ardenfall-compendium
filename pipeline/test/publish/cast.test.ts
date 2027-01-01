@@ -147,6 +147,40 @@ describe("creatures", () => {
     expect(refusals(publishedSite(wolves))).toEqual([]);
   });
 
+  test("the journal's notes stand on the page of the creature, with the variants that count", () => {
+    const parent = { kind: "character" as const, id: "young" };
+    const of = (id: string, name: string) => character(id, { parent, facts: facts({ name }) });
+    const members = {
+      characters: [wolf("young", {}), of("dusk", "Dusk Wolf"), of("pup", "Wolf Pup")],
+      spawners: [
+        bringing("a", "young", 1),
+        bringing("b", "dusk", 1, 20),
+        bringing("c", "pup", 1, 40),
+      ],
+      knowledge: [
+        {
+          id: "wolves",
+          name: "Grey Wolves",
+          category: "Creatures",
+          entries: ["They howl at the lamps. ", "They fear soap."],
+          unlockedByDefeating: [parent],
+          exceptDefeating: [{ kind: "character" as const, id: "pup" }],
+          defeatsNeeded: 7,
+        },
+      ],
+    };
+    const { creatures } = publishedSite(members).cast;
+    expect(creatures.map(({ name, notes }) => [name, notes?.others.map((one) => one.name)])).toEqual([
+      ["Dusk Wolf", undefined],
+      ["Grey Wolf", ["Dusk Wolf"]],
+      ["Wolf Pup", undefined],
+    ]); // prettier-ignore
+    expect(creature(members).notes).toMatchObject({
+      texts: ["They howl at the lamps.", "They fear soap."],
+      kills: 7,
+    });
+  });
+
   test("its armor is told by the hits that lose half, each with its own rating", () => {
     const page = (physicalThreshold: number, magicThreshold: number, others = physicalThreshold) =>
       creature({

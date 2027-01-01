@@ -22,9 +22,9 @@ Lost his only child in the battle <!-- talk 01d1a0d5 #42: I lost my only child, 
 
 ### [Officer Ajashi](/people/officer-ajashi)
 
-Guard of the [Arakasha](/factions/arakasha-otsoboro), speaking about the war against the Empire <!-- talk 33617959 #1: This is Utsu-Ara, the tower that watches over the land -->
+Guard of the [Arakasha](/factions/arakasha-otsoboro), speaking about land where the Empire digs today <!-- talk 0cf7dfa7 #3: Our eyes caught a group of Nayyar excavating in the Arawasi Crags. -->
 
-> House Arakasha prides itself in resisting the Sazziad invasion with every breath our soldiers could spare. Unlike the Tsubaki, for whom the promise of profit is enough to commit treason against their own kind, we stood strong to the end. <!-- talk 33617959 #12 --> <!-- during: places/utsu-ara-watchtower -->
+> That land used to be ours; many a shrine maiden's bare foot trod across its sacred soil, blessing it with her touch. It was granted to those damn Tsubaki traitors after the war. They have no respect for what's holy. <!-- talk 0cf7dfa7 #3 --> <!-- during: quests/between-the-lines -->
 
 ## From the developers
 
