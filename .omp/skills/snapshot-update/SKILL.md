@@ -25,9 +25,11 @@ Steam deletes the old version when it installs a new one. Keep each installed ve
 `bun run game:compare` compares the two newest copies and names the places in our code, comments and guides that depend on a change. It needs [Diffodil](https://github.com/glockyco/diffodil), by its path in `DIFFODIL` or as `diffodil`. Run it twice:
 
 1. After `game:keep` and before you build the mod against the new version. It compares only the code then. It lists what the built mod uses and the game no longer has, and changes near the methods that our comments name.
-2. After the export. It then compares the data too, and names the guides that quote a changed conversation.
+2. After the export. It then compares the data too, and names the guides that quote a changed conversation and the steps that have to be played again.
 
 Read every linked change with `diffodil show --linked`, and then the others with `diffodil show --not-linked`. A new class of condition or a new flag stands only there, because none of our files names it yet. Look at the new fields with `diffodil show --new-fields`, because the mod leaves out what it doesn't know. Mark what you have read with `diffodil done <name> --note "<what you did>"`, and commit `diffodil.done.json`.
+
+The steps to play again come from the marks in the guides, such as `<!-- G: played in 0.8.3.22 -->`. First stand those that quote a line or a rule that changed, then those with a change elsewhere in the same conversation or quest. Play the first ones, and read the change before you leave out one of the others. Write the new version into the mark of each step that you have played, and it leaves the list. A later comparison no longer knows about this one, so finish the list before the next update, or name the older version with `--from`. The list leaves out a played line on the page of a place or a lore question that quotes no conversation. For records of the ways to a place, `update.ts` says which ones no longer count.
 
 The command can't see what an export gets wrong by itself, a quotation whose line has another number or a fact that only follows from several rows. The publication, `snapshot:check` and `update.ts` find those, so run all of them.
 
