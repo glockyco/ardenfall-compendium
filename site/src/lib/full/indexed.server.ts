@@ -16,7 +16,7 @@ import { factionUrl } from "./factionlinks.server.ts";
 import { wordsPath } from "./glossary.server.ts";
 import { islandNames } from "./islandnames.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
-import { lorePath, loreUrl, questions } from "./lore.server.ts";
+import { lorePath, loreUrl, questions, subjects } from "./lore.server.ts";
 import { islandsPath } from "./placelinks.ts";
 import { startLink } from "./start.server.ts";
 
@@ -46,7 +46,7 @@ export const indexed: string[] = [
   ...[...factions.keys()].map(factionUrl),
   wordsPath,
   lorePath,
-  ...[...questions.keys()].map(loreUrl),
+  ...[...questions.keys(), ...subjects.keys()].map(loreUrl),
   "/spells",
   ...[...spells.keys()].map((address) => `/spells/${address}`),
   "/character",

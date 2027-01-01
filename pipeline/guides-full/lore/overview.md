@@ -3,7 +3,7 @@
 <!-- picture: places/akaga -->
 
 Ardenfall is an island of elves. It is the home of the [Karu Elves](/words#word-karu), and they call it Aruden. The [Sazziad Empire](/factions/sazziad-empire) came across the sea to conquer it. <!-- page items/the-wall-of-islands: we had been given the order to depart for the island of Aruden, which would become part of our beloved empire --> <!-- talk a9093502 #27: Aruden belongs to the Karu --> <!-- word Sazziad Empire: A powerful Sand Elf empire from the unforgiving dunes of Saeaqan. -->
-The Empire won a war against the Tsubaki clan. About ten years ago, it built a port in the fishing village of [Akaga](/places/akaga). Your ship sinks near this port, and your game begins there. <!-- talk 01d1a0d5 #34: After House Tsubaki lost the Battle of Akaga Bay, they parceled off our land to the Sazziads. --> <!-- talk e4838c10 #14: The port? Near ten years. --> <!-- talk 46b774f9 #20: We are protected by the basic laws of Sazziad -->
+The Empire won a war against the Tsubaki clan. About ten years ago, it built a port in the fishing village of [Akaga](/places/akaga). Your ship sinks off the coast, and your game begins on the beach of [Bisawa](/places/bisawa). <!-- talk 01d1a0d5 #34: After House Tsubaki lost the Battle of Akaga Bay, they parceled off our land to the Sazziads. --> <!-- talk e4838c10 #14: The port? Near ten years. --> <!-- talk 46b774f9 #20: We are protected by the basic laws of Sazziad -->
 
 > 'Ardenfall' is actually not even the name of the country. Its called 'Aruden' by the Karu. Ardenfall is a bastardization/misinterpretation by the Nayyar that people have gotten used to. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1477432129427341654 | Spellcast Studios | Discord | 28 February 2026 -->
 
@@ -27,7 +27,7 @@ They rule the [Suromi Southern Coast](/places/suromi-southern-coast) and the [Ar
 
 They rule the [Plains of Gan](/places/plains-of-gan). They have to pay taxes to the Empire. They believe that the whole island belongs to them. <!-- talk d98e344c.4427 #29: Arakasha believes they are the rightful lords of this entire land --> <!-- talk 46b774f9 #20: As long as our 'dear' Lord Arakasha pays them their tribute and taxes -->
 
-> Arakasha views them [the Empire] as a powerful enemy to be tolerated while they set up their plays to conquer the Wetlands and the Coast. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1477434124661686456 | Spellcast Studios | Discord | 28 February 2026 -->
+> Arakasha views them [the Empire] as a powerful enemy to be tolerated while they set up their plays to conquer the Wetlands and the Coast <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1477434124661686456 | Spellcast Studios | Discord | 28 February 2026 -->
 
 ### [Sazziad Empire](/factions/sazziad-empire)
 
@@ -107,19 +107,21 @@ Pilgrims crowd the roads. The clan builds many temples, and the banks of the Tsu
 <!-- when: Under Lord Jigya Arakasha -->
 <!-- picture: places/asagyashu-arohari-ruins -->
 
-Jigya, the son of Shinwa, becomes lord at seventeen. He stops paying for most temples. [One book](/items/the-age-of-mystical-indulgence) says that he choked Shinwa to death while Shinwa was asleep. The [monks of Asagyashu](/items/arohari-chronicle) write only that Shinwa "passed to the spirits". <!-- talk fab2f4cf.4427 #47: Lord Jigya took his father's seat at seventeen --> <!-- page items/the-age-of-mystical-indulgence: choking his father to death in his sleep --> <!-- page items/arohari-chronicle: Lord Shinwa Arakasha passed to the spirits in the final month of the year. -->
+Jigya, the son of Shinwa, becomes lord at seventeen. He stops paying for most temples. [One book](/items/the-age-of-mystical-indulgence) says that he [choked Shinwa to death](/lore/how-did-lord-shinwa-die). The [monks of Asagyashu](/items/arohari-chronicle) write only that Shinwa "passed to the spirits". <!-- talk fab2f4cf.4427 #47: Lord Jigya took his father's seat at seventeen --> <!-- page items/the-age-of-mystical-indulgence: choking his father to death in his sleep --> <!-- page items/arohari-chronicle: Lord Shinwa Arakasha passed to the spirits in the final month of the year. -->
 
 #### The Arakasha take the temples back
 
 <!-- when: Today, under Lord Zeku -->
 <!-- picture: people/shrinemaiden-norie -->
 
-[Shrinemaiden Norie](/people/shrinemaiden-norie) wants to hang a bell of the clan in every ruin. Lord Zeku drove out the Bone Charmers, who carve magic charms from bones. Those who stayed [have to work without pay](/lore/are-the-bondservants-slaves). [Their charms are forbidden](/lore/why-are-bone-charms-forbidden). <!-- talk fab2f4cf.4427 #50: Lord Zeku rules now. What his forebears built and abandoned, he restores and claims for House Arakasha. --> <!-- talk fab2f4cf.4427 #13: No temple shall stand unclaimed. Each shall bear our bronze bell --> <!-- talk fab2f4cf.4427 #54: He drove them from our lands. Those who would not leave now serve House Arakasha. -->
+[Shrinemaiden Norie](/people/shrinemaiden-norie) wants to hang a bell of the clan in every ruin. Lord Zeku drove out the [Bone Charmers](/lore/bone-charmers), who carve magic charms from bones. Those who stayed [have to work without pay](/lore/are-the-bondservants-slaves). [Their charms are forbidden](/lore/why-are-bone-charms-forbidden). <!-- talk fab2f4cf.4427 #50: Lord Zeku rules now. What his forebears built and abandoned, he restores and claims for House Arakasha. --> <!-- talk fab2f4cf.4427 #13: No temple shall stand unclaimed. Each shall bear our bronze bell --> <!-- talk fab2f4cf.4427 #54: He drove them from our lands. Those who would not leave now serve House Arakasha. -->
 
 ## Lore by subject
 
 <!-- part: subjects -->
 
+- [Spirits](/lore/spirits) | What the Karu Elves believe in
+- [Bone Charmers](/lore/bone-charmers) | A people who carve charms into bones
 - [Gunozabyu](/places/gunozabyu-temple) | The spirit of a giant Ogobi
 - [Ishgana](/places/ishgana) | The village of Lord Ishgana
 - [Asagyashu](/places/asagyashu-arohari-ruins) | A ruined temple for the Arohari birds

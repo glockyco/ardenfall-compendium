@@ -2,7 +2,7 @@
 
 <!-- picture: places/gunozabyu-temple -->
 <!-- search: god gods religion faith reinuku reinoku kuwanag gunozabyu ogobi highest spirit temple shrine wind -->
-<!-- shown: places/gunozabyu-temple, places/utsu-ara-watchtower, places/shuko-yan, words#word-gunozabyu -->
+<!-- shown: lore/spirits, places/gunozabyu-temple, places/utsu-ara-watchtower, places/shuko-yan, words#word-gunozabyu -->
 
 Arshakazi is the spirit of the sky and the wind. <!-- talk 54bb1c9b #14: Arshakazi is the sky and the wind -->
 

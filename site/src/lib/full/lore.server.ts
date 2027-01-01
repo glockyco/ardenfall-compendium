@@ -11,7 +11,14 @@ import type { CardItem } from "./cards.ts";
 import { faceOf, lookOf, pictureOf } from "./cast.server.ts";
 import { items, lore, questUrl } from "./documents.server.ts";
 import { type Named, type Piece, typeset } from "./links.ts";
-import type { LoreAnswersView, LoreLink, LoreStoryView, LoreView, LoreVoiceView } from "./lore.ts";
+import type {
+  LoreAnswersView,
+  LoreLink,
+  LoreStoryView,
+  LoreSubjectView,
+  LoreView,
+  LoreVoiceView,
+} from "./lore.ts";
 import { slug } from "./marks.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
@@ -93,6 +100,10 @@ function aboutOf(address: string): Named {
   return { name: title.replace(/^The\b/, "the"), href: `${lorePath}#${slug(title)}` };
 }
 
+/** The height of the part of a picture that stays in view, in percent. */
+const focusOf = (one: Pick<LoreQuestionDocument, "picture"> & { readonly focus: number | null }) =>
+  one.focus ?? 50 + 100 * (pictureFor(one).sky ?? 0);
+
 export function loreAt(address: string): LoreView {
   const question = questionAt(address);
   const { title, intro, description, spoilers, next } = question;
@@ -104,7 +115,7 @@ export function loreAt(address: string): LoreView {
     intro: intro ? piecesOf(intro) : [],
     description,
     picture: pictureFor(question),
-    focus: question.focus ?? 50 + 100 * (pictureFor(question).sky ?? 0),
+    focus: focusOf(question),
     spoilers: spoilers.map((one) => ({
       ...answersOf(one),
       title: one.title,
@@ -130,9 +141,38 @@ export function linkOf(
   const shown = faces.slice(0, 3);
   return { title, href: loreUrl(address), faces: shown, more: people.size - shown.length };
 }
-/** The questions about a place, a faction or a word. */
-export const loreOf = (page: string): LoreLink[] =>
-  [...questions.values()].filter(({ pages }) => pages.includes(page)).map((one) => linkOf(one));
+/** The subjects without another page, by their address. */
+export const subjects = new Map(lore.pages.flatMap(({ page, head }) => (head ? [[page.slice(loreUrl("").length), head] as const] : []))); // prettier-ignore
+/** What the page of a subject begins with, as one line. */
+export const lineOf = ({ intro }: { readonly intro: LoreText }): string =>
+  /^.+?[.!?](?= |$)/.exec(intro.text)![0];
+/** Whoever speaks first on the page of a subject gives the links to it a face. */
+function faceIn(address: string): LoreLink["faces"] {
+  const said = stories.get(loreUrl(address))!.sections.flatMap(({ blocks }) => blocks.flatMap((block) => block.said?.person ?? [])); // prettier-ignore
+  return said.slice(0, 1).flatMap(({ name, address: one }) => {
+    const face = faceOf("person", one);
+    return face ? [{ name, face }] : [];
+  });
+}
+/** The subjects and the questions about a place, a faction or a word. */
+export const loreOf = (page: string): LoreLink[] => [
+  ...[...subjects]
+    .filter(([, { pages }]) => pages.includes(page))
+    .map(([address, one]) => ({ title: one.title, href: loreUrl(address), line: lineOf(one), faces: faceIn(address), more: 0 })), // prettier-ignore
+  ...[...questions.values()].filter(({ pages }) => pages.includes(page)).map((one) => linkOf(one)),
+];
+export function subjectAt(address: string): LoreSubjectView {
+  const head = subjects.get(address)!;
+  return {
+    title: head.title,
+    address,
+    intro: piecesOf(head.intro),
+    picture: pictureFor(head),
+    focus: focusOf(head),
+    story: storyOf(loreUrl(address))!,
+    questions: loreOf(loreUrl(address)),
+  };
+}
 
 const stories = new Map(lore.pages.map((one) => [one.page, one]));
 /** What a page tells about its own subject. Null for one without a text. */

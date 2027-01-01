@@ -3,7 +3,7 @@ import type { CardItem } from "./cards.ts";
 import { pictureOf } from "./cast.server.ts";
 import { factions, lore } from "./documents.server.ts";
 import { homeWorld } from "./homeworld.server.ts";
-import { cardOf, pictureFor, piecesOf } from "./lore.server.ts";
+import { cardOf, pictureFor, piecesOf, subjects as loreSubjects } from "./lore.server.ts";
 import { slug } from "./marks.ts";
 import { iconUrl } from "./pictures.ts";
 
@@ -35,7 +35,7 @@ function overviewOf({ picture, intro, post, powers, history, subjects }: LoreOve
     },
     subjects: {
       title: subjects.title,
-      cards: subjects.all.map(({ name, href, line }): CardItem => ({ name, href, line, picture: pictureFor({ picture: href.slice(1) }), kind: "places" })), // prettier-ignore
+      cards: subjects.all.map(({ name, href, line }): CardItem => ({ name, href, line, picture: pictureFor(loreSubjects.get(href.replace("/lore/", "")) ?? { picture: href.slice(1) }), kind: "places" })), // prettier-ignore
     },
   };
 }

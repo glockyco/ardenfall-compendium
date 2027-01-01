@@ -149,4 +149,18 @@ describe("a question about the lore", () => {
     expect(wrong("people/bert", "people/old-ada")).toContain("Bert says talk 8866 #1, not Old Ada");
     expect(wrong("people/old-ada", "people/nobody")).not.toBe("");
   });
+
+  test("gives a subject without a page one of its own, and others can link to it", () => {
+    const geese = `# Geese\n\n<!-- picture: people/old-ada -->\n\nAda has one goose.\n\n## Foxes\n\nThe fox comes at night. <!-- talk 7755 #2: It always comes at night -->\n`; // prettier-ignore
+    const linked = OVERVIEW.replace("lore/who-took-the-goose", "lore/geese");
+    const files = { "list.md": LIST, "overview.md": linked, "who-took-the-goose.md": `# Who took the goose?\n\n<!-- picture: people/old-ada -->\n\n${ADA}` }; // prettier-ignore
+    const { problems, lore } = checkTexts({}, site, {
+      lore: files,
+      lorePages: { "geese.md": geese },
+    });
+    expect(problems).toEqual([]);
+    expect(lore!.pages[0]).toMatchObject({ page: "/lore/geese", head: { title: "Geese", intro: { text: "Ada has one goose." } } }); // prettier-ignore
+    const without = checkTexts({}, site, { lore: files });
+    expect(without.problems.join()).toContain("there is no question /lore/geese");
+  });
 });

@@ -36,7 +36,7 @@ import { kindOf } from "./kinds.ts";
 import { type Piece, textOf } from "./links.ts";
 import { noteOf } from "./lists.server.ts";
 import { saidBy } from "./lore.ts";
-import { linkOf, pictureFor, questions } from "./lore.server.ts";
+import { lineOf, linkOf, pictureFor, questions, subjects } from "./lore.server.ts";
 import { rulesPage } from "./gamerules.server.ts";
 import { personAt } from "./people.server.ts";
 import { figureOf } from "./photos.ts";
@@ -347,6 +347,9 @@ const statTip = (stat: (typeof character.stats)[number]): TipData => ({
 
 /** The question alone doesn't say that its page holds the words of other people. */
 function loreTip(address: string): TipData {
+  const subject = subjects.get(address);
+  if (subject)
+    return { of: "words", name: subject.title, kind: "Lore", scene: pictureFor(subject), lines: [lineOf(subject)], facts: [] }; // prettier-ignore
   const question = questions.get(address)!;
   const who = saidBy(linkOf(question));
   return {
@@ -371,7 +374,7 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
     (stat) => [`character/${stat.address}`, () => ({ "": statTip(stat) })] as const,
   ),
   ["character", creationTips],
-  ...[...questions.keys()].map((address) => [`lore/${address}`, () => ({ "": loreTip(address) })] as const), // prettier-ignore
+  ...[...questions.keys(), ...subjects.keys()].map((address) => [`lore/${address}`, () => ({ "": loreTip(address) })] as const), // prettier-ignore
   [wordsPath.slice(1), wordTips],
   [enchantmentsPath.slice(1), enchantmentTips],
   ...[...factions.keys()].map((address) => [factionUrl(address).slice(1), () => ({ "": factionTip(address) })] as const), // prettier-ignore

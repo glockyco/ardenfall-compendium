@@ -1874,8 +1874,20 @@ export interface LoreOverviewDocument {
 }
 /** What the page of a place, a faction or a creature tells about it. */
 export interface LorePageDocument {
-  /** Such as `/places/ishgana`. */
+  /** Such as `/places/ishgana`, or `/lore/spirits` for a subject that has no other page. */
   readonly page: string;
+  /** What opens the page of such a subject. Null on a page of something else. */
+  readonly head: {
+    readonly title: string;
+    readonly intro: LoreText;
+    /** What a player may type besides the words of the title. */
+    readonly search: string;
+    /** The same as those of a question. */
+    readonly picture: string;
+    readonly focus: number | null;
+    /** The pages that lead to it. */
+    readonly pages: readonly string[];
+  } | null;
   readonly sections: readonly {
     readonly title: string;
     /** One of the three is there, and the others are null. */
