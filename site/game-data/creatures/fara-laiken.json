@@ -142,6 +142,7 @@
     }
   ],
   "opening": "The Fara Laiken lives in the Chasm.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 40 damage or a spell of 12 damage. It blocks a smaller share of stronger hits.",

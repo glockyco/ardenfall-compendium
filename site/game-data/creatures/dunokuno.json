@@ -1467,6 +1467,21 @@
     }
   ],
   "opening": "The Dunokuno lives in the Katsowa Coastal Cavern, northwest and west of the Nasuke Homestead and in 9 other places.",
+  "notes": {
+    "texts": [
+      "The Dunokuno are heavily armored insects that hide in sand or under leaves. A single Dunokuno female can lay hundreds of eggs in a lifetime, but due to the hatchling's soft shells, they are often consumed by other creatures.",
+      "The Dunokuno's shell is incredibly tough, making it resistant to both Light Weapons and Magic damage.",
+      "The Dunokuno's shell can be pierced by careful marksmen, aiming for the soft joints. They are weak to Marksmen weapons."
+    ],
+    "kills": 15,
+    "others": [
+      {
+        "kind": "creature",
+        "name": "Armored Dunokuno",
+        "address": "armored-dunokuno"
+      }
+    ]
+  },
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 5 to 9 damage or a spell of 6 to 10 damage, depending on its level. It blocks a smaller share of stronger hits.",

@@ -997,6 +997,7 @@
     }
   ],
   "opening": "The Windswept Ogobi lives east and northeast of Lucentmere, north of the Tsubaki Hold of Administrative Enforcement and in 7 other places.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 9 to 10 damage or a spell of 10 to 12 damage, depending on its level. It blocks a smaller share of stronger hits.",

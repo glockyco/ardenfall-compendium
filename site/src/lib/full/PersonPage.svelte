@@ -37,11 +37,13 @@
   const pocketLimit = $derived(data.pockets.length - FEW <= 3 ? data.pockets.length : FEW);
   /** Who does the same at every hour needs no list of them. */
   const hasDay = $derived(data.day.length > 1);
+  const hasSchedule = $derived(hasDay || data.schedules.length > 0);
   /** Where they are through the day says more than the one spot where they stand in the files of the game. */
   const first = $derived(
     data.shop ? data.homes : data.day.some(({ spots }) => spots.length > 0) ? data.day : data.usual,
   );
-  const rows = $derived([...data.usual, ...data.homes, ...data.day]);
+  const shared = $derived(data.schedules.flatMap(({ hours }) => hours));
+  const rows = $derived([...data.usual, ...data.homes, ...data.day, ...shared]);
   const them = $derived(data.isMany || !data.gender ? "them" : data.gender === "Male" ? "him" : "her"); // prettier-ignore
   /** The place in which all of the day goes on. */
   const isOnePlace = $derived(hasDay && data.day.every(({ lines }) => lines.every((line) => !line.some(({ href }) => href?.startsWith("/places/"))))); // prettier-ignore
@@ -109,7 +111,9 @@
         partOf(0, data.worn.length > 0 ? 2 : 0),
     ],
   ]);
-  const sideStart = $derived(mapHeight + (hasDay ? partOf(data.day.length) : 0));
+  const sideStart = $derived(
+    mapHeight + partOf(hasDay ? data.day.length : shared.length + data.schedules.length),
+  );
   /** Many kinds of goods share their column when it would go on for screens beside nothing. */
   const arePaired = $derived(
     data.stock.length > 3 &&
@@ -119,13 +123,13 @@
   const beside = $derived<ReadonlySet<Movable>>(
     sells
       ? besideMap((arePaired ? shelf / 2 : shelf) + spoken, sideStart, movable)
-      : new Set(!isPlain && hasDay && spoken + movable[0]![1] + movable[1]![1] > sideStart ? ["stolen"] : []), // prettier-ignore
+      : new Set(!isPlain && hasSchedule && spoken + movable[0]![1] + movable[1]![1] > sideStart ? ["stolen"] : []), // prettier-ignore
   );
   /** The titles of the parts, which the links to them share. */
   const titles = $derived({
     shop: "For sale",
     dialogue: "Dialogue",
-    day: "Schedule",
+    day: data.schedules.length > 1 ? "Schedules" : "Schedule",
     travel: "Travel",
     services: "Services",
     houses: "House for sale",
@@ -152,7 +156,7 @@
     if (!sells) return [];
     const shown: Record<keyof typeof titles, boolean> = {
       shop: true,
-      day: hasDay,
+      day: hasSchedule,
       travel: data.rides.length > 0,
       services: data.services.length + data.losses.length > 0,
       houses: data.houses.length > 0,
@@ -172,7 +176,7 @@
     return order.filter((id) => shown[id]).map((id) => ({ id, title: titles[id] }));
   });
   /** Only what a thief gets from them is left to tell, and it begins beside the map. */
-  const isBare = $derived(isPlain && !hasDay);
+  const isBare = $derived(isPlain && !hasSchedule);
 </script>
 
 <Head title={data.name} description={textOf(data.opening)} path="/people/{data.address}" />
@@ -257,6 +261,12 @@
   {#if hasDay}
     <Part id="day" title={titles.day}>
       <Schedule hours={data.day} />
+    </Part>
+  {:else if data.schedules.length > 0}
+    <Part id="day" title={titles.day}>
+      {#each data.schedules as { who, hours } (who)}
+        <Part title={who} level="h3"><Schedule {hours} /></Part>
+      {/each}
     </Part>
   {/if}
 {/snippet}
@@ -392,7 +402,7 @@
   rest={!sells && !isBare && !beside.has("stolen") && data.pockets.length + data.worn.length > 0
     ? stolen
     : undefined}
-  side={sells || (hasDay && !isPlain) ? side : undefined}
+  side={sells || (hasSchedule && !isPlain) ? side : undefined}
   still={data.still}
   {rows}
   {first}

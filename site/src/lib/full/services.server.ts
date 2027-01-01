@@ -11,6 +11,7 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { behind, linked, type Piece } from "./links.ts";
 import { conditionText, questNamed } from "./named.server.ts";
 import { money } from "./sources.ts";
+import { ruleUrl } from "./statlinks.ts";
 import { and } from "./words.ts";
 
 /** Something that someone does for a player besides trading and traveling. */
@@ -222,7 +223,7 @@ const sentencesOf = (own: readonly Loss[]): Piece[][] =>
   [...Map.groupBy(own, ({ service }) => service).values()].map(stoppingBy);
 
 export function servicesOf(person: PersonDocument): Service[] {
-  const { services, teaches, gender } = person;
+  const { services, teaches, gender, takesBounty } = person;
   const [faction] = person.groups.flatMap((group) => factionNamed(group) ?? []);
   const them = gender === "Male" ? "him" : gender === "Female" ? "her" : "them";
   const [They, their, heal, repair] = gender === "Male" ? ["He", "his", "heals", "repairs"] : gender === "Female" ? ["She", "her", "heals", "repairs"] : ["They", "their", "heal", "repair"]; // prettier-ignore
@@ -292,6 +293,17 @@ export function servicesOf(person: PersonDocument): Service[] {
         terms: [],
       };
     }),
+    ...(takesBounty
+      ? [
+          {
+            title: "Lets you pay off a bounty",
+            brief: "Lets you pay off a bounty",
+            price: null,
+            lines: [linked(`If you have a bounty in the region, you can pay it to ${them} or choose to go to jail.`, [{ name: "bounty", href: ruleUrl("bounty") }])], // prettier-ignore
+            terms: [],
+          },
+        ]
+      : []),
   ];
 }
 

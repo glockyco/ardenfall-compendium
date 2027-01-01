@@ -336,23 +336,89 @@
           "after": null,
           "beats": [
             {
-              "kind": "says",
-              "lines": [
+              "kind": "cases",
+              "cases": [
                 {
-                  "speaker": null,
-                  "parts": [
+                  "when": null,
+                  "beats": [
                     {
-                      "text": "I came to Akaga to pay respects at Gunozabyu's shrine. My path led along the old pilgrim's road from Norakoji. I must say, the road has seen better days.",
-                      "isAct": false
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I came to Akaga to pay respects at Gunozabyu's shrine. My path led along the old pilgrim's road from Norakoji. I must say, the road has seen better days.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "But perhaps that is part of the challenge: a pilgrimage should come with hardship, after all. I'm grateful for the trials the spirits lay before me.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
-                  "speaker": null,
-                  "parts": [
+                  "when": "When you talk to him in the Gunozabyu Temple",
+                  "beats": [
                     {
-                      "text": "But perhaps that is part of the challenge: a pilgrimage should come with hardship, after all. I'm grateful for the trials the spirits lay before me.",
-                      "isAct": false
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "This temple, of course. To make my way up to Gunozabyu's shrine and make an offering. Since the day I departed for Norakoji, I have returned to this site whenever I am able.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Akaga is no longer my place of residence, yet the Great Ogobi's protection does not end at its shore or at its gates. He keeps me still, even on the roads of Aruden.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "When you talk to him at the statue of the Great Ogobi",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Why, this very statue, stranger. Since the day I departed for Norakoji, I have returned in pilgrimage to Gunozabyu whenever I am able.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Akaga is no longer my place of residence, yet the Great Ogobi's protection does not end at its shore or at its gates. He keeps me still, even on the roads of Aruden.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

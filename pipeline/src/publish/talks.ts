@@ -164,6 +164,26 @@ export interface TalkPerson extends TalkSpeaker {
 
 const AT = /^The one ((?:in|on|at) )/;
 
+/** What to call some of the people who share a name, such as `Woman in Westford`. Nobody stands for all of them. */
+export function namesApart(
+  people: readonly Pick<TalkPerson, "traits">[],
+  some: readonly (Pick<TalkPerson, "traits"> | null)[] = people,
+): (string | null)[] {
+  const named = some.map((one) => {
+    if (one === null) return null;
+    const { traits } = one;
+    const own = traits.find((trait) => people.filter((other) => other.traits.includes(trait)).length === 1); // prettier-ignore
+    if (own !== undefined && / with /.test(own)) return own;
+    const where = traits.find((trait) => AT.test(trait))?.replace(AT, " $1") ?? "";
+    const sex = traits.find((trait) => /(?:man|woman)$/i.test(trait)) ?? "Person";
+    return `${own === undefined || AT.test(own) ? sex : own}${where}`;
+  });
+  return named.map((who, at) => {
+    const before = who === null ? 0 : named.slice(0, at).filter((other) => other === who).length;
+    return before === 0 ? who : `${before === 1 ? "Another" : "One more"} ${lowered(who!)}`;
+  });
+}
+
 /** Several conditions as one, such as `If you're old and your reputation with Bisawa is Accepted`. */
 function joined(words: readonly string[], last: "and" | "or"): string {
   if (words.some(isMarked)) return joinedLater(words, last);
@@ -216,19 +236,8 @@ export function publishedTalks(
       return talk === null ? [] : [{ talk, one, isShared }];
     }),
   );
-  const named = found.map(({ one: { traits }, isShared }) => {
-    if (isShared) return null;
-    const own = traits.find((trait) => people.filter((other) => other.traits.includes(trait)).length === 1); // prettier-ignore
-    if (own !== undefined && / with /.test(own)) return own;
-    const where = traits.find((trait) => AT.test(trait))?.replace(AT, " $1") ?? "";
-    const sex = traits.find((trait) => /(?:man|woman)$/i.test(trait)) ?? "Person";
-    return `${own === undefined || AT.test(own) ? sex : own}${where}`;
-  });
-  const talks = found.map(({ talk }, at) => {
-    const who = named[at]!;
-    const before = who === null ? 0 : named.slice(0, at).filter((other) => other === who).length;
-    return { ...talk, who: before === 0 ? who : `${before === 1 ? "Another" : "One more"} ${lowered(who!)}` }; // prettier-ignore
-  });
+  const named = namesApart(people, found.map(({ one, isShared }) => (isShared ? null : one))); // prettier-ignore
+  const talks = found.map(({ talk }, at) => ({ ...talk, who: named[at]! }));
   // Someone with two talks, such as a merchant who also sells rides, greets a player before the questions.
   return talks.toSorted((a, b) => Number(a.first.length === 0) - Number(b.first.length === 0));
 }

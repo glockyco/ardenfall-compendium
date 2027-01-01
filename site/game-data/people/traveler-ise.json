@@ -241,6 +241,24 @@
       ],
       "others": [
         {
+          "when": "While you have the effect Dirty",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Sniffs",
+                  "isAct": true
+                },
+                {
+                  "text": "Another dirty traveler. I suppose you're looking for a ride?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
           "when": "When it rains",
           "lines": [
             {

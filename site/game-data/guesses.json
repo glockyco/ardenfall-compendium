@@ -1,5 +1,13 @@
 [
   {
+    "address": "pun",
+    "place": "adventurers-camp",
+    "region": "Wahasi Forest",
+    "isEasy": false,
+    "x": -545.5,
+    "y": -741.6
+  },
+  {
     "address": "bi6",
     "place": "akaga",
     "region": "Suromi Southern Coast",
@@ -38,6 +46,14 @@
     "isEasy": false,
     "x": 16.8,
     "y": -1081
+  },
+  {
+    "address": "rkd",
+    "place": "asagyashu-arohari-ruins",
+    "region": "Arawasi Crags",
+    "isEasy": false,
+    "x": 19.8,
+    "y": -539.3
   },
   {
     "address": "qm6",
@@ -208,6 +224,14 @@
     "y": -1074.4
   },
   {
+    "address": "krs",
+    "place": "gunozabyu-temple",
+    "region": "Suromi Southern Coast",
+    "isEasy": false,
+    "x": 36.1,
+    "y": -1011
+  },
+  {
     "address": "6nk",
     "place": "hakiya-wazumo-plantation",
     "region": "Plains of Gan",
@@ -272,6 +296,38 @@
     "y": -390.7
   },
   {
+    "address": "l6h",
+    "place": "kawasi-plantation",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -444.7,
+    "y": -213.2
+  },
+  {
+    "address": "nbs",
+    "place": "kawasi-plantation",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -415.3,
+    "y": -197.6
+  },
+  {
+    "address": "tea",
+    "place": "korsa-niru-temple-ruins",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -436.1,
+    "y": 117.9
+  },
+  {
+    "address": "l6n",
+    "place": "lost-vein",
+    "region": "Plains of Gan",
+    "isEasy": true,
+    "x": -80.4,
+    "y": 112.5
+  },
+  {
     "address": "jt9",
     "place": "lucentmere",
     "region": "Wahasi Forest",
@@ -286,6 +342,22 @@
     "isEasy": false,
     "x": -207,
     "y": -748
+  },
+  {
+    "address": "4a4",
+    "place": "meiji-teahouse",
+    "region": "Wahasi Forest",
+    "isEasy": false,
+    "x": -415.1,
+    "y": -679.5
+  },
+  {
+    "address": "6zg",
+    "place": "meiji-teahouse",
+    "region": "Wahasi Forest",
+    "isEasy": false,
+    "x": -459.8,
+    "y": -723.1
   },
   {
     "address": "wma",
@@ -416,6 +488,14 @@
     "y": -1069.3
   },
   {
+    "address": "oyg",
+    "place": "sazziad-lighthouse",
+    "region": "Suromi Southern Coast",
+    "isEasy": true,
+    "x": 68.7,
+    "y": -1091.5
+  },
+  {
     "address": "5wb",
     "place": "sharabyu-ruins",
     "region": "Shisivi Wood",
@@ -528,6 +608,22 @@
     "y": -975.3
   },
   {
+    "address": "aah",
+    "place": "traveling-caravan-northeast-of-ishgana",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -132.8,
+    "y": -370.4
+  },
+  {
+    "address": "qoj",
+    "place": "traveling-caravan-northeast-of-ishgana",
+    "region": "Plains of Gan",
+    "isEasy": false,
+    "x": -120,
+    "y": -314.5
+  },
+  {
     "address": "yck",
     "place": "traveling-caravan-west-of-pagitulo-aquafields",
     "region": "Arawasi Crags",
@@ -576,28 +672,12 @@
     "y": -155.9
   },
   {
-    "address": "r5s",
-    "place": "wisp-field",
+    "address": "rhf",
+    "place": "utsu-ara-watchtower",
     "region": "Plains of Gan",
-    "isEasy": false,
-    "x": -369.4,
-    "y": 71.4
-  },
-  {
-    "address": "zni",
-    "place": "yanaki-graveyard",
-    "region": "Plains of Gan",
-    "isEasy": false,
-    "x": -585.3,
-    "y": -249.5
-  },
-  {
-    "address": "rkd",
-    "place": "asagyashu-arohari-ruins",
-    "region": "Arawasi Crags",
-    "isEasy": false,
-    "x": 19.8,
-    "y": -539.3
+    "isEasy": true,
+    "x": -315.8,
+    "y": -154.6
   },
   {
     "address": "uem",
@@ -616,83 +696,19 @@
     "y": -723.9
   },
   {
-    "address": "l6h",
-    "place": "kawasi-plantation",
+    "address": "r5s",
+    "place": "wisp-field",
     "region": "Plains of Gan",
     "isEasy": false,
-    "x": -444.7,
-    "y": -213.2
+    "x": -369.4,
+    "y": 71.4
   },
   {
-    "address": "nbs",
-    "place": "kawasi-plantation",
+    "address": "zni",
+    "place": "yanaki-graveyard",
     "region": "Plains of Gan",
     "isEasy": false,
-    "x": -415.3,
-    "y": -197.6
-  },
-  {
-    "address": "tea",
-    "place": "korsa-niru-temple-ruins",
-    "region": "Plains of Gan",
-    "isEasy": true,
-    "x": -436.1,
-    "y": 117.9
-  },
-  {
-    "address": "l6n",
-    "place": "lost-vein",
-    "region": "Plains of Gan",
-    "isEasy": true,
-    "x": -80.4,
-    "y": 112.5
-  },
-  {
-    "address": "aah",
-    "place": "traveling-caravan-northeast-of-ishgana",
-    "region": "Plains of Gan",
-    "isEasy": false,
-    "x": -132.8,
-    "y": -370.4
-  },
-  {
-    "address": "qoj",
-    "place": "traveling-caravan-northeast-of-ishgana",
-    "region": "Plains of Gan",
-    "isEasy": false,
-    "x": -120,
-    "y": -314.5
-  },
-  {
-    "address": "krs",
-    "place": "gunozabyu-temple",
-    "region": "Suromi Southern Coast",
-    "isEasy": false,
-    "x": 36.1,
-    "y": -1011
-  },
-  {
-    "address": "oyg",
-    "place": "sazziad-lighthouse",
-    "region": "Suromi Southern Coast",
-    "isEasy": true,
-    "x": 68.7,
-    "y": -1091.5
-  },
-  {
-    "address": "6zg",
-    "place": "meiji-teahouse",
-    "region": "Wahasi Forest",
-    "isEasy": false,
-    "x": -459.8,
-    "y": -723.1
-  },
-  {
-    "address": "4a4",
-    "place": "meiji-teahouse",
-    "region": "Wahasi Forest",
-    "isEasy": false,
-    "x": -415.1,
-    "y": -679.5
+    "x": -585.3,
+    "y": -249.5
   }
 ]

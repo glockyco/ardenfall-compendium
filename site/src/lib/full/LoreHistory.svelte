@@ -76,8 +76,15 @@
     margin-block: var(--space-0) var(--space-1);
   }
   @media (min-width: 62.01rem) {
+    /* The two columns of the page. */
     .lines {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    section {
+      grid-column: span 7;
+    }
+    section:nth-child(even) {
+      grid-column: span 5;
     }
   }
 </style>

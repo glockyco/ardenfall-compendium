@@ -652,6 +652,21 @@ const [talkLines, talkAsks, talkBeats] = [linesWith(spoken), asksWith(spoken), b
 /** What a quest changes waits for a press, so it can say how the quest went. */
 const laterBeats = beatsWith(game);
 
+const day = fields({
+  parts: list(
+    fields({
+      from: value,
+      to: value,
+      act: code,
+      doing: term,
+      isAtHome: value,
+      place: placeLink("liesIn"),
+      spot,
+      ground: reach,
+      round: list(spot),
+    } as const),
+  ),
+} as const);
 export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   kind: code,
   ...someone,
@@ -714,21 +729,9 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
       ),
     } as const),
   ),
-  day: fields({
-    parts: list(
-      fields({
-        from: value,
-        to: value,
-        act: code,
-        doing: term,
-        isAtHome: value,
-        place: placeLink("liesIn"),
-        spot,
-        ground: reach,
-        round: list(spot),
-      } as const),
-    ),
-  } as const),
+  takesBounty: value,
+  day,
+  days: list(fields({ who: ours, day } as const)),
   home: fields({
     ground: reach,
     others: list(fields({ name: ours, called: ours } as const)),

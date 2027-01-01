@@ -113,7 +113,7 @@
             },
             {
               "kind": "display",
-              "text": "You can steal a few of the goods from a crate. Every new stock changes them.",
+              "text": "You can steal a few of the goods from a crate. They change when the merchant restocks.",
               "short": "Some on display",
               "items": [],
               "factions": [],

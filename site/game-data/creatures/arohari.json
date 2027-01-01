@@ -368,6 +368,27 @@
     }
   ],
   "opening": "The Arohari lives west of Ishgana, north of the Haneyura Temple of the Flower, north of the Korsa Niru Temple Ruins and on the floating island southeast of the Kawasi Plantation.",
+  "notes": {
+    "texts": [
+      "The Arohari are the largest birds of Gan. They make their nests on high peaks, preferring floating isles when possible. They are very territorial, and commonly fight over prime locations with other Arohari.",
+      "The Arohari's feathers are razer sharp, making them widely used as arrows by the natives of Aruden. Their feather's stuctures are adept at reflecting mana energy. Arohari are resistant to Magic Damage.",
+      "The Arohari's wings are very powerful, creating strong winds. When large groups of Arohari are in conflict, their wings are known to create dangerous tornadoes. They effortlessly put out any flames, making them immune to Fire damage.",
+      "The Arohari's body is surprisingly light for its size, in part due to its hollow bones. Being weighed down by frost makes it quite difficult to fly. They have a weakness to Frost damage."
+    ],
+    "kills": 10,
+    "others": [
+      {
+        "kind": "creature",
+        "name": "Scorched Arohari",
+        "address": "scorched-arohari"
+      },
+      {
+        "kind": "creature",
+        "name": "Dusk Arohari",
+        "address": "dusk-arohari"
+      }
+    ]
+  },
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 15 to 20 damage or a spell of 8 to 11 damage, depending on its level. It blocks a smaller share of stronger hits.",

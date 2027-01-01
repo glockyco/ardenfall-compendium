@@ -13,6 +13,7 @@ import type {
   Reply,
   Routine,
 } from "../../../contract/generated/snapshot.ts";
+import { spokenBy } from "../snapshot/markup.ts";
 import { clock } from "../publish/conditions.ts";
 import type { Spot } from "../publish/document.ts";
 import type { Published } from "../publish/site.ts";
@@ -129,7 +130,12 @@ export class GuideSources {
     const reach = this.site.items.context.world.spoken(id, Number(number));
     if (reach.kind === "unavailable")
       throw new Error(`no player can hear talk ${rest}: ${reach.cut.reason}`);
-    return this.#nodeLines(graph.nodes, number, story?.speakers?.[0]?.level ?? 1, null);
+    const speakers = story?.speakers?.flatMap(({ figure }) => figure ?? []) ?? [];
+    /** Several people can hold one conversation, and each has their own version of a line. */
+    const said = (line: string) =>
+      speakers.length === 0 ? [line] : [...new Set(speakers.map(({ facts }) => spokenBy(line, facts)))]; // prettier-ignore
+    const nodes = graph.nodes.map((node) => ({ ...node, lines: node.lines.flatMap(said) }));
+    return this.#nodeLines(nodes, number, story?.speakers?.[0]?.level ?? 1, null);
   }
 
   #dialogue(digits: string, what: string): Dialogue {

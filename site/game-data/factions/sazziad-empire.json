@@ -20,16 +20,16 @@
     {
       "text": {
         "mark": null,
-        "text": "Its writers call Ardenfall a part of the Empire. Officer Ajashi of the Arakasha says that it has no claim to the land.",
+        "text": "Its writers call Ardenfall a part of the Empire. Tai Abaza says that it doesn't have all of Ardenfall yet, but wants it.",
         "links": [
           {
-            "text": "Officer Ajashi",
+            "text": "Tai Abaza",
             "item": null,
             "place": null,
             "cast": {
               "kind": "person",
-              "name": "Officer Ajashi",
-              "address": "officer-ajashi"
+              "name": "Tai Abaza",
+              "address": "tai-abaza"
             },
             "spell": null,
             "quest": null,
@@ -42,8 +42,8 @@
       "people": [
         {
           "kind": "person",
-          "name": "Officer Ajashi",
-          "address": "officer-ajashi"
+          "name": "Tai Abaza",
+          "address": "tai-abaza"
         }
       ],
       "books": [

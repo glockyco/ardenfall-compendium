@@ -331,6 +331,52 @@
       ],
       "others": [
         {
+          "when": "If your reputation with Akaga is Honored, when you talk to him in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "He bows to greet you.",
+                  "isAct": true
+                },
+                {
+                  "text": "Welcome, [your name], to the temple shrine of Gunozabyu. May it bring you peace.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Disliked or worse, when you talk to him in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "You shouldn't be on sacred ground, neyovan. Leave at once.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you talk to him in the Gunozabyu Temple",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Show respect while you're here, outsider.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
           "when": "If your reputation with Akaga is Hated or worse",
           "lines": [
             {
@@ -520,6 +566,12 @@
             {
               "text": "What's leadership like around here?",
               "needs": []
+            },
+            {
+              "text": "What's your opinion of the Shoksu?",
+              "needs": [
+                "Only if you've talked to Kiyasodan Osoga."
+              ]
             }
           ],
           "after": null,

@@ -96,6 +96,7 @@
     }
   ],
   "opening": "The Elder Itsaru lives in the Itsaru Burrow.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 3 damage or a spell of 4 damage. It blocks a smaller share of stronger hits.",

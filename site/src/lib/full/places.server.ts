@@ -37,7 +37,6 @@ import {
   obtainable,
 } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
-import { apart } from "./homes.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { islandId, placePath } from "./placelinks.ts";
@@ -550,7 +549,7 @@ function doorRows({ address, doors, ways }: PlaceDocument): Draft[] {
           : [],
       ),
     );
-  return objects("doors", [...doors, ...inner].filter(isLocked).flatMap(apart));
+  return objects("doors", [...doors, ...inner].filter(isLocked));
 }
 
 function placeRows({ places: within }: PlaceDocument): Draft[] {

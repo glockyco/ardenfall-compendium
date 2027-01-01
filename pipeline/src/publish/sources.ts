@@ -86,6 +86,8 @@ export interface SourceContext {
   readonly world: World;
   readonly cast: Cast;
   readonly stories: readonly Story[];
+  /** Who lives behind a door, by its id. */
+  readonly owners: ReadonlyMap<string, readonly string[]>;
   readonly facts: FactReader;
   readonly link: (itemId: string) => Link | null;
   /** The id that stands for all rows of one version. Rows without a page stand for themselves. */

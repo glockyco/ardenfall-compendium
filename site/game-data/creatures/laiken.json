@@ -1958,6 +1958,26 @@
     }
   ],
   "opening": "The Laiken lives in the Katsowa Coastal Cavern, east and southwest of the Nasuke Homestead and in 20 other places.",
+  "notes": {
+    "texts": [
+      "Laikens are reptilian beasts with sharp claws, perfect for slicing into flesh and for digging in the ground for roots.",
+      "The Laiken originate from the Garako Wetlands - particularly the warm mud marshes. They seek out warm or even downright hot regions, and are resistant to Fire Damage.",
+      "The Laiken's scales may be tough, but thin blades can slice at their joints. They have a weakness of Light Weapons."
+    ],
+    "kills": 15,
+    "others": [
+      {
+        "kind": "creature",
+        "name": "Tamed Laiken",
+        "address": "tamed-laiken"
+      },
+      {
+        "kind": "creature",
+        "name": "Fara Laiken",
+        "address": "fara-laiken"
+      }
+    ]
+  },
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 5 to 18 damage or a spell of 6 to 16 damage, depending on its level. It blocks a smaller share of stronger hits.",

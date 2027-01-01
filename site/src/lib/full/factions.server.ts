@@ -18,6 +18,7 @@ import {
   questUrl,
   obtainable,
 } from "./documents.server.ts";
+import { cardOfGallery } from "./gallery.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { pageNamed, withWords } from "./glossary.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
@@ -261,13 +262,87 @@ const membersOf = ({ members, home }: FactionDocument): CardItem[] =>
     };
   });
 
-/** Its own picture, such as a member beside the banner, or else the place where a player meets most of them. */
+/**
+ * Pictures chosen by eye, of the gallery, places and members. The landscape shows what belongs to the faction alone,
+ * such as its tower or its hold. The others show how its people live and work, and one with fewer than three has none.
+ */
+const CHOSEN: Record<string, { landscape: string; others: readonly string[] }> = {
+  akaga: {
+    landscape: "gallery/akaga-under-a-giant-root",
+    others: [
+      "gallery/akaga-from-the-docks",
+      "people/artisan-ayarva",
+      "gallery/fishmonger-payana",
+      "gallery/akaga-from-sari-outlook",
+      "gallery/shrine-maiden-noriko",
+    ],
+  },
+  "arakasha-otsoboro": {
+    landscape: "places/utsu-ara-watchtower",
+    others: [
+      "gallery/towers-of-utsu-ara-smithy",
+      "people/officer-ajashi",
+      "gallery/monk-koi-on-the-road",
+      "gallery/utsu-ara-watchtower",
+      "people/powder-master",
+    ],
+  },
+  bisawa: {
+    landscape: "gallery/beach-at-bisawa",
+    others: [
+      "gallery/jetties-in-bisawa",
+      "people/bisawa-villager",
+      "gallery/huts-in-bisawa",
+      "gallery/coral-on-the-way-out-of-bisawa",
+    ],
+  },
+  "ishgana-wind-wizards": {
+    landscape: "gallery/wind-towers-of-ishgana",
+    others: [
+      "gallery/tents-of-ishgana",
+      "people/flyer-mochihiro",
+      "gallery/chief-renhai-in-her-yurt",
+    ],
+  },
+  "sazziad-empire": {
+    landscape: "gallery/below-the-beacon",
+    others: [
+      "gallery/golden-flower-docks",
+      "people/sazziad-port-guard",
+      "gallery/the-beacon-above-akaga",
+    ],
+  },
+  "tsubaki-otsoboro": {
+    landscape: "gallery/courtyard-of-the-tsubaki-hold",
+    others: [
+      "people/handler-nuru",
+      "people/tsubaki-clerk-aratsa",
+      "gallery/people-around-a-fire-in-akaga",
+    ],
+  },
+};
+/** A picture of the gallery, a place or a member. It leads to the page of what it shows. */
+function chosenPicture(path: string): CardItem & { picture: Photo } {
+  const [folder, address] = path.split("/") as [string, string];
+  if (folder === "gallery") return cardOfGallery(address);
+  const kind = folder === "places" ? "place" : "person";
+  const name = (kind === "place" ? placeDocuments : people).get(address)?.name;
+  const href = kind === "place" ? `/places/${address}` : name && castUrl({ kind, name, address });
+  const { scene } = photosOf(kind, address);
+  if (!name || !href || !scene)
+    throw new Error(`a faction shows ${path}, which has no picture or page`);
+  return { name, href, kind: folder, picture: scene };
+}
+/** What they hold, or else the place where a player meets most of them. */
 function sceneOf({
   address,
   home,
 }: FactionDocument): { picture: Photo; place?: string } | undefined {
-  const { scene: own } = photosOf("faction", address);
-  if (own) return { picture: own };
+  const chosen = CHOSEN[address];
+  if (chosen) {
+    const { name, picture } = chosenPicture(chosen.landscape);
+    return { picture, place: name };
+  }
   // Of the places, one that belongs to no other faction more.
   const isTheirs = (place: string, count: number) =>
     [...counts].every(([other, own]) => other === address || (own.get(place) ?? 0) < count);
@@ -397,6 +472,7 @@ export function factionAt(address: string) {
     gains: stepsOf(gains, true),
     losses: stepsOf(losses, false),
     merchants: facesOf(traders),
+    pictures: (CHOSEN[faction.address]?.others ?? []).map(chosenPicture),
     members: membersOf(faction),
     raises: changesOf(faction, true),
     reach: reachOf(faction),

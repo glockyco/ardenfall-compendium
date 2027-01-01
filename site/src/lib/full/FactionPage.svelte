@@ -11,6 +11,7 @@
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
+  import PictureLines from "./PictureLines.svelte";
   import Pieces from "./Pieces.svelte";
   import ReputationSteps from "./ReputationSteps.svelte";
   import Rows from "./Rows.svelte";
@@ -71,6 +72,11 @@
   {/if}
 {/snippet}
 {#snippet rest()}
+  {#if data.pictures.length > 0}
+    <Part id="pictures" title="Pictures">
+      <PictureLines pictures={data.pictures} isLed={false} />
+    </Part>
+  {/if}
   <Members members={data.members} />
   <LoreNotes notes={data.lore} story={data.story} />
   {#if data.namedBy.length > 0}

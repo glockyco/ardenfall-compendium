@@ -2293,7 +2293,22 @@
           ]
         }
       ],
-      "others": [],
+      "others": [
+        {
+          "when": "When she isn't working",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Yes? What do you want?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "topics": [
         {
           "asks": [

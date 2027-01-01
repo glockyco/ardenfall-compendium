@@ -292,6 +292,7 @@
     }
   ],
   "opening": "The Skyleech lives on the floating island southeast of the Yanaki Graveyard and on the floating island southeast of the Kawasi Plantation.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 15 damage or a spell of 8 damage. It blocks a smaller share of stronger hits.",

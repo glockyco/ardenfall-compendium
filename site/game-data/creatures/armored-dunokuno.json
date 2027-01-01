@@ -122,6 +122,7 @@
     }
   ],
   "opening": "The Armored Dunokuno lives in the Sharabyu Ruins.",
+  "notes": null,
   "isPlaced": false,
   "boss": false,
   "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits.",

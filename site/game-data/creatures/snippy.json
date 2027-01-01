@@ -128,6 +128,7 @@
     }
   ],
   "opening": "The Snippy is southeast of the Tsubaki Hold of Administrative Enforcement.",
+  "notes": null,
   "isPlaced": true,
   "boss": false,
   "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits.",

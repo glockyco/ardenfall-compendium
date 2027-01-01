@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Check, Node, Snapshot } from "../../../contract/generated/snapshot.ts";
-import { check, faction, facts } from "../snapshot/support.ts";
+import { check, faction, facts, questObject } from "../snapshot/support.ts";
 import {
   action,
   COIN,
@@ -165,6 +165,29 @@ describe("what someone does for a player in a conversation", () => {
       ];
       expect(served(nodes, edges)).toMatchObject([{ price: 10, from: "Accepted" }]);
     });
+  });
+
+  test("a bounty is taken by everyone whose faction a quest gives that talk", () => {
+    const takes = (value: string, members: string) =>
+      servicesOf([], [], {
+        factions: [faction("Snorfs"), faction("Blatts")],
+        dialogues: [talk("fine", [{ actions: [action("changeBounty", { value })] }])],
+        quests: [
+          startedQuest("guards", {
+            name: null,
+            objects: [
+              questObject({
+                members: check({ kind: "faction", subjects: [{ kind: "faction", id: members }] }),
+                dialogues: [{ kind: "dialogue", id: "fine" }],
+              }),
+            ],
+          }),
+        ],
+      }).takesBounty;
+    expect(takes("Clear", "Snorfs")).toBe(true);
+    expect(takes("Clear", "Blatts")).toBe(false);
+    // Whoever only answers a crime with a fight takes no money for it.
+    expect(takes("RefuseJail", "Snorfs")).toBe(false);
   });
 
   test("someone with a cup of tea and nothing else does nothing", () => {

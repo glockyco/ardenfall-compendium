@@ -12,7 +12,7 @@ When the studio publishes its next large update, section 7 comes first.
 ## 2. Prepare the switch to the full game
 
 - [ ] Prepare the release day: the site goes online with the last version that we have checked, and each page names it. The new version follows as soon as it is exported and compared.
-- [ ] Take over what the comparison of the live Demo with the full game found and left open (`spikes/audit/demo-compare-0101.md`). Part A are suggestions for the pages, and part B are plays with their spots and steps.
+- [ ] Play what only the live Demo's site tells, and write it into the pages when it is true (part B of `spikes/audit/demo-compare-0101.md`).
 - [ ] Practice the release and the way back to the old site, after permission.
 
 ## 3. Play the full game
@@ -64,7 +64,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Take the pictures of places again that show an empty corridor or hide what they should show. `StateLook.md` names the ten worst.
 - [ ] Take pictures for steps of quests where a reader can't find something from the text and the map.
 - [ ] Take pictures of the entrances of caves.
-- [ ] Take pictures of what a text explains badly: the red letters of a crime, the icons of effects, and a Moon Kissed chest at night and at noon.
+- [ ] Take pictures of what a text explains badly: the red letters of a crime, the icons of effects, the night with and without a torch, and a Moon Kissed chest at night and at noon.
 - [ ] Take Utsu-Ara Watchtower and the Adventurer's Camp again at 3,840 px for the gallery (`spikes/photos/main-gallery-large.json`).
 
 ## 7. Be ready for the next update of the game
@@ -90,3 +90,4 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - The map stops at once when you let go of it. We tried a map that keeps gliding, and it caused more problems than it solved.
 - We don't export the Demo again. Section 11 removes the code that would need it.
 - The names at the marks of the map keep their own look.
+- The map of a town doesn't show where everybody is at a chosen hour before the release, although the Demo's page of Bisawa does.

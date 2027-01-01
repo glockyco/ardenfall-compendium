@@ -901,6 +901,10 @@ export interface PersonDocument extends CastDocument {
   readonly talks: readonly Talk[];
   /** What they do through the day. Null for several people on one page and for who only stands there. */
   readonly day: Day | null;
+  /** The days of a few people who share a name, each with what tells them apart, such as `Woman in Bisawa`. */
+  readonly days: readonly { readonly who: string; readonly day: Day }[];
+  /** Whether a player can pay a bounty to them. */
+  readonly takesBounty: boolean;
   /** Null for someone without a home that a page shows. */
   readonly home: Household | null;
   /** The hours from 0 to 24 in which they don't open their shop. Empty when nothing proves any. */

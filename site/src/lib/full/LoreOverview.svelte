@@ -151,11 +151,18 @@
     object-fit: contain;
   }
   @media (min-width: 62.01rem) {
+    /* The two columns of the page. */
     .top {
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       align-items: start;
     }
-    /* The two columns of the page. The six words fill the wide one. */
+    .top > * {
+      grid-column: span 5;
+    }
+    .top > .lead {
+      grid-column: span 7;
+    }
+    /* The same. The six words fill the wide one. */
     .words {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       align-items: center;
