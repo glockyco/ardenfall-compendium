@@ -6,12 +6,27 @@
     "intro": [
       {
         "mark": null,
-        "text": "Bubbles carry you up to two of the floating islands once you have opened the vents below them. At night, a bridge leads from one of these to a third.",
-        "links": []
+        "text": "Bubbles carry you up to two of the floating islands once you have opened the vents below them. At night, a bridge leads from one of these to a third. With Potions of Levitation, you can fly on to others.",
+        "links": [
+          {
+            "text": "Potions of Levitation",
+            "item": {
+              "name": "Potion of Levitation",
+              "address": "potion-of-levitation"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
       },
       {
         "mark": null,
-        "text": "To get down, drink a Potion of Slowfall before you jump.",
+        "text": "To get down, drink a Potion of Slowfall before you jump, and you won't get hurt when you land.",
         "links": [
           {
             "text": "Potion of Slowfall",
@@ -31,7 +46,7 @@
       },
       {
         "mark": null,
-        "text": "You don't get hurt when you land in water.",
+        "text": "You don't need one if you land in the sea.",
         "links": []
       },
       {
@@ -149,6 +164,41 @@
                 "version": null
               }
             ]
+          },
+          {
+            "mark": null,
+            "text": "You can also fly here from the floating island southwest of the Nasuke Homestead with two Potions of Standard Levitation.",
+            "links": [
+              {
+                "text": "Nasuke Homestead",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Nasuke Homestead",
+                  "address": "nasuke-homestead"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Potions of Standard Levitation",
+                "item": {
+                  "name": "Potion of Levitation",
+                  "address": "potion-of-levitation"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
           }
         ],
         "picture": "none",
@@ -159,6 +209,254 @@
             "x": -158,
             "y": 35,
             "z": -1049
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Floating island southwest of Bisawa",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Fly here from the southwest edge of the floating island northeast of Bisawa. You need a Potion of Supreme Speed and two Potions of Standard Levitation.",
+            "links": [
+              {
+                "text": "Potion of Supreme Speed",
+                "item": {
+                  "name": "Potion of Speed",
+                  "address": "potion-of-speed"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Supreme"
+              },
+              {
+                "text": "Potions of Standard Levitation",
+                "item": {
+                  "name": "Potion of Levitation",
+                  "address": "potion-of-levitation"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The Treasured Ogobi in the Katsowa Coastal Cavern drops four of each.",
+            "links": [
+              {
+                "text": "Treasured Ogobi",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Treasured Ogobi",
+                  "address": "treasured-ogobi"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Katsowa Coastal Cavern",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Katsowa Coastal Cavern",
+                  "address": "katsowa-coastal-cavern"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -174,
+            "y": 110,
+            "z": -1078
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Floating island south of Bisawa",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Fly here from the south side of the floating island southwest of Bisawa with two Potions of Standard Levitation. Hold the jump button to get high enough.",
+            "links": [
+              {
+                "text": "Potions of Standard Levitation",
+                "item": {
+                  "name": "Potion of Levitation",
+                  "address": "potion-of-levitation"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -253,
+            "y": 95,
+            "z": -1205
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Floating island southeast of Bisawa",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Fly here from the east side of the floating island south of Bisawa with two Potions of Standard Levitation.",
+            "links": [
+              {
+                "text": "Potions of Standard Levitation",
+                "item": {
+                  "name": "Potion of Levitation",
+                  "address": "potion-of-levitation"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -183,
+            "y": 153,
+            "z": -1249
           }
         ],
         "below": "points",
@@ -296,6 +594,72 @@
             "x": -76,
             "y": 169,
             "z": -939
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Floating island north of the Nasuke Homestead",
+          "links": [
+            {
+              "text": "Nasuke Homestead",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Nasuke Homestead",
+                "address": "nasuke-homestead"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Fly east and down from the floating island northwest of the Nasuke Homestead with a Potion of Standard Levitation.",
+            "links": [
+              {
+                "text": "Potion of Standard Levitation",
+                "item": {
+                  "name": "Potion of Levitation",
+                  "address": "potion-of-levitation"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": "Standard"
+              }
+            ]
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -43,
+            "y": 169,
+            "z": -806
           }
         ],
         "below": "points",

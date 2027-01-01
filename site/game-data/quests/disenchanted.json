@@ -1158,7 +1158,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "The open vent releases big bubbles like the one in Bisawa. Let one carry you up to the floating island southwest of the Nasuke Homestead and get off there. The bridge begins at the east side of the island.",
+            "text": "The open vent releases big bubbles, as the vent in Bisawa does. Let one carry you up to the floating island southwest of the Nasuke Homestead and get off there. From 20:00 to 4:00, a bridge leads from the east side of the island to the illegal shop. If it's still day, rest until 20:00 (T, or D-pad down on a controller).",
             "links": [
               {
                 "text": "Bisawa",
@@ -1191,11 +1191,6 @@
                 "version": null
               }
             ]
-          },
-          {
-            "mark": null,
-            "text": "The bridge to the shop only appears from 20:00 to 4:00.",
-            "links": []
           }
         ],
         "picture": "quests/disenchanted/bridge",

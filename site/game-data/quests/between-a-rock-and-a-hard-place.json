@@ -1183,7 +1183,7 @@
         "label": "Quest giver",
         "value": {
           "mark": null,
-          "text": "Iago the Old in Bisawa, 6:00 to 12:00",
+          "text": "Iago the Old in Bisawa, 6:00 to midnight",
           "links": [
             {
               "text": "Iago the Old",
@@ -1592,7 +1592,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "He is in front of his house from 6:00 to 12:00.",
+            "text": "He stands in front of his house from 6:00 to 12:00 and sits at the campfire on the beach from 18:00 to midnight.",
             "links": []
           },
           {
@@ -2264,12 +2264,7 @@
           },
           {
             "mark": null,
-            "text": "With the Capitalist trait you get 100,",
-            "links": []
-          },
-          {
-            "mark": null,
-            "text": "Or 250 if you also have the Aristocrat or the Brute trait.",
+            "text": "With the Capitalist trait you get 100, or 250 if you also have the Aristocrat or the Brute trait.",
             "links": []
           },
           {
