@@ -1,0 +1,212 @@
+{
+  "kind": "item",
+  "address": "scroll-of-embolden",
+  "name": "Scroll of Embolden",
+  "addition": null,
+  "alsoCalled": [
+    "Scroll of Standard Embolden",
+    "Scroll of Greater Embolden"
+  ],
+  "type": "Psychic Magic Scroll",
+  "icon": {
+    "sha256": "be0107e23860b9a99bae872e7d3c5c2005e3064ba7f70c2b0cedb475a9f0581d",
+    "tint": "#ff7979ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Scroll of Standard Embolden",
+      "label": "Standard",
+      "icon": {
+        "sha256": "be0107e23860b9a99bae872e7d3c5c2005e3064ba7f70c2b0cedb475a9f0581d",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 20,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts Embolden on the target up to Level 5 on Touch",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Boost every attribute of the target by 2 for 43 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    1
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Embolden",
+            "address": "embolden"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Scroll of Greater Embolden",
+      "label": "Greater",
+      "icon": {
+        "sha256": "be0107e23860b9a99bae872e7d3c5c2005e3064ba7f70c2b0cedb475a9f0581d",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Casts Embolden on the target up to Level 10 on Touch",
+            "grows": null
+          },
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Boost every attribute of the target by 3 for 85 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    2
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                {
+                  "by": [
+                    0,
+                    60
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Embolden",
+            "address": "embolden"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

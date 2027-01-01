@@ -10,20 +10,14 @@ import type {
   LockLevel,
   Scale,
 } from "../../../../../pipeline/src/rules/scaling.ts";
-import { growthBy } from "../../../../../pipeline/src/rules/scaling.ts";
-import { character, isDemo } from "#lib/build.ts";
-import { demoBonuses, quietSpells } from "#lib/guide/bonuses.ts";
-import { noBrewing } from "#lib/guide/items.ts";
+import { character } from "#lib/build.ts";
 import { lookOf } from "../cast.server.ts";
-import { basics, itemAt, people, questUrlAt, spells, obtainable } from "../documents.server.ts";
-import { questLook } from "../questlinks.server.ts";
-import { rulesNumbers } from "../rules.server.ts";
-import { rowOf } from "../spells.server.ts";
+import { basics, people, obtainable } from "../documents.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
 import { isCrime, rankOf, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
-import { bowNote, wayBy, wayToItem } from "../named.server.ts";
+import { bowNote, wayBy } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
 import { and, lower } from "../words.ts";
 import { movementOf } from "./changes.ts";
@@ -92,12 +86,6 @@ interface Example {
   /** The page of whoever has it. */
   owner: string;
 }
-interface Quiet {
-  href: string;
-  name: string;
-  look: Look | undefined;
-  lines: Piece[][];
-}
 export interface StatView {
   /** What a merchant always sells, for the prices. */
   ware: Example | null;
@@ -112,8 +100,6 @@ export interface StatView {
   begun: Begun[];
   stat: CharacterStat;
   opening: string;
-  /** What else helps to stay unnoticed. Only the page of Stealth has any. */
-  quiet: Quiet[];
   /** What the damage of its bows includes. */
   bows: Piece[] | null;
   followers: Follower[];
@@ -230,10 +216,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   const kindsOf = (...curves: CurveName[]) => [
     ...new Set(sorted.flatMap(({ scale, kind }) => (curves.includes(scale.curve) ? kind : []))),
   ];
-  // The skill of a bow only adds a fraction of a point to its damage.
-  const isFlat = !stat.isAttribute && character.curves.bow?.together === "bow";
-  const bows = isFlat ? kindsOf("bow") : [];
-  const weapons = isFlat ? kindsOf("melee", "thrown") : kindsOf("melee", "bow", "thrown");
+  const weapons = kindsOf("melee", "bow", "thrown");
   const armor = kindsOf("armor");
   const derived = character.derived.filter(({ attributes }) => attributes.includes(stat.id));
   const hasMagic = kindsOf("slate", "spell").length > 0;
@@ -254,20 +237,16 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   const moves = movementOf(stat, character).map(({ name }) => MOVES[name]);
   if (moves.length > 0) says.push(`lets you ${and(moves)}`);
   if (has(stat, character.trade)) says.push("gives you better prices");
-  const { helps, ...pockets } = character.pockets;
   const easier = [
     ...(has(stat, character.locks) ? ["lockpicking"] : []),
-    ...(has(stat, pockets) && (stat.id === pockets.skill || helps) ? ["pickpocketing"] : []),
+    ...(has(stat, character.pockets) ? ["pickpocketing"] : []),
   ];
   if (easier.length > 0) says.push(`makes ${and(easier)} easier`);
-  if (stat.id === pockets.attribute && !helps) says.push("makes pickpocketing harder");
   if (stat.id === "stealth") says.push("makes your steps quieter");
-  if (basics && stat.id === "endurance") says.push("lets you stay under water longer");
-  const slows = basics && stat.id === "heavy_armor" ? [`You move ${100 - basics.moving.heavyArmorSpeed}% slower while you wear heavy armor.`] : []; // prettier-ignore
-  const unused = isDemo && stat.id === "alchemy" ? [`${noBrewing}.`] : [];
-  const lack = bows.length > 0 ? [`For ${and(bows)}, you only need the level listed on the bow. More than that adds almost nothing.`] : []; // prettier-ignore
-  if (says.length + lack.length === 0) return "";
-  return [...(says.length > 0 ? [`${stat.name} ${and(says)}.`] : []), ...slows, ...unused, ...lack, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" "); // prettier-ignore
+  if (stat.id === "endurance") says.push("lets you stay under water longer");
+  const slows = stat.id === "heavy_armor" ? [`You move ${100 - basics.moving.heavyArmorSpeed}% slower while you wear heavy armor.`] : []; // prettier-ignore
+  if (says.length === 0) return "";
+  return [`${stat.name} ${and(says)}.`, ...slows, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" "); // prettier-ignore
 }
 /** The attributes behind the numbers of a skill. Armor and potions have none. */
 function alsoOf(followers: readonly Follower[]): string[] {
@@ -310,39 +289,6 @@ function raisesOf(stat: CharacterStat): Raising[] {
         b.share - a.share,
     )
     .map(({ share: _, ...raising }) => raising);
-}
-
-/** What the Demo has besides things, first because it lasts. */
-function besidesOf({ id }: CharacterStat): Raising[] {
-  const bonus = isDemo ? demoBonuses[id] : undefined;
-  if (!bonus) return [];
-  const { name, href, points, when } = bonus;
-  const spell = spells.get(href.replace("/spells/", ""));
-  if (!spell && questUrlAt(href.replace("/quests/", "")) !== href) throw new Error(`nothing stands at ${href}`); // prettier-ignore
-  const look = spell?.icon ? iconUrl(spell.icon) : questLook(name);
-  return [{ href, name, look, points: growthBy([points]), scale: null, time: "", way: [{ text: `${when}.` }] }]; // prettier-ignore
-}
-
-/** What the backpack and the spells do, and the easiest way to it. */
-function quietOnes(): Quiet[] {
-  const backpack = itemAt("thieves-backpack");
-  return [
-    {
-      href: itemUrl(backpack)!,
-      name: backpack.name,
-      look: lookOf(backpack.address),
-      lines: [
-        [{ text: `Your footsteps are ${rulesNumbers().muffled}% quieter.` }],
-        wayToItem(backpack)!,
-      ],
-    },
-    ...quietSpells.map((address): Quiet => {
-      const spell = spells.get(address);
-      if (!spell) throw new Error(`there is no spell "${address}"`);
-      const { href, name, look, line, tool, way } = rowOf(spell);
-      return { href, name, look, lines: [[{ text: line }], [{ text: tool.name, href: tool.href }, { text: ": " }, ...way]] }; // prettier-ignore
-    }),
-  ];
 }
 
 /** The dearest weapon that a merchant always has, because a player saves up for one. */
@@ -393,8 +339,7 @@ export function statViewOf(stat: CharacterStat): StatView {
     opening: openingOf(stat, followers),
     bows: followers.some(({ scale, number }) => scale.curve === "bow" && number !== null) ? bowNote : null, // prettier-ignore
     followers,
-    raises: [...besidesOf(stat), ...raisesOf(stat)],
-    quiet: isDemo && stat.id === "stealth" ? quietOnes() : [],
+    raises: raisesOf(stat),
     trainers: [...people.values()].flatMap(({ address, name, teaches }) =>
       teaches
         .filter(({ skill }) => skill === stat.name)

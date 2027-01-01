@@ -1,0 +1,73 @@
+{
+  "kind": "item",
+  "address": "fish-and-other-aquatic-interests",
+  "name": "Fish and Other Aquatic Interests",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Fish and Other Aquatic Interests",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Fish and Other Aquatic Interests",
+            "Author's Note\n\nI’ve lived on the lake my whole life. As a Sako, fishing is my passion. It’s something I was born into, and happens to be something I love. I hope this volume is useful to my descendants, and those of you who read it who know the passion of the humble fisherman as well as I do.\n\n- Aradisi Sako, Fisherman",
+            "Introduction: Fish of the lake\n\nThere are many different kinds of fish one can find while traversing the waterways of Ardenfall, and as my experience is almost entirely limited to Lake Umari, that is where the majority of entries into this guide will be found. The section “Other Aquatic Interests” concerns fish of a more exotic nature, or contentious providence, and should be taken - like all good food - with a grain of salt.\nBefore we begin to explore the incredible world of the aquatic creatures of lake Umari, it is important that you understand the precise nature of the lake itself, as the realities of fishing it are perhaps even more exciting than my other writing would lead you to believe. Fans of my work may recall that incident of the Kuresary Gulper, conveyed in my previous book; “Kursesary Gulper: A Fisherman’s Encounter With Near-Certain Death”. While the creature within was described ambiguously for the sake of dramatic effect, they are, in reality, well documented among lake-fishers, and their full natural cycles are laid out in the coming pages.\nFor those of you who have not come across a fisherman’s guidebook like this before, I have taken the time to lay out the format of each article below, so that even a lay person might come to understand the true majesty of the fish found in Ardenfall.",
+            "Section 1: Fish\n\nUmarian “Shovel Jaw” Trout\n\nSize Range: 1-1.5 Dunai\n\nLifespan: 5-7 Years (2-4)\n\nSpawning Period: Korūn Sha'v - Mahūn Rhy\nNotable Features: The Shovel Jaw Trout is a streamlined fish capable of living in both saline and river water. They sport dappled scales in various river-mud colours, varying by subspecies. The Umarian Trout has a small ridge below its bottom jaw, believed to be used in the creation of a spawning area, by allowing the fish to clear patches of gravel from the river bed, or even to pile it into small berms to prevent its eggs from being swept away during rainier seasons.\nLife-Cycle: Shovel Jaw trouts hatch during the early spring, between the moons of Ihtūn Rhy and Tahun Rhy. They spend the first few moons of their lives together in a shoal, living off the residual yolk-sack of their eggs as Alevins, before spreading across the region they hatched in to establish feeding territories. In this juvenile or “parr” stage, they spend the majority of time hiding from predators, feeding from algae and the young of other species which hatch later in the year. After 2-3 years, the Parr has grown large enough to make the journey down-river to the ocean, and will then return every year for its spawning period. Some subspecies of Shovel Jaw Trout ensure that they die in the watercourse of their birth, providing a food source for the Parr of the next generation. Shovel Jaw Trout are best caught between the ages of 2-4, and make excellent components in stews, or fried skin-side down in a large pan.\nEncounters: Shovel-Jaw Trout are among the most common fish you are likely to encounter in Lake Umari, but they are also found in other regions. A fellow patron of [Tavern] once told me about a lake in the Far North where a sub-species of Shovel Jaw is able to grow up to seven Dunai long. These Shovel Jaws are apparently referred to as “Ship Breakers” as they use their titular characteristic to bludgeon holes in ship-hulls.",
+            "Red-Cap Carp\n\nSize Range: 0.5 - 0.8 Duni\n\nLifespan: 10-15 Years\n\nSpawning Period: Mivun Sha'v - Mahun Rhy\nNotable Features: As their name would suggest, the most striking feature of a Red-Cap Carp is the colouration of the top of its head. The carp sports a semicircle of red colouration above its eyes for reasons unknown, though mythology states that it is a burn acquired by the Carp’s ancient ancestor when it tried to jump over the sun, only managing to burn the top of its head in the attempt.\nLife-Cycle: Little is known of the reproductive cycle of the Rad-Cap. They travel beyond the shallows of the ocean to spawn, and return at the end of Mahun Rhy (at the earliest) with shoals of young in tow.\nEncounters: There are many stories of encounters with abnormally large and aggressive Red-Cap Carp in the open ocean, though I have been unable to verify the majority of tales. What little of Ardenfall’s historical records I have been able to parse suggest that there may indeed once have been a species of Red-Cap which exhibited gigantism, though evidence beyond this is not forthcoming, and may require another volume if I am to elaborate."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

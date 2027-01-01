@@ -1,0 +1,63 @@
+{
+  "kind": "item",
+  "address": "karuntak-tooth",
+  "name": "Karuntak Tooth",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": {
+    "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+    "tint": "#ddd976ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Karuntak Tooth",
+      "label": null,
+      "icon": {
+        "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": "A common remedy for various illnesses",
+        "slot": null,
+        "twoHanded": false,
+        "value": 35,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

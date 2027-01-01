@@ -1,0 +1,587 @@
+{
+  "kind": "creature",
+  "address": "bunayu",
+  "name": "Bunayu",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Falanas-Maro Settlement",
+        "address": "falanas-maro-settlement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -25.8,
+          "y": 70.8,
+          "z": 24.5
+        },
+        {
+          "map": "world",
+          "x": -35.3,
+          "y": 71.8,
+          "z": 3.2
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 203 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -163.6,
+          "y": 46.4,
+          "z": 118.1
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 203 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.7,
+          "y": 45.5,
+          "z": 46
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 172 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -127.7,
+          "y": 50.3,
+          "z": -114.9
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of Twisted Hollow",
+        "address": "twisted-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -46.4,
+          "y": 37.7,
+          "z": -197.2
+        },
+        {
+          "map": "world",
+          "x": -49.6,
+          "y": 37.6,
+          "z": -188.9
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Korsa Niru Temple Ruins",
+        "address": "korsa-niru-temple-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -469.7,
+          "y": 57.5,
+          "z": 147.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 7 m above the paths there.",
+          "short": "about 7 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 7,
+          "to": 7
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Korsa Niru Temple Ruins",
+        "address": "korsa-niru-temple-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -511.3,
+          "y": 51.7,
+          "z": 113.8
+        },
+        {
+          "map": "world",
+          "x": -507.2,
+          "y": 51.7,
+          "z": 114.2
+        },
+        {
+          "map": "world",
+          "x": -473.2,
+          "y": 57.5,
+          "z": 145.7
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 8, 172 health",
+      "name": "Bunayu",
+      "level": 8,
+      "health": 172,
+      "physicalArmor": 14,
+      "magicArmor": 15,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 29.9,
+          "damageType": "Fire",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Fire",
+              "level": 58.5,
+              "seconds": 8,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        }
+      ],
+      "effects": [
+        "Fire Immunity",
+        "Wet Weakness"
+      ]
+    },
+    {
+      "label": "Level 8, 203 health",
+      "name": "Bunayu",
+      "level": 8,
+      "health": 203,
+      "physicalArmor": 18,
+      "magicArmor": 21,
+      "experience": 40,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 35.1,
+          "damageType": "Fire",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Fire",
+              "level": 58.5,
+              "seconds": 8,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        }
+      ],
+      "effects": [
+        "Fire Immunity",
+        "Wet Weakness"
+      ]
+    },
+    {
+      "label": "Level 9",
+      "name": "Bunayu",
+      "level": 9,
+      "health": 203,
+      "physicalArmor": 18,
+      "magicArmor": 21,
+      "experience": 40,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 35.1,
+          "damageType": "Fire",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Fire",
+              "level": 65,
+              "seconds": 8,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        }
+      ],
+      "effects": [
+        "Fire Immunity",
+        "Wet Weakness"
+      ]
+    },
+    {
+      "label": "Level 10",
+      "name": "Bunayu",
+      "level": 10,
+      "health": 203,
+      "physicalArmor": 18,
+      "magicArmor": 21,
+      "experience": 40,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 35.1,
+          "damageType": "Fire",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Fire",
+              "level": 71.5,
+              "seconds": 8,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Water",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        }
+      ],
+      "effects": [
+        "Fire Immunity",
+        "Wet Weakness"
+      ]
+    }
+  ],
+  "opening": "The Bunayu lives in the Falanas-Maro Settlement, northeast and west of the Merchant Camp and in 4 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 14 to 18 damage or a spell of 15 to 21 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 8, 203 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 18 damage or a spell of 21 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, 172 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 14 damage or a spell of 15 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 18 damage or a spell of 21 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 10"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 18 damage or a spell of 21 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

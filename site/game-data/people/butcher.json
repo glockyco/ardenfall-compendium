@@ -1,0 +1,488 @@
+{
+  "kind": "person",
+  "address": "butcher",
+  "name": "Butcher",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -427.7,
+          "y": 41.7,
+          "z": -766.7
+        },
+        {
+          "map": "world",
+          "x": -427.9,
+          "y": 41.8,
+          "z": -763.3
+        },
+        {
+          "map": "world",
+          "x": -423.9,
+          "y": 41.7,
+          "z": -764.3
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 6",
+      "name": "Butcher",
+      "level": 6,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Butcher's Camp",
+      "address": "butchers-camp"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 3 Butchers",
+    "others": [
+      "You meet them in Butcher's Camp."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": {
+    "level": {
+      "from": 6,
+      "to": 6
+    },
+    "health": {
+      "from": 140,
+      "to": 140
+    },
+    "hit": 25
+  },
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Cuirass",
+        "address": "cuirass"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Boots",
+        "address": "boots-light-armor"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Gloves",
+        "address": "gloves"
+      },
+      "version": "Light Armor 10",
+      "type": "Light Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Butcher's Knife",
+        "address": "butchers-knife"
+      },
+      "version": "Light Weapon 10",
+      "type": "Light Weapon",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Butcher's Bandana",
+        "address": "butchers-bandana"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Chopsticks",
+        "address": "chopsticks"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "You can pickpocket them, or take them from their bodies if you kill them.",
+          "also": "You can also pickpocket them, or take them from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Chopsticks",
+        "address": "chopsticks"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "You can pickpocket them from him, or take them from his body if you kill him.",
+          "also": "You can also pickpocket them from him, or take them from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wooden Plate",
+        "address": "wooden-plate"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dunokuno Roast",
+        "address": "dunokuno-roast"
+      },
+      "version": null,
+      "type": "Food",
+      "value": -1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Smoked Arohari Jerky",
+        "address": "smoked-arohari-jerky"
+      },
+      "version": null,
+      "type": "Food",
+      "value": -1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Butcher",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": null,
+  "home": null,
+  "closed": []
+}

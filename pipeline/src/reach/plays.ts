@@ -102,12 +102,10 @@ export async function readPlays(folder: string): Promise<PlayRecord[]> {
 }
 
 /** The records of the game. Fails without any, because what only a play proves would then silently disappear. */
-export async function playsOf(productName: string, folder: string): Promise<PlayRecord[]> {
+export async function playsOf(folder: string): Promise<PlayRecord[]> {
   const records = existsSync(folder) ? await readPlays(folder) : [];
-  if (records.some(({ build }) => build.productName === productName)) return records;
-  throw new Error(
-    `${folder} has no play of "${productName}". The records are in pipeline/plays-full.`,
-  );
+  if (records.length > 0) return records;
+  throw new Error(`${folder} has no plays. The records are in pipeline/plays-full.`);
 }
 
 /** What decides where the row and the door before it are and when. */
@@ -122,15 +120,12 @@ export function playFingerprint(
 
 /** Tells the records that still fit the export from those that don't. */
 export function fitPlays(loaded: LoadedSnapshot, records: readonly PlayRecord[]): Plays {
-  const { productName } = loaded.snapshot.build;
   const fitting: FittingPlay[] = [];
   const expired: { record: PlayRecord; reason: string }[] = [];
   for (const record of records) {
     const row = loaded.rows[record.kind].get(record.id);
     const door = record.behind === null ? null : loaded.rows.door.get(record.behind);
-    if (record.build.productName !== productName)
-      expired.push({ record, reason: `It was played in "${record.build.productName}".` });
-    else if (row === undefined || door === undefined)
+    if (row === undefined || door === undefined)
       expired.push({ record, reason: "The game no longer has it." });
     else if (playFingerprint(loaded, record.kind, row, door) !== record.fingerprint)
       expired.push({ record, reason: "Its place, its lock or its conditions changed." });

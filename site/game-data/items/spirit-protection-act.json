@@ -1,0 +1,69 @@
+{
+  "kind": "item",
+  "address": "spirit-protection-act",
+  "name": "Spirit Protection Act",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Note",
+  "icon": {
+    "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Spirit Protection Act",
+      "label": null,
+      "icon": {
+        "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "The faded parchment flutters in the wind, thickened black letters in western Karu script",
+        "slot": null,
+        "twoHanded": false,
+        "value": 2,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "*The faded parchment flutters in the wind, thickened black letters in western Karu script*\n\nThe Spirit Protection Act, decreed by Lord Arakasha, is hereby established as law across all territories governed by the Arakasha Otsoboro, as stipulated in the Treaty of Norakoji. This act shall bind all practitioners and traders of spells and magikia, strictly forbidding the carving of curses into the bones of once-living beings.\n\nAll those who have been proven under local governmental heads to have practiced these forms of magic will be sentenced to seven years of hard labor.\n\nLord Nosho Arakasha,\nSteward of Wind and Harvest"
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

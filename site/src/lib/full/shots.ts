@@ -1,5 +1,5 @@
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
-import type { Scale, Share } from "../../../../pipeline/src/rules/scaling.ts";
+import type { Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import type { Piece } from "./links.ts";
 import { and, span } from "./words.ts";
 
@@ -66,8 +66,5 @@ export function inInventory(
   return `In the game's inventory, every character sees the same numbers: ${listed(said)}. The numbers here follow ${listed(own)}, just like the ${fight}.`;
 }
 /** Both numbers together for one character, so that every list and table picks the same version of an item. */
-export const strengthFor = (strengths: readonly Strength[], shareFor: (scale: Scale) => Share) =>
-  strengths.reduce((sum, { number, scale }) => {
-    const { times, plus } = scale ? shareFor(scale) : { times: 1, plus: 0 };
-    return sum + number * times + plus;
-  }, 0);
+export const strengthFor = (strengths: readonly Strength[], shareFor: (scale: Scale) => number) =>
+  strengths.reduce((sum, { number, scale }) => sum + number * (scale ? shareFor(scale) : 1), 0);

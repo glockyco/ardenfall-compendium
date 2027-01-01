@@ -1,0 +1,1253 @@
+{
+  "kind": "person",
+  "address": "sazziad-merchant",
+  "name": "Sazziad Merchant",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 42.3,
+          "y": 33.5,
+          "z": -1109.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Sazziad Merchant",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [
+      "Beneath the Beacon's Glow"
+    ],
+    "tells": [
+      "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"."
+    ],
+    "first": "The Sazziad Merchant sells armor, potions, jewelry and more in Akaga, but only once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+    "others": []
+  },
+  "race": "Sand Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Sazziad Empire"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Golden Petal Ring of Hushing",
+        "address": "golden-petal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5556,
+          "to": 0.5556
+        },
+        "any": 0.5556
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Golden Petal Ring of Mirage",
+        "address": "golden-petal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5556,
+          "to": 0.5556
+        },
+        "any": 0.5556
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Golden Petal Ring of Shifting Sands",
+        "address": "golden-petal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5556,
+          "to": 0.5556
+        },
+        "any": 0.5556
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Courtier's Composure",
+        "address": "potion-of-courtiers-composure"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 780,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Desert Rose",
+        "address": "potion-of-desert-rose"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 780,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Dune Walker",
+        "address": "potion-of-dune-walker"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 780,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Nomad's Burden",
+        "address": "potion-of-nomads-burden"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 780,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scorpion Tincture",
+        "address": "scorpion-tincture"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 780,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Saturk",
+        "address": "saturk"
+      },
+      "version": null,
+      "type": "Perfume",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3056,
+          "to": 0.3056
+        },
+        "any": 0.3056
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Blazing Sun Robes of the Magma Heart",
+        "address": "blazing-sun-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Blazing Sun Robes of the Oasis",
+        "address": "blazing-sun-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Resonant Blazing Sun Robes",
+        "address": "blazing-sun-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 1871,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Brimming Blazing Sun Hat",
+        "address": "blazing-sun-hat"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Smokeseer Blazing Sun Hat",
+        "address": "blazing-sun-hat"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Vizier's Blazing Sun Hat",
+        "address": "blazing-sun-hat"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 936,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Blazing Sun Gloves of Elemental Focus",
+        "address": "blazing-sun-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Blazing Sun Gloves of the Imperial Tithe",
+        "address": "blazing-sun-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Blazing Sun Gloves of the Sun Spirit",
+        "address": "blazing-sun-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Desperate Blazing Sun Shoes",
+        "address": "blazing-sun-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Featherfall Blazing Sun Shoes",
+        "address": "blazing-sun-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Mirage Blazing Sun Shoes",
+        "address": "blazing-sun-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 600,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": false
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Expensive Sazziad Hat",
+        "address": "expensive-sazziad-hat"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Sazziad Merchant",
+          "kind": "kill",
+          "text": "The Sazziad Merchant wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Sazziad Robes",
+        "address": "expensive-sazziad-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Sazziad Merchant",
+          "kind": "kill",
+          "text": "The Sazziad Merchant wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Sazziad Boots",
+        "address": "expensive-sazziad-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Sazziad Merchant",
+          "kind": "kill",
+          "text": "The Sazziad Merchant wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Greetings, yustnam/yustnami! Ahh, I am quite overjoyed to be off that dreadful ocean, and on land once more. We were stuck on the sea for far too long, imagine my joy when that Beacon of beauty and grace shone through the fog!",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "But I come not alone - I bring great treasures from the motherland of the Sazziad Empire and beyond.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What do you sell?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Gaze upon the wares of the Golden Flower.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Welcome, yustnam/yustnami. In light of recent events, I cannot say whether my ship will ever see this harbor again once it leaves. Best buy now, while my wares remain before you.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": null,
+  "home": null,
+  "closed": []
+}

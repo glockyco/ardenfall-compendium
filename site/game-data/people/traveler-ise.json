@@ -1,0 +1,314 @@
+{
+  "kind": "person",
+  "address": "traveler-ise",
+  "name": "Traveler Ise",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -132.8,
+          "y": 43.4,
+          "z": -348.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Traveler Ise",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Traveling Caravan northeast of Ishgana",
+      "address": "traveling-caravan-northeast-of-ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Traveler Ise takes travelers from the Traveling Caravan northeast of Ishgana to Akaga, the Hakiya Wazumo Plantation and the Wahasi Forest",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "price": 70,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": null
+    }
+  ],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Robes",
+        "address": "robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Traveler Ise",
+          "kind": "kill",
+          "text": "Traveler Ise wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shoes",
+        "address": "shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Traveler Ise",
+          "kind": "kill",
+          "text": "Traveler Ise wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Mm. Looking for a ride?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When it rains",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Mm. Slow day for travel. Mud and wheels are a bad mix.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "I'm looking to travel.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I'm sure you are.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "rest",
+        "doing": "Leans against a wall and smokes",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Traveling Caravan",
+          "address": "traveling-caravan-northeast-of-ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -133.8,
+          "y": 43.3,
+          "z": -349.3
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

@@ -1,11 +1,8 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isDemo } from "#lib/build.ts";
-import { cavernReplies } from "../guide/replies.ts";
 import { slug } from "./marks.ts";
 import type {
   ClosedPlaceDocument,
-  BasicsDocument,
   RulesDocument,
   CreationDocument,
   CreatureDocument,
@@ -31,11 +28,16 @@ import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 
 function folder(variable: string): string {
   const path = process.env[variable];
-  if (!path) throw new Error(`${variable} is missing. Build with "bun run build:full".`);
+  if (!path) throw new Error(`${variable} is missing. Build with "bun run build".`);
   return path;
 }
 
 const documents = folder("COMPENDIUM_DOCUMENTS");
+/** What a page needs has to be in the documents. A sentence with a gap would be worse than a build that stops. */
+export function sure<T>(value: T | null | undefined, what: string): T {
+  if (value === null || value === undefined) throw new Error(`the documents don't say ${what}`);
+  return value;
+}
 /** The documents of one kind, by their address. */
 function documentsIn<T extends { readonly address: string }>(kind: string): Map<string, T> {
   const found = new Map<string, T>();
@@ -46,11 +48,9 @@ function documentsIn<T extends { readonly address: string }>(kind: string): Map<
   }
   return found;
 }
-/** A list that not every game publishes. */
-function listIn<T>(name: string): readonly T[] {
-  const file = join(documents, `${name}.json`);
-  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as T[]) : [];
-}
+/** A document that stands alone. */
+export const documentIn = <T>(name: string): T =>
+  JSON.parse(readFileSync(join(documents, `${name}.json`), "utf8")) as T;
 const items = documentsIn<ItemDocument>("items");
 if (items.size === 0) throw new Error(`${documents} holds no items`);
 
@@ -72,44 +72,37 @@ const questUrlAt = (address: string): string | undefined =>
 /** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
 const questUrl = (name: string): string | undefined => questUrlAt(slug(name));
 /** The numbers of the rules, for the page about them. */
-const basics = JSON.parse(readFileSync(join(documents, "basics.json"), "utf8")) as
-  BasicsDocument | RulesDocument;
+const basics = documentIn<RulesDocument>("basics");
 /** What a crime costs. */
 const { bounties } = basics;
 const factions = documentsIn<FactionDocument>("factions");
 /** What holds for the standing with every faction. */
-const standings = JSON.parse(
-  readFileSync(join(documents, "standings.json"), "utf8"),
-) as StandingsDocument;
+const standings = documentIn<StandingsDocument>("standings");
 /** The effects that someone can have without choosing them, by the name that the game shows. */
-const states = new Map((JSON.parse(readFileSync(join(documents, "effects.json"), "utf8")) as StateDocument[]).map((state) => [state.name, state])); // prettier-ignore
-/** The words of the world that the game explains itself. The Demo publishes none. */
-const words = listIn<WordDocument>("words");
-/** What sorts the enchantments by what they do for a player. The Demo has too few to need it. */
-const enchantmentGroups = listIn<EnchantmentDocument & { group: Group }>("enchantments");
-/** The questions about the world. The Demo publishes none. */
-const loreFile = join(documents, "lore.json");
-const lore = existsSync(loreFile)
-  ? (JSON.parse(readFileSync(loreFile, "utf8")) as LoreDocument)
-  : null;
+const states = new Map(documentIn<StateDocument[]>("effects").map((state) => [state.name, state])); // prettier-ignore
+/** The words of the world that the game explains itself. */
+const words = documentIn<readonly WordDocument[]>("words");
+/** What sorts the enchantments by what they do for a player. */
+const enchantmentGroups =
+  documentIn<readonly (EnchantmentDocument & { group: Group })[]>("enchantments");
+/** The questions about the world. */
+const lore = documentIn<LoreDocument>("lore");
 /** The pictures of the gallery. */
-const gallery = listIn<GalleryDocument>("gallery");
+const gallery = documentIn<readonly GalleryDocument[]>("gallery");
 /** The pictures of the guessing game. */
-const guesses = listIn<GuessDocument>("guesses");
-/** The places that the game names and that nobody gets to. The Demo publishes none. */
-const closedPlaces = listIn<ClosedPlaceDocument>("closed");
+const guesses = documentIn<readonly GuessDocument[]>("guesses");
+/** The places that the game names and that nobody gets to. */
+const closedPlaces = documentIn<readonly ClosedPlaceDocument[]>("closed");
 /** The game's own map, cut to the playable area. */
-const worldMap = JSON.parse(readFileSync(join(documents, "map.json"), "utf8")) as WorldMap;
+const worldMap = documentIn<WorldMap>("map");
 const tilePath = (tile: string) => join(documents, "map", `${tile}.webp`);
 /** The maps of the interiors, by the address of their place. */
 const interiorMaps = new Map(
-  (JSON.parse(readFileSync(join(documents, "interiors.json"), "utf8")) as InteriorMap[]).map(
-    (map) => [map.address, map],
-  ),
+  documentIn<InteriorMap[]>("interiors").map((map) => [map.address, map]),
 );
 const shapesPath = (address: string) => join(documents, "interiors", `${address}.json`);
 
-const places = JSON.parse(readFileSync(join(documents, "places.json"), "utf8")) as PlacesDocument;
+const places = documentIn<PlacesDocument>("places");
 
 /** Whether it is a village or a town. */
 export const isSettlement = ({ type }: PlaceDocument): boolean => type === "Settlement";
@@ -145,7 +138,6 @@ export {
   bounties,
   closedPlaces,
   creatures,
-  documentsIn,
   enchantmentGroups,
   factions,
   gallery,
@@ -183,25 +175,4 @@ export function itemAt(address: string): ItemDocument {
 export const imagePath = (sha256: string) => join(folder("COMPENDIUM_IMAGES"), `${sha256}.png`);
 
 /** What a player chooses for a new character, and what each level brings. */
-export const creation = withCavern(
-  JSON.parse(readFileSync(join(documents, "creation.json"), "utf8")) as CreationDocument,
-);
-/** With the replies that only `guide/replies.ts` knows. */
-function withCavern(all: CreationDocument): CreationDocument {
-  if (!isDemo) return all;
-  const { trait, stat } = cavernReplies;
-  const { id, points, reward } = stat;
-  if (
-    !all.traits.some(({ name }) => name === trait.name) ||
-    all.openings.some((one) => one.stat === id)
-  )
-    // prettier-ignore
-    throw new Error("guide/replies.ts doesn't fit the traits and openings of the documents");
-  return {
-    ...all,
-    traits: all.traits.map((one) =>
-      one.name === trait.name ? { ...one, rewards: [...one.rewards, trait.reward] } : one,
-    ),
-    openings: [...all.openings, { stat: id, points, rewards: [reward] }],
-  };
-}
+export const creation = documentIn<CreationDocument>("creation");

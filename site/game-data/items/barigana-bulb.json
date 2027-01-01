@@ -1,0 +1,545 @@
+{
+  "kind": "item",
+  "address": "barigana-bulb",
+  "name": "Barigana Bulb",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": {
+    "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "It grows in 3 places southwest of Shuko-Yan.",
+    "version": null,
+    "kind": "plant",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Southwest of Shuko-Yan",
+      "address": "shuko-yan"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Barigana Bulb",
+      "label": null,
+      "icon": {
+        "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": "A bulb with a very strong taste once cooked, but tastes of rubber when raw. Used in a variety of dishes across Gan.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southwest of Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -268.1,
+              "y": 38.3,
+              "z": -252.9
+            },
+            {
+              "map": "world",
+              "x": -269.4,
+              "y": 38.3,
+              "z": -252.3
+            },
+            {
+              "map": "world",
+              "x": -269,
+              "y": 38.3,
+              "z": -251
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Southwest of the Haneyura Temple of the Flower",
+            "address": "haneyura-temple-of-the-flower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -226.7,
+              "y": 48.7,
+              "z": -136
+            },
+            {
+              "map": "world",
+              "x": -226.1,
+              "y": 48.6,
+              "z": -136.2
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "West of the Haneyura Temple of the Flower",
+            "address": "haneyura-temple-of-the-flower",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -294.7,
+              "y": 38.8,
+              "z": -67.4
+            },
+            {
+              "map": "world",
+              "x": -294.9,
+              "y": 38.8,
+              "z": -66.2
+            },
+            {
+              "map": "world",
+              "x": -293.6,
+              "y": 38.8,
+              "z": -66
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Chasm",
+            "address": "chasm",
+            "region": null,
+            "entrances": [
+              {
+                "place": "East of the Merchant Camp",
+                "address": "merchant-camp",
+                "spot": {
+                  "map": "world",
+                  "x": -151.8,
+                  "y": 39.8,
+                  "z": 50.8
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 79.8,
+              "y": 11.5,
+              "z": -1067.7
+            },
+            {
+              "map": "interior",
+              "x": 84,
+              "y": 11.5,
+              "z": -1070.8
+            },
+            {
+              "map": "interior",
+              "x": 78.4,
+              "y": 11.6,
+              "z": -1071
+            },
+            {
+              "map": "interior",
+              "x": 84,
+              "y": 11.5,
+              "z": -1070.5
+            },
+            {
+              "map": "interior",
+              "x": 77.9,
+              "y": 11.6,
+              "z": -1070.5
+            },
+            {
+              "map": "interior",
+              "x": 77.6,
+              "y": 11.6,
+              "z": -1070.7
+            },
+            {
+              "map": "interior",
+              "x": 78.2,
+              "y": 11.5,
+              "z": -1070.4
+            },
+            {
+              "map": "interior",
+              "x": 79.4,
+              "y": 11.4,
+              "z": -1067.6
+            },
+            {
+              "map": "interior",
+              "x": 79.5,
+              "y": 11.4,
+              "z": -1067.8
+            },
+            {
+              "map": "interior",
+              "x": 79.2,
+              "y": 11.4,
+              "z": -1067.4
+            },
+            {
+              "map": "interior",
+              "x": 78.9,
+              "y": 11.4,
+              "z": -1067.4
+            },
+            {
+              "map": "interior",
+              "x": 78.5,
+              "y": 11.5,
+              "z": -1067.2
+            },
+            {
+              "map": "interior",
+              "x": 79.1,
+              "y": 11.4,
+              "z": -1067.7
+            },
+            {
+              "map": "interior",
+              "x": 80.3,
+              "y": 11.5,
+              "z": -1067.2
+            },
+            {
+              "map": "interior",
+              "x": 83.4,
+              "y": 11.5,
+              "z": -1070.2
+            },
+            {
+              "map": "interior",
+              "x": 83.9,
+              "y": 11.5,
+              "z": -1070
+            },
+            {
+              "map": "interior",
+              "x": 83.6,
+              "y": 11.5,
+              "z": -1070.8
+            },
+            {
+              "map": "interior",
+              "x": 83.4,
+              "y": 11.5,
+              "z": -1071.1
+            },
+            {
+              "map": "interior",
+              "x": 77.2,
+              "y": 11.8,
+              "z": -1070.8
+            },
+            {
+              "map": "interior",
+              "x": 80.1,
+              "y": 11.5,
+              "z": -1067
+            },
+            {
+              "map": "interior",
+              "x": 84.7,
+              "y": 11.5,
+              "z": -1070.7
+            },
+            {
+              "map": "interior",
+              "x": 83.8,
+              "y": 11.5,
+              "z": -1070.2
+            },
+            {
+              "map": "interior",
+              "x": 78,
+              "y": 11.6,
+              "z": -1070.8
+            },
+            {
+              "map": "interior",
+              "x": 79.4,
+              "y": 11.5,
+              "z": -1067.2
+            },
+            {
+              "map": "interior",
+              "x": 84.1,
+              "y": 11.5,
+              "z": -1070.3
+            },
+            {
+              "map": "interior",
+              "x": 83.5,
+              "y": 11.5,
+              "z": -1070.5
+            },
+            {
+              "map": "interior",
+              "x": 77.5,
+              "y": 11.7,
+              "z": -1070.9
+            }
+          ],
+          "count": 27,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [
+      {
+        "recipe": {
+          "name": "Dunokuno Roast",
+          "address": "dunokuno-roast-recipe"
+        },
+        "count": 2,
+        "as": "Strong"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Open Mind",
+          "address": "potion-of-open-mind-recipe"
+        },
+        "count": 3,
+        "as": "Strong"
+      },
+      {
+        "recipe": {
+          "name": "Potion of Physical Protection",
+          "address": "potion-of-physical-protection-recipe"
+        },
+        "count": 2,
+        "as": "Strong"
+      },
+      {
+        "recipe": {
+          "name": "Root Tea",
+          "address": "root-tea-recipe"
+        },
+        "count": 1,
+        "as": "Strong"
+      }
+    ],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

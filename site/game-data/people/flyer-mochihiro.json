@@ -1,0 +1,735 @@
+{
+  "kind": "person",
+  "address": "flyer-mochihiro",
+  "name": "Flyer Mochihiro",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -281.2,
+          "y": 44.5,
+          "z": -438.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -248.1,
+          "y": 44.6,
+          "z": -429.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Flyer Mochihiro",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Flyer Mochihiro in Ishgana",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [
+    {
+      "item": {
+        "name": "Rasaki Koji",
+        "address": "rasaki-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Festival of the Wandering Wind\", once the festival has started.",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "once",
+            "clause": "the festival has started",
+            "secret": null
+          },
+          "during": "Festival of the Wandering Wind"
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "price": 50,
+      "arrival": null,
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "North of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": "She doesn't take anyone along."
+    }
+  ],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Flyer Mochihiro",
+          "kind": "kill",
+          "text": "Flyer Mochihiro wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Flyer Mochihiro",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Boots",
+        "address": "wind-wizard-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Flyer Mochihiro",
+          "kind": "kill",
+          "text": "Flyer Mochihiro wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Outsider, huh? Bad timing. Ishgana isn't taking visitors - not now.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Someone had to say it to your face. The rest of them just whisper and stare.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Ishgana Wind Wizards is Loved or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "[your name]! Back again? Good - I was getting bored.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Who's Renhai?",
+              "needs": []
+            }
+          ],
+          "after": "What problems has Ishgana been experiencing?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Our chief. Took over when her father died - Lord Ishgana's blood, straight down the line.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "You already know what I think of her. Want a nicer opinion? Go ask her yourself.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Her yurt's up on the hill. Not there? Try the shrine, or the Ori.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Why is the tree in the center of your town withering?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "That's the Ori Tree. It's never this dull. For centuries it lit up all of Ishgana.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Why's it withering? No idea.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Everyone says it's the disappearances. Probably right. Doesn't mean anyone knows how to fix it.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What problems has Ishgana been experiencing?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Why would I tell you that?",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Outsiders get nothing from me. You least of all.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Ishgana Wind Wizards is Accepted or better",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Want the truth? It started with Renhai. Something threatens Ishgana, and she reads her little black book.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Sure, she loves this place. But that peace of hers is going to bury us. Even an itsaru bites when you step on it.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Now our Wind Wizards keep vanishing. Most blame the forest. Me? I think they got sick of living scared.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "And every one we lose, the Ori dims a little more.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Where can I find out more about the Ori Tree?",
+              "needs": []
+            }
+          ],
+          "after": "Why is the tree in the center of your town withering?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Ask Tama. She's the shrinemaiden - she'll talk your ears off about the Ori.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "She's always under its branches, fussing over the roots.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -236.7,
+          "y": 49.9,
+          "z": -369.5
+        },
+        "ground": {
+          "x": -236.7,
+          "z": -369.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -244.4,
+              "z": -370.8
+            },
+            {
+              "x": -235.5,
+              "z": -377.3
+            },
+            {
+              "x": -228.9,
+              "z": -368.2
+            },
+            {
+              "x": -237.9,
+              "z": -361.7
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -281.2,
+          "y": 44.5,
+          "z": -438.4
+        },
+        "ground": {
+          "x": -281.2,
+          "z": -438.4,
+          "radius": null,
+          "corners": [
+            {
+              "x": -286.5,
+              "z": -436.3
+            },
+            {
+              "x": -283,
+              "z": -443.9
+            },
+            {
+              "x": -275.8,
+              "z": -440.6
+            },
+            {
+              "x": -279.3,
+              "z": -433
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -236.7,
+      "z": -369.5,
+      "radius": null,
+      "corners": [
+        {
+          "x": -244.4,
+          "z": -370.8
+        },
+        {
+          "x": -235.5,
+          "z": -377.3
+        },
+        {
+          "x": -228.9,
+          "z": -368.2
+        },
+        {
+          "x": -237.9,
+          "z": -361.7
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Alchemist Kazuki",
+        "called": "Alchemist Kazuki"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

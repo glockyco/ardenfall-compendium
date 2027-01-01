@@ -3,7 +3,6 @@
 import sharp, { type OverlayOptions, type Sharp } from "sharp";
 import { character, isIndexed } from "#lib/build.ts";
 import type { MenuArt, MenuEntry } from "#lib/menu.ts";
-import { achievementPage } from "./achievements.server.ts";
 import { pictureOf } from "./cast.server.ts";
 import { ground, type Rgb } from "./contrast.ts";
 import { homeScene } from "./creatures.server.ts";
@@ -25,7 +24,6 @@ import type { Photo } from "./photos.ts";
 import { photoFiles, photosOf } from "./photos.server.ts";
 import { hasSharedScene, sceneAt } from "./quests.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { placeCard } from "./placeviews.server.ts";
 import { worldLayers } from "./worldpicture.server.ts";
 
 const [WIDTH, HEIGHT] = [1200, 630];
@@ -63,10 +61,10 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
     const cutout = pictureOf(address);
     return { name: item.name, art: cutout ? { cutout, sun: "thing" } : iconOf(item.icon) };
   },
-  places: (address) => ({
-    name: placeDocuments.get(address)?.name ?? placeCard(address).name,
-    art: sceneOf(photosOf("place", address).scene),
-  }),
+  places(address) {
+    const place = placeDocuments.get(address);
+    return place && { name: place.name, art: sceneOf(photosOf("place", address).scene) };
+  },
   people(address) {
     const person = people.get(address);
     if (!person) return undefined;
@@ -108,13 +106,8 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
     return question && { name: question.title, art: { scene: pictureFor(question) } };
   },
   gallery(address) {
-    const { scene } = photosOf("gallery", address);
-    const title = gallery.find((one) => one.address === address)?.title;
-    return title === undefined || !scene ? undefined : { name: title, art: { scene } };
-  },
-  achievements(address) {
-    const { name, scene } = achievementPage(address);
-    return { name, art: { scene } };
+    const one = gallery.find((each) => each.address === address);
+    return one && { name: one.title, art: sceneOf(photosOf("gallery", address).scene) };
   },
 };
 

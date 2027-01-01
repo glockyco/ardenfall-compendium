@@ -1,0 +1,428 @@
+{
+  "kind": "item",
+  "address": "potion-of-enhance-psychic-magic",
+  "name": "Potion of Enhance Psychic Magic",
+  "addition": null,
+  "alsoCalled": [
+    "Potion of Lesser Enhance Psychic Magic",
+    "Potion of Standard Enhance Psychic Magic",
+    "Potion of Greater Enhance Psychic Magic",
+    "Potion of Supreme Enhance Psychic Magic"
+  ],
+  "type": "Potion",
+  "icon": {
+    "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+    "tint": "#afff86ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Potion of Lesser Enhance Psychic Magic",
+      "label": "Lesser",
+      "icon": {
+        "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Enhances the Psychic Magic skill by 3 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    5
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "psychic_magic",
+            "points": {
+              "by": [
+                0,
+                5
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Psychic Magic",
+            "level": 5,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Potion of Standard Enhance Psychic Magic",
+      "label": "Standard",
+      "icon": {
+        "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Enhances the Psychic Magic skill by 6 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "psychic_magic",
+            "points": {
+              "by": [
+                0,
+                10
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Psychic Magic",
+            "level": 10,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Potion of Greater Enhance Psychic Magic",
+      "label": "Greater",
+      "icon": {
+        "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Enhances the Psychic Magic skill by 8 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "psychic_magic",
+            "points": {
+              "by": [
+                0,
+                15
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Psychic Magic",
+            "level": 15,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Potion of Supreme Enhance Psychic Magic",
+      "label": "Supreme",
+      "icon": {
+        "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 90,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Enhances the Psychic Magic skill by 11 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "psychic_magic",
+            "points": {
+              "by": [
+                0,
+                20
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Psychic Magic",
+            "level": 20,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

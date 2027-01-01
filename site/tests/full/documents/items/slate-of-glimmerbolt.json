@@ -47,10 +47,8 @@
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
-        "armorNote": null,
         "addedMana": null,
         "manaCost": 40,
-        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {

@@ -1,0 +1,122 @@
+{
+  "kind": "item",
+  "address": "beacon-lens",
+  "name": "Beacon Lens",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Quest item",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#6fa4e9ff"
+  },
+  "easiest": {
+    "text": "You can find it in the Beast Breaker Camp.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Beast Breaker Camp",
+      "address": "beast-breaker-camp"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Beacon Lens",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#6fa4e9ff"
+      },
+      "facts": {
+        "description": "A beautiful green reflective glass lens.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": true,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Beast Breaker Camp",
+            "address": "beast-breaker-camp",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 40,
+              "y": 41,
+              "z": -681
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": [
+      {
+        "quest": "Beneath the Beacon's Glow",
+        "text": "You can show it to Khosh qul Zesh.",
+        "people": [
+          "Khosh qul Zesh"
+        ]
+      },
+      {
+        "quest": null,
+        "text": "You can use it at the lantern mechanism at the Sazziad Lighthouse.",
+        "people": []
+      }
+    ]
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

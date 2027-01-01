@@ -1,0 +1,113 @@
+{
+  "kind": "place",
+  "address": "sari-outlook",
+  "name": "Sari Outlook",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "Sari Outlook is in the southwest of Akaga.",
+  "whereabouts": "In the southwest of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "Climb this hill for a view of all of Akaga, its port and the Beacon across the bay.",
+      "links": [
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Starmapper Sinae tells you to come here on a clear night to look at the stars.",
+      "links": [
+        {
+          "text": "Starmapper Sinae",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Starmapper Sinae",
+            "address": "starmapper-sinae"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Metalsmith Sagyo chooses it as a meeting place in \"Dying Light\", because he doesn't want anyone in town to see him with you.",
+      "links": [
+        {
+          "text": "Metalsmith Sagyo",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Dying Light",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Dying Light",
+            "address": "dying-light"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": {
+    "map": "world",
+    "x": -19.3,
+    "y": 52.3,
+    "z": -1097.3
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": "No entries for this place."
+}

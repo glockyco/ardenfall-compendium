@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import type { PageData } from "../../routes/(full)/factions/$types.js";
   import Head from "#lib/components/Head.svelte";
@@ -20,15 +19,9 @@
   import Title from "./Title.svelte";
   import WornSets from "./WornSets.svelte";
 
-  const { data }: { data: NonNullable<PageData["all"]> } = $props();
+  const { data }: { data: PageData } = $props();
 
   const stats = $derived(statsOf(data.likings.flatMap(({ effect }) => scaleIn(effect) ?? [])));
-
-  // Every faction had its part of this page before it got a page of its own.
-  onMount(() => {
-    const tile = data.tiles.find(({ id }) => location.hash === `#${id}`);
-    if (tile) location.replace(tile.href);
-  });
 </script>
 
 <Head

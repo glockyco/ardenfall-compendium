@@ -1,0 +1,822 @@
+[
+  {
+    "name": "Konawai",
+    "others": [],
+    "meanings": [
+      "'Hello'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "greetings",
+      "title": "Greetings"
+    },
+    "quotes": [
+      {
+        "text": "Konawai, viasha.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Vali",
+    "others": [],
+    "meanings": [
+      "'Goodbye', originating from 'Varu', or 'Blessed'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "greetings",
+      "title": "Greetings"
+    },
+    "quotes": [
+      {
+        "text": "Vali, stranger.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Anza viaru",
+    "others": [],
+    "meanings": [
+      "'Travel safely'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "greetings",
+      "title": "Greetings"
+    },
+    "quotes": [
+      {
+        "text": "Anza viaru, viasha!",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Nanami Osoga",
+            "address": "nanami-osoga"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Anzetoru",
+    "others": [],
+    "meanings": [
+      "'Safe Travels'"
+    ],
+    "language": "High Karu Dialect",
+    "group": {
+      "id": "greetings",
+      "title": "Greetings"
+    },
+    "quotes": [
+      {
+        "text": "Anzetoru.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Ogobi Farmer",
+            "address": "ogobi-farmer"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Zin Greshi",
+    "others": [],
+    "meanings": [
+      "'Good luck' or 'Goodbye'"
+    ],
+    "language": "Sazziad Language",
+    "group": {
+      "id": "greetings",
+      "title": "Greetings"
+    },
+    "quotes": [
+      {
+        "text": "Zin Greshi, viasha!",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Jazemae Shuncho",
+            "address": "jazemae-shuncho"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Viasha",
+    "others": [],
+    "meanings": [
+      "'Traveler' or 'Stranger'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "strangers-and-friends",
+      "title": "Strangers and friends"
+    },
+    "quotes": [
+      {
+        "text": "Viasha! The Ori's burning bright again - and so is my flyer! Ha!",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Flyer Mochihiro",
+            "address": "flyer-mochihiro"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Ameki",
+    "others": [],
+    "meanings": [
+      "'Friend'"
+    ],
+    "language": "High Karu Dialect",
+    "group": {
+      "id": "strangers-and-friends",
+      "title": "Strangers and friends"
+    },
+    "quotes": [
+      {
+        "text": "Greetings, Ameki.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Teabrewer Meiji",
+            "address": "teabrewer-meiji"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Iramata",
+    "others": [],
+    "meanings": [
+      "'Bastard' or 'Punk'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "insults",
+      "title": "Insults"
+    },
+    "quotes": [
+      {
+        "text": "Or perhaps a Iramata looking for trouble?",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Hutsa",
+            "address": "hutsa"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Sazzi",
+    "others": [
+      "Sazzis"
+    ],
+    "meanings": [
+      "A derogatory word for Sand Elf. It comes from a curtailing of word 'Sazziad.'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "insults",
+      "title": "Insults"
+    },
+    "quotes": [
+      {
+        "text": "I'd hurry on back to the desert if I were you, Sazzi.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Shojiro Nasuke",
+            "address": "shojiro-nasuke"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Sky-worshippers",
+    "others": [
+      "Sky-worhipper"
+    ],
+    "meanings": [
+      "A condescending term used for those of the Sand Elf religion."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "insults",
+      "title": "Insults"
+    },
+    "quotes": [
+      {
+        "text": "Sky-worshippers and dwarves, the lot of them.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Ein Yoshihaida",
+            "address": "ein-yoshihaida"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Gunka",
+    "others": [],
+    "meanings": [
+      "'Excrement'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "insults",
+      "title": "Insults"
+    },
+    "quotes": [
+      {
+        "text": "I can't get this disgusting Gunka out of my mouth.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Hutsa",
+            "address": "hutsa"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Sare",
+    "others": [],
+    "meanings": [
+      "'Three'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "numbers-and-measures",
+      "title": "Numbers and measures"
+    },
+    "quotes": []
+  },
+  {
+    "name": "Aio",
+    "others": [],
+    "meanings": [
+      "'Four'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "numbers-and-measures",
+      "title": "Numbers and measures"
+    },
+    "quotes": []
+  },
+  {
+    "name": "Nujatski",
+    "others": [],
+    "meanings": [
+      "A unit of measurement in length. One Nujatski is roughly one meter."
+    ],
+    "language": null,
+    "group": {
+      "id": "numbers-and-measures",
+      "title": "Numbers and measures"
+    },
+    "quotes": []
+  },
+  {
+    "name": "Diyuul",
+    "others": [],
+    "meanings": [
+      "The currency of the Sazziad Empire."
+    ],
+    "language": "Sazziad Language",
+    "group": {
+      "id": "numbers-and-measures",
+      "title": "Numbers and measures"
+    },
+    "quotes": [
+      {
+        "text": "A bed costs 50 Diyuul.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Yurtkeeper Nori",
+            "address": "yurtkeeper-nori"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Ganura",
+    "others": [],
+    "meanings": [
+      "A large grain grown in paddies."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "daily-life",
+      "title": "Food, drink and shelter"
+    },
+    "quotes": [
+      {
+        "text": "The beast's droppings also ensure our Ganura is of the highest quality.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Ogobi Farmer",
+            "address": "ogobi-farmer"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Arani",
+    "others": [],
+    "meanings": [
+      "A beer brewed from mushroom."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "daily-life",
+      "title": "Food, drink and shelter"
+    },
+    "quotes": [
+      {
+        "text": "Here, take an Arani, on me.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Ein Yoshihaida",
+            "address": "ein-yoshihaida"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Den",
+    "others": [],
+    "meanings": [
+      "'Shelter'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "daily-life",
+      "title": "Food, drink and shelter"
+    },
+    "quotes": []
+  },
+  {
+    "name": "Anza",
+    "others": [],
+    "meanings": [
+      "'Safe'"
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "daily-life",
+      "title": "Food, drink and shelter"
+    },
+    "quotes": []
+  },
+  {
+    "name": "Karu",
+    "others": [
+      "Karus",
+      "Karu Elf",
+      "Karu Elves"
+    ],
+    "meanings": [
+      "Elven race, native to the island of Aruden."
+    ],
+    "language": null,
+    "group": {
+      "id": "peoples-and-powers",
+      "title": "Peoples and powers"
+    },
+    "quotes": [
+      {
+        "text": "I am Karu, part of my people. Together, we all form a great body, and each of us is an organ that fulfills a purpose.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Shrinemaiden Norie",
+            "address": "shrinemaiden-norie"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Sazziad Empire",
+    "others": [],
+    "meanings": [
+      "A powerful Sand Elf empire from the unforgiving dunes of Saeaqan."
+    ],
+    "language": null,
+    "group": {
+      "id": "peoples-and-powers",
+      "title": "Peoples and powers"
+    },
+    "quotes": [
+      {
+        "text": "It's a testament to the glory of the Sazziad Empire that it arose from the drought of Saeaqan.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Eman qul Rasharut",
+            "address": "eman-qul-rasharut"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Otsoboro",
+    "others": [
+      "Otsoboros"
+    ],
+    "meanings": [
+      "The lords of Ardenfall. Powerful clans that own the land of the province."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "peoples-and-powers",
+      "title": "Peoples and powers"
+    },
+    "quotes": [
+      {
+        "text": "The Otsoboros are lords of the land, old clans of wealth and power.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Kiyasodan Osoga",
+            "address": "kiyasodan-osoga"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Shoksu",
+    "others": [],
+    "meanings": [
+      "The leader of a mid-sized settlement."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "peoples-and-powers",
+      "title": "Peoples and powers"
+    },
+    "quotes": [
+      {
+        "text": "A Shoksu is the leader of a village, assigned by the lord of the land.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Kiyasodan Osoga",
+            "address": "kiyasodan-osoga"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Sako",
+    "others": [],
+    "meanings": [
+      "One of the three clans that comprise the city of Garkai."
+    ],
+    "language": null,
+    "group": {
+      "id": "peoples-and-powers",
+      "title": "Peoples and powers"
+    },
+    "quotes": [
+      {
+        "text": "I'm of the Sako clan, from the village of Garkai.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Enakashu Sako",
+            "address": "enakashu-sako"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Akagian",
+    "others": [],
+    "meanings": [
+      "Pertaining to the settlement of Akaga, or someone from the settlement of Akaga."
+    ],
+    "language": null,
+    "group": {
+      "id": "peoples-and-powers",
+      "title": "Peoples and powers"
+    },
+    "quotes": []
+  },
+  {
+    "name": "House of Wisdom",
+    "others": [],
+    "meanings": [
+      "The think tank of The Sazziad Empire. A spectacular guild of innovators and magicians spread far and wide."
+    ],
+    "language": null,
+    "group": {
+      "id": "peoples-and-powers",
+      "title": "Peoples and powers"
+    },
+    "quotes": [
+      {
+        "text": "The natural philosophers at the House of Wisdom agree that insects have no conscious thought, as they lack brains.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Worm Warden Hakiya",
+            "address": "worm-warden-hakiya"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Tsukasa",
+    "others": [
+      "Tsukasans",
+      "Tsukasa Empire",
+      "Tsukasan Empire",
+      "Tsukasan"
+    ],
+    "meanings": [
+      "An ancient Karu empire that ruled Ardenfall centuries ago."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "peoples-and-powers",
+      "title": "Peoples and powers"
+    },
+    "quotes": [
+      {
+        "text": "It was forged by the ancient Tsukasa, but not all that is forged is a mere tool.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Handler Hara",
+            "address": "handler-hara"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Akaga",
+    "others": [],
+    "meanings": [
+      "A coastal settlement in the southern plains of Ardenfall."
+    ],
+    "language": null,
+    "group": {
+      "id": "places",
+      "title": "Places"
+    },
+    "quotes": [
+      {
+        "text": "It's still a more relaxing life than Garkai, but before they turned it into a bustling port, Akaga was a true paradise.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Masetake Sako",
+            "address": "masetake-sako"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Ishgana",
+    "others": [],
+    "meanings": [
+      "A city in the plains of Ardenfall, just north of the southern coast. Named after a great wizard."
+    ],
+    "language": null,
+    "group": {
+      "id": "places",
+      "title": "Places"
+    },
+    "quotes": [
+      {
+        "text": "Ishgana's folk are peace-minded, ever welcoming - lately though, a fiendish Blood Cult stalks our land, and trust grows thin.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Watcher Keitaro",
+            "address": "watcher-keitaro"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Aruden",
+    "others": [],
+    "meanings": [
+      "The ancient Karuian name of Ardenfall."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "places",
+      "title": "Places"
+    },
+    "quotes": [
+      {
+        "text": "Aruden is elven land.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Shrine Maiden Noriko",
+            "address": "shrine-maiden-noriko"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Garkai",
+    "others": [],
+    "meanings": [
+      "A settlement in the Wetlands of Ardenfall."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "places",
+      "title": "Places"
+    },
+    "quotes": [
+      {
+        "text": "The calming sounds of crickets in the evening, the calls of the lake birds ... for all its dangers, Garkai still keeps my heart enwrapped in its branches.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Enakashu Sako",
+            "address": "enakashu-sako"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Saeaqan",
+    "others": [],
+    "meanings": [
+      "The home of the Sand Elves. On the other side of the Aruden Mountains."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "places",
+      "title": "Places"
+    },
+    "quotes": [
+      {
+        "text": "I hail from Saeaqan.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Jazemae Shuncho",
+            "address": "jazemae-shuncho"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Reinuku",
+    "others": [],
+    "meanings": [
+      "The primary religion of Karu Elves in Ardenfall."
+    ],
+    "language": "Karu Language",
+    "group": {
+      "id": "beliefs",
+      "title": "Beliefs"
+    },
+    "quotes": [
+      {
+        "text": "The Reinuku faith understands the world in threes: fire, earth, water; action, belief, mind; hands, feet, eyes.",
+        "people": [],
+        "books": [
+          {
+            "name": "Observations of the Reinoku Faith",
+            "address": "observations-of-the-reinoku-faith"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Gunozabyu",
+    "others": [],
+    "meanings": [
+      "The Great Ogobi - guardian spirit of Akaga."
+    ],
+    "language": "High Karu Dialect",
+    "group": {
+      "id": "beliefs",
+      "title": "Beliefs"
+    },
+    "quotes": [
+      {
+        "text": "Truly, Gunozabyu has smiled upon me.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Yoichi Shuncho",
+            "address": "yoichi-shuncho"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Blood Cultists",
+    "others": [
+      "Blood Cultist",
+      "Blood Cult"
+    ],
+    "meanings": [
+      "A mysterious cult that practices forbidden magics in the deepest, darkest crevices of Ardenfall."
+    ],
+    "language": null,
+    "group": {
+      "id": "beliefs",
+      "title": "Beliefs"
+    },
+    "quotes": [
+      {
+        "text": "By a Blood Cult - beasts in human skin.",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Watcher Tetsuya",
+            "address": "watcher-tetsuya"
+          }
+        ],
+        "books": []
+      }
+    ]
+  }
+]

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { Tone } from "#lib/map/pins.ts";
   import Medallion from "../components/Medallion.svelte";
   import type { Award } from "./achievements.server.ts";
   import Pieces from "./Pieces.svelte";
@@ -8,16 +7,16 @@
     award: Award;
     /** The heading of its name, below that of its part. */
     level?: "h3" | "h4";
-    /** The color of its ring. One without a meaning is quiet. */
-    tone?: Tone | undefined;
+    /** Whether its ring stands out. */
+    isGolden?: boolean;
   }
   /** An achievement with what it asks for. The list around it says how large its icon is, with `--medallion`. */
-  const { award, level = "h3", tone }: Props = $props();
+  const { award, level = "h3", isGolden = false }: Props = $props();
   const { address, name, icon, href, texts, endings } = $derived(award);
 </script>
 
 <li id={address}>
-  <Medallion {icon} tone={tone ?? "step"} isPlain={!tone} />
+  <Medallion {icon} {isGolden} />
   <div>
     <svelte:element this={level} class="name">
       {#if href}<a {href}>{name}</a>{:else}{name}{/if}

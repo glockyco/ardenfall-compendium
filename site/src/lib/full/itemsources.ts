@@ -87,8 +87,6 @@ export interface VersionSources {
   rows: WayRow[];
   /** Every other source, by the way to get it. */
   rest: SourceGroup[];
-  /** How to fly to the islands, once for all rows that ask for it, and whether one of the first rows does. */
-  flight?: { pieces: Piece[]; isOpen: boolean } | undefined;
   /** The maps of the interiors in which some of them lie. */
   insides: InsideMap[];
 }

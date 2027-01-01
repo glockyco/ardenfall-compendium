@@ -50,7 +50,6 @@ export function strengthRules(balance: Balance): StrengthRules {
         attribute: hasAttribute ? balanceRange(balance, `RPGBalance.${range}AttrMult`) : null,
         skill: balanceRange(balance, `RPGBalance.${range}SkillMult`),
         // Every `Calculate...` of `StatCalculations`
-        together: "plus",
         tooLow:
           // `SlateSpellItem.TriggerQuickUse` shows a message instead.
           name === "slate"

@@ -1,0 +1,157 @@
+{
+  "kind": "creature",
+  "address": "armored-dunokuno",
+  "name": "Armored Dunokuno",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 122.9,
+          "y": 75.3,
+          "z": -208.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 8 m above the paths there.",
+          "short": "about 8 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 8,
+          "to": 8
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 9",
+      "name": "Armored Dunokuno",
+      "level": 9,
+      "health": 100,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Daggers and katanas",
+          "share": 0.15
+        },
+        {
+          "against": "Magic",
+          "share": 0.15
+        },
+        {
+          "against": "Shortbows, longbows, throwing blades and throwing stars",
+          "share": -0.3
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Armored Dunokuno lives in the Sharabyu Ruins.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Dunokuno Spicules",
+        "address": "dunokuno-spicules"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 1
+    }
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

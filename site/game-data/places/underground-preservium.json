@@ -1,0 +1,311 @@
+{
+  "kind": "place",
+  "address": "underground-preservium",
+  "name": "Underground Preservium",
+  "addition": null,
+  "type": "Interior",
+  "isDungeon": false,
+  "opening": "The entrance is east of Bisawa. It is locked (Very Easy). The Food Store Key opens it too.",
+  "whereabouts": "Entrance east of Bisawa",
+  "about": [
+    {
+      "mark": null,
+      "text": "The people of Bisawa store their food in this small room, right below the pass where the Giant Creature is stuck.",
+      "links": [
+        {
+          "text": "Bisawa",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Bisawa",
+            "address": "bisawa"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Giant Creature",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Giant Creature",
+            "address": "giant-creature"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "The entrance is a trapdoor under a wooden shelter beside the creature.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "A rotten beam holds up the ceiling and the creature on top of it.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The creature blocks the road to Akaga, and this room offers one of several ways to clear it in \"Between a rock and a hard place\".",
+      "links": [
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Between a rock and a hard place",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Between a rock and a hard place",
+            "address": "between-a-rock-and-a-hard-place"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Suromi Southern Coast",
+    "address": "suromi-southern-coast"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from east of Bisawa. 1 exit-only way, to east of Bisawa.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "East of Bisawa",
+        "address": "bisawa"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -3411.5,
+        "y": 41.1,
+        "z": -681.3
+      },
+      "there": {
+        "map": "world",
+        "x": -95,
+        "y": 43.3,
+        "z": -1065
+      },
+      "out": {
+        "door": "Ladder to Bisawa",
+        "conditions": []
+      },
+      "in": {
+        "door": "Underground Preservium",
+        "conditions": [
+          {
+            "items": [
+              {
+                "name": "Food Store Key",
+                "address": "food-store-key"
+              }
+            ],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Locked (Very Easy). The Food Store Key opens it too.",
+            "short": "Locked (Very Easy)",
+            "of": "itself",
+            "where": "Locked (Very Easy)",
+            "opens": "You need the Food Store Key or a lockpick (Very Easy).",
+            "level": "Very Easy",
+            "isByHours": false,
+            "isCrime": false
+          }
+        ]
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "East of Bisawa",
+        "address": "bisawa"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -3408.9,
+        "y": 51.4,
+        "z": -679.4
+      },
+      "there": {
+        "map": "world",
+        "x": -95,
+        "y": 43.3,
+        "z": -1065
+      },
+      "out": {
+        "door": "Hole to Bisawa",
+        "conditions": []
+      },
+      "in": null,
+      "oneWay": "You can leave through it, but not get back in."
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Giant Creature",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3412.3,
+          "y": 42.6,
+          "z": -704.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Between a rock and a hard place"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears after a choice in the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "moment": {
+            "relation": "until",
+            "clause": "a choice in the quest \"Between a rock and a hard place\"",
+            "secret": "you choose \"Break the Beam\""
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 12,
+        "to": 12
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Giant Creature",
+        "address": "giant-creature"
+      },
+      "forms": [
+        "Level 12"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3412.7,
+          "y": 42,
+          "z": -692.7
+        },
+        {
+          "map": "interior",
+          "x": -3413.3,
+          "y": 41.2,
+          "z": -692.7
+        },
+        {
+          "map": "interior",
+          "x": -3412.3,
+          "y": 41.2,
+          "z": -692.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3364.2,
+          "y": 20.7,
+          "z": -692
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Creature's Corpse",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3411.4,
+          "y": 42.4,
+          "z": -707.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Between a rock and a hard place"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears after a choice in the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "moment": {
+            "relation": "until",
+            "clause": "a choice in the quest \"Between a rock and a hard place\"",
+            "secret": "you choose \"Break the Beam\""
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

@@ -1,0 +1,236 @@
+{
+  "kind": "place",
+  "address": "traveling-caravan-north-of-hakiya-wazumo-plantation",
+  "name": "Traveling Caravan",
+  "addition": "north of the Hakiya Wazumo Plantation",
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Traveling Caravan is northwest of Ishgana in the Plains of Gan.",
+  "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
+  "about": [],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -528.2,
+    "y": 52,
+    "z": -10
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-north-of-hakiya-wazumo-plantation"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "who": "Roku Takamaro",
+      "page": {
+        "kind": "person",
+        "name": "Roku Takamaro",
+        "address": "roku-takamaro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -524,
+        "y": 42.5,
+        "z": -12.1
+      },
+      "price": 30,
+      "arrival": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-north-of-hakiya-wazumo-plantation"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "who": "Roku Takamaro",
+      "page": {
+        "kind": "person",
+        "name": "Roku Takamaro",
+        "address": "roku-takamaro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -524,
+        "y": 42.5,
+        "z": -12.1
+      },
+      "price": 60,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [],
+      "refusal": null
+    },
+    {
+      "from": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-north-of-hakiya-wazumo-plantation"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "who": "Roku Takamaro",
+      "page": {
+        "kind": "person",
+        "name": "Roku Takamaro",
+        "address": "roku-takamaro"
+      },
+      "spot": {
+        "map": "world",
+        "x": -524,
+        "y": 42.5,
+        "z": -12.1
+      },
+      "price": 80,
+      "arrival": null,
+      "conditions": [],
+      "refusal": null
+    }
+  ],
+  "doors": [],
+  "people": [
+    {
+      "name": "Roku Takamaro",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -524,
+          "y": 42.5,
+          "z": -12.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Roku Takamaro",
+        "address": "roku-takamaro"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Stranger",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -525.7,
+          "y": 42.6,
+          "z": -7.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": null,
+      "forms": []
+    }
+  ],
+  "creatures": [],
+  "quests": [],
+  "shops": [
+    {
+      "merchant": "Roku Takamaro",
+      "page": {
+        "kind": "person",
+        "name": "Roku Takamaro",
+        "address": "roku-takamaro"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -524,
+          "y": 42.5,
+          "z": -12.1
+        }
+      ],
+      "sells": [
+        "Jewelry",
+        "Miscellaneous",
+        "Weapons",
+        "Throwing weapons",
+        "Arrows"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -523,
+          "y": 42.2,
+          "z": -5.2
+        },
+        {
+          "map": "world",
+          "x": -522.7,
+          "y": 42.2,
+          "z": -6
+        },
+        {
+          "map": "world",
+          "x": -523,
+          "y": 42.9,
+          "z": -5.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

@@ -1,0 +1,2161 @@
+{
+  "kind": "person",
+  "address": "bone-charmer-bondservant",
+  "name": "Bone Charmer Bondservant",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -574.7,
+          "y": 48.5,
+          "z": -133.7
+        },
+        {
+          "map": "world",
+          "x": -575.7,
+          "y": 48.5,
+          "z": -131.8
+        },
+        {
+          "map": "world",
+          "x": -581.5,
+          "y": 54.5,
+          "z": -102.3
+        },
+        {
+          "map": "world",
+          "x": -571.6,
+          "y": 48.5,
+          "z": -119.3
+        },
+        {
+          "map": "world",
+          "x": -581.7,
+          "y": 54.5,
+          "z": -100.6
+        }
+      ],
+      "count": 5,
+      "most": 5,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Kawasi Plantation",
+        "address": "kawasi-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -463.9,
+          "y": 42.3,
+          "z": -238.1
+        },
+        {
+          "map": "world",
+          "x": -459.7,
+          "y": 43.3,
+          "z": -193.3
+        },
+        {
+          "map": "world",
+          "x": -486.1,
+          "y": 46.2,
+          "z": -251.3
+        },
+        {
+          "map": "world",
+          "x": -443.1,
+          "y": 41.8,
+          "z": -234
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -362.8,
+          "y": 66.3,
+          "z": -206.1
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 42.4,
+          "y": 61.3,
+          "z": -400.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 71.6,
+          "y": 44.1,
+          "z": -359.8
+        },
+        {
+          "map": "world",
+          "x": 66.5,
+          "y": 44.1,
+          "z": -365.2
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 43.9,
+          "y": 52.8,
+          "z": -388.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Bone Charmer Bondservant",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9",
+      "name": "Bone Charmer Bondservant",
+      "level": 9,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Hakiya Wazumo Plantation",
+      "address": "hakiya-wazumo-plantation"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 15 Bone Charmer Bondservants",
+    "others": [
+      "You meet them in the Hakiya Wazumo Plantation, in the Kawasi Plantation and in 4 other places."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Robes",
+        "address": "robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer Bondservant",
+          "kind": "kill",
+          "text": "A Bone Charmer Bondservant wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fisher Shirt",
+        "address": "fisher-shirt"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer Bondservant",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shoes",
+        "address": "shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer Bondservant",
+          "kind": "kill",
+          "text": "A Bone Charmer Bondservant wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wetland Fisher Boots",
+        "address": "wetland-fisher-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer Bondservant",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wetland Fisher Cuirass",
+        "address": "wetland-fisher-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer Bondservant",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wetland Fisher Pants",
+        "address": "wetland-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer Bondservant",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wetland Gloves",
+        "address": "wetland-gloves"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer Bondservant",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Basket",
+        "address": "basket"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Bone Charmer Bondservant",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": "Man in the Kawasi Plantation",
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The work never ends, nor winds stop blowing...",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [],
+      "quests": []
+    },
+    {
+      "who": "Another man in the Kawasi Plantation",
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The young man smiles.",
+                  "isAct": true
+                },
+                {
+                  "text": "Welcome, stranger. I hope your travels are kinder on you than my work on me, hah.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "He nods to you.",
+                  "isAct": true
+                },
+                {
+                  "text": "Welcome again, stranger. What brings you here again?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Me? I am just a worker here, as you can see.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He says, before adding in hushed tone.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "But some could say that word worker wouldn't fit here...",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Can I ask you about something personal?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If you are quick about it. Overseer doesn't like us chatting with strangers.",
+                      "isAct": false
+                    },
+                    {
+                      "text": "He grins.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Luckily for you, I don't care about what HE likes.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Do you like your work?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The young man smiles bitterly.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Not all of us have a say in whether we want to work here, and I am one of them. We are bound by law.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The local lord, by his decree, has forced my people to choose between abandoning our ways and serving him, whether we like it or not. As you can see... I may not speak like the elders of our tribes, but I still believe in our ways.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "Local lord?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "He snickers.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "Of course, the great and glorious Lord Arakasha. He is the governor of these lands by decree of the Empire. He answers only to them, as far as I know. He is so wealthy it is damn filthy.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "As you can assume, my people have not a lot of love for him. But better not to speak about that loudly.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "Your people?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "You're not from around here, it's easy to see, but are you so far away that you've never heard of Bone Charmers? Ha, maybe I just committed the sin of pride, but I am still surprised.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "My people are ancient, but I have neither the time nor the knowledge to explain our history, if you will forgive me. You see, I am not here of my own free will. And they are quite miserly when it comes to laziness.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "What do you mean by 'bound by law'? Are you a slave?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "When you say the word 'slave', he winces and bites his lip.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "When you say it like that, it sounds shameful... but it is not far from the truth. I am in my fourth year here, out of seven. This is how we pay for sticking to our way.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Mind you, there are those among us who fight back. But those tribes are far away. I cannot speak on their behalf. If you find them, you can ask them.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "They will be able to answer your questions with much more... freedom of speech.",
+                                      "isAct": false
+                                    },
+                                    {
+                                      "text": "He says, putting the emphasis on the word 'freedom'.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "That sounds cruel. Does Empire agree with this?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "cases",
+                              "cases": [
+                                {
+                                  "when": null,
+                                  "beats": [
+                                    {
+                                      "kind": "says",
+                                      "lines": [
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "He sighs.",
+                                              "isAct": true
+                                            },
+                                            {
+                                              "text": "I am not surprised you would ask about it, especially if you are from far away. The situation isn't a simple one.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                                  "beats": [
+                                    {
+                                      "kind": "says",
+                                      "lines": [
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "He considers your carefully for a brief moment, raising his eyebrow.",
+                                              "isAct": true
+                                            },
+                                            {
+                                              "text": "That is weird for one of the East to ask. But maybe you are simply of their race.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "His tone becomes strained.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "The Empire doesn't give a damn broken coin when it comes to my people.. To them, we are little more than a local curiosity. As long as our 'dear' Lord Arakasha pays them their tribute and taxes, they can do as they please with us.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "He sighs, a little bit of pressure coming out of his voice.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "This is not easy to admit, but it is not the whole truth. We are protected by the basic laws of Sazziad, they can't just slaughter us or work us to death. But we are still slaves, in all but name.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "None of us are happy about it... well, most of us.",
+                                      "isAct": false
+                                    },
+                                    {
+                                      "text": "He says, looking towards the small house nearby.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "But we will not give them pleasure of killing ourselves on their blades.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Why are so many bones hanging there?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He raises his hand and chuckles.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "That is a work of the Old One. If I am merely disciple of our ways, he is one of the masters. He hanged them by his sleeping place and he claims that they 'whisper to him'.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Honestly, you should ask HIM about that. I do not talk with him much. He thinks I am way too... modern in my thinking. But I don't blame him.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Do you know how hard is it to keep to the old way of speaking that we used before Sazziad came? Too damn hard, that is what I will tell you. Just talk to him, you will see.",
+                              "isAct": false
+                            },
+                            {
+                              "text": "He chuckles.",
+                              "isAct": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I noticed you are looking at me with some surprise.",
+                      "needs": [
+                        "Needs a Nayyar Elf (Sand Elf) character."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I have seen very few of your people here, that is all. You are, one can say, unusual sight. At least on this farm, friend!",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "What do you think about Ardenfall?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He sighs.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "That is a broad questions, stranger. What exactly do you mean?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "Tell me about people.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "If there is a word that describes all of people of Ardenfall, it is a word 'DIVIDED'.",
+                                      "isAct": false
+                                    },
+                                    {
+                                      "text": "He smiles, somewhat sadly.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "People here rarely are on friendly terms with each other, unless they are kin or neighbours. Different clans have different ideas of who should have what. Conflicts of interests are common.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Be careful who you trust and what do you do with trust of others. It may cost you your life, friend.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "Tell me about the land itself.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "You would be surprised how varied in can be in some other areas of it. I travelled a bit before I was... assigned to this work and I can tell you - wander it yourself. See Ardenfall and then you shall know it.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "It gives plenty of things to people that can take care of themselves. Still, be careful. Local beasts are as dangerous as anywhere else.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "More than one person found their end falling down some remore ravine. Or torn apart by hungry things in wilderness. Travel armed and well prepared.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "Tell me about the history.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "He sighs. before shaking his head.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "I never was a person for learning history, let alone telling someone about it. It is weighty matter and this piece of land, I heard, saw plenty of wondrous and horrible things.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "You should find a scholar, in some bigger place, than ask some worker on remote farm about it.",
+                                      "isAct": false
+                                    },
+                                    {
+                                      "text": "He chuckles, winking to you.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "Tell me about its future.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "He laughs.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "You are pulling my leg now, aren't you? I am a worker on some Forsaken-By-Carvings plantation, how should I know?",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    },
+    {
+      "who": "Man in the Hakiya Wazumo Plantation",
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Any day with a chirping Wazumo is a good day.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What are you doing here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I care for my master's Wazumo. Sometimes I work with the machines to prepare their silk, but I prefer being out here with the animals. I like the way they chirp when they eat. Master says it's the sound of air pockets escaping from between their scales, but it makes me think of birds.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "So you enjoy working here?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He nods.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "There are worse things a slave can be made to do. Tending Wazumo isn't half as bad as working on a ganura farm.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "And I like these animals. I know they're crippled, but I like to think they're happy when they eat. They're so much fun to watch!",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "You seem simple-minded. This is just the right job for you.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He cocks his head.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Are you trying to insult me?",
+                              "isAct": false
+                            },
+                            {
+                              "text": "A shrug.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Eh, whatever. You're right. It's a wonderful job. I can watch Wazumo all day and only have to make sure they're fed and comfortable. Simple and easy!",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Wouldn't you rather be free than watch these beasts for a master?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He shakes his head.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "And what would I do on my own? Used to hang with a bunch of charmers. They'd tell me what to do, too. Taught me how to carve bones. But I like this job better. I get food and shelter and all I need to do is watch Wazumo.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What's that stuff you feed them with?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He shrugs.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Master calls it slop. Don't know what's in it. All kinds of leftovers, I think. Stuff they don't want to put in people's food.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "It's not that bad, though. Kinda adventurous - every bite you take tastes different! Never know what you're gonna get.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "You eat this stuff?!",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It's for the Wazumo, master would be angry if I ate it all myself. He gives me normal food, a simple ganura mash to keep me fed. But when I watch them eat, I wonder what it tastes like to them, so I sometimes take a little bite before I toss another shovelful to the Wazumo.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Disgusting. It's good that someone like you is a slave. Just imagine, a slop-eater in free society...",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Hey, no need to be rude! You free people eat weird stuff, too, especially those sand elves that come here to trade with master. Fermented things that smell even stronger than this slop! Master says it's a lovely fragrance but I don't smell the difference.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Hmm. Could you let me have a bite, too? I'm curious now...",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He looks around, making sure nobody's watching.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "I really shouldn't, master will beat me if he finds out I give things to strangers. But if you make it quick...",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He picks up a gob of slop and holds it out to you. Hard as you try, you can't identify what it's made of. The smell is worse than rotten meat, or fish that has been left too long in the sun; you'd be willing to bet this goop contains a good amount of both. You spot a few strands of what you hope is straw, but fear might be fur.",
+                              "isAct": true
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "You asked for it, and he offers you a piece even though he risks a beating. It would be rude to refuse now. Eat it.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "You put the stuff in your mouth and bite down. Something cracks. It's softer than bone, but still hurts your teeth. The horrendous smell almost made you gag, but the taste is worse. There's some kind of meat in there, raw and spoiled, sour in flavor.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Strands of hay get stuck between your teeth. You're pretty sure they passed through a yanaki's stomach before. There's a hint of manure in the flavor, akin to the stench of freshly fertilized ganura fields. As you swallow it down, you notice a bitter aftertaste and hope whatever contributed it isn't poisonous.",
+                                      "isAct": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "The slave shows you a grin.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "Like it?",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "replies",
+                              "replies": [
+                                {
+                                  "asks": [
+                                    {
+                                      "text": "Try to keep your expression neutral and shrug. It's alright.",
+                                      "needs": []
+                                    }
+                                  ],
+                                  "beats": [
+                                    {
+                                      "kind": "says",
+                                      "lines": [
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "See, told you it's not so bad sometimes! I like trying it sometimes. Makes me feel like I'm sharing with the Wazumo. They're so adorable.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "asks": [
+                                    {
+                                      "text": "How can you eat this stuff?! It's horrendous!",
+                                      "needs": []
+                                    }
+                                  ],
+                                  "beats": [
+                                    {
+                                      "kind": "says",
+                                      "lines": [
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "Oh. Looks like you got one of the bad bites. It's not always that bad. But anyway, the Wazumo like it all, even if it's got a bit of an off taste.",
+                                              "isAct": false
+                                            },
+                                            {
+                                              "text": "He points down to the pit.",
+                                              "isAct": true
+                                            },
+                                            {
+                                              "text": "See? They're enjoying it.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "Thanks, but I... uh... don't want to get you in trouble. I'll pass.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "With a shrug, he plops it into his own mouth and grins.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "Alright. But I won't offer it again. Lost your chance to try the Wazumo feed... hm... I can taste some ogobi here!",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Something cracks, and his face distorts into a grimace.",
+                                      "isAct": true
+                                    },
+                                    {
+                                      "text": "Ow, my teeth! It was shell. Ogobi shell.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    },
+    {
+      "who": "One more man in the Kawasi Plantation",
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The outsider speaks to the one who is weathered by the passage of years. The Old One may answer his questions ...",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The outsider returns, wind from his mouth carrying speech. The Old One welcomes the outsider.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "You speak in such a strange way. Why is that?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The old man chuckles as you finish asking your question.",
+                      "isAct": true
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Why does the light go up in the sky and come down every evening? Why does the wind blow? Why does blood flow through the veins of a man and a woman?",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "This is what the ancestors have been saying since the grandfather of the grandfather of the old man became old.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "This is the way of the ancestors. So it was engraved on the bones of the ancients.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Who are the 'Powers of the East?'",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "cases",
+                      "cases": [
+                        {
+                          "when": null,
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Outsiders, but not like you.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "when": "If you're a Nayyar Elf (Sand Elf)",
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Outsiders that bear likeness to the outsider I speak to.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Marching like a river of gold. Their smooth words, chains, binding hearts and twisting the old ways further yet.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "They call their rule justice and their banners peace, yet the people of this one see the sweet poison for what it is - a shackle to the Power of the East.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "But the ancestors whisper still, and this old man knows the sky will turn again; so it is, so it will be.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Your ancestors? What do you mean by that?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The sky is turning the same for all of us - the people of this old man were here long before the Power of the East came and poisoned the minds of those born in this land with us. So it is. So it will be.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "But the truth is painful to the heart. It shall not be spoken.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I wanted to ask more about you.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "This old man will oblige.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Aren't you getting on in age for such a trade?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A grim shadow passes through his face as he smirks in sad way.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "This old one is not here by choice.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Heavy are the chains that bind the people of this one to this land. But if this is the price of keeping the way of the ancestors, it is worth every year.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "But it is not this old one place to speak about such things. Outsider should learn on their own, if they wish so.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Why are there bones hanging from your roof?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The old man smiles in sly way.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "The outsider asks of the ways that are secret, but the question was worth asking.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The bones whisper in the wind. They sing through every gust and pull of the wind.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "But if the outsider wishes to learn more about the ways of the ancestors, he should go to the tribes and see if they will speak to the outsider. Perhaps the Carvings will be merciful.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Who are the 'Powers of the East?'",
+                      "needs": []
+                    },
+                    {
+                      "text": "Tell me again about the 'Powers of the East.'",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "cases",
+                      "cases": [
+                        {
+                          "when": null,
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Outsiders, but not like you.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "when": "If you're a Nayyar Elf (Sand Elf)",
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Outsiders that bear likeness to the outsider I speak to.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": null,
+  "home": null,
+  "closed": []
+}

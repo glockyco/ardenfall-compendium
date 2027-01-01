@@ -1,9 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { guidePath } from "../src/lib/site.ts";
+import { fullUrl } from "../playwright.config.ts";
+import { type Entry, UNOBTAINABLE } from "../src/lib/full/search.ts";
 import { mapTest } from "./support.ts";
 
+/** A page with a map and with links in its texts. */
+const path = `${fullUrl}/quests/between-a-rock-and-a-hard-place`;
+
 mapTest("one finger scrolls the page over the map and two fingers zoom it", async ({ page }) => {
-  await page.goto(guidePath);
+  await page.goto(path);
   const map = page.locator("#map");
   await map.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
@@ -49,8 +53,8 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
   };
   const field = page.getByRole("dialog", { name: "Search", includeHidden: true }).locator("input");
   const { entries } = await (await page.request.get("/search.json")).json();
-  // Both searches know the items.
-  const name: string = entries.find(([url]: [string | null]) => url?.startsWith("/items/"))[1];
+  // Both searches know the items, but the map has only those that a player can get.
+  const name: string = (entries as Entry[]).find((entry) => entry[0]?.startsWith("/items/") && entry[8] !== UNOBTAINABLE)![1]; // prettier-ignore
   const result = page.getByRole("option", { name }).first();
 
   await hold();
@@ -66,7 +70,7 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
 
   await hold();
   await page.goto("/spells", { waitUntil: "commit" });
-  const fold = page.locator("main details").filter({ hasText: "Casting spells" });
+  const fold = page.locator("main details").filter({ hasText: "How to cast a spell" });
   await fold.locator("summary").tap();
   await expect(fold).toHaveAttribute("open");
   await page.keyboard.type(`/${name}`);
@@ -94,9 +98,9 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
 });
 
 test("a tap follows a link at once instead of opening its card", async ({ page }) => {
-  await page.goto(guidePath);
+  await page.goto(path);
   const link = page.locator('main p a[href^="/people/"]').filter({ visible: true }).first();
   const href = (await link.getAttribute("href"))!;
   await link.tap();
-  await expect(page).toHaveURL(href);
+  await expect(page).toHaveURL(fullUrl + href);
 });

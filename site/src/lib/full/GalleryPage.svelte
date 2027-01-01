@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { titled } from "#lib/build.ts";
   import { galleryName, galleryPath, guessName, guessPath } from "#lib/site.ts";
   import Cards from "./Cards.svelte";
   import Chips from "./Chips.svelte";
@@ -53,7 +53,7 @@
 
 <Head
   title={titled(galleryName)}
-  description="{all.length} pictures of the places, creatures and people of {game}, each also as a wallpaper."
+  description="{all.length} pictures of the places, creatures and people of Ardenfall, each also as a wallpaper."
   path={galleryPath}
 />
 
@@ -70,11 +70,9 @@
   <div class:for-scripts={!isReady}><Chips label="Show" {chips} onPick={pick} /></div>
 {/snippet}
 {#snippet game_()}
-  {#if data.hasGame}
-    <Part title={guessName} href={guessPath}>
-      <p>You see five other pictures and mark on the map where each was taken.</p>
-    </Part>
-  {/if}
+  <Part title={guessName} href={guessPath}>
+    <p>You see five other pictures and mark on the map where each was taken.</p>
+  </Part>
 {/snippet}
 
 {#if isMap}

@@ -4,7 +4,6 @@ import {
   type GrownText,
   grownTo,
   type Scale,
-  shareOf,
   written,
 } from "../../../../../pipeline/src/rules/scaling.ts";
 
@@ -13,7 +12,7 @@ import {
  * and then neither a slider nor a missing skill is worth a word.
  */
 export function scaleIn({ grows }: GrownText): Scale | null {
-  const at = (times: number) => grows?.numbers.map((growth) => growth && grownTo(growth, { times, plus: 0 })).join(); // prettier-ignore
+  const at = (share: number) => grows?.numbers.map((growth) => growth && grownTo(growth, share)).join(); // prettier-ignore
   return grows !== null && at(0.25) !== at(1) ? grows.scale : null;
 }
 
@@ -39,14 +38,11 @@ export function stepsOf(
 export const fullStep = (full: number | null, most: number): number[] =>
   full === null || full > most ? [] : [full];
 
-/** A number of the tooltip as a character reaches it. An arrow only adds its part to that of the bow. */
+/** A number of the tooltip as a character reaches it. */
 export function reached(
   number: number,
   scale: Scale | null,
-  shareFor: (scale: Scale) => ReturnType<typeof shareOf>,
-  isAdded = false,
+  shareFor: (scale: Scale) => number,
 ): string {
-  if (scale === null) return `${number}`;
-  const { times, plus } = shareFor(scale);
-  return written(grownTo(growthBy([0, number]), { times, plus: isAdded ? 0 : plus }));
+  return scale === null ? `${number}` : written(grownTo(growthBy([0, number]), shareFor(scale)));
 }

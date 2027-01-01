@@ -1,7 +1,7 @@
 import { rulesRoute } from "../site.ts";
 
 /**
- * What players type to find a rule of the full game, by the id of a topic, of a note or of an effect. The names and the
+ * What players type to find a rule, by the id of a topic, of a note or of an effect. The names and the
  * texts themselves are searched anyway.
  */
 const words: Readonly<Record<string, string>> = {

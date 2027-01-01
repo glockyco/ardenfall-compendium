@@ -1,0 +1,2177 @@
+[
+  {
+    "name": "Decisive Strike",
+    "when": null,
+    "called": [
+      "Decisive"
+    ],
+    "icon": {
+      "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Sundering",
+    "when": null,
+    "called": [
+      "Sundering"
+    ],
+    "icon": {
+      "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Cruel",
+    "when": null,
+    "called": [
+      "Cruel"
+    ],
+    "icon": {
+      "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Sweeping",
+    "when": null,
+    "called": [
+      "Sweeping"
+    ],
+    "icon": {
+      "sha256": "6bdd604a183de0b29f21b7ac341d6bc84f35898116655f1513fa31d1e80bd3f8",
+      "tint": "#ffd3a2ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Keen",
+    "when": null,
+    "called": [
+      "Keen"
+    ],
+    "icon": null,
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Precision",
+    "when": null,
+    "called": [
+      "of Precision"
+    ],
+    "icon": null,
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Deadeye",
+    "when": null,
+    "called": [
+      "Deadeye"
+    ],
+    "icon": null,
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Beast Tamer",
+    "when": null,
+    "called": [
+      "Beast Tamer's"
+    ],
+    "icon": {
+      "sha256": "9635de9409650396011249740d697e1e58f90695b818303f3b676ebb593eecdb",
+      "tint": "#ff8181ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Assassin's Edge",
+    "when": null,
+    "called": [
+      "Assassin's"
+    ],
+    "icon": {
+      "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Assassin",
+    "when": null,
+    "called": [
+      "of the Assassin"
+    ],
+    "icon": null,
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Last Stand",
+    "when": "Below 30% Health",
+    "called": [
+      "of the Last Stand"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#94ffc3ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Unbroken Line",
+    "when": "Above 75% Health",
+    "called": [
+      "of the Unbroken Line"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#94ffc3ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Rampage",
+    "when": "On Kill",
+    "called": [
+      "Rampaging"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#94ffc3ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Retribution",
+    "when": "When Hit",
+    "called": [
+      "Vengeful"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#94ffc3ff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Stormcharged",
+    "when": null,
+    "called": [
+      "Stormcharged"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#8fa7beff"
+    },
+    "group": {
+      "id": "damage",
+      "title": "Damage"
+    }
+  },
+  {
+    "name": "Quickblade",
+    "when": null,
+    "called": [
+      "Swift"
+    ],
+    "icon": {
+      "sha256": "a749cbc04d8fea471573f9caafba9d9ffe6eaf46a3624354cd8725967a47b769",
+      "tint": "#ffe477ff"
+    },
+    "group": {
+      "id": "attack-speed",
+      "title": "Attack speed"
+    }
+  },
+  {
+    "name": "Attack Speed",
+    "when": null,
+    "called": [
+      "of Quickness"
+    ],
+    "icon": {
+      "sha256": "a749cbc04d8fea471573f9caafba9d9ffe6eaf46a3624354cd8725967a47b769",
+      "tint": "#ffe477ff"
+    },
+    "group": {
+      "id": "attack-speed",
+      "title": "Attack speed"
+    }
+  },
+  {
+    "name": "Alfshir's Fury",
+    "when": null,
+    "called": [
+      "Alfshir"
+    ],
+    "icon": {
+      "sha256": "a749cbc04d8fea471573f9caafba9d9ffe6eaf46a3624354cd8725967a47b769",
+      "tint": "#ffe477ff"
+    },
+    "group": {
+      "id": "attack-speed",
+      "title": "Attack speed"
+    }
+  },
+  {
+    "name": "Berserk",
+    "when": "Below 50% Health",
+    "called": [
+      "Berserk"
+    ],
+    "icon": {
+      "sha256": "a749cbc04d8fea471573f9caafba9d9ffe6eaf46a3624354cd8725967a47b769",
+      "tint": "#ffe477ff"
+    },
+    "group": {
+      "id": "attack-speed",
+      "title": "Attack speed"
+    }
+  },
+  {
+    "name": "Burning",
+    "when": "On Heavy Attack",
+    "called": [
+      "Burning"
+    ],
+    "icon": {
+      "sha256": "1db95abd0a1751cf1aa45b5f707f5d4d1640cc0414c13bd4b49956d790ed2733",
+      "tint": "#ff845fff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Burning",
+    "when": "On Hit",
+    "called": [
+      "Burning"
+    ],
+    "icon": {
+      "sha256": "1db95abd0a1751cf1aa45b5f707f5d4d1640cc0414c13bd4b49956d790ed2733",
+      "tint": "#ff845fff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Frost",
+    "when": "On Heavy Attack",
+    "called": [
+      "Frozen"
+    ],
+    "icon": {
+      "sha256": "00c8c80e6e9483a33edc1e5230a09e0676aa02315c139cc8b3f035d10153e907",
+      "tint": "#72cfffff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Frost",
+    "when": "On Hit",
+    "called": [
+      "Frozen"
+    ],
+    "icon": {
+      "sha256": "00c8c80e6e9483a33edc1e5230a09e0676aa02315c139cc8b3f035d10153e907",
+      "tint": "#72cfffff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Shock",
+    "when": "On Heavy Attack",
+    "called": [
+      "Shocking"
+    ],
+    "icon": {
+      "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+      "tint": "#fff188ff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Shock",
+    "when": "On Hit",
+    "called": [
+      "Shocking"
+    ],
+    "icon": {
+      "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+      "tint": "#fff188ff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Poison",
+    "when": "On Hit",
+    "called": [
+      "Poisoned"
+    ],
+    "icon": {
+      "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
+      "tint": "#7fb754ff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Venomous",
+    "when": "On Heavy Attack",
+    "called": [
+      "Venomous"
+    ],
+    "icon": {
+      "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
+      "tint": "#7fb754ff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Bleed Target",
+    "when": "On Heavy Attack",
+    "called": [
+      "Bleeding"
+    ],
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Bleed Target",
+    "when": "On Hit",
+    "called": [
+      "Barbed"
+    ],
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Serrated",
+    "when": null,
+    "called": [
+      "Serrated"
+    ],
+    "icon": null,
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Wet",
+    "when": "On Hit",
+    "called": [
+      "Soaked"
+    ],
+    "icon": {
+      "sha256": "c5d9a18abb63b081cdc61c13155fa85b0dbfa02b4fc48fb4879e12c409409c59",
+      "tint": "#86d7ffff"
+    },
+    "group": {
+      "id": "fire-frost-and-poison",
+      "title": "Fire, frost and poison"
+    }
+  },
+  {
+    "name": "Concussive",
+    "when": "Heavy Attack",
+    "called": [
+      "Concussive"
+    ],
+    "icon": {
+      "sha256": "b0de810f05624d1294e65f3c30c9ece634cf9da39ef4135951a1d1ad6db9a1e4",
+      "tint": "#ffe461ff"
+    },
+    "group": {
+      "id": "stuns-and-fear",
+      "title": "Stuns and fear"
+    }
+  },
+  {
+    "name": "Terrifying",
+    "when": "Heavy Attack",
+    "called": [
+      "Terrifying"
+    ],
+    "icon": {
+      "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+      "tint": "#ff868aff"
+    },
+    "group": {
+      "id": "stuns-and-fear",
+      "title": "Stuns and fear"
+    }
+  },
+  {
+    "name": "Forceful",
+    "when": null,
+    "called": [
+      "Forceful"
+    ],
+    "icon": null,
+    "group": {
+      "id": "stuns-and-fear",
+      "title": "Stuns and fear"
+    }
+  },
+  {
+    "name": "Thorns",
+    "when": "When Hit",
+    "called": [
+      "of Thorns"
+    ],
+    "icon": null,
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Magic Thorns",
+    "when": "When Hit by Magic",
+    "called": [
+      "of Magical Thorns"
+    ],
+    "icon": null,
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Magma Heart",
+    "when": "When Hit, burns the attacker",
+    "called": [
+      "of the Magma Heart"
+    ],
+    "icon": {
+      "sha256": "1db95abd0a1751cf1aa45b5f707f5d4d1640cc0414c13bd4b49956d790ed2733",
+      "tint": "#ff845fff"
+    },
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Rot",
+    "when": "When Hit, wounds the attacker",
+    "called": [
+      "of Rot"
+    ],
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#ff6464ff"
+    },
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Leech",
+    "when": "When Hit, drains the attacker's blood",
+    "called": [
+      "of the Leech"
+    ],
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#ff666cff"
+    },
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Spellbreaker",
+    "when": "When Hit by Magic, drains the attacker's mana",
+    "called": [
+      "Spellbreaking"
+    ],
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#668effff"
+    },
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Proper Channels",
+    "when": "When Hit, slows the attacker",
+    "called": [
+      "of Proper Channels"
+    ],
+    "icon": {
+      "sha256": "32fafe23cd5e759131ea1ea4a238910c983d8fe9058fa9525afccd6ad0426f05",
+      "tint": null
+    },
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Dread",
+    "when": "When Hit",
+    "called": [
+      "of Dread"
+    ],
+    "icon": {
+      "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+      "tint": "#ff868aff"
+    },
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Peace",
+    "when": "When Hit",
+    "called": [
+      "of Peace"
+    ],
+    "icon": {
+      "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+      "tint": "#7cffcbff"
+    },
+    "group": {
+      "id": "effects-on-attackers",
+      "title": "Effects on attackers"
+    }
+  },
+  {
+    "name": "Bloodthirst",
+    "when": "On Kill",
+    "called": [
+      "Bloodthirsty"
+    ],
+    "icon": {
+      "sha256": "fcef36857c1e8703aebd974245c21772becf7b0da1eae3813d9f7c0ad8a5031b",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Victor's Vigor",
+    "when": "On Kill",
+    "called": [
+      "of the Victor"
+    ],
+    "icon": {
+      "sha256": "fcef36857c1e8703aebd974245c21772becf7b0da1eae3813d9f7c0ad8a5031b",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Absorb Health",
+    "when": "On Heavy Attack",
+    "called": [
+      "Leeching"
+    ],
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#ff666cff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Enhance Health",
+    "when": null,
+    "called": [
+      "Hearty"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#94ffc3ff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Imperial Tithe",
+    "when": "On Kill",
+    "called": [
+      "of the Imperial Tithe"
+    ],
+    "icon": {
+      "sha256": "fcef36857c1e8703aebd974245c21772becf7b0da1eae3813d9f7c0ad8a5031b",
+      "tint": "#ff7979ff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Arcane Harvest",
+    "when": "On Kill",
+    "called": [
+      "of Arcane Harvest"
+    ],
+    "icon": {
+      "sha256": "81f11f11be5724758016f6800805d385784e0c30d1aef3d62530905c5e1301d2",
+      "tint": "#9570ffff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Mana Siphon",
+    "when": "When Hit by Magic",
+    "called": [
+      "Siphoning"
+    ],
+    "icon": {
+      "sha256": "81f11f11be5724758016f6800805d385784e0c30d1aef3d62530905c5e1301d2",
+      "tint": "#9570ffff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Absorb Mana",
+    "when": "On Heavy Attack",
+    "called": [
+      "Mana-Draining"
+    ],
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#668effff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Enhance Mana",
+    "when": null,
+    "called": [
+      "Mana-Infused"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#94ffc3ff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Mana Well",
+    "when": null,
+    "called": [
+      "of the Mana Well"
+    ],
+    "icon": null,
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Last Reserve",
+    "when": "Below 25% Mana",
+    "called": [
+      "of the Last Reserve"
+    ],
+    "icon": null,
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Rallying",
+    "when": "On Kill",
+    "called": [
+      "Rallying"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#70ff70ff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Second Wind",
+    "when": "On Kill",
+    "called": [
+      "of Second Wind"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#70ff70ff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Absorb Stamina",
+    "when": "On Heavy Attack",
+    "called": [
+      "Tiring"
+    ],
+    "icon": {
+      "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+      "tint": "#66ff8dff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Enhance Stamina",
+    "when": null,
+    "called": [
+      "Enduring"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#94ffc3ff"
+    },
+    "group": {
+      "id": "health-mana-and-stamina",
+      "title": "Health, Mana and Stamina"
+    }
+  },
+  {
+    "name": "Bulwark",
+    "when": null,
+    "called": [
+      "of the Bulwark"
+    ],
+    "icon": {
+      "sha256": "2511bc66df4064faf8963dfbaabde53c46a601959c6236814a0fe52ed9599b5b",
+      "tint": "#72ffb0ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Basalt Skin",
+    "when": null,
+    "called": [
+      "Basalt"
+    ],
+    "icon": {
+      "sha256": "2c256e0bcb507125c06fe068ba6361d8b12224e331847147c62a4a92624d966b",
+      "tint": null
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Bounce Back",
+    "when": "When Hit",
+    "called": [
+      "of Bouncing Back"
+    ],
+    "icon": {
+      "sha256": "2511bc66df4064faf8963dfbaabde53c46a601959c6236814a0fe52ed9599b5b",
+      "tint": "#72ffb0ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Gunozabyu's Blessing",
+    "when": "On Kill",
+    "called": [
+      "of Gunozabyu"
+    ],
+    "icon": {
+      "sha256": "2511bc66df4064faf8963dfbaabde53c46a601959c6236814a0fe52ed9599b5b",
+      "tint": "#72ffb0ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Shifting Sands",
+    "when": "When Hit",
+    "called": [
+      "of Shifting Sands"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#ffe064ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Ranged Resistance",
+    "when": null,
+    "called": [
+      "Arrowguard"
+    ],
+    "icon": {
+      "sha256": "9ed878a760737be1f1825945cdea61f3ad7b9bf6d1672fc5500d83c86a179110",
+      "tint": "#83ff72ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Magic Protection",
+    "when": null,
+    "called": [
+      "Magic Reinforced"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#ea72ffff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Mage Skin",
+    "when": null,
+    "called": [
+      "of Mage Skin"
+    ],
+    "icon": {
+      "sha256": "ad3f56a50caa99af3102c3f77996e7f4a0f146dc3398ada0dcec7fc9057bce7c",
+      "tint": null
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Arcane Ward",
+    "when": "When Hit by Magic",
+    "called": [
+      "Warded"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#ea72ffff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Spellward",
+    "when": "Below 35% Health",
+    "called": [
+      "of Spellwarding"
+    ],
+    "icon": {
+      "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+      "tint": "#ea72ffff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Oasis Ward",
+    "when": "Below 35% Health",
+    "called": [
+      "of the Oasis"
+    ],
+    "icon": {
+      "sha256": "2511bc66df4064faf8963dfbaabde53c46a601959c6236814a0fe52ed9599b5b",
+      "tint": "#72ffb0ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Fire Resistance",
+    "when": null,
+    "called": [
+      "Fire Reinforced"
+    ],
+    "icon": {
+      "sha256": "5368b84ea25bba8186673eb6f65c7f2dd72a1e79829b0fe046ddc9786ed1bad4",
+      "tint": null
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Lavawalker",
+    "when": null,
+    "called": [
+      "Lavawalker"
+    ],
+    "icon": {
+      "sha256": "5368b84ea25bba8186673eb6f65c7f2dd72a1e79829b0fe046ddc9786ed1bad4",
+      "tint": null
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Smokeseer",
+    "when": null,
+    "called": [
+      "Smokeseer"
+    ],
+    "icon": {
+      "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+      "tint": "#99b2ffff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Frost Resistance",
+    "when": null,
+    "called": [
+      "Frost Reinforced"
+    ],
+    "icon": {
+      "sha256": "2800b0f3e219f885647efd8915aca99264fff532d840868b48d8e5031b3ef421",
+      "tint": null
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Shock Resistance",
+    "when": null,
+    "called": [
+      "Shock Reinforced"
+    ],
+    "icon": {
+      "sha256": "74e328dfad36b619c4ba031b0883c45e1001dfaa98aa7e9e492ee38b89a419f6",
+      "tint": null
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Elemental Resistance",
+    "when": null,
+    "called": [
+      "of the Elements"
+    ],
+    "icon": {
+      "sha256": "8692374e5a3fcdfb2afbf60d16e161dab0974179bcbcc8213c1b19f07d5793d6",
+      "tint": "#ff7675ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Poison Resistance",
+    "when": null,
+    "called": [
+      "Poison Reinforced"
+    ],
+    "icon": {
+      "sha256": "8692374e5a3fcdfb2afbf60d16e161dab0974179bcbcc8213c1b19f07d5793d6",
+      "tint": "#95ff8aff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Bleed Resistance",
+    "when": null,
+    "called": [
+      "Bleed Reinforced"
+    ],
+    "icon": {
+      "sha256": "8692374e5a3fcdfb2afbf60d16e161dab0974179bcbcc8213c1b19f07d5793d6",
+      "tint": "#ff8b83ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Pure Blood",
+    "when": null,
+    "called": [
+      "Pureblood"
+    ],
+    "icon": {
+      "sha256": "8692374e5a3fcdfb2afbf60d16e161dab0974179bcbcc8213c1b19f07d5793d6",
+      "tint": "#ff8b83ff"
+    },
+    "group": {
+      "id": "protection",
+      "title": "Protection"
+    }
+  },
+  {
+    "name": "Bloodcaster",
+    "when": "Below 50% Health",
+    "called": [
+      "Bloodcaster's"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Brimming",
+    "when": "Above 75% Mana",
+    "called": [
+      "Brimming"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Altering Focus",
+    "when": null,
+    "called": [
+      "of Altering Focus"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Conjuring Focus",
+    "when": null,
+    "called": [
+      "of Conjuring Focus"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Elemental Focus",
+    "when": null,
+    "called": [
+      "of Elemental Focus"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Psychic Focus",
+    "when": null,
+    "called": [
+      "of Psychic Focus"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Quick Casting",
+    "when": null,
+    "called": [
+      "of Quick Casting"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Desperate Channeling",
+    "when": "Below 25% Mana",
+    "called": [
+      "Desperate"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Resonance",
+    "when": null,
+    "called": [
+      "Resonant"
+    ],
+    "icon": null,
+    "group": {
+      "id": "spells",
+      "title": "Spells"
+    }
+  },
+  {
+    "name": "Sacrificial Feed Summon",
+    "when": "When Hit",
+    "called": [
+      "Bound"
+    ],
+    "icon": {
+      "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+      "tint": "#ff8c86ff"
+    },
+    "group": {
+      "id": "summons",
+      "title": "Summons"
+    }
+  },
+  {
+    "name": "Sacrificial Feed Dead",
+    "when": "When Hit",
+    "called": [
+      "Gravefed"
+    ],
+    "icon": {
+      "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+      "tint": "#be86ffff"
+    },
+    "group": {
+      "id": "summons",
+      "title": "Summons"
+    }
+  },
+  {
+    "name": "Stormheart",
+    "when": "On Kill",
+    "called": [
+      "Stormheart"
+    ],
+    "icon": {
+      "sha256": "7362a0f829f9af4afdca6fa26cc9f6e95ad70a257294812a9fbf6a242f2d1f94",
+      "tint": "#fff479ff"
+    },
+    "group": {
+      "id": "summons",
+      "title": "Summons"
+    }
+  },
+  {
+    "name": "Sun Spirit",
+    "when": "On Kill",
+    "called": [
+      "of the Sun Spirit"
+    ],
+    "icon": {
+      "sha256": "7362a0f829f9af4afdca6fa26cc9f6e95ad70a257294812a9fbf6a242f2d1f94",
+      "tint": "#d279ffff"
+    },
+    "group": {
+      "id": "summons",
+      "title": "Summons"
+    }
+  },
+  {
+    "name": "Strength",
+    "when": null,
+    "called": [
+      "Strong"
+    ],
+    "icon": {
+      "sha256": "b8bcf2daf139d74ae2aa43421f8abba0a7d27f0978b4ef9b8289bfce40c626f7",
+      "tint": "#ff8686ff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Agility",
+    "when": null,
+    "called": [
+      "Agile"
+    ],
+    "icon": {
+      "sha256": "4501422fb36ecc5234c54f6847529c4dc80a2343d6e5c1a84cc7fdc9d852b010",
+      "tint": "#87ff7cff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Intelligence",
+    "when": null,
+    "called": [
+      "Brilliant"
+    ],
+    "icon": {
+      "sha256": "31750ac7814f63def99a37bf38b12cdc7e33a665120a052ed2fd9825fc5c8040",
+      "tint": "#9295ffff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Crimson Heart",
+    "when": null,
+    "called": [
+      "of the Crimson Heart"
+    ],
+    "icon": {
+      "sha256": "31750ac7814f63def99a37bf38b12cdc7e33a665120a052ed2fd9825fc5c8040",
+      "tint": "#9295ffff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Light Weapon",
+    "when": null,
+    "called": [
+      "Slicing"
+    ],
+    "icon": {
+      "sha256": "813a5750ce6aa6380ff506f599a17991a666bc90f18a059078c01a09effddc8d",
+      "tint": "#a0d8ffff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Heavy Weapon",
+    "when": null,
+    "called": [
+      "Chopping"
+    ],
+    "icon": {
+      "sha256": "00b259ca18c29c8f110b6a441d474f6a01b660d6c5875ce8424cd80ac18a4b08",
+      "tint": "#e78686ff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Marksmen",
+    "when": null,
+    "called": [
+      "Marksman's"
+    ],
+    "icon": {
+      "sha256": "390a9aece6ffbe523b698de85b98375f3df808bd480a44d1f2df594874a1f306",
+      "tint": "#eed193ff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Alteration",
+    "when": null,
+    "called": [
+      "Altering"
+    ],
+    "icon": {
+      "sha256": "3c3fb37e81bc569fe9b2f8dca1d692ef9c7ae65cf475baaac1bb07c15abaa4f1",
+      "tint": "#b79effff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Conjuration",
+    "when": null,
+    "called": [
+      "Conjuring"
+    ],
+    "icon": {
+      "sha256": "c409903388d437cb65e0db8872ff2cae0c516769a5b2950de5d38d37b6205247",
+      "tint": "#e88becff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Elemental",
+    "when": null,
+    "called": [
+      "Elemental"
+    ],
+    "icon": {
+      "sha256": "54cd0c5c15f6af764836fb3f5cf3bb0505d1b7924dbdd08f55cf766fd785ea22",
+      "tint": "#ecaf7bff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Psychic",
+    "when": null,
+    "called": [
+      "Mind Bending"
+    ],
+    "icon": {
+      "sha256": "e4d4b6e9273b1529e344a2c9816cc33bb1a7f9d6a644c3acf3335fcfb2911e6c",
+      "tint": "#888cd6ff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Alchemy",
+    "when": null,
+    "called": [
+      "Alchemical"
+    ],
+    "icon": {
+      "sha256": "2df596bef5e14514348b7bfaf3cdc73211b052060b15d60b71ef1e5d84c0fd82",
+      "tint": "#a7ffdfff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Athletics",
+    "when": null,
+    "called": [
+      "Athletic"
+    ],
+    "icon": {
+      "sha256": "4501422fb36ecc5234c54f6847529c4dc80a2343d6e5c1a84cc7fdc9d852b010",
+      "tint": "#ffe9a7ff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Enhance Thievery",
+    "when": null,
+    "called": [
+      "Thieving"
+    ],
+    "icon": {
+      "sha256": "92d2473c050e5081b7dc02e44912e1149f7a2661b21d06c1346aaa08abfe8f2d",
+      "tint": "#ece78dff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Deftness",
+    "when": null,
+    "called": [
+      "of Deftness"
+    ],
+    "icon": {
+      "sha256": "92d2473c050e5081b7dc02e44912e1149f7a2661b21d06c1346aaa08abfe8f2d",
+      "tint": "#ece78dff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Open Mind",
+    "when": null,
+    "called": [
+      "of the Open Mind"
+    ],
+    "icon": {
+      "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+      "tint": "#c33c34ff"
+    },
+    "group": {
+      "id": "skills",
+      "title": "Skills"
+    }
+  },
+  {
+    "name": "Charisma",
+    "when": null,
+    "called": [
+      "Charming"
+    ],
+    "icon": {
+      "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+      "tint": "#99fdffff"
+    },
+    "group": {
+      "id": "charisma-and-speech",
+      "title": "Charisma and Speech"
+    }
+  },
+  {
+    "name": "Enhance Speech",
+    "when": null,
+    "called": [
+      "Silver-Tongued"
+    ],
+    "icon": {
+      "sha256": "b5ed68eda30c7b6bf25daebb759ad2ee9e77ff6b1af82bd0a19b2860b4af5bc1",
+      "tint": "#90dba1ff"
+    },
+    "group": {
+      "id": "charisma-and-speech",
+      "title": "Charisma and Speech"
+    }
+  },
+  {
+    "name": "Vizier's Countenance",
+    "when": null,
+    "called": [
+      "Vizier's"
+    ],
+    "icon": {
+      "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+      "tint": "#99fdffff"
+    },
+    "group": {
+      "id": "charisma-and-speech",
+      "title": "Charisma and Speech"
+    }
+  },
+  {
+    "name": "Mandate of the Ancestors",
+    "when": null,
+    "called": [
+      "of the Ancestral Mandate"
+    ],
+    "icon": {
+      "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+      "tint": "#99fdffff"
+    },
+    "group": {
+      "id": "charisma-and-speech",
+      "title": "Charisma and Speech"
+    }
+  },
+  {
+    "name": "Love-Knot",
+    "when": null,
+    "called": [
+      "of the Love-Knot"
+    ],
+    "icon": {
+      "sha256": "d9b6e1259f2f69ad4e8d86f92adb882698176f7e28a43e2dc9cf17ddc650cde9",
+      "tint": "#88ffacff"
+    },
+    "group": {
+      "id": "charisma-and-speech",
+      "title": "Charisma and Speech"
+    }
+  },
+  {
+    "name": "Seal of Lineage",
+    "when": null,
+    "called": [
+      "Lineage-Sealed"
+    ],
+    "icon": {
+      "sha256": "d9b6e1259f2f69ad4e8d86f92adb882698176f7e28a43e2dc9cf17ddc650cde9",
+      "tint": "#88ffacff"
+    },
+    "group": {
+      "id": "charisma-and-speech",
+      "title": "Charisma and Speech"
+    }
+  },
+  {
+    "name": "Muffle",
+    "when": null,
+    "called": [
+      "Muffled"
+    ],
+    "icon": {
+      "sha256": "63b47f9aeac2036b1963d2ad7e9aaa7da7cbb300d82f701b9cb63e8a03fee0d3",
+      "tint": "#7b7b7bff"
+    },
+    "group": {
+      "id": "stealth",
+      "title": "Stealth"
+    }
+  },
+  {
+    "name": "Shadowveil",
+    "when": "While Sneaking",
+    "called": [
+      "Shadowveiled"
+    ],
+    "icon": {
+      "sha256": "81f11f11be5724758016f6800805d385784e0c30d1aef3d62530905c5e1301d2",
+      "tint": "#7b4949ff"
+    },
+    "group": {
+      "id": "stealth",
+      "title": "Stealth"
+    }
+  },
+  {
+    "name": "Enhance Stealth",
+    "when": null,
+    "called": [
+      "Shadowed"
+    ],
+    "icon": {
+      "sha256": "25e9e59a3cd5e2d1843ae29c8a9489f27e5e41dd0be2304429822892208518df",
+      "tint": "#799dd1ff"
+    },
+    "group": {
+      "id": "stealth",
+      "title": "Stealth"
+    }
+  },
+  {
+    "name": "Spymaster's Hush",
+    "when": "While Sneaking",
+    "called": [
+      "Spymaster's"
+    ],
+    "icon": {
+      "sha256": "25e9e59a3cd5e2d1843ae29c8a9489f27e5e41dd0be2304429822892208518df",
+      "tint": "#799dd1ff"
+    },
+    "group": {
+      "id": "stealth",
+      "title": "Stealth"
+    }
+  },
+  {
+    "name": "Downpour",
+    "when": null,
+    "called": [
+      "of Downpour"
+    ],
+    "icon": {
+      "sha256": "0ced886a3437da0c8ac3e3fc9847ccca17c35a53585fc8f9efe2e227b801c410",
+      "tint": "#8fa7beff"
+    },
+    "group": {
+      "id": "stealth",
+      "title": "Stealth"
+    }
+  },
+  {
+    "name": "Mirage",
+    "when": "When Hit",
+    "called": [
+      "Mirage"
+    ],
+    "icon": {
+      "sha256": "81f11f11be5724758016f6800805d385784e0c30d1aef3d62530905c5e1301d2",
+      "tint": "#848484ff"
+    },
+    "group": {
+      "id": "stealth",
+      "title": "Stealth"
+    }
+  },
+  {
+    "name": "Vanishing",
+    "when": "On Kill",
+    "called": [
+      "of Vanishing"
+    ],
+    "icon": {
+      "sha256": "81f11f11be5724758016f6800805d385784e0c30d1aef3d62530905c5e1301d2",
+      "tint": "#848484ff"
+    },
+    "group": {
+      "id": "stealth",
+      "title": "Stealth"
+    }
+  },
+  {
+    "name": "Swift",
+    "when": null,
+    "called": [
+      "Swift"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#ffe064ff"
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Dunestrider",
+    "when": null,
+    "called": [
+      "Dunestrider"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#ffe064ff"
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Edict of Haste",
+    "when": null,
+    "called": [
+      "of the Haste Edict"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": null
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Fleetstring",
+    "when": "While Aiming",
+    "called": [
+      "Fleetstring"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": null
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Obsidian Stride",
+    "when": null,
+    "called": [
+      "Obsidian Stride"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": null
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Adrenaline",
+    "when": "When Hit",
+    "called": [
+      "of Adrenaline"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#ffe064ff"
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Flowing Strikes",
+    "when": "On Hit",
+    "called": [
+      "Flowing"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#ffe064ff"
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Heir's Retreat",
+    "when": "Below 30% Health",
+    "called": [
+      "Heir's"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#ffe064ff"
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Rainrunner",
+    "when": null,
+    "called": [
+      "Rainrunner"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#8fa7beff"
+    },
+    "group": {
+      "id": "movement-speed",
+      "title": "Movement speed"
+    }
+  },
+  {
+    "name": "Jump",
+    "when": null,
+    "called": [
+      "Springing"
+    ],
+    "icon": {
+      "sha256": "c44f4382781a87733a6d5d64bebf99a426b696bf708c09d86d8b43bb9a974546",
+      "tint": "#c8fa5dff"
+    },
+    "group": {
+      "id": "jumping-and-falling",
+      "title": "Jumping and falling"
+    }
+  },
+  {
+    "name": "Bubblehop",
+    "when": null,
+    "called": [
+      "Bubblehop"
+    ],
+    "icon": {
+      "sha256": "c44f4382781a87733a6d5d64bebf99a426b696bf708c09d86d8b43bb9a974546",
+      "tint": "#8fa7beff"
+    },
+    "group": {
+      "id": "jumping-and-falling",
+      "title": "Jumping and falling"
+    }
+  },
+  {
+    "name": "Pumice",
+    "when": null,
+    "called": [
+      "Pumice"
+    ],
+    "icon": {
+      "sha256": "c44f4382781a87733a6d5d64bebf99a426b696bf708c09d86d8b43bb9a974546",
+      "tint": "#c8fa5dff"
+    },
+    "group": {
+      "id": "jumping-and-falling",
+      "title": "Jumping and falling"
+    }
+  },
+  {
+    "name": "Sepal Stride",
+    "when": null,
+    "called": [
+      "of the Sepal Stride"
+    ],
+    "icon": {
+      "sha256": "c44f4382781a87733a6d5d64bebf99a426b696bf708c09d86d8b43bb9a974546",
+      "tint": "#c8fa5dff"
+    },
+    "group": {
+      "id": "jumping-and-falling",
+      "title": "Jumping and falling"
+    }
+  },
+  {
+    "name": "Featherfall",
+    "when": null,
+    "called": [
+      "Featherfall"
+    ],
+    "icon": {
+      "sha256": "ea88b1b1b80c123fb4b778482b464f6ee032c89638299b354dd23e100c4edb0b",
+      "tint": "#c28affff"
+    },
+    "group": {
+      "id": "jumping-and-falling",
+      "title": "Jumping and falling"
+    }
+  },
+  {
+    "name": "Glide",
+    "when": "On Equip",
+    "called": [],
+    "icon": {
+      "sha256": "72427acdc4c6afe10ca2ecdf2807fe9953dd199d837e9ac8151d215003319a3f",
+      "tint": "#94ff8aff"
+    },
+    "group": {
+      "id": "jumping-and-falling",
+      "title": "Jumping and falling"
+    }
+  },
+  {
+    "name": "Windborne",
+    "when": null,
+    "called": [
+      "Windborne"
+    ],
+    "icon": {
+      "sha256": "72427acdc4c6afe10ca2ecdf2807fe9953dd199d837e9ac8151d215003319a3f",
+      "tint": "#8fa7beff"
+    },
+    "group": {
+      "id": "jumping-and-falling",
+      "title": "Jumping and falling"
+    }
+  },
+  {
+    "name": "Waterbreathing",
+    "when": null,
+    "called": [
+      "of Breath"
+    ],
+    "icon": {
+      "sha256": "b1dfccd1d38a752ce4fc8ef24793769de57b5d75f8c7f4ed13188e28a310fe5f",
+      "tint": "#70f6ffff"
+    },
+    "group": {
+      "id": "water-and-darkness",
+      "title": "Water and darkness"
+    }
+  },
+  {
+    "name": "Tidestrider",
+    "when": "While Swimming",
+    "called": [
+      "Tidestrider"
+    ],
+    "icon": {
+      "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+      "tint": "#ffe064ff"
+    },
+    "group": {
+      "id": "water-and-darkness",
+      "title": "Water and darkness"
+    }
+  },
+  {
+    "name": "Of the Deep",
+    "when": "While Swimming",
+    "called": [
+      "of the Deep"
+    ],
+    "icon": {
+      "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+      "tint": "#99b2ffff"
+    },
+    "group": {
+      "id": "water-and-darkness",
+      "title": "Water and darkness"
+    }
+  },
+  {
+    "name": "Petal Gaze",
+    "when": null,
+    "called": [
+      "of the Petal Gaze"
+    ],
+    "icon": {
+      "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+      "tint": "#a5ff96ff"
+    },
+    "group": {
+      "id": "water-and-darkness",
+      "title": "Water and darkness"
+    }
+  },
+  {
+    "name": "Night Eye",
+    "when": null,
+    "called": [
+      "of Night Eye"
+    ],
+    "icon": {
+      "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+      "tint": "#a5ff96ff"
+    },
+    "group": {
+      "id": "water-and-darkness",
+      "title": "Water and darkness"
+    }
+  },
+  {
+    "name": "Carry Weight",
+    "when": "On Equip",
+    "called": [],
+    "icon": {
+      "sha256": "192594566a9d13ac1e1785c24722c5990752fba22d918fddcb2897d4a897250b",
+      "tint": "#94ff8aff"
+    },
+    "group": {
+      "id": "carry-weight-and-crafting",
+      "title": "Carry weight and crafting"
+    }
+  },
+  {
+    "name": "Potion Pouch",
+    "when": "On Equip",
+    "called": [],
+    "icon": {
+      "sha256": "192594566a9d13ac1e1785c24722c5990752fba22d918fddcb2897d4a897250b",
+      "tint": "#94ff8aff"
+    },
+    "group": {
+      "id": "carry-weight-and-crafting",
+      "title": "Carry weight and crafting"
+    }
+  },
+  {
+    "name": "Slate Pouch",
+    "when": "On Equip",
+    "called": [],
+    "icon": {
+      "sha256": "192594566a9d13ac1e1785c24722c5990752fba22d918fddcb2897d4a897250b",
+      "tint": "#94ff8aff"
+    },
+    "group": {
+      "id": "carry-weight-and-crafting",
+      "title": "Carry weight and crafting"
+    }
+  },
+  {
+    "name": "Alchemy Station",
+    "when": "On Equip",
+    "called": [],
+    "icon": null,
+    "group": {
+      "id": "carry-weight-and-crafting",
+      "title": "Carry weight and crafting"
+    }
+  },
+  {
+    "name": "Cooking Station",
+    "when": "On Equip",
+    "called": [],
+    "icon": null,
+    "group": {
+      "id": "carry-weight-and-crafting",
+      "title": "Carry weight and crafting"
+    }
+  },
+  {
+    "name": "Brittle Bones",
+    "when": null,
+    "called": [
+      "Brittle"
+    ],
+    "icon": {
+      "sha256": "8f168f7f580cb8f1308b11fdbfd316076f10ae9db678c12f1ad039971680dad9",
+      "tint": null
+    },
+    "group": {
+      "id": "drawbacks",
+      "title": "Drawbacks"
+    }
+  },
+  {
+    "name": "Frailty",
+    "when": null,
+    "called": [
+      "Frail"
+    ],
+    "icon": {
+      "sha256": "32fafe23cd5e759131ea1ea4a238910c983d8fe9058fa9525afccd6ad0426f05",
+      "tint": "#ff8890ff"
+    },
+    "group": {
+      "id": "drawbacks",
+      "title": "Drawbacks"
+    }
+  },
+  {
+    "name": "Kindling",
+    "when": null,
+    "called": [
+      "Kindling"
+    ],
+    "icon": {
+      "sha256": "4401df701b0f26f2dea5d8735ed9e08f4534de8c17d7089d417c384a87e32fe1",
+      "tint": null
+    },
+    "group": {
+      "id": "drawbacks",
+      "title": "Drawbacks"
+    }
+  },
+  {
+    "name": "Drunken",
+    "when": null,
+    "called": [
+      "Drunken"
+    ],
+    "icon": {
+      "sha256": "31750ac7814f63def99a37bf38b12cdc7e33a665120a052ed2fd9825fc5c8040",
+      "tint": "#9295ffff"
+    },
+    "group": {
+      "id": "drawbacks",
+      "title": "Drawbacks"
+    }
+  }
+]

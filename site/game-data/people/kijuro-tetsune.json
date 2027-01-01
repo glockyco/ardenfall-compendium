@@ -1,0 +1,362 @@
+{
+  "kind": "person",
+  "address": "kijuro-tetsune",
+  "name": "Kijuro Tetsune",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 77.2,
+          "y": 44.9,
+          "z": -951.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Kijuro Tetsune",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Traveling Caravan northeast of Akaga",
+      "address": "traveling-caravan-northeast-of-akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Kijuro Tetsune takes travelers from the Traveling Caravan northeast of Akaga to Ishgana and the Wahasi Forest",
+    "others": [
+      "At first he refuses."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "price": 50,
+      "arrival": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs Strength 9. You don't need that once you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp.",
+          "short": "Strength 9, or after you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "ask": null,
+          "until": null
+        }
+      ],
+      "refusal": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Wahasi Forest",
+        "address": "wahasi-forest"
+      },
+      "price": 35,
+      "arrival": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs Strength 9. You don't need that once you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp.",
+          "short": "Strength 9, or after you kill the 5 Beast Breakers and Tamed Laikens in the Beast Breaker Camp",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "ask": null,
+          "until": null
+        }
+      ],
+      "refusal": null
+    }
+  ],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Robes",
+        "address": "robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Kijuro Tetsune",
+          "kind": "kill",
+          "text": "Kijuro Tetsune wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "How's business?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The roads have been far too dangerous as of late. The Empire is aware of it. I am told they will take care of things... eventually.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'm looking to travel.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He shakes his head.",
+                      "isAct": true
+                    },
+                    {
+                      "text": "The roads have been far too dangerous as of late. The Empire is aware of it. I am told they will take care of things... eventually.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Do not worry - I can protect both of us on the journey.",
+                      "needs": [
+                        "Needs Strength 9."
+                      ]
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He nods.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "You are confident. I suppose a quick journey wouldn't hurt.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He nods.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Where to?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I'll talk to you later then.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He nods.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Fine.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "rest",
+        "doing": "Leans against a wall and smokes",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Traveling Caravan",
+          "address": "traveling-caravan-northeast-of-akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 77.2,
+          "y": 45.1,
+          "z": -949.8
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

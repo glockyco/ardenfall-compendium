@@ -1,0 +1,755 @@
+{
+  "kind": "person",
+  "address": "katsura-shuko-yan",
+  "name": "Katsura Shuko-Yan",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Shuko-Yan",
+        "address": "shuko-yan"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -261.9,
+          "y": 41.6,
+          "z": -232.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Katsura Shuko-Yan",
+      "level": 1,
+      "health": 94,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Shuko-Yan",
+      "address": "shuko-yan"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Katsura Shuko-Yan in Shuko-Yan",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Yanaki Hide Chestplate",
+        "address": "yanaki-hide-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Katsura Shuko-Yan",
+          "kind": "kill",
+          "text": "Katsura Shuko-Yan wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Hood",
+        "address": "yanaki-hide-hood"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Katsura Shuko-Yan",
+          "kind": "kill",
+          "text": "Katsura Shuko-Yan wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yan Herder Knife",
+        "address": "yan-herder-knife"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Katsura Shuko-Yan",
+          "kind": "kill",
+          "text": "Katsura Shuko-Yan carries it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Boots",
+        "address": "yanaki-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Katsura Shuko-Yan",
+          "kind": "kill",
+          "text": "Katsura Shuko-Yan wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pants",
+        "address": "pants-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Katsura Shuko-Yan",
+          "kind": "kill",
+          "text": "Katsura Shuko-Yan wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "I am Katsura, wife to the master of the herd. One day, when we have children, I shall give them milk like the yanaki give to us.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Greetings, wanderer. What brings you to our pasture?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I am Katsura, wife to the master of the herd. One day, when we have children, I shall give them milk like the yanaki give to us.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Can you tell me anything about this place?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If you wish to know about this pasture, ask my husband. He is the one who leads our herd to where the grass is greenest. His feet know the soil by touch alone.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If you wish to know about the spirits that dwell here, I can tell you much. Take no step without knowing what spirits walk beside you in the wind! Whether they are pleased or angered by your deeds, whether they guide or mislead your wandering feet.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Tell me about the spirits of this place.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Greatest of all is Kuwanag, the first yanaki, who lived in times long ago when all things were greater than they are now. His flesh fed our ancestors, and from his seed grew the herds that still feed us now.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Besides him, there are many spirits that fly with the wind and run with the water. In the lake near our pasture dwells a cheerful little spirit who likes to play with our yanaki when they drink.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The spirits in the winds will guide you to rich pastures if you know how to listen. Some warn you of impending danger. Others, who find mirth in mischief, may mislead you and laugh at your misfortune.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The spirits are as plentiful in Gan as are blades of grass and pillars of stone. If you wander the plains long enough, perhaps you will make friends with some.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "Tell me more about Kuwanag.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "He was the first yanaki, grand as a mountain in size. He impregnated the earth, and it gave birth to the first herd whose cows were almost as tall as him. Milk flowed from their udders like rivers, so much that our ancestors could swim in it.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "When times were dire and hunters came back empty-handed season after season, Kuwanag gave his life so our ancestors could eat. His meat was enough to feed the people of Gan for ten years. They developed methods of preservation, so Kuwanag's gift would not go bad with rot.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "The first herd, now without its father, turned to the Karu tribes for protection. And so, we became the masters of the herd. The cows give us milk, the bulls give us meat and leather, and in turn we guide them to good pastures and guard them from predators.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "When you wander across Gan, you may spot a spire shaped like a yanaki's horn among all the pillars of rock that stud our plains. This is Kuwanag's horn, jutting out of the earth from where his bones are buried. If you pass it, place some grain next to it, or dried hay. Something a yanaki would like to eat.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "A playful spirit in your lake? That sounds adorable.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Spirits of the water are the most benevolent of all. Rarely will they deceive you. This is why all creatures are drawn to sources of water, and both predator and prey will drink together without fight.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "If you need sanctuary, if you desire peace and calm, rest at the shore of our lake. Its spirit will give you company and make sure your rest is undisturbed. To repay its hospitality, you may pour a libation into its waters. It will accept any drink, as long as you have a share of it too; it likes to drink together with us.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "How can I know which spirits help and which mislead me?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "cases",
+                              "cases": [
+                                {
+                                  "when": null,
+                                  "beats": [
+                                    {
+                                      "kind": "says",
+                                      "lines": [
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "You are not Karu. Our spirits do not know you, so how could you know them? You will always feel alien to them, always like something that doesn't belong. Expect no guidance when you wander the plains of Gan.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "Return to your own lands, and get to know the spirits there. They will be delighted to have you back. People are of the land as much as the spirits. Only the earth that drank the blood of your ancestors can answer to your worship. Ours cannot.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "when": "If you're a Karu Elf",
+                                  "beats": [
+                                    {
+                                      "kind": "says",
+                                      "lines": [
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "Wander the plains for long enough, sleep under the open sky or make shelter among the rocks, hunt the wild animals that live here, pick berries and nuts, climb up the pillars of stone or ascend to the floating rocks. Live in and with Gan until you are intimate with it.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "Only then will you understand the voices of the spirits. Only then can you tell which guidance is offered in friendship and which in deception. Only then will you know what life dwells in every rock, every hill, every lake, every stream, every patch of soil under your feet.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "The shrine maidens of the house-dwellers spend years learning how to communicate with the spirits. They cast off their shoes and leave their feet bare so they may always feel what animates the ground they tread.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "We women of Gan feel the spirits even through the skin of Kuwanag's children, of which are made our boots. We live with the land and are intimate with it; the house-dwellers must study and practice before they fully understand the spirits.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "speaker": null,
+                                          "parts": [
+                                            {
+                                              "text": "So: live for years with the land, or study for years with the shrine maidens. There is no easy way to knowing the spirits.",
+                                              "isAct": false
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Shuko-Yan",
+          "address": "shuko-yan"
+        },
+        "spot": {
+          "map": "world",
+          "x": -261.9,
+          "y": 41.6,
+          "z": -232.2
+        },
+        "ground": {
+          "x": -261.9,
+          "z": -232.2,
+          "radius": null,
+          "corners": [
+            {
+              "x": -264.2,
+              "z": -239.8
+            },
+            {
+              "x": -254.4,
+              "z": -234.6
+            },
+            {
+              "x": -259.7,
+              "z": -224.7
+            },
+            {
+              "x": -269.5,
+              "z": -229.9
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Shuko-Yan",
+          "address": "shuko-yan"
+        },
+        "spot": {
+          "map": "world",
+          "x": -261.9,
+          "y": 41.6,
+          "z": -232.2
+        },
+        "ground": {
+          "x": -261.9,
+          "z": -232.2,
+          "radius": null,
+          "corners": [
+            {
+              "x": -264.2,
+              "z": -239.8
+            },
+            {
+              "x": -254.4,
+              "z": -234.6
+            },
+            {
+              "x": -259.7,
+              "z": -224.7
+            },
+            {
+              "x": -269.5,
+              "z": -229.9
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -261.9,
+      "z": -232.2,
+      "radius": null,
+      "corners": [
+        {
+          "x": -264.2,
+          "z": -239.8
+        },
+        {
+          "x": -254.4,
+          "z": -234.6
+        },
+        {
+          "x": -259.7,
+          "z": -224.7
+        },
+        {
+          "x": -269.5,
+          "z": -229.9
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Master of the Herd",
+        "called": "the Master of the Herd"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

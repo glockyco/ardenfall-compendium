@@ -1,0 +1,485 @@
+{
+  "kind": "spell",
+  "address": "fortify-fortitude",
+  "name": "Fortify Fortitude",
+  "addition": null,
+  "icon": {
+    "sha256": "fe7409bbe949c7d10a5f663f0a2ce898599cefb0899256e53c235abde76f5b2b",
+    "tint": "#99ff88ff"
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Fortify Fortitude",
+        "address": "slate-of-fortify-fortitude"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Enhances the Fortitude attribute by 1 for 86 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              null,
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Yoichi Shuncho",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "name": "Akaga",
+          "address": "akaga",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 17.8,
+            "y": 44.8,
+            "z": -1036.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 2,
+          "to": 10
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.3528,
+            "to": 0.3528
+          },
+          "any": 0.3528
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "locked",
+            "text": "Behind a door that is locked from midnight to 6:00.",
+            "short": "Behind a door that is locked from midnight to 6:00",
+            "of": "door",
+            "where": "Behind a door that is locked from midnight to 6:00",
+            "opens": null,
+            "level": "Medium",
+            "isByHours": true,
+            "isCrime": false
+          },
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          },
+          {
+            "kind": "display",
+            "text": "You can steal a few of the goods from Trade Goods (locked, Easy, Medium or Hard). Every new stock changes them, and then it is locked again.",
+            "short": "Some on display",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Yoichi Shuncho sells it for 62 Diyuul in Akaga behind a door that is locked from midnight to 6:00, with a 35% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.3528,
+            "to": 0.3528
+          },
+          "any": 0.3528
+        },
+        "condition": {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Medium",
+          "isByHours": true,
+          "isCrime": false
+        }
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fortify Fortitude",
+        "address": "slate-of-fortify-fortitude"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Enhances the Fortitude attribute by 2 for 91 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              null,
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -534.3,
+            "y": 39.8,
+            "z": -883.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.05478,
+            "to": 0.05478
+          },
+          "any": 0.05478
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 5% chance to find it in a chest in the Shattered Sanctum.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.05478,
+            "to": 0.05478
+          },
+          "any": 0.05478
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Fortify Fortitude",
+        "address": "slate-of-fortify-fortitude"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Enhances the Fortitude attribute by 3 for 103 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 40
+            },
+            "numbers": [
+              null,
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 4,
+      "minimumSkill": 40,
+      "source": {
+        "kind": "shop",
+        "from": "Trader Shono",
+        "page": {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        "place": {
+          "name": "Ishgana",
+          "address": "ishgana",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -246,
+            "y": 47.9,
+            "z": -473.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 2,
+          "to": 4
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1211,
+            "to": 0.1211
+          },
+          "any": 0.1211
+        },
+        "price": 249,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Trader Shono sells it for 249 Diyuul in Ishgana, with a 12% chance to be in stock.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "price": 249,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1211,
+            "to": 0.1211
+          },
+          "any": 0.1211
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Supreme Fortify Fortitude",
+        "address": "slate-of-fortify-fortitude"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Enhances the Fortitude attribute by 4 for 120 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 75
+            },
+            "numbers": [
+              null,
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 200,
+      "cooldown": 4,
+      "minimumSkill": 75,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Wazumo Ruin",
+          "address": "wazumo-ruin",
+          "region": null,
+          "entrances": [
+            {
+              "place": "West of Ishgana",
+              "address": "ishgana",
+              "spot": {
+                "map": "world",
+                "x": -492.2,
+                "y": 46.8,
+                "z": -413.4
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": -2839.5,
+            "y": -1.3,
+            "z": 3174.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 2
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.04938,
+            "to": 0.04938
+          },
+          "any": 0.04938
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 5% chance to find it in a chest in the Wazumo Ruin.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Wazumo Ruin",
+          "address": "wazumo-ruin"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.04938,
+            "to": 0.04938
+          },
+          "any": 0.04938
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 2
+}

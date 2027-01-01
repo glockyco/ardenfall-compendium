@@ -1,0 +1,67 @@
+{
+  "kind": "item",
+  "address": "slate-of-brawler-fists",
+  "name": "Slate of Brawler Fists",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Slate",
+  "icon": {
+    "sha256": "44e0ef88338edaa8cff83f9325fb5a585a34385faee1742ede3045ac6ea25d34",
+    "tint": null
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Brawler Fists",
+      "label": null,
+      "icon": {
+        "sha256": "44e0ef88338edaa8cff83f9325fb5a585a34385faee1742ede3045ac6ea25d34",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

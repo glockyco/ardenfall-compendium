@@ -1,0 +1,291 @@
+{
+  "kind": "item",
+  "address": "crimsonflower-boots",
+  "name": "Crimsonflower Boots",
+  "addition": null,
+  "alsoCalled": [
+    "Crimsonflower Boots of Shifting Sands",
+    "Crimsonflower Boots of the Sepal Stride"
+  ],
+  "type": "Heavy Armor",
+  "icon": {
+    "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimsonflower Boots",
+      "label": "Plain",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Feet",
+        "twoHanded": false,
+        "value": 150,
+        "weight": 6,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 6,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Crimsonflower Boots of Shifting Sands",
+      "label": "Crimsonflower Boots of Shifting Sands",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Feet",
+        "twoHanded": false,
+        "value": 150,
+        "weight": 6,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 6,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": "When Hit",
+            "from": "Shifting Sands",
+            "text": "Increases Speed by 5% for 3 seconds. +3.1 Physical Damage Protection over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_armor",
+                "minimum": 30
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    40
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null,
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Shifting Sands"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Crimsonflower Boots of the Sepal Stride",
+      "label": "Crimsonflower Boots of the Sepal Stride",
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Feet",
+        "twoHanded": false,
+        "value": 150,
+        "weight": 6,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "heavy_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 5,
+        "magicArmor": 6,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Sepal Stride",
+            "text": "Increases Jump Speed by 5. -6.2% Fall Speed.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_armor",
+                "minimum": 30
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    40
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    50
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Sepal Stride"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

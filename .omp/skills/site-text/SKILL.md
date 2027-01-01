@@ -10,7 +10,7 @@ Write like a player who knows the game and keeps a good fan wiki, such as UESP: 
 ## Leave out
 
 - What a reader already sees in a picture, a pin or a heading, and lists of what a page contains.
-- How the page works, how it was made, and how a fact was found or tested. Evidence goes into `sources.md` or a source comment.
+- How the page works, how it was made, and how a fact was found or tested. Evidence goes into `rules-sources.md` or a source comment.
 - Advice about strength, such as "at level 1 it kills you in two hits" or "come back when you are stronger". Players find that out for themselves, and nobody here can judge how a fight feels. The level, health and damage of a creature stand on its page as numbers.
 - Verdicts such as "easiest", "best" or "toughest", and advice that nobody can act on. "Gekki pays twice as much as Hiamo for armor" stays, "buy little and sell what you find" goes.
 - Hearsay, such as "some players report". Test it or drop it.

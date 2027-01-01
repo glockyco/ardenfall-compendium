@@ -40,8 +40,6 @@ export type TipData =
       type: string;
       about: AboutVersion[];
       facts: TipFact[];
-      /** What a player has to know before anything else, which the words of the game leave out or get wrong. */
-      note: string | null;
     } & Head)
   | ({ of: "spell"; does: string; tools: TipTool[] } & Head)
   /** What sets it off, and what it does on each of its items. */
@@ -51,15 +49,12 @@ export type TipData =
 export type Tips = Record<string, TipData>;
 
 const kinds = /^\/(?:items|spells|creatures|people|places|quests|achievements|character|factions|lore)\/[^/]+$/; // prettier-ignore
-/** Pages whose parts have cards: rules and effects, traits and races, words, and the only faction of a game. */
-export const partly: readonly string[] = [rulesRoute, "/character", "/words", "/factions"];
+/** Pages whose parts have cards: rules and effects, traits and races, and words. */
+export const partly: readonly string[] = [rulesRoute, "/character", "/words"];
 /** Where a link has no card, with the reason. Every other link needs one, or `compare.ts` stops the build. */
 const without: readonly [path: RegExp, reason: string][] = [
   [/^\/$/, "Home is no thing"],
-  [
-    /^\/(?:about|demo-guide|guess-the-place|map)$/,
-    "It is a page to read or to use, and its name says which",
-  ],
+  [/^\/(?:about|guess-the-place|map)$/, "It is a page to read or to use, and its name says which"],
   [/^\/(?:items(?:\/kinds\/[^/]+|\/enchantments)?|spells|creatures|people|places|quests|achievements|lore)$/, "It is a list, and its name says of what"], // prettier-ignore
   [/^\/gallery(?:\/[^/]+)?$/, "Its picture already stands there, or it is the page of all of them"],
   [/^\/photos\//, "It is a film to play or a picture to keep"],

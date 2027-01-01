@@ -1,0 +1,551 @@
+{
+  "kind": "item",
+  "address": "goldenflower-dagger",
+  "name": "Goldenflower Dagger",
+  "addition": null,
+  "alsoCalled": [
+    "Dagger of the Silent Bloom",
+    "Swift Petal Dagger",
+    "Thorned Petal Dagger",
+    "Venom Petal Dagger"
+  ],
+  "type": "Light Weapon",
+  "icon": {
+    "sha256": "a82b805d28333a7424961f39ad843c4098b39b686366f54cf4a64c60aab828e8",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Goldenflower Dagger",
+      "label": "Goldenflower Dagger",
+      "icon": {
+        "sha256": "a82b805d28333a7424961f39ad843c4098b39b686366f54cf4a64c60aab828e8",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 300,
+        "weight": 3,
+        "damage": 21,
+        "shot": null,
+        "heavyAttackDamage": 25.2,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "40%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Dagger Stun"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Dagger of the Silent Bloom",
+      "label": "Dagger of the Silent Bloom",
+      "icon": {
+        "sha256": "a82b805d28333a7424961f39ad843c4098b39b686366f54cf4a64c60aab828e8",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 1280,
+        "weight": 3,
+        "damage": 21,
+        "shot": null,
+        "heavyAttackDamage": 25.2,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "40%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Assassin's Edge",
+            "text": "Stealth attacks deal +12% damage",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    100
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Assassin's Edge",
+          "Dagger Stun"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Swift Petal Dagger",
+      "label": "Swift Petal Dagger",
+      "icon": {
+        "sha256": "a82b805d28333a7424961f39ad843c4098b39b686366f54cf4a64c60aab828e8",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 1280,
+        "weight": 3,
+        "damage": 21,
+        "shot": null,
+        "heavyAttackDamage": 25.2,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "40%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Quickblade",
+            "text": "Increases Attack Speed by 2.5%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Quickblade",
+          "Dagger Stun"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Thorned Petal Dagger",
+      "label": "Thorned Petal Dagger",
+      "icon": {
+        "sha256": "a82b805d28333a7424961f39ad843c4098b39b686366f54cf4a64c60aab828e8",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 1280,
+        "weight": 3,
+        "damage": 21,
+        "shot": null,
+        "heavyAttackDamage": 25.2,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "40%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Serrated",
+            "text": "Increases Bleed Chance by 2.5%",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Serrated",
+          "Dagger Stun"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Venom Petal Dagger",
+      "label": "Venom Petal Dagger",
+      "icon": {
+        "sha256": "a82b805d28333a7424961f39ad843c4098b39b686366f54cf4a64c60aab828e8",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 1280,
+        "weight": 3,
+        "damage": 21,
+        "shot": null,
+        "heavyAttackDamage": 25.2,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 40
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 40,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "40%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Venomous",
+            "text": "Applies 2.2 Poison Damage over 5 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    18
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Venomous",
+          "Dagger Stun"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

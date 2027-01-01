@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { described, titled } from "#lib/build.ts";
+  import { titled } from "#lib/build.ts";
   import { ruleLink, ruleUrl } from "./statlinks.ts";
   import { besideMap, dialogueOf, mapHeight, partOf } from "./balance.ts";
   import Banner from "./Banner.svelte";
@@ -128,7 +128,7 @@
     houses: "House for sale",
     quests: data.quests.length === 1 ? "Quest" : "Quests",
     gifts: "Gifts",
-    homes: data.isDayOfEach ? "Schedule" : "Places",
+    homes: "Places",
     prices: "Prices",
     pockets: "Pickpocketing",
     carries: data.wearsAll ? "Equipment" : "Belongings",
@@ -172,11 +172,7 @@
   const isBare = $derived(isPlain && !hasDay);
 </script>
 
-<Head
-  title={titled(data.name)}
-  description={described(textOf(data.opening))}
-  path="/people/{data.address}"
-/>
+<Head title={titled(data.name)} description={textOf(data.opening)} path="/people/{data.address}" />
 
 <!-- `said` is the note that stands above them already, such as the days on which all versions are there. -->
 {#snippet wares(list: readonly Ware[], said: string | null = null)}

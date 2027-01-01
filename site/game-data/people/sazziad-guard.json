@@ -1,0 +1,5234 @@
+{
+  "kind": "person",
+  "address": "sazziad-guard",
+  "name": "Sazziad Guard",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Small Cavern",
+        "address": "small-cavern-in-arawasi-crags"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -6.3,
+          "y": 38,
+          "z": -661
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, up to 12 damage",
+        "Level 3, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, up to 12 damage",
+        "Level 5, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, up to 12 damage",
+        "Level 5, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, up to 12 damage",
+        "Level 7, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -169.5,
+          "y": 49.1,
+          "z": -326.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, up to 12 damage",
+        "Level 7, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -455.8,
+          "y": 47.8,
+          "z": -329.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, up to 12 damage",
+        "Level 10, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 43.4,
+          "z": -143.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, up to 16 damage"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Sazziad Guard",
+      "level": 1,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3, up to 16 damage",
+      "name": "Sazziad Guard",
+      "level": 3,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3, up to 12 damage",
+      "name": "Sazziad Guard",
+      "level": 3,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5, up to 16 damage",
+      "name": "Sazziad Guard",
+      "level": 5,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5, up to 12 damage",
+      "name": "Sazziad Guard",
+      "level": 5,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, up to 16 damage",
+      "name": "Sazziad Guard",
+      "level": 7,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, up to 12 damage",
+      "name": "Sazziad Guard",
+      "level": 7,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, up to 16 damage",
+      "name": "Sazziad Guard",
+      "level": 10,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 16,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, up to 12 damage",
+      "name": "Sazziad Guard",
+      "level": 10,
+      "health": 218,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Northwest of the Small Cavern",
+      "address": "small-cavern-in-arawasi-crags"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 13 Sazziad Guards",
+    "others": [
+      "You meet them northwest of the Small Cavern, north of the Nasuke Homestead and in 5 other places."
+    ]
+  },
+  "race": "Sand Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Sazziad Empire"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Goldenflower Chestplate",
+        "address": "goldenflower-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greaves",
+        "address": "goldenflower-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Helmet",
+        "address": "goldenflower-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Boots",
+        "address": "goldenflower-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Gloves",
+        "address": "goldenflower-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Chestplate",
+        "address": "goldenflower-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.15,
+          "to": 0.15
+        },
+        "any": 0.165
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greaves",
+        "address": "goldenflower-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.15,
+          "to": 0.15
+        },
+        "any": 0.165
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Helmet",
+        "address": "goldenflower-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.15,
+          "to": 0.15
+        },
+        "any": 0.165
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Boots",
+        "address": "goldenflower-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.15,
+          "to": 0.15
+        },
+        "any": 0.165
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Gloves",
+        "address": "goldenflower-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.15,
+          "to": 0.15
+        },
+        "any": 0.165
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Chestplate",
+        "address": "goldenflower-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1286,
+          "to": 0.1286
+        },
+        "any": 0.1286
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greaves",
+        "address": "goldenflower-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1286,
+          "to": 0.1286
+        },
+        "any": 0.1286
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Helmet",
+        "address": "goldenflower-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1286,
+          "to": 0.1286
+        },
+        "any": 0.1286
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Boots",
+        "address": "goldenflower-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1286,
+          "to": 0.1286
+        },
+        "any": 0.1286
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Gloves",
+        "address": "goldenflower-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1286,
+          "to": 0.1286
+        },
+        "any": 0.1286
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.075,
+          "to": 0.075
+        },
+        "any": 0.075
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.075,
+          "to": 0.075
+        },
+        "any": 0.075
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.06429,
+          "to": 0.06429
+        },
+        "any": 0.06429
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.06429,
+          "to": 0.06429
+        },
+        "any": 0.06429
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05556,
+          "to": 0.05556
+        },
+        "any": 0.05556
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05556,
+          "to": 0.05556
+        },
+        "any": 0.05556
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05556,
+          "to": 0.05556
+        },
+        "any": 0.05556
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Physical Protection",
+        "address": "slate-of-physical-protection"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04167,
+          "to": 0.04167
+        },
+        "any": 0.04167
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Dig Attack",
+        "address": "slate-of-dig-attack"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04167,
+          "to": 0.04167
+        },
+        "any": 0.04167
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Fireball",
+        "address": "slate-of-fireball"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04167,
+          "to": 0.04167
+        },
+        "any": 0.04167
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Standard Friendly Orb",
+        "address": "slate-of-friendly-orb"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04167,
+          "to": 0.04167
+        },
+        "any": 0.04167
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Chestplate of the Oasis",
+        "address": "goldenflower-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Mirage Goldenflower Chestplate",
+        "address": "goldenflower-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dunestrider Goldenflower Greaves",
+        "address": "goldenflower-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spymaster's Goldenflower Greaves",
+        "address": "goldenflower-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Helmet of the Petal Gaze",
+        "address": "goldenflower-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Vizier's Goldenflower Helmet",
+        "address": "goldenflower-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Alfshir Goldenflower Gloves",
+        "address": "goldenflower-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Boots of Shifting Sands",
+        "address": "goldenflower-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Boots of the Sepal Stride",
+        "address": "goldenflower-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Gloves of the Imperial Tithe",
+        "address": "goldenflower-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.01625
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Chestplate of the Oasis",
+        "address": "goldenflower-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Mirage Goldenflower Chestplate",
+        "address": "goldenflower-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 600,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dunestrider Goldenflower Greaves",
+        "address": "goldenflower-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spymaster's Goldenflower Greaves",
+        "address": "goldenflower-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 450,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Helmet of the Petal Gaze",
+        "address": "goldenflower-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Vizier's Goldenflower Helmet",
+        "address": "goldenflower-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Alfshir Goldenflower Gloves",
+        "address": "goldenflower-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Boots of Shifting Sands",
+        "address": "goldenflower-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Boots of the Sepal Stride",
+        "address": "goldenflower-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Goldenflower Gloves of the Imperial Tithe",
+        "address": "goldenflower-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.007143,
+          "to": 0.007143
+        },
+        "any": 0.007143
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Concussive Petal Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.002083,
+          "to": 0.002083
+        },
+        "any": 0.002083
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Petal Bulwark Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.002083,
+          "to": 0.002083
+        },
+        "any": 0.002083
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rallying Petal Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.002083,
+          "to": 0.002083
+        },
+        "any": 0.002083
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sweeping Petal Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.002083,
+          "to": 0.002083
+        },
+        "any": 0.002083
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Berserk Bloom Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1280,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.002083,
+          "to": 0.002083
+        },
+        "any": 0.002083
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bloodthirsty Petal Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1280,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.002083,
+          "to": 0.002083
+        },
+        "any": 0.002083
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sundering Petal Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1280,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.002083,
+          "to": 0.002083
+        },
+        "any": 0.002083
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Terrifying Petal Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1280,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.002083,
+          "to": 0.002083
+        },
+        "any": 0.002083
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Concussive Petal Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001786,
+          "to": 0.001786
+        },
+        "any": 0.001786
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Petal Bulwark Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001786,
+          "to": 0.001786
+        },
+        "any": 0.001786
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rallying Petal Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001786,
+          "to": 0.001786
+        },
+        "any": 0.001786
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sweeping Petal Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001786,
+          "to": 0.001786
+        },
+        "any": 0.001786
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Berserk Bloom Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1280,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001786,
+          "to": 0.001786
+        },
+        "any": 0.001786
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bloodthirsty Petal Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1280,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001786,
+          "to": 0.001786
+        },
+        "any": 0.001786
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sundering Petal Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1280,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001786,
+          "to": 0.001786
+        },
+        "any": 0.001786
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Terrifying Petal Greataxe",
+        "address": "goldenflower-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1280,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001786,
+          "to": 0.001786
+        },
+        "any": 0.001786
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Sazziad Guard",
+          "kind": "kill",
+          "text": "A Sazziad Guard carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Move along.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What's going on here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Imperial business. Not yours.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I've heard these roads are quite dangerous.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The mere glint of our armor will cause any brigands to run for the hills. They would not dare interfere with us.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "We're aware of some unsightly folks north of here. Take care to not lose your head.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": null,
+  "home": null,
+  "closed": []
+}

@@ -201,11 +201,9 @@ describe("a record loses its force", () => {
     expect(fitPlays(before, [own]).expired).toHaveLength(1);
   });
 
-  test("when it comes from another game, but not with a new version of the same one", () => {
+  test("but not with a new version or a new name of the game", () => {
     const { build } = record;
-    const other = { ...record, build: { ...build, productName: "Another Game" } };
-    expect(fitPlays(before, [other]).expired[0]?.reason).toContain("Another Game");
-    const older = { ...record, build: { ...build, gameVersion: "0.9" } };
+    const older = { ...record, build: { ...build, productName: "Old Name", gameVersion: "0.9" } };
     expect(fitPlays(before, [older]).fitting).toHaveLength(1);
   });
 });
@@ -225,11 +223,11 @@ describe("the files", () => {
     await expect(readPlays(await written([bare]))).rejects.toThrow("fingerprint");
   });
 
-  test("a folder without a play of the game is refused, and the message names the right one", async () => {
+  test("a folder without a play is refused, and the message names the right one", async () => {
     const record = played(world({ position: island }), "ground");
     const own = await written([record]);
-    expect(await playsOf(record.build.productName, own)).toEqual([record]);
-    await expect(playsOf("Another Game", own)).rejects.toThrow("pipeline/plays-full");
-    await expect(playsOf("Another Game", join(own, "missing"))).rejects.toThrow("missing");
+    expect(await playsOf(own)).toEqual([record]);
+    await expect(playsOf(await written([]))).rejects.toThrow("pipeline/plays-full");
+    await expect(playsOf(join(own, "missing"))).rejects.toThrow("missing");
   });
 });

@@ -1,11 +1,5 @@
 /** The name of the page about the rules. */
 export const title = "Game Mechanics";
-/** A capture beside a note, by its name in `src/lib/assets`. */
-export interface NotePicture {
-  name: string;
-  alt: string;
-  caption: string;
-}
 /** One topic of the page "Game Mechanics". The ids are parts of addresses. */
 export interface TopicText<Id extends string = string> {
   id: Id;
@@ -21,6 +15,5 @@ export interface TopicText<Id extends string = string> {
     id: string;
     title: string;
     text: string;
-    pictures?: readonly NotePicture[];
   }[];
 }

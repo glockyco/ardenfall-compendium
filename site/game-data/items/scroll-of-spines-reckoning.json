@@ -1,0 +1,138 @@
+{
+  "kind": "item",
+  "address": "scroll-of-spines-reckoning",
+  "name": "Scroll of Spine's Reckoning",
+  "addition": null,
+  "alsoCalled": [
+    "Scroll of Standard Spine's Reckoning",
+    "Scroll of Greater Spine's Reckoning"
+  ],
+  "type": "Conjuring Magic Scroll",
+  "icon": {
+    "sha256": "0e357dffe126fe3441317c7266ec6b79955de128b9a5cbaca9891469cc476ca4",
+    "tint": null
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Scroll of Standard Spine's Reckoning",
+      "label": "Standard",
+      "icon": {
+        "sha256": "0e357dffe126fe3441317c7266ec6b79955de128b9a5cbaca9891469cc476ca4",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 20,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Conjures a twisting spine across the ground.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Spine's Reckoning",
+            "address": "spines-reckoning"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Scroll of Greater Spine's Reckoning",
+      "label": "Greater",
+      "icon": {
+        "sha256": "0e357dffe126fe3441317c7266ec6b79955de128b9a5cbaca9891469cc476ca4",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Conjures a twisting spine across the ground.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Spine's Reckoning",
+            "address": "spines-reckoning"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

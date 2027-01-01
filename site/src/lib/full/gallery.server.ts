@@ -5,7 +5,6 @@ import type { GalleryCard, GalleryRegion } from "./gallery.ts";
 import {
   creatures,
   gallery as documents,
-  guesses,
   names,
   people,
   quests,
@@ -82,7 +81,6 @@ export function galleryPage() {
     regions,
     names,
     scene: sceneOf(pictures.find(({ isOpening }) => isOpening)!.address),
-    hasGame: guesses.length > 0,
   };
 }
 

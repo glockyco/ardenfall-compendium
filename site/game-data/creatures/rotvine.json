@@ -1,0 +1,134 @@
+{
+  "kind": "creature",
+  "address": "rotvine",
+  "name": "Rotvine",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 137.3,
+          "y": 62.2,
+          "z": -61.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 132.3,
+          "y": 75.3,
+          "z": -204.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 8 m above the paths there.",
+          "short": "about 8 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 8,
+          "to": 8
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 9",
+      "name": "Rotvine",
+      "level": 9,
+      "health": 100,
+      "physicalArmor": 20,
+      "magicArmor": 12,
+      "experience": 14,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 39,
+          "damageType": "Bleed",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Blood Weakness",
+              "level": 30,
+              "seconds": 10,
+              "helps": false
+            }
+          ]
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Rotvine lives north of the Sharabyu Ruins and in the Sharabyu Ruins.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 20 damage or a spell of 12 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 24
+  }
+}

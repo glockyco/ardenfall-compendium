@@ -1,0 +1,675 @@
+{
+  "kind": "quest",
+  "address": "flowers-on-their-grave",
+  "name": "Flowers On Their Grave",
+  "opening": "Shrinemaiden Norie starts this quest at the Utsu-Ara Watchtower.",
+  "about": "Shrinemaiden Norie of the Utsu-Ara Watchtower gave me a sacred bell, to be placed in the grounds of the ruined Haneyura Temple of the Flower as a sign of House Arakasha's protection.",
+  "starts": [
+    {
+      "name": "Shrinemaiden Norie",
+      "page": {
+        "kind": "person",
+        "name": "Shrinemaiden Norie",
+        "address": "shrinemaiden-norie"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -349.9,
+          "y": 46.7,
+          "z": -201.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Shrinemaiden Norie dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Shrinemaiden Norie",
+          "address": "shrinemaiden-norie"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Travel to the Haneyura Temple",
+      "optional": false,
+      "journal": [
+        "Bandits have taken shelter in the ruined Haneyura Temple and attack travelers on the nearby roads. Shrinemaiden Norie wants them dead, and has given me a sacred bell to place in the temple grounds once they are.",
+        "To reach the Haneyura Temple, I should leave the watchtower by the north gate and follow the road east, with the lake and the yurts of Shuko-Yan on my right and an old tower standing in a pond on my left. Where the road turns north between tall spires of rock, the temple lies ahead: a ruined tower crowned with a great painted flower."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -154,
+          "y": 47,
+          "z": -86
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Kill the bandits at the Haneyura Temple",
+      "optional": false,
+      "journal": [
+        "I have reached the Haneyura Temple. Norie wants the bandits dead before the bell is placed."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -154,
+          "y": 47,
+          "z": -86
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Place the sacred bell in the temple grounds",
+      "optional": false,
+      "journal": [
+        "The bandits at the Haneyura Temple are dead. I should place the sacred bell in the temple grounds, where it can be seen by all who pass."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Haneyura Temple of the Flower",
+        "address": "haneyura-temple-of-the-flower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -149.9,
+          "y": 73,
+          "z": -44.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to Quest Giver",
+      "optional": false,
+      "journal": [
+        "I have placed the sacred bell in the temple grounds. I should return to Shrinemaiden Norie at the Utsu-Ara Watchtower."
+      ],
+      "people": [
+        {
+          "name": "Shrinemaiden Norie",
+          "page": {
+            "kind": "person",
+            "name": "Shrinemaiden Norie",
+            "address": "shrinemaiden-norie"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -349.9,
+          "y": 46.7,
+          "z": -201.5
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "400 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+30 reputation with Arakasha Otsoboro",
+      "item": null,
+      "standing": {
+        "faction": "Arakasha Otsoboro",
+        "by": 30
+      }
+    },
+    {
+      "text": "+50 reputation with Shrinemaiden Norie",
+      "item": null,
+      "standing": {
+        "faction": "Shrinemaiden Norie",
+        "by": 50
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "I told Norie that the bandits were dead and her bell now stood in their place. The Haneyura Temple rests under the protection of House Arakasha and the spirits that guide it."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Kill the bandits in a ruined temple for Shrinemaiden Norie and place a bell of House Arakasha there.",
+        "links": [
+          {
+            "text": "Shrinemaiden Norie",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Shrinemaiden Norie",
+              "address": "shrinemaiden-norie"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "bell",
+            "item": {
+              "name": "Arakasha Hierarchical Symbol",
+              "address": "arakasha-hierarchical-symbol"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Shrinemaiden Norie at the Utsu-Ara Watchtower, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Shrinemaiden Norie",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Norie",
+                "address": "shrinemaiden-norie"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Utsu-Ara Watchtower",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Utsu-Ara Watchtower",
+                "address": "utsu-ara-watchtower"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 400 Diyuul, 100 XP, +30 reputation with Arakasha Otsoboro and +50 reputation with Shrinemaiden Norie.",
+        "links": [
+          {
+            "text": "Arakasha Otsoboro",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Arakasha Otsoboro",
+              "address": "arakasha-otsoboro"
+            },
+            "version": null
+          },
+          {
+            "text": "Shrinemaiden Norie",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Shrinemaiden Norie",
+              "address": "shrinemaiden-norie"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Shrinemaiden Norie",
+          "links": [
+            {
+              "text": "Shrinemaiden Norie",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Norie",
+                "address": "shrinemaiden-norie"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "arakasha-hierarchical-symbol"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is at the Utsu-Ara Watchtower from 6:00 to midnight. Ask what she needs and promise to kill the bandits, and she gives you the bell.",
+            "links": [
+              {
+                "text": "Utsu-Ara Watchtower",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Utsu-Ara Watchtower",
+                  "address": "utsu-ara-watchtower"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "bell",
+                "item": {
+                  "name": "Arakasha Hierarchical Symbol",
+                  "address": "arakasha-hierarchical-symbol"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Kill the bandits at the Haneyura Temple of the Flower",
+          "links": [
+            {
+              "text": "Haneyura Temple of the Flower",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Haneyura Temple of the Flower",
+                "address": "haneyura-temple-of-the-flower"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Leave the watchtower by the north gate, follow the road east and then north between tall rocks.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Some of the bandits hide high up in the ruin.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Put the bell on its pedestal",
+          "links": [
+            {
+              "text": "bell",
+              "item": {
+                "name": "Arakasha Hierarchical Symbol",
+                "address": "arakasha-hierarchical-symbol"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can only place the bell when all bandits are dead.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "From the temple's tower, a bridge leads north to a round platform, where the pedestal stands behind the gate.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Choose \"Install the Resounding Bell of Supreme Hierarchy\".",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": "places/haneyura-temple-of-the-flower",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Norie",
+          "links": [
+            {
+              "text": "Norie",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Norie",
+                "address": "shrinemaiden-norie"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell her that the bandits are dead and her bell is in place.",
+            "links": [
+              {
+                "text": "bell",
+                "item": {
+                  "name": "Arakasha Hierarchical Symbol",
+                  "address": "arakasha-hierarchical-symbol"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You killed the bandits before you met Norie",
+          "links": [
+            {
+              "text": "Norie",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Norie",
+                "address": "shrinemaiden-norie"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell her, and you only have to place the bell.",
+            "links": [
+              {
+                "text": "bell",
+                "item": {
+                  "name": "Arakasha Hierarchical Symbol",
+                  "address": "arakasha-hierarchical-symbol"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Norie is dead",
+          "links": [
+            {
+              "text": "Norie",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrinemaiden Norie",
+                "address": "shrinemaiden-norie"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

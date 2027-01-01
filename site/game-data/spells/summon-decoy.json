@@ -1,0 +1,158 @@
+{
+  "kind": "spell",
+  "address": "summon-decoy",
+  "name": "Summon Decoy",
+  "addition": null,
+  "icon": {
+    "sha256": "7b99beacedb055ecedd1301eb29d3369fca372c47e5cfc0d5299c9cac794e35c",
+    "tint": null
+  },
+  "skill": "Conjuring Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Decoy",
+        "address": "slate-of-summon-decoy"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Summons a Decoy with 172 Health that will trick enemies for 10 seconds",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  100,
+                  50
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 20,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Magic Fence Kai-eja",
+        "page": {
+          "kind": "person",
+          "name": "Magic Fence Kai-eja",
+          "address": "magic-fence-kai-eja"
+        },
+        "place": {
+          "name": "Floating island northwest of the Nasuke Homestead",
+          "address": "nasuke-homestead",
+          "region": "Yakuvaru",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -53.8,
+            "y": 171,
+            "z": -817.7
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1429,
+            "to": 0.1429
+          },
+          "any": 0.1429
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [
+              "Disenchanted"
+            ],
+            "people": [
+              "Outlaw Guard Yorish"
+            ],
+            "kind": "quest",
+            "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+            "short": "Quest: Disenchanted",
+            "moment": {
+              "relation": "once",
+              "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+              "secret": null
+            },
+            "during": null
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Magic Fence Kai-eja sells it for 62 Diyuul on the floating island northwest of the Nasuke Homestead, with a 14% chance to be in stock. Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Magic Fence Kai-eja",
+          "address": "magic-fence-kai-eja"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Floating island northwest of the Nasuke Homestead",
+          "address": "nasuke-homestead"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1429,
+            "to": 0.1429
+          },
+          "any": 0.1429
+        },
+        "condition": {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 3
+}

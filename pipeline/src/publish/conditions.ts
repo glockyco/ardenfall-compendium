@@ -639,7 +639,6 @@ function behindSeveral(doors: readonly ClosedDoor[]): LockCondition {
     ...lockOf(where, opens, joint),
     of: "door",
     isCrime: crimes.length > 0,
-    isOpenable: all.every(({ keys, others }) => keys.length + others.length > 0),
   };
 }
 
@@ -710,7 +709,6 @@ function lockOf(where: string, opens: string | null, ways: WaysToOpen): LockCond
     of: "itself",
     where,
     opens,
-    isOpenable: ways.keys.length + ways.others.length > 0,
     level: ways.level,
     isByHours: false,
     isCrime: false,

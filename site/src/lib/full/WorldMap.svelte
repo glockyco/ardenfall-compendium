@@ -428,7 +428,8 @@
   }
   /** A press on the map. Another press on the same stack takes the next one of it. */
   function press(id: string | undefined) {
-    if (isPast) return;
+    // A press on the ground is mostly a slip, so the choice stays. The panel has a button that takes it back.
+    if (isPast || id === undefined) return;
     newWish();
     const mark = reachable.find((each) => each.id === id);
     const at = selected && mark && beside.length > 1 ? beside.indexOf(selected) : -1;

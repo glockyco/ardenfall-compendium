@@ -1,0 +1,71 @@
+{
+  "kind": "item",
+  "address": "a-treatise-on-the-nature-of-the-darvaki-ii",
+  "name": "A Treatise On The Nature of The Darvaki II",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "A Treatise On The Nature of The Darvaki II",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "A Treatise On The Nature of The Darvaki - Chapter II\nResearched, Compiled and Edited by Tensi Gama, Lecturer and Fellow of The Mages Guild.",
+            "Social Structures, Culture and Hierarchy\n\nOverview\n\nThe life of a Darvaki centres around the clan. These social units are composed of several allied family groups, often in some way vassalized to the clan’s Ekiri Nar, or Namesake Family. The nature of these relations is unique to each tribe, with the one I observed taking the apparently most typical route in assigning each subordinate group a specific hereditary role in governance.\n\nIndeed, within the tribe I observed, I was able to identify five different sub-clans, whose assigned tasks ranged from the organisation of hunting parties to religious ritual (this family was known for producing shaman at a much higher frequency than other lineages, and took roles somewhere between priest and advisor to the ruling line.",
+            "While social mobility is possible for Darvaki tribesmen, it is unlikely that the average Darvaki will find themselves rising from obscurity to rule their tribe. That is not to say that these paradigm shifts never occur, but more that they are the exception. The majority of power shifts occur gradually, as the tribe’s ruling line withers and others gradually inherit their duties. Curiously, this only very rarely results in schisms, as the last members of a dying line assign their ruling duties to another group. On the rare occasion that a tribe disagrees on a question of succession, the supporting groups of the potential usurper tend to strike out into the wilderness to forge their own territory.\n\nTribal life isn’t the only form of society that Darvaki form. They are also capable of forming smaller, scattered and independent groups outside of the sphere of larger tribes. These Tek-Takui (Lone Branches) are the main source of new subordinated families to split tribes, as well as providing genetic diversity to many groups by sending their young to be trained in major tribes. Some of these juveniles may choose to stay with their host tribe, and join one of the families there, or may bring a spouse back to their hereditary group to continue the line of their Tek-Takui.\nWithin all Darvaki groups, the ruling patriarch leads in tandem with his closest advisers - often made up of Shaman and older members of the group (Elders, in the legends). Below this figurehead are the leaders of the subordinate families, ranked by the size and importance of their lineage. Families are similarly patriarchal, with juvenile males receiving more martial training than their sisters, whose limited education focuses around the gathering of plants, fishing and construction. In some cases, juveniles will buck the trends of their expected path, and specialise in skills associated with the opposite gender. There are many myths of these individuals bringing new perspectives to the tasks they do, and so they are accepted by the majority of tribes.\nIn the rare case that a Darvaki refuses to work towards the common good of their tribe, they are cast out from the social group, and sent to wander until they either integrate into a social group successfully, or die. These Itinerant Darvaki undergo small but notable physiological changes, including a shift in skin pigments to a much darker green than their social brethren, and the shortening of muscle fibres to enable more burst-running when faced with predators.\nFuture researchers should bear in mind that Itinerants are the most abundant source of Darvaki for dissection, as they are not given the funeral rites performed by members of a Tek-Takui or tribe. Researchers should also be aware that as I have been unable to source a tribal Darvaki to dissect, there could be internal physiological changes that this paper is entirely blind to.Warriors and Poets\n\nDiscerning readers of this text may have picked up on the presence of a much more developed cultural identity amongst Darvaki than popular culture and folklore would typically ascribe. While I personally believe this is the product of only partially founded and entirely unnecessary prejudice, it is hard to see some aspects of the culture of these Wetland creatures as anything other than barbaric. I would ask then, that readers take an anthropological view of their society - as I have - rather than grounding oneself entirely in the biases of our civilised society.\nDarvaki culture is fundamentally built on the twin pillars of violence and art. While family standing determines the initial social placement of an individual, it is their finesse in one or both of these fundamental skill-sets that will ultimately direct their life.\nThe centring of Darvaki culture around violence, both externalised and ritual, may be seen as disturbing by the gentler and more refined cultures of elven society, but they are steeped in the mysticism and ingrained tradition that saturates these magnificent creatures’ societies. Take for example the ritual of El Tak Nar, the coming of age ceremony for Darvaki who choose to specialise in fishing.\n\nIn this ritual the young fisher’s skin is pierced with fish-hooks at each joint, as well as two through the top lip. They must then catch a fish from the watercourse of their choice with their spear, before their wounds are treated in a way deliberately conducive of scarring. While this may appear vulgar to my fellows of the guild, the experience appears to be perfectly natural to the majority who take part, and the marks it leaves are worn with pride by Darvaki fishers."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

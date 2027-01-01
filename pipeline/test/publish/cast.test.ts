@@ -246,17 +246,16 @@ describe("creatures", () => {
       spawners: [bringing("a", "w", 1)],
     });
     expect(
-      forms[0]?.attacks.map(({ kind, damage, headDamage, hits, range }) => ({
+      forms[0]?.attacks.map(({ kind, damage, hits, range }) => ({
         kind,
         damage,
-        headDamage,
         hits,
         range,
       })),
     ).toEqual([
-      { kind: "Ranged", damage: 30, headDamage: null, hits: { from: 1, to: 1 }, range: 20 },
-      { kind: "Melee", damage: 20, headDamage: null, hits: { from: 1, to: 3 }, range: null },
-      { kind: "Leap", damage: null, headDamage: null, hits: null, range: 9 },
+      { kind: "Ranged", damage: 30, hits: { from: 1, to: 1 }, range: 20 },
+      { kind: "Melee", damage: 20, hits: { from: 1, to: 3 }, range: null },
+      { kind: "Leap", damage: null, hits: null, range: 9 },
     ]);
     expect(forms[0]?.attacks[0]?.shots).toEqual([
       { volley: 1, volleys: 1, isAround: false, eachHurts: false },

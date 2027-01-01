@@ -1,6 +1,6 @@
 import type { Action, Check, Graph, Reply } from "../../../contract/generated/snapshot.ts";
-import type { CastLink, Reward, RewardNeed, StatOpening } from "./document.ts";
-import { amountOf, grouped } from "./numbers.ts";
+import type { CastLink, Range, Reward, RewardNeed, StatOpening } from "./document.ts";
+import { amountOf, grouped, spanOf } from "./numbers.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import { choiceOf } from "./races.ts";
 import type { Published } from "./site.ts";
@@ -33,8 +33,8 @@ interface Sized {
   readonly size: number;
 }
 type Gain = Pick<Reward, "kind" | "text" | "item"> & Sized;
-/** With the reply whose check opens it. */
-type Found = Reward & Sized & { readonly asking: Reply | null };
+/** With the replies whose check opens it. */
+type Found = Reward & Sized & { readonly asking: readonly Reply[] };
 
 export function rewardsOf(site: Published): Rewards {
   const { context, pageOf } = site.items;
@@ -67,8 +67,9 @@ export function rewardsOf(site: Published): Rewards {
     const own = collected.get(choice) ?? new Map<string, Found>();
     const key = reward.kind === "way" ? `way ${reward.quest}` : `${reward.kind} ${reward.text} ${reward.from}`; // prettier-ignore
     const known = own.get(key);
+    if (known && isSame(known, reward)) own.set(key, joined(known, reward));
     // The same thing can wait at the end of several replies, and the one that takes the least counts.
-    if (!known || known.also.length > reward.also.length) own.set(key, reward);
+    else if (!known || known.also.length > reward.also.length) own.set(key, reward);
     collected.set(choice, own);
   };
   const known = new Set(
@@ -202,7 +203,7 @@ export function rewardsOf(site: Published): Rewards {
             ...reward,
             from,
             reply: words,
-            asking,
+            asking: asking === null ? [] : [asking],
             experience: null,
             page: from === null ? null : (pages.get(from) ?? null),
             places: isPlace ? placesOf(speakers) : [],
@@ -299,21 +300,24 @@ export function rewardsOf(site: Published): Rewards {
     }
   }
 
-  for (const story of stories) {
+  // The points and the XP of a check follow the level of who hears it, so one reply can ask for more in another place.
+  const told = stories.flatMap(byLevel);
+  for (const story of told) {
     for (const step of story.steps) {
       const needs = needsOf(loaded, step);
       if (needs) collect(step, needs, rewardsIn(step.action, step));
     }
     objects(story);
   }
-  for (const story of stories) checks(story);
+  for (const story of told) checks(story);
   // Two replies to the same person can bring the same thing, one for a trait and one for a skill.
   const all = [...collected].flatMap(([choice, own]) => [...own].map(([key, reward]) => ({ choice, key, reward }))); // prettier-ignore
   for (const { choice, key, reward } of all) {
     const statsIn = (one: string) => stats.filter(({ id }) => pointsIn(one, id) !== null).map(({ id }) => id); // prettier-ignore
     const [stat] = statsIn(choice);
     const asked = new Set(reward.also.map(({ text }) => text));
-    const isHere = ({ places }: Found) => places.length === 0 || reward.places.some((place) => places.some(({ address }) => address === place.address)); // prettier-ignore
+    const isAt = ({ places }: Found, at: string) => places.length === 0 || places.some(({ address }) => address === at); // prettier-ignore
+    const isHere = (other: Found) => other.places.length === 0 || reward.places.some(({ address }) => isAt(other, address)); // prettier-ignore
     const others = all
       .filter(
         (other) =>
@@ -324,10 +328,15 @@ export function rewardsOf(site: Published): Rewards {
         (other) => isHere(other.reward) && other.reward.also.every(({ text }) => asked.has(text)),
       ) // prettier-ignore
       .filter((other) => stat === undefined || statsIn(other.choice)[0] !== stat);
-    // With more points in the same skill, a player has the fewer ones too.
+    // With more points in the same skill, a player has the fewer ones too. The number has to do in every place.
+    const enough = (own: string) => {
+      const points = (at: string | null) => Math.min(...others.filter((other) => at === null || isAt(other.reward, at)).map((other) => pointsIn(other.choice, own) ?? Infinity)); // prettier-ignore
+      const each = reward.places.length === 0 ? [points(null)] : reward.places.map(({ address }) => points(address)); // prettier-ignore
+      return Math.max(...each.filter(Number.isFinite));
+    };
     const least = others.filter(({ choice: one }) => {
       const [own] = statsIn(one);
-      return own === undefined || others.every((other) => (pointsIn(other.choice, own) ?? Infinity) >= pointsIn(one, own)!); // prettier-ignore
+      return own === undefined || pointsIn(one, own) === enough(own);
     });
     const labels = least.map((other) => labelOf(other.choice));
     for (const { text } of labels) ownWords.add(text);
@@ -375,9 +384,6 @@ export function rewardsOf(site: Published): Rewards {
       for (const reply of replies) {
         const { check } = reply;
         if (check === null || (check.kind !== "stat" && check.kind !== "trait" && check.kind !== "race")) continue; // prettier-ignore
-        const amounts = unique(heard.flatMap(({ level }) => experienceOf(check, level) ?? []), String); // prettier-ignore
-        const [experience, other] = amounts;
-        if (experience === undefined) continue;
         const text = spoken(reply.text, speaker.name, graph);
         const wording = new CheckWording(loaded, speaker.level);
         const asked = wording.ask(check);
@@ -385,25 +391,25 @@ export function rewardsOf(site: Published): Rewards {
         if (text === null || asked === null || before === null) continue;
         const opened = reply.condition && wording.ask(reply.condition);
         const also = opened ? [...before, opened] : before;
-        if (other !== undefined)
-          throw new Error(`The XP for ${text} differs between those who hear it.`);
+        const amount = experienceOf(check, speaker.level);
+        const experience = { from: amount, to: amount };
         for (const way of asked.ways) {
           const stat = statIn(way);
           for (const choice of stat === null ? madeIn(way) : [stat]) {
             const own = collected.get(choice) ?? new Map<string, Found>();
-            const known = [...own].filter(([, { asking }]) => asking === reply);
-            for (const [key, reward] of known) own.set(key, { ...reward, experience });
-            if (known.length > 0) continue;
+            const known = [...own].filter(([, { asking }]) => asking.includes(reply));
+            for (const [key, reward] of known) own.set(key, { ...reward, experience: both(reward.experience, experience) }); // prettier-ignore
             const { name: from } = speaker;
             const said = markedFor(way, text);
             // The game holds the same reply for several courses of one conversation.
-            own.set(`reply ${said} ${from}`, {
+            const key = `reply ${said} ${from}`;
+            const row: Found = {
               kind: "reply",
-              text: `${experience} XP`,
+              text: "",
               item: null,
               from,
               reply: said,
-              asking: reply,
+              asking: [reply],
               experience,
               page: from === null ? null : (pages.get(from) ?? null),
               places: speaker.isPerson ? [] : placesOf(heard),
@@ -411,14 +417,17 @@ export function rewardsOf(site: Published): Rewards {
               spot: null,
               also: unique(also.map(needIn), ({ text: words }) => words),
               instead: [],
-              size: experience,
-            });
+              size: amount,
+            };
+            const same = own.get(key);
+            if (same?.asking.includes(reply)) own.set(key, joined(same, row));
+            else if (known.length === 0) own.set(key, row);
             collected.set(choice, own);
           }
         }
       }
   }
-  function experienceOf({ kind, value, subjects }: Check, level: number): number | null {
+  function experienceOf({ kind, value, subjects }: Check, level: number): number {
     if (kind !== "stat") return loaded.rules.checkExperience({ level, stat: null });
     const difficulty = value?.toLowerCase();
     const stat = rows.stat.get(subjects[0]?.id ?? "");
@@ -440,7 +449,11 @@ export function rewardsOf(site: Published): Rewards {
   const sorted = (rewards: Iterable<Found>): Reward[] =>
     [...rewards]
       .toSorted((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || b.size - a.size)
-      .map(({ size: _, asking: __, ...reward }) => reward);
+      .map(({ size: _, asking: __, ...reward }) =>
+        reward.kind === "reply" && reward.experience !== null
+          ? { ...reward, text: `${spanOf(reward.experience)} XP` }
+          : reward,
+      );
   return {
     of: (names) => sorted(names.flatMap((name) => [...(collected.get(name)?.values() ?? [])])),
     openings: stats.flatMap(({ id }) =>
@@ -453,6 +466,43 @@ export function rewardsOf(site: Published): Rewards {
     ),
   };
 }
+/** The story once for each level of those who hear it, each with its own hearers. */
+function byLevel(story: Story): Story[] {
+  const levels = Map.groupBy(story.speakers ?? [], ({ level }) => level);
+  if (levels.size < 2) return [story];
+  return [...levels.values()].map((speakers) => {
+    const steps: Step[] = [];
+    const own: Story = { ...story, speakers, steps };
+    for (const step of story.steps) {
+      const doing = step.speakers?.filter((one) => speakers.includes(one)) ?? null;
+      const isTheirs = doing === null || doing.length > 0 || step.speakers?.length === 0;
+      if (isTheirs) steps.push({ ...step, story: own, speakers: doing });
+    }
+    return own;
+  });
+}
+
+const both = (one: Range | null, other: Range | null): Range | null =>
+  one && other
+    ? { from: Math.min(one.from, other.from), to: Math.max(one.to, other.to) }
+    : (one ?? other);
+
+/** Whether two replies are one to a player: the same words for the same need, which bring the same. */
+const isSame = (one: Found, other: Found): boolean =>
+  one.reply === other.reply &&
+  one.quest === other.quest &&
+  one.also.map(({ text }) => text).join() === other.also.map(({ text }) => text).join();
+
+/** One row for the same reply in several places. What does as well has to do in all of them. */
+const joined = (one: Found, other: Found): Found => ({
+  ...one,
+  asking: [...one.asking, ...other.asking],
+  instead: one.instead.filter(({ text }) => other.instead.some((each) => each.text === text)),
+  experience: both(one.experience, other.experience),
+  places: unique([...one.places, ...other.places], ({ address }) => address),
+  size: Math.max(one.size, other.size),
+});
+
 /** Whether a conversation can go on from a way out of one node to another node, without passing some of them. */
 function leads(
   { edges }: Graph,

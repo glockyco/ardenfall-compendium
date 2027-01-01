@@ -4,6 +4,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { spotName } from "../../pipeline/src/publish/at-place.ts";
+import { spanOf } from "../../pipeline/src/publish/numbers.ts";
 import type {
   CharacterDocument,
   ClosedPlaceDocument,
@@ -310,17 +311,16 @@ test("each strength of a spell has its own numbers, on its page and in the list"
     const names = castings.map(({ item }) => item.name);
     // A stave casts two at once, and then the numbers stand at the top.
     const isTable = castings.every(({ slot }) => slot === null);
-    for (const [at, { item, effects, manaCost, manaNeeded, summons }] of castings.entries()) {
+    for (const [at, { item, effects, manaCost, summons }] of castings.entries()) {
       const label = [...text.matchAll(/\|([^|]+)\|(?=[^|]+\|[\d.]+\|)/g)].map(([, one]) => one!).filter((one) => item.name.includes(one))[0]; // prettier-ignore
       const own = isTable ? between(text, `|${label}|`, names[at]!) : text;
       const numbers = summons
         ? [summons.forms[0]!.health, summons.forms[0]!.hardestHit]
         : [numberOf(forNewcomer(effects.at(-1)!))];
-      const needed = manaNeeded !== null && manaNeeded > manaCost! ? [manaNeeded] : [];
-      for (const number of [...numbers, manaCost!, ...needed]) expect(own, item.name).toMatch(new RegExp(`(?<![\\d.])${number}(?![\\d.])`)); // prettier-ignore
+      for (const number of [...numbers, manaCost]) expect(own, item.name).toMatch(new RegExp(`(?<![\\d.])${number}(?![\\d.])`)); // prettier-ignore
     }
     const row = between(page("/spells"), `|${name}|Effect|`, "|Where to get it|");
-    const mana = castings.map((casting) => casting.manaNeeded ?? casting.manaCost);
+    const mana = castings.map(({ manaCost }) => manaCost);
     expect(mana.map(String)).toContain(/\|Mana\|(\d+)\|/.exec(row)?.[1] ?? `no Mana for ${name}`);
   }
   expect(spells.some(({ castings }) => castings.length > 1)).toBe(true);
@@ -448,7 +448,9 @@ test("a trait whose replies pay says how much XP they give too", async () => {
   // Replies that bring nothing but a little XP share one sentence.
   const given = traits.flatMap(({ name, rewards }) => rewards.flatMap(({ kind, experience }) => (experience === null || kind === "reply" ? [] : [{ name, experience }]))); // prettier-ignore
   for (const { name, experience } of some("trait with XP", given))
-    expect(between(part("/character", "traits"), `|${name}|`)).toContain(`|+${experience}|XP|`);
+    expect(between(part("/character", "traits"), `|${name}|`)).toContain(
+      `|+${spanOf(experience)}|XP|`,
+    );
 });
 
 test("a place leads to its quests and says how many of a container it has", () => {
