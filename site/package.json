@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "sync": "svelte-kit sync",
-    "check": "bun run sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc --noEmit -p tsconfig.json",
+    "check": "bun run sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings --compiler-warnings \"class_directive_deprecated:ignore,const_tag_deprecated:ignore\" && tsc --noEmit -p tsconfig.json",
     "dev": "vite dev",
     "build": "bun run scripts/build.ts",
     "take": "bun run scripts/take.ts",
@@ -34,14 +34,14 @@
     "@axe-core/playwright": "4.14.1",
     "@deck.gl/core": "9.3.12",
     "@deck.gl/layers": "9.3.12",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@sveltejs/adapter-static": "4.0.1",
     "@sveltejs/kit": "3.5.3",
-    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
     "sharp": "0.35.6",
-    "svelte": "5.61.1",
-    "svelte-check": "4.8.1",
-    "vite": "8.4.4",
-    "wrangler": "4.175.0"
+    "svelte": "5.63.1",
+    "svelte-check": "4.8.2",
+    "vite": "8.4.6",
+    "wrangler": "4.177.0"
   }
 }

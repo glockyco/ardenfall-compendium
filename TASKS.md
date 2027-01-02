@@ -81,6 +81,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Ask Google to index the main pages, and hand in the new list of addresses.
 - [ ] Post a short update for players, without spoilers.
 - [ ] Remove old branches and worktrees.
+- [ ] Once no other branch changes the same pages, replace `class:` and `{@const}` in the Svelte files, which Svelte 5.63 deprecates. Then take both names out of `check` in `site/package.json`, where we ignore them until then.
 - [ ] Ask for permission, then replace the Demo's site, and update the Steam guide and the Discord posts.
 
 ## Not planned
